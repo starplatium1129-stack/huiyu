@@ -89,6 +89,20 @@ if ($Rebuild -or -not (Test-Path $GatewayExe) -or -not (Test-Path $ShellExe)) {
     }
 }
 
+# Ensure huiyu_desktop_shell.exe uses IMAGE_SUBSYSTEM_WINDOWS_GUI (2) so Windows never pops a black console window
+if (Test-Path $ShellExe) {
+    $peBytes = [System.IO.File]::ReadAllBytes($ShellExe)
+    $peOff = [BitConverter]::ToInt32($peBytes, 0x3C)
+    if ([BitConverter]::ToUInt16($peBytes, $peOff + 24) -eq 0x20B) {
+        $subOff = $peOff + 24 + 68
+        if ($peBytes[$subOff] -ne 2 -or $peBytes[$subOff + 1] -ne 0) {
+            $peBytes[$subOff] = 2
+            $peBytes[$subOff + 1] = 0
+            [System.IO.File]::WriteAllBytes($ShellExe, $peBytes)
+        }
+    }
+}
+
 # Locate WebView2Loader.dll (x64)
 $LoaderDll = $env:HUIYU_WEBVIEW2_LOADER
 if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {

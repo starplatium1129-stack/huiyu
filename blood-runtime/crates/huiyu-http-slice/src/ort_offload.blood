@@ -266,16 +266,7 @@ priv fn build_completed_offload_reply(
             } catch {
                 huiyu_ort_ffi.OrtError { message, .. } => return http.Response.error_json(503u16, "INTERROGATE_FAILED", message)
             }
-            http.Response.json(200u16, OrtPixaiTagResponse {
-                ok: true,
-                device: dev_str,
-                width,
-                height,
-                load_ms: poll.load_ms,
-                infer_ms: poll.infer_ms,
-                active_leases: stats.active_leases,
-                result: ranked,
-            })
+            ws_json_response(200u16, format_pixai_interrogate_json(ranked, threshold))
         }
         .ClipsegMask => {
             let expected = width.to_u64() * height.to_u64()
@@ -430,10 +421,13 @@ priv fn submit_offload_ort_route(
         if body_bytes.len() == 0u64 {
             return .Err(http.Response.error_json(400u16, "EMPTY_IMAGE", "empty image body"))
         }
+        if body_bytes.len() > 20_971_520u64 {
+            return .Err(http.Response.error_json(413u16, "IMAGE_TOO_LARGE", "image exceeds 20 MiB limit"))
+        }
         let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
         let query = q_opt ?? ""
-        let thresh_s = ws_query_param(query, "threshold") ?? "0.35"
-        let threshold = try { std.num.parse_f64(thresh_s)? } catch { std.Malformed { .. } => 0.35 }
+        let thresh_s = ws_query_param(query, "threshold") ?? "0.17"
+        let threshold = try { std.num.parse_f64(thresh_s)? } catch { std.Malformed { .. } => 0.17 }
         if threshold < 0.01 || threshold > 0.99 {
             return .Err(http.Response.error_json(400u16, "INVALID_THRESHOLD", "threshold 须位于 [0.01, 0.99]"))
         }
@@ -445,7 +439,7 @@ priv fn submit_offload_ort_route(
         let rt_dir = resolve_ort_runtime_dir("")
         let pp = resolve_pixai_model_paths(PixaiPathQuery {})
         let lease = try {
-            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, 1610612736u64)?
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Interrogate, 1610612736u64)?
         } catch {
             huiyu_gpu_ffi.GpuError { message, .. } => return .Err(http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message))
         }
@@ -508,7 +502,7 @@ priv fn submit_offload_ort_route(
         let rt_dir = resolve_ort_runtime_dir("")
         let pp = resolve_pixai_model_paths(PixaiPathQuery {})
         let lease = try {
-            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, 1610612736u64)?
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Interrogate, 1610612736u64)?
         } catch {
             huiyu_gpu_ffi.GpuError { message, .. } => return .Err(http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message))
         }

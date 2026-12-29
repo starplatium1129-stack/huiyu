@@ -72,6 +72,7 @@ pub struct SdGenerateRequest {
     pub tea_cache_thresh: f64 = 0.10f64
     pub hires_fix: bool = false
     pub hires_only: bool = false
+    pub ultra_sharp_classic: bool = false
     pub hires_scale: f64 = 1.5f64
     pub hires_upscaler: str = "Auto"
     pub hires_denoise: f64 = 0.8f64
@@ -1124,6 +1125,7 @@ pub service SdRenderService {
     fn prewarm(model_id: str, models_root: str) -> str
     fn cancel_prewarm() -> bool
     fn unload_session() -> bool
+    fn has_resident_upscaler() -> bool
 }
 
 pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
@@ -1212,7 +1214,9 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             eff_height = src_h.to_i32()
         }
 
-        let is_pixel_only_standalone = req.hires_only && !init_rgb.is_empty() && huiyu_contracts.is_pixel_only_upscaler(eff_upscaler)
+        let is_pixel_only_standalone = req.hires_only && !init_rgb.is_empty()
+            && (huiyu_contracts.is_pixel_only_upscaler(eff_upscaler)
+                || (eff_upscaler == "4x-UltraSharp" && !req.ultra_sharp_classic))
         if !is_pixel_only_standalone {
             if eff_width < 256i32 || eff_height < 256i32 || eff_width > 2816i32 || eff_height > 2816i32 {
                 fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "width and height must be in [256, 2816]" }
@@ -1511,7 +1515,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         }
 
         // Exact standalone UltraSharp hires-only support (upscale first, then single refinement pass with RCAS 0.35!)
-        let is_ultrasharp_hires_only = req.hires_only && !init_rgb.is_empty() && eff_upscaler == "4x-UltraSharp" && spec.family == "anima"
+        let is_ultrasharp_hires_only = req.hires_only && !init_rgb.is_empty() && eff_upscaler == "4x-UltraSharp" && req.ultra_sharp_classic && spec.family == "anima"
         let stage_init_rgb = init_rgb
         let stage_w = eff_width
         let stage_h = eff_height
@@ -1982,6 +1986,12 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         }
     }
 
+    fn has_resident_upscaler() -> bool {
+        std.sync.Shared.with_mutex(state) { st =>
+            st.upscaler.is_some()
+        }
+    }
+
     fn unload_session() -> bool {
         std.sync.Shared.with_mutex(state) { mut st =>
             if st.active.is_some() || !st.pending_queue.is_empty() {
@@ -2123,6 +2133,12 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                         .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
                         .None => {}
                     }
+                    // Also reclaim resident CUDA upscaler before conservative OOM retry
+                    match std.mem.replace(mut st.upscaler, .None) {
+                        .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                        .None => {}
+                    }
+                    st.loaded_upscaler_path = ""
                     st.loaded_model_key = ""
                     st.resident_model_id = .None
 

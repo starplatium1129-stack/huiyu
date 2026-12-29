@@ -48,12 +48,19 @@ pub struct MangaJobSnapshot {
     pub device: str
     pub width: u32
     pub height: u32
+    pub lineart_width: u32 = 0u32
+    pub lineart_height: u32 = 0u32
+    pub created_at: i64 = 0i64
+    pub finished_at: Option<i64> = .None
     pub elapsed_ms: u64
     pub lineart_ms: u64
     pub screen_ms: u64
     pub result_available: bool
+    pub result_bytes: Option<u64> = .None
+    pub result_sha256: Option<str> = .None
     pub lineart_available: bool
     pub error: str
+    pub error_code: Option<str> = .None
 }
 
 priv linear struct ActiveMangaJob {
@@ -67,6 +74,7 @@ priv linear struct ActiveMangaJob {
     pub ort_job_id: u64
     pub lease: Option<huiyu_gpu_ffi.VramLease>
     pub started_ns: u64
+    pub created_at: i64
     pub cancelled: bool
 }
 
@@ -82,23 +90,16 @@ priv linear struct MangaJobStore {
 }
 
 pub fn manga_job_topic(job_id: str) -> str {
-    "manga-job:${job_id}"
+    "direct-job:manga:${job_id}"
 }
 
+/// Emits a browser-compatible unnamed SSE event (`onmessage`) matching Rust `images/http.rs::job_events`
+/// and frontend `directImageApi.ts::observeDirectImageJobSse` (`{"ok":true,"job":{...}}`).
 pub fn manga_snap_to_sse(s: MangaJobSnapshot) -> http.SseFrame {
-    let event = if s.status == "succeeded" {
-        "done"
-    } else if s.status == "cancelled" {
-        "cancelled"
-    } else if s.status == "failed" {
-        "error"
-    } else {
-        "progress"
-    }
     http.SseFrame {
-        event,
-        id: "${s.job_id}-${s.status}-${s.elapsed_ms}",
-        data: format_manga_job_json(s),
+        event: "",
+        id: "",
+        data: "{\"ok\":true,\"job\":${format_manga_job_json(s)}}",
     }
 }
 
@@ -292,13 +293,44 @@ pub fn parse_manga_job_spec(body_str: str) -> Result<MangaJobSpec, (u16, str, st
     })
 }
 
+priv fn manga_progress_text(s: MangaJobSnapshot) -> str {
+    if s.status == "succeeded" {
+        if s.operation == "lineart" { "线稿提取完成" } else { "漫画处理完成" }
+    } else if s.status == "cancelled" {
+        "任务已取消"
+    } else if s.status == "failed" {
+        if !s.error.is_empty() { s.error.clone() } else { "漫画处理失败" }
+    } else if s.current_node == "lineart" {
+        "正在提取漫画线稿…"
+    } else {
+        "正在进行漫画网点处理…"
+    }
+}
+
 pub fn format_manga_job_json(s: MangaJobSnapshot) -> str {
     let settled = s.status == "succeeded" || s.status == "failed" || s.status == "cancelled"
     let res_url = if s.result_available { std.json.encode("/api/manga/jobs/${s.job_id}/result") } else { "null" }
     let line_url = if s.lineart_available { std.json.encode("/api/manga/jobs/${s.job_id}/lineart") } else { "null" }
     let err_json = if s.error.is_empty() { "null" } else { std.json.encode(s.error) }
-    let elapsed_s = s.elapsed_ms.to_f64() / 1000.0
-    "{\"id\":${std.json.encode(s.job_id)},\"status\":${std.json.encode(s.status)},\"provider\":\"native\",\"operation\":${std.json.encode(s.operation)},\"device\":${std.json.encode(s.device)},\"progress\":${s.progress},\"currentNode\":${std.json.encode(s.current_node)},\"width\":${s.width},\"height\":${s.height},\"elapsedSeconds\":${elapsed_s},\"lineartMs\":${s.lineart_ms},\"screenMs\":${s.screen_ms},\"resultAvailable\":${s.result_available},\"resultUrl\":${res_url},\"lineartAvailable\":${s.lineart_available},\"lineartUrl\":${line_url},\"upstreamSettled\":${settled},\"unknown\":false,\"error\":${err_json}}"
+    let code_json = match s.error_code { .Some(c) => std.json.encode(c), .None => "null" }
+    let fin_json = match s.finished_at { .Some(t) => "${t}", .None => "null" }
+    let gen_ms_json = if settled { "${s.elapsed_ms}" } else { "null" }
+    let bytes_json = match s.result_bytes { .Some(n) => "${n}", .None => "null" }
+    let sha_json = match s.result_sha256 { .Some(h) => std.json.encode(h), .None => "null" }
+    let elapsed_s = s.elapsed_ms / 1000u64
+    let prog_val = if s.status == "succeeded" { 1.0 } else if s.status == "queued" { 0.0 } else { s.progress }
+    let prog_text = manga_progress_text(s)
+    let lw = if s.lineart_width >= 128u32 { s.lineart_width } else { s.width }
+    let lh = if s.lineart_height >= 128u32 { s.lineart_height } else { s.height }
+    let lineart_meta_part = if s.status == "succeeded" && s.lineart_available && lw >= 128u32 && lh >= 128u32 {
+        let stage = if s.operation == "lineart" { "extracted" } else { "before-panel" }
+        ",\"lineartResult\":{\"polarity\":\"black-on-white\",\"stage\":${std.json.encode(stage)},\"width\":${lw},\"height\":${lh}}"
+    } else {
+        ""
+    }
+    let err_meta_part = if !s.error.is_empty() { ",\"errorMessage\":${std.json.encode(s.error)}" } else { "" }
+    let meta_json = "{\"id\":${std.json.encode(s.job_id)},\"family\":\"manga-screen\",\"engine\":\"manga-screen\",\"provider\":\"native\",\"operation\":${std.json.encode(s.operation)},\"processorId\":\"manga-screen\",\"processorRevision\":\"d0eb8dcc6c45274e3eee118ff0dabe05b56039b9\",\"processorVersion\":5,\"device\":${std.json.encode(s.device)},\"width\":${s.width},\"height\":${s.height},\"lineartMs\":${s.lineart_ms},\"screenMs\":${s.screen_ms},\"createdAt\":${s.created_at},\"resultUrl\":${res_url}${lineart_meta_part}${err_meta_part}}"
+    "{\"id\":${std.json.encode(s.job_id)},\"status\":${std.json.encode(s.status)},\"provider\":\"native\",\"seed\":0,\"operation\":${std.json.encode(s.operation)},\"device\":${std.json.encode(s.device)},\"progress\":${prog_val},\"progressText\":${std.json.encode(prog_text)},\"currentNode\":${std.json.encode(s.current_node)},\"width\":${s.width},\"height\":${s.height},\"elapsedSeconds\":${elapsed_s},\"createdAt\":${s.created_at},\"finishedAt\":${fin_json},\"generationMs\":${gen_ms_json},\"lineartMs\":${s.lineart_ms},\"screenMs\":${s.screen_ms},\"resultAvailable\":${s.result_available},\"resultUrl\":${res_url},\"resultBytes\":${bytes_json},\"resultSha256\":${sha_json},\"lineartAvailable\":${s.lineart_available},\"lineartUrl\":${line_url},\"upstreamSettled\":${settled},\"unknown\":false,\"metadata\":${meta_json},\"error\":${err_json},\"code\":${code_json}}"
 }
 
 pub struct MangaCpuWork {
@@ -313,6 +345,7 @@ pub struct MangaCpuWork {
     pub device: str
     pub lineart_ms: u64
     pub started_ns: u64
+    pub created_at: i64
 }
 
 pub struct MangaCpuResult {
@@ -322,18 +355,21 @@ pub struct MangaCpuResult {
     pub device: str
     pub width: u32
     pub height: u32
+    pub lineart_w: u32
+    pub lineart_h: u32
     pub rgb_out: Vec<u8>
     pub lineart_png: Option<Vec<u8>>
     pub lineart_ms: u64
     pub screen_ms: u64
     pub started_ns: u64
+    pub created_at: i64
 }
 
 /// Pure Blood MangaScreen CPU stage (needs ONLY Clock; zero FFI!).
 pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std.sys.Clock } {
     let t0 = std.sys.Clock.now()
     let MangaCpuWork {
-        job_id, request_key, spec, src_rgb, src_w, src_h, pen_map, lineart_png, device, lineart_ms, started_ns,
+        job_id, request_key, spec, src_rgb, src_w, src_h, pen_map, lineart_png, device, lineart_ms, started_ns, created_at,
     } = work
     let size = huiyu_manga_screen.Size { w: src_w.to_u64(), h: src_h.to_u64() }
     let n = size.len()
@@ -441,11 +477,14 @@ pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std
         device,
         width: ow,
         height: oh,
+        lineart_w: src_w,
+        lineart_h: src_h,
         rgb_out: out_rgb,
         lineart_png,
         lineart_ms,
         screen_ms,
         started_ns,
+        created_at,
     }
 }
 
@@ -492,7 +531,7 @@ priv fn cancel_manga_job_by_id_locked(
     Vec.drain_with(move old) { move j =>
         if j.job_id == job_id {
             let ActiveMangaJob {
-                job_id: jid, request_key, spec, ort_job_id, lease, started_ns, src_w, src_h, ..
+                job_id: jid, request_key, spec, ort_job_id, lease, started_ns, created_at, src_w, src_h, ..
             } = j
             if ort_job_id > 0u64 {
                 let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
@@ -502,6 +541,7 @@ priv fn cancel_manga_job_by_id_locked(
                 .None => {}
             }
             let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+            let fin_ms = std.time.wall_ns() / 1_000_000i64
             let snap = MangaJobSnapshot {
                 job_id: jid.clone(),
                 request_key,
@@ -512,12 +552,19 @@ priv fn cancel_manga_job_by_id_locked(
                 device: "cpu",
                 width: src_w,
                 height: src_h,
+                lineart_width: src_w,
+                lineart_height: src_h,
+                created_at,
+                finished_at: .Some(fin_ms),
                 elapsed_ms: elapsed,
                 lineart_ms: 0u64,
                 screen_ms: 0u64,
                 result_available: false,
+                result_bytes: .None,
+                result_sha256: .None,
                 lineart_available: false,
                 error: "",
+                error_code: .Some("JOB_CANCELLED"),
             }
             st.snapshots.insert(jid, snap.clone())
             push_manga_sse_locked(mut st, snap)
@@ -537,6 +584,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
     std.sys.Clock,
     huiyu_gpu_ffi.GpuRuntime,
     huiyu_ort_ffi.OrtRuntime,
+    huiyu_net_ffi.NetRuntime,
 } {
     let store: std.sync.Shared<std.sync.Mutex<MangaJobStore>> = new_manga_job_shared()
     defer release_manga_job_shared(move store)
@@ -631,6 +679,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
         }
 
         let now_ns = std.sys.Clock.now()
+        let created_at = std.time.wall_ns() / 1_000_000i64
         let snap = std.sync.Shared.with_mutex(store) { mut st =>
             let seq = st.next_seq
             st.next_seq = seq + 1u64
@@ -647,12 +696,19 @@ pub layer MangaJobService.Live: MangaJobService needs {
                 device: dev,
                 width: img.width,
                 height: img.height,
+                lineart_width: img.width,
+                lineart_height: img.height,
+                created_at,
+                finished_at: .None,
                 elapsed_ms: 0u64,
                 lineart_ms: 0u64,
                 screen_ms: 0u64,
                 result_available: false,
+                result_bytes: .None,
+                result_sha256: .None,
                 lineart_available: false,
                 error: "",
+                error_code: .None,
             }
             st.by_key.insert(req_key.clone(), jid.clone())
             st.snapshots.insert(jid.clone(), s.clone())
@@ -667,6 +723,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
                 ort_job_id,
                 lease: move lease_opt,
                 started_ns: now_ns,
+                created_at,
                 cancelled: false,
             })
             s
@@ -754,7 +811,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
         let work_out: Option<MangaCpuWork> = .None
         Vec.drain_with(move picked_vec) { move job =>
             let ActiveMangaJob {
-                job_id, request_key, spec, src_rgb, src_w, src_h, ext_pen, ort_job_id, lease, started_ns, ..
+                job_id, request_key, spec, src_rgb, src_w, src_h, ext_pen, ort_job_id, lease, started_ns, created_at, ..
             } = job
             match lease {
                 .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
@@ -772,14 +829,18 @@ pub layer MangaJobService.Live: MangaJobService needs {
                 if p.state != .Completed {
                     huiyu_ort_ffi.OrtRuntime.discard_async(ort_job_id)
                     let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+                    let fin_ms = std.time.wall_ns() / 1_000_000i64
                     let st_str = if p.state == .Cancelled { "cancelled" } else { "failed" }
                     let err_m = if p.state == .Cancelled { "" } else if p.error.is_empty() { "MangaLine 推理失败" } else { p.error.clone() }
+                    let err_c: Option<str> = if p.state == .Cancelled { .Some("JOB_CANCELLED") } else { .Some("MANGA_LINE_FAILED") }
                     std.sync.Shared.with_mutex(store) { mut st =>
                         let snap = MangaJobSnapshot {
                             job_id: job_id.clone(), request_key, operation: spec.operation, status: st_str.clone(),
                             progress: 0.0, current_node: st_str, device: device_str,
-                            width: src_w, height: src_h, elapsed_ms: elapsed,
-                            lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false, error: err_m,
+                            width: src_w, height: src_h, lineart_width: src_w, lineart_height: src_h,
+                            created_at, finished_at: .Some(fin_ms), elapsed_ms: elapsed,
+                            lineart_ms, screen_ms: 0u64, result_available: false, result_bytes: .None, result_sha256: .None,
+                            lineart_available: false, error: err_m, error_code: err_c,
                         }
                         st.snapshots.insert(job_id, snap.clone())
                         push_manga_sse_locked(mut st, snap)
@@ -794,13 +855,15 @@ pub layer MangaJobService.Live: MangaJobService needs {
                 }
                 let .Ok(gray) = gray_res else {
                     let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+                    let fin_ms = std.time.wall_ns() / 1_000_000i64
                     std.sync.Shared.with_mutex(store) { mut st =>
                         let snap = MangaJobSnapshot {
                             job_id: job_id.clone(), request_key, operation: spec.operation, status: "failed",
                             progress: 0.0, current_node: "failed", device: device_str,
-                            width: src_w, height: src_h, elapsed_ms: elapsed,
-                            lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false,
-                            error: "读取 MangaLine 输出失败",
+                            width: src_w, height: src_h, lineart_width: src_w, lineart_height: src_h,
+                            created_at, finished_at: .Some(fin_ms), elapsed_ms: elapsed,
+                            lineart_ms, screen_ms: 0u64, result_available: false, result_bytes: .None, result_sha256: .None,
+                            lineart_available: false, error: "读取 MangaLine 输出失败", error_code: .Some("MANGA_LINE_READ_FAILED"),
                         }
                         st.snapshots.insert(job_id, snap.clone())
                         push_manga_sse_locked(mut st, snap)
@@ -835,8 +898,11 @@ pub layer MangaJobService.Live: MangaJobService needs {
 
             if spec.operation == "lineart" {
                 let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+                let fin_ms = std.time.wall_ns() / 1_000_000i64
                 match lineart_png_opt {
                     .Some(lpng) => {
+                        let nb = lpng.len()
+                        let sha: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(lpng.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
                         let lcopy = lpng.clone()
                         std.sync.Shared.with_mutex(store) { mut st =>
                             cache_manga_png(mut st, job_id.clone(), move lcopy, true)
@@ -844,8 +910,11 @@ pub layer MangaJobService.Live: MangaJobService needs {
                             let snap = MangaJobSnapshot {
                                 job_id: job_id.clone(), request_key, operation: spec.operation, status: "succeeded",
                                 progress: 1.0, current_node: "presenting", device: device_str,
-                                width: src_w, height: src_h, elapsed_ms: elapsed,
-                                lineart_ms, screen_ms: 0u64, result_available: true, lineart_available: true, error: "",
+                                width: src_w, height: src_h, lineart_width: src_w, lineart_height: src_h,
+                                created_at, finished_at: .Some(fin_ms), elapsed_ms: elapsed,
+                                lineart_ms, screen_ms: 0u64, result_available: true,
+                                result_bytes: .Some(nb), result_sha256: sha,
+                                lineart_available: true, error: "", error_code: .None,
                             }
                             st.snapshots.insert(job_id, snap.clone())
                             push_manga_sse_locked(mut st, snap)
@@ -856,9 +925,11 @@ pub layer MangaJobService.Live: MangaJobService needs {
                             let snap = MangaJobSnapshot {
                                 job_id: job_id.clone(), request_key, operation: spec.operation, status: "failed",
                                 progress: 0.0, current_node: "failed", device: device_str,
-                                width: src_w, height: src_h, elapsed_ms: elapsed,
-                                lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false,
-                                error: "线稿 PNG 编码失败",
+                                width: src_w, height: src_h, lineart_width: src_w, lineart_height: src_h,
+                                created_at, finished_at: .Some(fin_ms), elapsed_ms: elapsed,
+                                lineart_ms, screen_ms: 0u64, result_available: false,
+                                result_bytes: .None, result_sha256: .None,
+                                lineart_available: false, error: "线稿 PNG 编码失败", error_code: .Some("PNG_ENCODE_FAILED"),
                             }
                             st.snapshots.insert(job_id, snap.clone())
                             push_manga_sse_locked(mut st, snap)
@@ -880,6 +951,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
                 device: device_str,
                 lineart_ms,
                 started_ns,
+                created_at,
             })
         }
         work_out
@@ -887,9 +959,10 @@ pub layer MangaJobService.Live: MangaJobService needs {
 
     fn commit_cpu_result(move res: MangaCpuResult) {
         let MangaCpuResult {
-            job_id, request_key, operation, device, width, height, rgb_out, lineart_png, lineart_ms, screen_ms, started_ns,
+            job_id, request_key, operation, device, width, height, lineart_w, lineart_h, rgb_out, lineart_png, lineart_ms, screen_ms, started_ns, created_at,
         } = res
         let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+        let fin_ms = std.time.wall_ns() / 1_000_000i64
         let enc: Result<Vec<u8>, str> = try {
             .Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(width, height, rgb_out.view_of())?)
         } catch {
@@ -897,6 +970,8 @@ pub layer MangaJobService.Live: MangaJobService needs {
         }
         match enc {
             .Ok(out_png) => {
+                let nb = out_png.len()
+                let sha: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(out_png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
                 let has_la = lineart_png is .Some(_)
                 std.sync.Shared.with_mutex(store) { mut st =>
                     match lineart_png {
@@ -914,12 +989,19 @@ pub layer MangaJobService.Live: MangaJobService needs {
                         device,
                         width,
                         height,
+                        lineart_width: lineart_w,
+                        lineart_height: lineart_h,
+                        created_at,
+                        finished_at: .Some(fin_ms),
                         elapsed_ms: elapsed,
                         lineart_ms,
                         screen_ms,
                         result_available: true,
+                        result_bytes: .Some(nb),
+                        result_sha256: sha,
                         lineart_available: has_la,
                         error: "",
+                        error_code: .None,
                     }
                     st.snapshots.insert(job_id, snap.clone())
                     push_manga_sse_locked(mut st, snap)
@@ -937,12 +1019,19 @@ pub layer MangaJobService.Live: MangaJobService needs {
                         device,
                         width,
                         height,
+                        lineart_width: lineart_w,
+                        lineart_height: lineart_h,
+                        created_at,
+                        finished_at: .Some(fin_ms),
                         elapsed_ms: elapsed,
                         lineart_ms,
                         screen_ms: 0u64,
                         result_available: false,
+                        result_bytes: .None,
+                        result_sha256: .None,
                         lineart_available: false,
                         error: err_msg,
+                        error_code: .Some("PNG_ENCODE_FAILED"),
                     }
                     st.snapshots.insert(job_id, snap.clone())
                     push_manga_sse_locked(mut st, snap)

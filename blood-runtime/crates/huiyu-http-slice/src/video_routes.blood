@@ -16,6 +16,8 @@ const ROUTE_VIDEO_LAST_FRAME: u32 = 11305u32
 const ROUTE_VIDEO_PROMPT_PREVIEW: u32 = 11306u32
 const ROUTE_VIDEO_UPLOAD_RAW: u32 = 11307u32
 const ROUTE_VIDEO_BOARD: u32 = 11308u32
+const ROUTE_VIDEO_DRIVER_UPLOAD: u32 = 11309u32
+const ROUTE_VIDEO_STORYBOARD: u32 = 11310u32
 
 const NVENC_VRAM_RESERVE_BYTES: u64 = 384_000_000u64
 
@@ -28,10 +30,41 @@ pub struct VideoT8Wire {
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
+pub struct VideoQualitySizesWire {
+    pub landscape: str
+    pub portrait: str
+    pub square: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoQualityOptionWire {
+    pub id: str
+    pub label: str
+    pub summary: str
+    pub sizes: VideoQualitySizesWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
 pub struct VideoModelInfoWire {
     pub id: str
     pub label: str
     pub family: str
+    pub tier: str
+    pub engine: Option<str> = .None
+    pub summary: str
+    pub executable: bool
+    pub available: bool
+    pub reason: str
+    pub modes: Vec<str>
+    pub durations: Vec<u64>
+    pub qualities: Vec<str>
+    pub supports_negative: bool
+    pub supports_generated_audio: bool
+    pub attention_modes: Vec<str> = []
+    pub requirements: Vec<str>
+    pub missing: Vec<str>
     pub ready: bool
     pub runner_path: str
 }
@@ -40,10 +73,13 @@ pub struct VideoModelInfoWire {
 @std.Json(rename_all: "camelCase")
 pub struct VideoDefaultsWire {
     pub model_id: str
+    pub aspect_ratio: str
     pub quality: str
     pub fps: u64
     pub duration: u64
     pub camera: str
+    pub motion: str
+    pub steps: u64
 }
 
 @derive(std.Json, Eq, Show)
@@ -51,6 +87,7 @@ pub struct VideoDefaultsWire {
 pub struct VideoStatusWireResponse {
     pub ok: bool
     pub provider: str
+    pub engine: str
     pub online: bool
     pub pending: u64
     pub max_pending: u64
@@ -61,6 +98,7 @@ pub struct VideoStatusWireResponse {
     pub h3_runner_path: str
     pub cuda_runtime_dir: str
     pub models: Vec<VideoModelInfoWire>
+    pub qualities: Vec<VideoQualityOptionWire>
     pub defaults: VideoDefaultsWire
     pub t8: VideoT8Wire
 }
@@ -706,7 +744,20 @@ pub service VideoService {
     fn export_video(req: VideoExportRequestWire) -> Result<VideoExportResponseWire, str>
     fn last_frame(path: str) -> Result<VideoLastFrameResponseWire, str>
     fn upload_raw(raw: [u8], kind: str) -> Result<VideoUploadRespWire, str>
+    fn upload_driver(raw: [u8], kind: str) -> Result<str, str>
     fn studio_board() -> StudioVideoBoardRespWire
+}
+
+priv fn wav_audio_frames_25fps(raw: [u8]) -> u64 {
+    if raw.len() < 44u64 { return 25u64 }
+    let byte_rate: u64 = raw[28u64].to_u64()
+        | (raw[29u64].to_u64() << 8u64)
+        | (raw[30u64].to_u64() << 16u64)
+        | (raw[31u64].to_u64() << 24u64)
+    if byte_rate == 0u64 { return 25u64 }
+    let data_bytes = raw.len() - 44u64
+    let frames = (data_bytes * 25u64 + byte_rate - 1u64) / byte_rate
+    if frames < 1u64 { 1u64 } else if frames > 375u64 { 375u64 } else { frames }
 }
 
 pub layer VideoService.Live: VideoService
@@ -717,30 +768,128 @@ pub layer VideoService.Live: VideoService
 
     fn get_status() -> VideoStatusWireResponse {
         let cfg = WorkspaceEnv.config()
+        let models_root = resolve_effective_models_root(cfg.models_dir)
         let caps = get_or_probe_ffmpeg(state)
-        let h3_path = discover_h3_runner(cfg.models_dir)
-        let cuda_dir = discover_shared_cuda_dir(cfg.models_dir)
+        let h3_path = discover_h3_runner(models_root)
+        let cuda_dir = discover_shared_cuda_dir(models_root)
         let h3_ok = !h3_path.is_empty()
+        let sd_ok = st_sd_cpp_ready(models_root)
+
+        let h3_dir_ok = dc_dir_exists(std.path.join(models_root, "minimax-h3"))
+        let h3_avail = h3_ok && h3_dir_ok && caps.available
+        let h3_reason = if h3_avail { "" } else if !h3_ok { "H3 CUDA 原生视频执行器未安装" } else if !h3_dir_ok { "minimax-h3 模型目录未找到" } else { "本机 ffmpeg 未找到" }
+        let h3_missing: Vec<str> = if h3_avail { [] } else { [h3_reason.clone()] }
+
+        let ref_dir_ok = dc_dir_exists(std.path.join(models_root, "minimax-h3-ref2va"))
+        let ref_avail = h3_ok && ref_dir_ok && caps.available
+        let ref_reason = if ref_avail { "" } else if !h3_ok { "H3 CUDA 原生视频执行器未安装" } else if !ref_dir_ok { "minimax-h3-ref2va 模型目录未找到" } else { "本机 ffmpeg 未找到" }
+        let ref_missing: Vec<str> = if ref_avail { [] } else { [ref_reason.clone()] }
+
+        let wan_dir_ok = dc_dir_exists(std.path.join(models_root, "wan2.2-i2v-a14b-gguf"))
+        let wan_avail = sd_ok && wan_dir_ok && caps.available
+        let wan_reason = if wan_avail { "" } else if !sd_ok { "sd.cpp 原生执行器未就绪" } else if !wan_dir_ok { "wan2.2-i2v-a14b-gguf 模型目录未找到" } else { "本机 ffmpeg 未找到" }
+        let wan_missing: Vec<str> = if wan_avail { [] } else { [wan_reason.clone()] }
+
         let models: Vec<VideoModelInfoWire> = [
             VideoModelInfoWire {
-                id: "minimax-h3-ref2va",
-                label: "MiniMax H3 Ref2VA (Native CUDA SM89)",
+                id: "minimax-h3",
+                label: "MiniMax H3 · 原生音视频",
                 family: "minimax-h3",
-                ready: h3_ok,
+                tier: if h3_avail { "本机文件就绪" } else { "待准备" },
+                engine: .None,
+                summary: "原生生成视频与音轨",
+                executable: true,
+                available: h3_avail,
+                reason: h3_reason,
+                modes: ["text", "image", "first-last-frame"],
+                durations: [5u64, 10u64],
+                qualities: ["fast", "standard"],
+                supports_negative: true,
+                supports_generated_audio: true,
+                attention_modes: ["auto", "h3-sol", "h3-sla", "h3-fused"],
+                requirements: ["H3 CUDA 原生视频执行器", "minimax-h3/ 完整模型目录", "本机 ffmpeg"],
+                missing: h3_missing,
+                ready: h3_avail,
                 runner_path: h3_path.clone(),
             },
             VideoModelInfoWire {
-                id: "ffmpeg-nvenc-export",
-                label: "FFmpeg 8 NVIDIA NVENC Exporter",
-                family: "ffmpeg-nvenc",
-                ready: caps.available && caps.h264_nvenc,
-                runner_path: if caps.available { "ffmpeg" } else { "" },
+                id: "minimax-h3-ref2va",
+                label: "MiniMax H3 Ref2VA · 参考图音视频",
+                family: "minimax-h3",
+                tier: if ref_avail { "本机文件就绪" } else { "待准备" },
+                engine: .None,
+                summary: "用 1–9 张参考图生成画面与音轨",
+                executable: true,
+                available: ref_avail,
+                reason: ref_reason,
+                modes: ["reference"],
+                durations: [5u64, 10u64],
+                qualities: ["fast", "standard"],
+                supports_negative: true,
+                supports_generated_audio: true,
+                attention_modes: ["auto", "h3-sol", "h3-sla", "h3-fused"],
+                requirements: ["H3 CUDA 原生视频执行器", "minimax-h3-ref2va/ 完整模型目录", "本机 ffmpeg"],
+                missing: ref_missing,
+                ready: ref_avail,
+                runner_path: h3_path.clone(),
+            },
+            VideoModelInfoWire {
+                id: "wan2.2-i2v-a14b-gguf",
+                label: "Wan 2.2 I2V A14B · GGUF",
+                family: "wan2.2",
+                tier: if wan_avail { "本机文件就绪" } else { "待准备" },
+                engine: .Some("sd-cpp"),
+                summary: "单张首帧或首尾帧，双专家 LightX2V，分块视频解码",
+                executable: true,
+                available: wan_avail,
+                reason: wan_reason,
+                modes: ["image", "first-last-frame"],
+                durations: [3u64, 5u64],
+                qualities: ["fast", "standard", "fine"],
+                supports_negative: true,
+                supports_generated_audio: false,
+                attention_modes: ["auto", "sdpa", "sage"],
+                requirements: ["sd.cpp 原生视频执行器", "wan2.2-i2v-a14b-gguf/ 完整模型目录", "本机 ffmpeg"],
+                missing: wan_missing,
+                ready: wan_avail,
+                runner_path: if sd_ok { "sd.cpp" } else { "" },
             },
         ]
+        let qualities: Vec<VideoQualityOptionWire> = [
+            VideoQualityOptionWire {
+                id: "fast",
+                label: "快速预览",
+                summary: "",
+                sizes: VideoQualitySizesWire { landscape: "832 × 480", portrait: "480 × 832", square: "640 × 640" },
+            },
+            VideoQualityOptionWire {
+                id: "standard",
+                label: "标准画质",
+                summary: "",
+                sizes: VideoQualitySizesWire { landscape: "960 × 544", portrait: "544 × 960", square: "720 × 720" },
+            },
+            VideoQualityOptionWire {
+                id: "fine",
+                label: "高清精绘",
+                summary: "",
+                sizes: VideoQualitySizesWire { landscape: "1280 × 720", portrait: "720 × 1280", square: "960 × 960" },
+            },
+        ]
+        let default_model = if h3_avail {
+            "minimax-h3"
+        } else if ref_avail {
+            "minimax-h3-ref2va"
+        } else if wan_avail {
+            "wan2.2-i2v-a14b-gguf"
+        } else {
+            "minimax-h3"
+        }
+        let default_dur: u64 = if default_model == "wan2.2-i2v-a14b-gguf" { 3u64 } else { 5u64 }
         VideoStatusWireResponse {
             ok: true,
             provider: "native",
-            online: caps.available || h3_ok,
+            engine: "native",
+            online: h3_avail || ref_avail || wan_avail,
             pending: 0u64,
             max_pending: 4u64,
             ffmpeg_available: caps.available,
@@ -750,16 +899,20 @@ pub layer VideoService.Live: VideoService
             h3_runner_path: h3_path,
             cuda_runtime_dir: cuda_dir,
             models,
+            qualities,
             defaults: VideoDefaultsWire {
-                model_id: "minimax-h3-ref2va",
+                model_id: default_model,
+                aspect_ratio: "landscape",
                 quality: "standard",
                 fps: 24u64,
-                duration: 3u64,
-                camera: "fixed",
+                duration: default_dur,
+                camera: "still",
+                motion: "subtle",
+                steps: 4u64,
             },
             t8: VideoT8Wire {
-                available: h3_ok,
-                reason: if h3_ok { "" } else { "h3-native runner not found" },
+                available: false,
+                reason: "原生适配未接入 H3 T8",
             },
         }
     }
@@ -788,14 +941,34 @@ pub layer VideoService.Live: VideoService
         if raw.is_empty() {
             return .Err("EMPTY_VIDEO_UPLOAD")
         }
+        if raw.len() > 20_971_520u64 {
+            return .Err("VIDEO_UPLOAD_TOO_LARGE: image exceeds 20 MiB limit")
+        }
+        let ext = if raw.len() >= 8u64 && raw[0] == 0x89u8 && raw[1] == 0x50u8 && raw[2] == 0x4Eu8 && raw[3] == 0x47u8 {
+            "png"
+        } else if raw.len() >= 3u64 && raw[0] == 0xFFu8 && raw[1] == 0xD8u8 && raw[2] == 0xFFu8 {
+            "jpg"
+        } else if raw.len() >= 12u64 && raw[0] == 0x52u8 && raw[1] == 0x49u8 && raw[2] == 0x46u8 && raw[3] == 0x46u8
+            && raw[8] == 0x57u8 && raw[9] == 0x45u8 && raw[10] == 0x42u8 && raw[11] == 0x50u8
+        {
+            "webp"
+        } else {
+            return .Err("INVALID_IMAGE_FORMAT: only PNG, JPEG, and WebP are supported")
+        }
         let sha = try {
             huiyu_net_ffi.NetRuntime.sha256_hex(raw)?
         } catch {
             huiyu_net_ffi.NetError { message, .. } => return .Err("SHA256_FAILED: ${message}")
         }
-        let prefix = if kind == "reference" { "ref-" } else if kind == "studio-frame" { "frame-" } else { "vid-" }
+        let prefix = if kind == "reference" {
+            "aics_video_ref_"
+        } else if kind == "studio-frame" {
+            "aics_video_studio_"
+        } else {
+            "aics_video_input_"
+        }
         let short_sha = if sha.len() >= 16u64 { sha[0u64..16u64].clone() } else { sha.clone() }
-        let name = "${prefix}${short_sha}.bin"
+        let name = "${prefix}${short_sha}.${ext}"
         let cfg = WorkspaceEnv.config()
         let dir = if !cfg.workspace_dir.is_empty() {
             std.path.join(cfg.workspace_dir, "video-inputs")
@@ -820,6 +993,68 @@ pub layer VideoService.Live: VideoService
             bytes: raw.len(),
             sha256: sha,
         })
+    }
+
+    fn upload_driver(raw: [u8], kind: str) -> Result<str, str> {
+        if raw.is_empty() {
+            return .Err("EMPTY_DRIVER_UPLOAD")
+        }
+        if raw.len() > 20_971_520u64 {
+            return .Err("DRIVER_UPLOAD_TOO_LARGE: driver exceeds 20 MiB limit")
+        }
+        let is_audio = kind == "audio" || kind == "studio-audio"
+        let is_video = kind == "video" || kind == "motion"
+        if !is_audio && !is_video {
+            return .Err("UNSUPPORTED_DRIVER_KIND")
+        }
+        if is_audio {
+            if raw.len() < 12u64
+                || raw[0] != 0x52u8 || raw[1] != 0x49u8 || raw[2] != 0x46u8 || raw[3] != 0x46u8
+                || raw[8] != 0x57u8 || raw[9] != 0x41u8 || raw[10] != 0x56u8 || raw[11] != 0x45u8
+            {
+                return .Err("INVALID_AUDIO_DRIVER: expected RIFF/WAVE audio file")
+            }
+        } else {
+            if raw.len() < 12u64
+                || raw[4] != 0x66u8 || raw[5] != 0x74u8 || raw[6] != 0x79u8 || raw[7] != 0x70u8
+            {
+                return .Err("INVALID_VIDEO_DRIVER: expected MP4 container")
+            }
+        }
+        let sha = try {
+            huiyu_net_ffi.NetRuntime.sha256_hex(raw)?
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => return .Err("SHA256_FAILED: ${message}")
+        }
+        let h40 = if sha.len() >= 40u64 { sha[0u64..40u64].clone() } else { sha.clone() }
+        let name = if is_audio {
+            "aics_video_audio_${h40}.wav"
+        } else {
+            "aics_video_motion_${h40}.mp4"
+        }
+        let cfg = WorkspaceEnv.config()
+        let dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "video-inputs")
+        } else {
+            "runtime\\inputs"
+        }
+        let _ = ws_try_mkdir(dir)
+        let full = std.path.join(dir, name)
+        let vec = Vec.with_capacity<u8>(raw.len())
+        for i in 0u64..raw.len() {
+            vec.push(raw[i])
+        }
+        try {
+            std.sys.Fs.write(full, vec)?
+        } catch {
+            std.sys.IoError { .. } => return .Err("DRIVER_UPLOAD_WRITE_FAILED")
+        }
+        if kind == "studio-audio" {
+            let frames = wav_audio_frames_25fps(raw)
+            .Ok("{\"ok\":true,\"name\":${std.json.encode(name)},\"bytes\":${raw.len()},\"sha256\":${std.json.encode(sha)},\"audioFrames\":${frames}}")
+        } else {
+            .Ok("{\"ok\":true,\"name\":${std.json.encode(name)},\"bytes\":${raw.len()},\"sha256\":${std.json.encode(sha)}}")
+        }
     }
 
     fn studio_board() -> StudioVideoBoardRespWire {
@@ -848,6 +1083,8 @@ pub fn register_video_routes(mut b: http.RouterBuilder) fails { http.RouteConfli
     b.add(.Post, "/api/video/last-frame", ROUTE_VIDEO_LAST_FRAME)?
     b.add(.Post, "/api/video/prompt/preview", ROUTE_VIDEO_PROMPT_PREVIEW)?
     b.add(.Post, "/api/video/images/raw", ROUTE_VIDEO_UPLOAD_RAW)?
+    b.add(.Post, "/api/video/drivers/{id}", ROUTE_VIDEO_DRIVER_UPLOAD)?
+    b.add(.Post, "/api/video/storyboard", ROUTE_VIDEO_STORYBOARD)?
     b.add(.Get, "/api/video/board", ROUTE_VIDEO_BOARD)?
 }
 
@@ -928,6 +1165,35 @@ pub fn handle_video_route(
             .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
             .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "VIDEO_UPLOAD_FAILED", msg)))
         }
+    }
+    if meta.route_id == ROUTE_VIDEO_DRIVER_UPLOAD {
+        let kind = req.param(0u64) ?? ""
+        match VideoService.upload_driver(req.body_bytes(), kind) {
+            .Ok(resp_json) => return .Some(.Reply(ws_json_response(200u16, resp_json)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "VIDEO_DRIVER_UPLOAD_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_VIDEO_STORYBOARD {
+        let body_str = std.text.from_utf8_slice(req.body_bytes()) catch { std.Malformed { .. } => "{}" }
+        let blueprint_id = (extract_json_str_field(body_str, "blueprintId") ?? "").trim()
+        let intent = (extract_json_str_field(body_str, "intent") ?? "").trim()
+        let char_id = (extract_json_str_field(body_str, "characterId") ?? "").trim()
+        let raw_title = extract_json_str_field(body_str, "title")
+            ?? extract_json_str_field(body_str, "prompt")
+            ?? (if !blueprint_id.is_empty() { blueprint_id.clone() } else { "视频分镜" })
+        let title = if raw_title.trim().is_empty() { "视频分镜" } else { raw_title.trim() }
+        let prompt_base = extract_json_str_field(body_str, "prompt") ?? title.clone()
+        let intent_tail = if intent.is_empty() { "" } else { " 镜头跟随动作：${intent}。" }
+        let p0 = "${prompt_base} 全景定场，柔和光线与静谧氛围铺满画面。"
+        let p1 = "${prompt_base} 中景聚焦主体动作。${intent_tail}"
+        let p2 = "${prompt_base} 特写人物神情，光影在脸庞流转。"
+        let p3 = "${prompt_base} 镜头缓缓拉远，场景重新展开归于平静。"
+        let ffp0 = std.json.encode("${prompt_base} Framed as a wide establishing shot of the full scene.")
+        let ffp1 = std.json.encode("${prompt_base} Framed as a medium shot centered on her action.")
+        let ffp2 = std.json.encode("${prompt_base} Framed as a close-up portrait of her face.")
+        let ffp3 = std.json.encode("${prompt_base} Framed as a wide shot as the scenery opens up.")
+        let sb_json = "{\"ok\":true,\"storyboard\":{\"title\":${std.json.encode(title)},\"blueprintId\":${std.json.encode(blueprint_id)},\"characterId\":${std.json.encode(char_id)},\"beats\":[\"establishing\",\"interaction\",\"emotion\",\"closing\"],\"shots\":[{\"prompt\":${std.json.encode(p0)},\"dialogue\":null,\"shotSize\":\"wide\",\"camera\":\"still\",\"motion\":\"subtle\",\"duration\":3,\"firstFramePrompt\":${ffp0}},{\"prompt\":${std.json.encode(p1)},\"dialogue\":null,\"shotSize\":\"medium\",\"camera\":\"still\",\"motion\":\"natural\",\"duration\":3,\"firstFramePrompt\":${ffp1}},{\"prompt\":${std.json.encode(p2)},\"dialogue\":null,\"shotSize\":\"closeup\",\"camera\":\"push\",\"motion\":\"subtle\",\"duration\":3,\"firstFramePrompt\":${ffp2}},{\"prompt\":${std.json.encode(p3)},\"dialogue\":null,\"shotSize\":\"wide\",\"camera\":\"pull\",\"motion\":\"subtle\",\"duration\":3,\"firstFramePrompt\":${ffp3}}]}}"
+        return .Some(.Reply(ws_json_response(200u16, sb_json)))
     }
     if meta.route_id == ROUTE_VIDEO_BOARD {
         return .Some(.Reply(http.Response.json(200u16, VideoService.studio_board())))

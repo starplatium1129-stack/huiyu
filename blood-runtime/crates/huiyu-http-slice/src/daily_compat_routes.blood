@@ -47,6 +47,9 @@ const ROUTE_CONTROL_STATUS_LIVE: u32 = 11438u32
 const ROUTE_CONTROL_STATUS_ALIAS: u32 = 11439u32
 const ROUTE_CONTROL_LOGS_LIVE: u32 = 11440u32
 const ROUTE_CONTROL_SERVICE_BODY: u32 = 11441u32
+const ROUTE_WS_STORAGE_DIAG_OVERVIEW: u32 = 11442u32
+const ROUTE_WS_STORAGE_DIAG_CLEANUP: u32 = 11443u32
+const ROUTE_WS_STORAGE_DIAG_CONVERT: u32 = 11444u32
 
 const DEFAULT_MEDIA_PACKS_MANIFEST_URL: str = "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/media-packs.json"
 
@@ -431,6 +434,8 @@ pub struct MediaCapabilityRespWire {
 pub struct WorkspaceVideoImageReqWire {
     pub alias: str = ""
     pub source: str = "workspace"
+    pub task_id: str = ""
+    pub index: u64 = 0u64
 }
 
 @derive(std.Json, Eq, Show)
@@ -765,7 +770,7 @@ priv fn build_inference_settings(
 
 priv fn build_moss_runtime(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
-) -> MossRuntimeWire needs { huiyu_gpu_ffi.GpuRuntime, SdRenderService } {
+) -> MossRuntimeWire needs { huiyu_gpu_ffi.GpuRuntime, SdRenderService, VoiceService } {
     let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
     let total_mib: Option<u64> = match dev.total_vram {
         .Some(b) => .Some(b / (1024u64 * 1024u64))
@@ -781,6 +786,7 @@ priv fn build_moss_runtime(
         .Some(m) => m.starts_with("moss-")
         .None => false
     }
+    let voice_active = VoiceService.get_status().online
     let tiers = MossTierMapWire {
         auto: MossTierWire { tier: "staged", budget_gib: 12u64, ada_kernels: true },
         max: MossTierWire { tier: "resident", budget_gib: 14u64, ada_kernels: true },
@@ -798,7 +804,7 @@ priv fn build_moss_runtime(
         gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64 || qsnap.active_model.is_some(),
         moss_warm,
         memory_policy: mp,
-        voice_active: false,
+        voice_active,
         tiers,
         large_tiers,
     }
@@ -806,11 +812,6 @@ priv fn build_moss_runtime(
 
 priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossModelWire needs { std.sys.Fs } {
     let present = dc_dir_has_model_weights(std.path.join(models_root, id))
-    let up_dir = std.path.join(models_root, "upscale_models")
-    // Remacri retired; 4xNomos2_hq_mosr & 2x-AnimeSharpV2_MoSR_Sharp are the supported CUDA MoSR upgrades
-    let has_mosr = dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.safetensors"))
-        || dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.pth"))
-        || dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
     MossModelWire {
         id: id.clone(),
         family: "moss-image",
@@ -822,8 +823,9 @@ priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossMode
         moss_text_precision: ["bf16", "fp8", "int8"],
         moss_adaptive_spectrum: false,
         moss_er_sde: true,
-        moss_remacri: has_mosr,
-        moss_spectrum_flex_window: false,
+        // Remacri retired; never advertise legacy Remacri upscale path
+        moss_remacri: false,
+        moss_spectrum_flex_window: present,
         moss_compile: false,
         moss_fp16_ready: present,
         moss_int8_ready: present,
@@ -852,15 +854,25 @@ priv fn save_controlled_image_upload(
     if raw.is_empty() {
         return .Err("EMPTY_IMAGE_UPLOAD")
     }
+    if raw.len() > 16u64 * 1024u64 * 1024u64 {
+        return .Err("IMAGE_TOO_LARGE")
+    }
+    let is_png = raw.len() >= 8u64 && raw[0] == 0x89u8 && raw[1] == 0x50u8 && raw[2] == 0x4Eu8 && raw[3] == 0x47u8
+    let is_jpg = raw.len() >= 3u64 && raw[0] == 0xFFu8 && raw[1] == 0xD8u8 && raw[2] == 0xFFu8
+    let is_webp = raw.len() >= 12u64 && raw[0] == 0x52u8 && raw[1] == 0x49u8 && raw[2] == 0x46u8 && raw[3] == 0x46u8
+        && raw[8] == 0x57u8 && raw[9] == 0x45u8 && raw[10] == 0x42u8 && raw[11] == 0x50u8
+    if !is_png && !is_jpg && !is_webp {
+        return .Err("UNSUPPORTED_IMAGE_FORMAT")
+    }
     let sha = try {
         huiyu_net_ffi.NetRuntime.sha256_hex(raw)?
     } catch {
         huiyu_net_ffi.NetError { message, .. } => return .Err("SHA256_FAILED: ${message}")
     }
     let short_sha = if sha.len() >= 16u64 { sha[0u64..16u64].clone() } else { sha.clone() }
-    let ext = if raw.len() >= 8u64 && raw[0] == 0x89u8 && raw[1] == 0x50u8 {
+    let ext = if is_png {
         "png"
-    } else if raw.len() >= 4u64 && raw[0] == 0xFFu8 && raw[1] == 0xD8u8 {
+    } else if is_jpg {
         "jpg"
     } else {
         "webp"
@@ -946,7 +958,88 @@ pub service DailyCompatService {
     fn media_capability(alias: str) -> MediaCapabilityRespWire
     fn import_workspace_video_image(alias: str) -> Result<ImageRawUploadWire, str>
     fn storage_diag_summary() -> StorageDiagSummaryResp
+    fn storage_diag_overview_json() -> str
+    fn storage_diag_cleanup_json(body_raw: str) -> str
+    fn storage_diag_convert_json(body_raw: str) -> str
     fn workspace_interrogate(req: WorkspaceInterrogateReqWire) -> http.Response
+}
+
+priv fn scan_dir_stats(root: str, max_depth: u64) -> (u64, u64, str) needs { std.sys.Fs } {
+    if root.is_empty() || !dc_dir_exists(root) {
+        return (0u64, 0u64, "[]")
+    }
+    let files: u64 = 0u64
+    let bytes: u64 = 0u64
+    let top_paths: Vec<str> = []
+    let top_sizes: Vec<u64> = []
+    let queue_dirs: Vec<str> = [root.clone()]
+    let queue_depths: Vec<u64> = [0u64]
+    let qi: u64 = 0u64
+    while qi < queue_dirs.len() {
+        let cur = queue_dirs[qi].clone()
+        let depth = queue_depths[qi]
+        qi += 1u64
+        let ents = dc_list_dir(cur)
+        for i in 0u64..ents.len() {
+            let full = std.path.join(cur, ents[i].name)
+            if dc_dir_exists(full) {
+                if depth < max_depth && queue_dirs.len() < 256u64 {
+                    queue_dirs.push(full)
+                    queue_depths.push(depth + 1u64)
+                }
+            } else {
+                let sz = file_size_or_none(full) ?? 0u64
+                files += 1u64
+                bytes += sz
+                if top_paths.len() < 5u64 {
+                    top_paths.push(full)
+                    top_sizes.push(sz)
+                } else {
+                    let min_idx: u64 = 0u64
+                    for k in 1u64..top_sizes.len() {
+                        if top_sizes[k] < top_sizes[min_idx] { min_idx = k }
+                    }
+                    if sz > top_sizes[min_idx] {
+                        top_paths[min_idx] = full
+                        top_sizes[min_idx] = sz
+                    }
+                }
+            }
+        }
+    }
+    let arr = std.bytes.Bytes.with_capacity(256u64)
+    arr.push_byte('[')
+    for k in 0u64..top_paths.len() {
+        if k > 0u64 { arr.push_byte(',') }
+        arr.push_str("{\"path\":${std.json.encode(top_paths[k])},\"bytes\":${top_sizes[k]}}")
+    }
+    arr.push_byte(']')
+    let top_json = arr.to_str() catch { std.Malformed { .. } => "[]" }
+    (files, bytes, top_json)
+}
+
+priv fn scan_db_files(ws_dir: str) -> (u64, u64, str) needs { std.sys.Fs } {
+    if ws_dir.is_empty() || !dc_dir_exists(ws_dir) {
+        return (0u64, 0u64, "[]")
+    }
+    let ents = dc_list_dir(ws_dir)
+    let files: u64 = 0u64
+    let bytes: u64 = 0u64
+    let arr = std.bytes.Bytes.with_capacity(256u64)
+    arr.push_byte('[')
+    for i in 0u64..ents.len() {
+        let nm = ents[i].name.clone()
+        if !nm.contains(".sqlite") && !nm.ends_with(".db") { continue }
+        let full = std.path.join(ws_dir, nm)
+        let sz = file_size_or_none(full) ?? 0u64
+        if files > 0u64 { arr.push_byte(',') }
+        arr.push_str("{\"path\":${std.json.encode(full)},\"bytes\":${sz}}")
+        files += 1u64
+        bytes += sz
+    }
+    arr.push_byte(']')
+    let top_json = arr.to_str() catch { std.Malformed { .. } => "[]" }
+    (files, bytes, top_json)
 }
 
 pub layer DailyCompatService.Live: DailyCompatService
@@ -1145,8 +1238,8 @@ pub layer DailyCompatService.Live: DailyCompatService
 
     fn keyframe_status() -> KeyframeStatusWireResp {
         let (models_root, _) = resolve_effective_roots(state)
-        let flux_ok = dc_dir_exists(std.path.join(models_root, "flux-kontext-dev"))
-        let h3_img_ok = dc_dir_exists(std.path.join(models_root, "minimax-h3-image-q4"))
+        let flux_ok = dc_dir_has_model_weights(std.path.join(models_root, "flux-kontext-dev"))
+        let h3_img_ok = dc_dir_has_model_weights(std.path.join(models_root, "minimax-h3-image-q4"))
         let models: Vec<KeyframeModelWire> = [
             KeyframeModelWire {
                 id: "flux-kontext-dev",
@@ -1154,7 +1247,7 @@ pub layer DailyCompatService.Live: DailyCompatService
                 family: "keyframe",
                 available: flux_ok,
                 unavailable_reason: if flux_ok { .None } else { .Some("flux-kontext-dev not found locally") },
-                capabilities: KeyframeCapsWire { max_reference_images: 4u64, min_size: 512u64, max_size: 2048u64, alignment: 16u64 },
+                capabilities: KeyframeCapsWire { max_reference_images: 4u64, min_size: 512u64, max_size: 1024u64, alignment: 32u64 },
                 defaults: KeyframeDefaultsWire { steps: 20u64 },
             },
             KeyframeModelWire {
@@ -1163,8 +1256,8 @@ pub layer DailyCompatService.Live: DailyCompatService
                 family: "keyframe",
                 available: h3_img_ok,
                 unavailable_reason: if h3_img_ok { .None } else { .Some("minimax-h3-image-q4 not found locally") },
-                capabilities: KeyframeCapsWire { max_reference_images: 4u64, min_size: 512u64, max_size: 2048u64, alignment: 16u64 },
-                defaults: KeyframeDefaultsWire { steps: 12u64 },
+                capabilities: KeyframeCapsWire { max_reference_images: 4u64, min_size: 512u64, max_size: 1024u64, alignment: 32u64 },
+                defaults: KeyframeDefaultsWire { steps: 6u64 },
             },
         ]
         KeyframeStatusWireResp {
@@ -1698,7 +1791,7 @@ pub layer DailyCompatService.Live: DailyCompatService
         } catch {
             std.sys.IoError { .. } => return .Err("WORKSPACE_MEDIA_READ_FAILED")
         }
-        save_controlled_image_upload("video-inputs", "ws", raw.view_of())
+        save_controlled_image_upload("video-inputs", "aics_video_input", raw.view_of())
     }
 
     fn storage_diag_summary() -> StorageDiagSummaryResp {
@@ -1715,6 +1808,85 @@ pub layer DailyCompatService.Live: DailyCompatService
             media_files_count: media_cnt,
             backups_count: backups_cnt,
             free_vram_bytes: dev.free_vram,
+        }
+    }
+
+    fn storage_diag_overview_json() -> str {
+        let cfg = WorkspaceEnv.config()
+        let ws = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let rt = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { ws.clone() }
+        let (models_root, _) = resolve_effective_roots(state)
+        let (m_f, m_b, m_top) = scan_dir_stats(models_root, 3u64)
+        let (a_f, a_b, a_top) = scan_dir_stats(std.path.join(ws, "media"), 3u64)
+        let (v_f, v_b, v_top) = scan_dir_stats(std.path.join(ws, "video-inputs"), 2u64)
+        let (c_f, c_b, c_top) = scan_dir_stats(std.path.join(ws, "tmp"), 2u64)
+        let (d_f, d_b, d_top) = scan_db_files(ws)
+        let (l_f, l_b, l_top) = scan_dir_stats(std.path.join(rt, "logs"), 2u64)
+        let (o_f, o_b, o_top) = scan_dir_stats(std.path.join(ws, "task_outputs"), 2u64)
+        let total_f = m_f + a_f + v_f + c_f + d_f + l_f + o_f
+        let total_b = m_b + a_b + v_b + c_b + d_b + l_b + o_b
+        "{\"totalBytes\":${total_b},\"totalFiles\":${total_f},\"partial\":false,\"categories\":{\"models\":{\"files\":${m_f},\"bytes\":${m_b},\"largest\":${m_top}},\"artwork\":{\"files\":${a_f},\"bytes\":${a_b},\"largest\":${a_top}},\"video\":{\"files\":${v_f},\"bytes\":${v_b},\"largest\":${v_top}},\"cache\":{\"files\":${c_f},\"bytes\":${c_b},\"largest\":${c_top}},\"database\":{\"files\":${d_f},\"bytes\":${d_b},\"largest\":${d_top}},\"logs\":{\"files\":${l_f},\"bytes\":${l_b},\"largest\":${l_top}},\"otherMedia\":{\"files\":${o_f},\"bytes\":${o_b},\"largest\":${o_top}}}}"
+    }
+
+    fn storage_diag_cleanup_json(body_raw: str) -> str {
+        let cfg = WorkspaceEnv.config()
+        let ws = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let tmp_dir = std.path.join(ws, "tmp")
+        let dry_run = extract_raw_json_field(body_raw, "dryRun") != .Some("false")
+        let entries = dc_list_dir(tmp_dir)
+        if dry_run {
+            let items = std.bytes.Bytes.with_capacity(512u64)
+            items.push_byte('[')
+            let emitted: u64 = 0u64
+            for i in 0u64..entries.len() {
+                let nm = entries[i].name.clone()
+                let fp = std.path.join(tmp_dir, nm)
+                let sz = file_size_or_none(fp) ?? 0u64
+                if sz == 0u64 { continue }
+                if emitted > 0u64 { items.push_byte(',') }
+                items.push_str("{\"id\":${std.json.encode("tmp:${nm}")},\"path\":${std.json.encode(fp)},\"bytes\":${sz},\"reason\":\"expiredTemp\"}")
+                emitted += 1u64
+            }
+            items.push_byte(']')
+            let items_s = items.to_str() catch { std.Malformed { .. } => "[]" }
+            let now_ms = std.time.wall_ns() / 1_000_000i64
+            return "{\"planId\":\"cleanup-${now_ms}\",\"items\":${items_s},\"partial\":false}"
+        }
+        let selected = extract_json_str_array(body_raw, "selected")
+        let removed: Vec<str> = []
+        let skipped: Vec<str> = []
+        let freed: u64 = 0u64
+        for i in 0u64..selected.len() {
+            let sid = selected[i]
+            if !sid.starts_with("tmp:") {
+                skipped.push(sid.clone())
+                continue
+            }
+            let leaf = sid[4u64..sid.len()].clone()
+            if leaf.is_empty() || leaf.contains("..") || leaf.contains("/") || leaf.contains("\\") {
+                skipped.push(sid.clone())
+                continue
+            }
+            let fp = std.path.join(tmp_dir, leaf)
+            let sz = file_size_or_none(fp) ?? 0u64
+            let ok = try { std.sys.Fs.remove(fp)?; true } catch { std.sys.IoError { .. } => false }
+            if ok {
+                removed.push(sid.clone())
+                freed += sz
+            } else {
+                skipped.push(sid.clone())
+            }
+        }
+        "{\"removed\":${std.json.encode(removed)},\"converted\":[],\"skipped\":${std.json.encode(skipped)},\"freedBytes\":${freed}}"
+    }
+
+    fn storage_diag_convert_json(body_raw: str) -> str {
+        let dry_run = extract_raw_json_field(body_raw, "dryRun") != .Some("false")
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        if dry_run {
+            "{\"planId\":\"convert-${now_ms}\",\"items\":[],\"partial\":false}"
+        } else {
+            "{\"removed\":[],\"converted\":[],\"skipped\":[],\"freedBytes\":0}"
         }
     }
 
@@ -1741,7 +1913,7 @@ pub layer DailyCompatService.Live: DailyCompatService
             OrtService.run_pixai_tag(ort_req)?
         }
         match ort_res {
-            .Ok(res) => http.Response.json(200u16, res)
+            .Ok(res) => ws_json_response(200u16, format_pixai_interrogate_json(res.result, req.threshold))
             .Err(err) => http.Response.error_json(503u16, "INTERROGATE_FAILED", err.message)
         }
     }
@@ -1787,6 +1959,9 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/workspace/media-capabilities", ROUTE_WS_MEDIA_CAPS)?
     b.add(.Post, "/api/workspace/video-images", ROUTE_WS_VIDEO_IMAGES)?
     b.add(.Get, "/api/workspace/storage-diagnostics/summary", ROUTE_WS_STORAGE_DIAG_SUMMARY)?
+    b.add(.Get, "/api/workspace/storage-diagnostics/overview", ROUTE_WS_STORAGE_DIAG_OVERVIEW)?
+    b.add(.Post, "/api/workspace/storage-diagnostics/cleanup", ROUTE_WS_STORAGE_DIAG_CLEANUP)?
+    b.add(.Post, "/api/workspace/storage-diagnostics/convert", ROUTE_WS_STORAGE_DIAG_CONVERT)?
     b.add_with_plan(.Post, "/api/workspace/interrogate", ROUTE_WS_INTERROGATE, http.BodyPlan.Worker {})?
 }
 
@@ -1794,7 +1969,7 @@ pub fn handle_daily_compat_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { DailyCompatService, ResourceSetupService, ControlLogService, ChatHostService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
-    if meta.route_id < 11401u32 || meta.route_id > 11442u32 {
+    if meta.route_id < 11401u32 || meta.route_id > 11444u32 {
         return .None
     }
     if meta.route_id == ROUTE_INF_STATUS || meta.route_id == ROUTE_INF_SETUP_PLAN {
@@ -2047,6 +2222,17 @@ pub fn handle_daily_compat_route(
     }
     if meta.route_id == ROUTE_WS_STORAGE_DIAG_SUMMARY {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.storage_diag_summary())))
+    }
+    if meta.route_id == ROUTE_WS_STORAGE_DIAG_OVERVIEW {
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.storage_diag_overview_json())))
+    }
+    if meta.route_id == ROUTE_WS_STORAGE_DIAG_CLEANUP {
+        let s = std.text.from_utf8_slice(req.body_bytes()) catch { std.Malformed { .. } => "{}" }
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.storage_diag_cleanup_json(s))))
+    }
+    if meta.route_id == ROUTE_WS_STORAGE_DIAG_CONVERT {
+        let s = std.text.from_utf8_slice(req.body_bytes()) catch { std.Malformed { .. } => "{}" }
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.storage_diag_convert_json(s))))
     }
     if meta.route_id == ROUTE_WS_INTERROGATE {
         let body = try {

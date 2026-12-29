@@ -96,7 +96,22 @@ if (-not (Test-Path (Join-Path $BackupDir "Huiyu.exe"))) {
     }
 }
 
-# 2. Deploy zero-Rust Blood production binaries in-place
+# 2. Deploy zero-Rust Blood production binaries in-place (enforcing PE Subsystem = GUI on Huiyu.exe)
+function Ensure-GuiSubsystem([string]$ExePath) {
+    if (-not (Test-Path $ExePath)) { return }
+    $peBytes = [System.IO.File]::ReadAllBytes($ExePath)
+    $peOff = [BitConverter]::ToInt32($peBytes, 0x3C)
+    if ([BitConverter]::ToUInt16($peBytes, $peOff + 24) -eq 0x20B) {
+        $subOff = $peOff + 24 + 68
+        if ($peBytes[$subOff] -ne 2 -or $peBytes[$subOff + 1] -ne 0) {
+            $peBytes[$subOff] = 2
+            $peBytes[$subOff + 1] = 0
+            [System.IO.File]::WriteAllBytes($ExePath, $peBytes)
+        }
+    }
+}
+Ensure-GuiSubsystem (Join-Path $StageDir "Huiyu.exe")
+Ensure-GuiSubsystem (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe")
 Write-Host "[Switch] Deploying zero-Rust Blood binaries into $InstallDir..." -ForegroundColor Cyan
 Copy-Item (Join-Path $StageDir "Huiyu.exe") (Join-Path $InstallDir "Huiyu.exe") -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $InstallDir "Engine") | Out-Null

@@ -6,12 +6,6 @@ const refEvidence = 'scripts/maintenance/reference-candidate-workflow.ts:1';
 export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
   'desktop:doctor': { desc: '检查 Windows 桌面打包工具链与 Cubism SDK', cmd: ['node', 'scripts/maintenance/desktop-build-environment.ts'],
     run: { nature: ['read-only'], machine: ['windows', 'node'], switches: {}, resume: 'na', evidence: 'scripts/lib/desktop-build-environment.ts:52-73', unknown: [] } },
-  'rust:build': { desc: '构建锁定依赖的 Rust runtime，默认 release，不安装', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'build'], opts: '[--profile release|desktop-local]',
-    run: { nature: ['writes-product'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'scripts/maintenance/run-rust-runtime.ts', unknown: ['需要 Rust 工具链；首次可能下载锁定 crate'] } },
-  'rust:build:dev': { desc: '独立缓存构建快速 dev 后端，不生成 release 回执', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'build-dev'],
-    run: { nature: ['writes-product'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'scripts/lib/rust-development.ts', unknown: ['需要 Rust 工具链；首次预热依赖'] } },
-  'rust:start:dev': { desc: '构建并运行快速 dev 后端，服务参数继续转发', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'start-dev'],
-    run: { nature: ['service', 'writes-product'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/maintenance/run-rust-runtime.ts', unknown: ['工作区须显式私有路径/身份或受控桌面激活'] } },
   'blood:package': { desc: '构建零 Rust Blood 生产桌面端与 NSIS 安装包（HUIYU-Setup-Blood.exe）', cmd: ['powershell', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/build-blood-installer.ps1'], opts: '[-SkipBuild] [-SkipNsis]',
     run: { nature: ['writes-product', 'writes-release'], machine: ['windows', 'node'], switches: { '-SkipNsis': ['writes-product'] }, resume: 'idempotent', evidence: 'scripts/build-blood-installer.ps1', unknown: ['完整打安装包需要 NSIS makensis.exe'] } },
   'blood:switch': { desc: '将主安装目录原地切换至零 Rust Blood 版或 1 秒回滚至 _rust_backup', cmd: ['powershell', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/switch-to-blood-main.ps1'], opts: '[-Mode Switch|RestoreRust] [-Launch]',

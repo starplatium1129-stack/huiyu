@@ -145,9 +145,10 @@ priv struct VideoAiShotsRespParsed {
 pub fn handle_video_ai_status() -> http.Response needs { ChatHostService } {
     let s = ChatHostService.status_summary()
     if !s.configured {
-        return ws_json_response(200u16, "{\"ok\":true,\"available\":false,\"source\":null,\"model\":null,\"provider\":null,\"reason\":\"AI_LLM_UNAVAILABLE\"}")
+        return ws_json_response(200u16, "{\"ok\":true,\"available\":false,\"source\":null,\"model\":\"\",\"label\":\"\",\"provider\":null,\"reason\":\"AI_LLM_UNAVAILABLE\"}")
     }
-    ws_json_response(200u16, "{\"ok\":true,\"available\":true,\"source\":\"api\",\"provider\":${std.json.encode(s.provider_type)},\"model\":${std.json.encode(s.model)}}")
+    let lbl = "API · ${s.model}"
+    ws_json_response(200u16, "{\"ok\":true,\"available\":true,\"source\":\"api\",\"provider\":${std.json.encode(s.provider_type)},\"model\":${std.json.encode(s.model)},\"label\":${std.json.encode(lbl)}}")
 }
 
 pub fn handle_video_ai_action(action: str, body_str: str) -> http.Response needs { ChatHostService, ControlLogService } {

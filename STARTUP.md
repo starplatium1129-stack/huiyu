@@ -27,26 +27,27 @@
 
 ## 从源码启动
 
-1. **安装环境**：准备 Node.js (≥22.18) 与 Rust MSVC 工具链，在项目根目录执行：
+1. **安装环境**：准备 Node.js (≥22.18) 与 `blood 0.0.25` 工具链（原 Rust/Tauri 版本归档于只读 tag `archive/rust-tauri-final`），在项目根目录执行：
    ```powershell
    npm ci
    ```
-2. **构建与运行**：
+2. **构建与运行（零 Rust Blood 主线）**：
    ```powershell
    npm run build
-   npm run start:run
+   npm run start:blood
    ```
-   产品后端由 `runtime-rs` 驱动，默认访问 `http://127.0.0.1:3000`。
-3. **前端热重载**：在一个终端运行 `npm run dev:server` 启动网关，另开终端运行：
+   产品后端与桌面壳由 `blood-runtime/` 驱动，默认通过 `scripts/launch-blood.ps1` 启动；也可使用 `npm run check:blood` 运行 Blood 后端静态检查与单测。
+3. **前端热重载**：在前端调试时可先运行：
    ```powershell
    npm run wf -- dev:web
    ```
    访问 `http://localhost:5173`。
-4. **桌面端开发**：
+4. **桌面打包与原地切换**：
    ```powershell
-   npm run dev:tauri
+   npm run package:blood
+   npm run switch:blood
    ```
-   修改 UI 或内容后可加 `-- --refresh-ui`。
+   支持一键将主安装目录原地切换至零 Rust Blood 桌面端（必要时可通过 `-Mode RestoreRust` 回滚至 `_rust_backup`）。
 
 ## AI 服务与模型接入
 

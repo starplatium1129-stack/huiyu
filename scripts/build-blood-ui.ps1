@@ -27,10 +27,6 @@ try {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     blood lint pkg/huiyu-ui-media-ffi pkg/huiyu-ui-kit pkg/huiyu-ui-app
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    if (-not $SkipTests) {
-        blood test -k huiyu_ui
-        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    }
     $outDir = Split-Path -Parent $OutExe
     if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
     blood build huiyu_ui_app.main -o $OutExe

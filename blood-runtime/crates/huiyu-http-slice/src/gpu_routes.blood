@@ -479,7 +479,7 @@ priv fn parse_query_bool(query: str, key: str) -> bool {
     }
 }
 
-pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs { huiyu_gpu_ffi.GpuRuntime } {
+pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs { huiyu_gpu_ffi.GpuRuntime, SdRenderService, OrtService, VoiceService } {
     let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
     let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
     let snapshot = huiyu_control.InferenceMemorySnapshot {
@@ -487,11 +487,31 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
         free_vram: dev.free_vram,
         host: host_opt,
     }
-    let voice_kind = parse_voice_kind(parse_query_str(query, "voice"))
+    let ort_st = OrtService.status()
+    let live_interrogate_gpu = ort_st.pixai_loaded && ort_st.pixai_device != "cpu" && ort_st.pixai_device != "unloaded"
+    let live_upscaler = SdRenderService.has_resident_upscaler()
+    let voice_q = parse_query_str(query, "voice")
+    let voice_kind: Option<huiyu_control.VoiceCoexistKind> = if voice_q.is_some() {
+        parse_voice_kind(voice_q)
+    } else if VoiceService.get_status().online {
+        .Some(.Irodori)
+    } else {
+        .None
+    }
+    let upscaler_res = if parse_query_str(query, "upscaler").is_some() {
+        parse_query_bool(query, "upscaler")
+    } else {
+        live_upscaler
+    }
+    let interrogate_res = if parse_query_str(query, "interrogateGpu").is_some() {
+        parse_query_bool(query, "interrogateGpu")
+    } else {
+        live_interrogate_gpu
+    }
     let residents = huiyu_control.VramResidentState {
-        upscaler_resident: parse_query_bool(query, "upscaler"),
+        upscaler_resident: upscaler_res,
         standby_worker_resident: parse_query_bool(query, "standbyWorker"),
-        interrogate_gpu_resident: parse_query_bool(query, "interrogateGpu"),
+        interrogate_gpu_resident: interrogate_res,
         voice_resident: voice_kind,
         llama_active: parse_query_bool(query, "llama"),
         comfy_active: parse_query_bool(query, "comfy"),
@@ -549,7 +569,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -617,7 +637,7 @@ priv fn dispatch_catalog_exchange_inner(
     meta: http.RequestMeta,
     mut req: http.Request,
     _body: http.CompletedBody,
-) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist } {
+) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
         if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
             return sd_outcome
         }

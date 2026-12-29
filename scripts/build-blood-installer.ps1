@@ -128,14 +128,22 @@ if (Test-Path $DataSrc) {
 }
 
 # Flip PE OptionalHeader.Subsystem from IMAGE_SUBSYSTEM_WINDOWS_CUI (3) -> IMAGE_SUBSYSTEM_WINDOWS_GUI (2)
-$peBytes = [System.IO.File]::ReadAllBytes($AppExe)
-$peOff = [BitConverter]::ToInt32($peBytes, 0x3C)
-$optMagic = [BitConverter]::ToUInt16($peBytes, $peOff + 24)
-if ($optMagic -ne 0x20B) { throw "Expected PE32+ (x64) binary for Huiyu.exe" }
-$subOff = $peOff + 24 + 68
-$peBytes[$subOff] = 2
-$peBytes[$subOff + 1] = 0
-[System.IO.File]::WriteAllBytes($AppExe, $peBytes)
+# so neither Huiyu.exe nor huiyu-live2d-renderer.exe ever flashes a console window.
+function Set-PeSubsystemGui([string]$ExePath) {
+    if (-not (Test-Path $ExePath)) { return }
+    $peBytes = [System.IO.File]::ReadAllBytes($ExePath)
+    $peOff = [BitConverter]::ToInt32($peBytes, 0x3C)
+    $optMagic = [BitConverter]::ToUInt16($peBytes, $peOff + 24)
+    if ($optMagic -ne 0x20B) { throw "Expected PE32+ (x64) binary for $ExePath" }
+    $subOff = $peOff + 24 + 68
+    if ($peBytes[$subOff] -ne 2 -or $peBytes[$subOff + 1] -ne 0) {
+        $peBytes[$subOff] = 2
+        $peBytes[$subOff + 1] = 0
+        [System.IO.File]::WriteAllBytes($ExePath, $peBytes)
+    }
+}
+Set-PeSubsystemGui $AppExe
+Set-PeSubsystemGui (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe")
 
 # Write production huiyu-app.json (auto-resolves real %APPDATA%\com.aics.studio & %LOCALAPPDATA%\com.aics.studio\EBWebView)
 $appConfig = [ordered]@{

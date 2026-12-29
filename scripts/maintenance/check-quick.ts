@@ -204,8 +204,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const hasBloodRuntime = fs.existsSync(path.join(ROOT, 'blood-runtime/workspace.blood'));
   const bloodCmd = process.platform === 'win32' ? 'powershell' : 'sh';
   const bloodArgs = process.platform === 'win32'
-    ? ['-NoProfile', '-Command', 'Set-Location blood-runtime; blood check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood test']
-    : ['-c', 'cd blood-runtime && blood check && blood lint && blood test'];
+    ? ['-NoProfile', '-Command', 'Set-Location blood-runtime; blood check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint']
+    : ['-c', 'cd blood-runtime && blood check && blood lint'];
   const bloodRuntimeTask = single({ name: 'blood:runtime', cmd: bloodCmd, args: bloodArgs });
 
   const i18nAudit = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--all'] });

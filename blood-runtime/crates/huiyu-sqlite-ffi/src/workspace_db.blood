@@ -2350,6 +2350,31 @@ pub fn WorkspaceDb.import_legacy_tauri_workspace(
 
 // --- Persistent Unified Tasks (`/api/tasks/v1`) & Batch Draw Plans (`image_batch_plans`) ---
 
+priv fn hex_pad_u64(v: u64, width: u64) -> str {
+    let digits = "0123456789abcdef"
+    let db = std.bytes.of_str(digits)
+    let out = std.bytes.Bytes.with_capacity(width)
+    let i = width
+    while i > 0u64 {
+        i -= 1u64
+        let shift = i * 4u64
+        let nib = if shift < 64u64 { ((v >> shift) & 15u64) } else { 0u64 }
+        out.push_byte(db[nib])
+    }
+    out.to_str() catch { std.Malformed { .. } => "00000000" }
+}
+
+priv fn format_task_uuid(seq: i64, rev: i64) -> str {
+    let s = if seq > 0i64 { seq.to_u64() } else { 1u64 }
+    let r = if rev > 0i64 { rev.to_u64() } else { 1u64 }
+    let p1 = hex_pad_u64(((s * 2654435761u64) ^ (r * 40503u64)) & 0xffffffffu64, 8u64)
+    let p2 = hex_pad_u64(((s * 2246822519u64) >> 16u64) & 0xffffu64, 4u64)
+    let p3 = hex_pad_u64(0x4000u64 | (((r * 3266489917u64) >> 16u64) & 0x0fffu64), 4u64)
+    let p4 = hex_pad_u64(0x8000u64 | (((s ^ (r << 7u64)) * 668265263u64) & 0x3fffu64), 4u64)
+    let p5 = hex_pad_u64(s & 0xffffffffffffu64, 12u64)
+    "${p1}-${p2}-${p3}-${p4}-${p5}"
+}
+
 pub fn WorkspaceDb.next_task_id_and_rev(mut ws: WorkspaceDb) -> (str, i64) needs { Sqlite3Native } fails { WorkspaceDbError } {
     begin_immediate(mut ws.db)?
     let committed = false
@@ -2358,7 +2383,7 @@ pub fn WorkspaceDb.next_task_id_and_rev(mut ws: WorkspaceDb) -> (str, i64) needs
     let rev = bump_meta_rev(mut ws.db, "taskRevision")?
     commit_tx(mut ws.db)?
     committed = true
-    ("task-${seq}", rev)
+    (format_task_uuid(seq, rev), rev)
 }
 
 pub fn WorkspaceDb.bump_task_revision(mut ws: WorkspaceDb) -> i64 needs { Sqlite3Native } fails { WorkspaceDbError } {

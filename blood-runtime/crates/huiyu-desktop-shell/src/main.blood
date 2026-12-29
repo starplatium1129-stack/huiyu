@@ -78,6 +78,8 @@ priv struct ShellAppContext {
     pub update_last_poll_ns: u64
     pub update_reminder_ver: str
     pub update_reminder_choice: str
+    pub update_check_job: u64
+    pub update_check_waiters: Vec<(str, str, bool)>
     pub restart_requested: bool
 }
 
@@ -856,6 +858,107 @@ priv fn verify_downloaded_update_file(
     }
 }
 
+priv fn finish_update_check_result(
+    atelier: ShellWindow,
+    companion_slot: Vec<ShellWindow>,
+    chat_slot: Vec<ShellWindow>,
+    mut ctx: ShellAppContext,
+    res: Result<UpdaterManifestWin64, str>,
+) needs { ShellNative } {
+    let waiters = std.mem.take(mut ctx.update_check_waiters)
+    let any_manual = for i in 0u64..waiters.len() {
+        let (_, _, m) = waiters[i]
+        if m { break true }
+    } else {
+        false
+    }
+    match res {
+        .Ok(m) => {
+            let newer = is_newer_semver(m.version, SHELL_APP_VERSION)
+            let prev_avail = ctx.update_avail_ver.clone()
+            let skipped_all = !any_manual && ctx.update_reminder_choice == "skip" && ctx.update_reminder_ver == m.version
+            if newer && !skipped_all {
+                ctx.update_avail_ver = m.version.clone()
+                ctx.update_avail_notes = m.notes.clone()
+                ctx.update_avail_url = m.url.clone()
+                ctx.update_avail_sig = m.signature.clone()
+                set_update_state(atelier, mut ctx, UpdateStatePatch {
+                    phase: "idle",
+                    version: m.version.clone(),
+                    status_text: "",
+                    error_text: "",
+                    can_cancel: false,
+                    progress: .None,
+                })
+                if prev_avail != m.version {
+                    post_event(atelier, "desktop-update-found", std.json.encode(m.version))
+                }
+            } else if any_manual || ctx.update_phase != "idle" || !ctx.update_status_text.is_empty() {
+                set_update_state(atelier, mut ctx, UpdateStatePatch {
+                    phase: "idle",
+                    version: "",
+                    status_text: "",
+                    error_text: "",
+                    can_cancel: false,
+                    progress: .None,
+                })
+            }
+            let avail_resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":{\"version\":${std.json.encode(m.version)},\"notes\":${std.json.encode(m.notes)}}}"
+            let none_resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":null}"
+            for i in 0u64..waiters.len() {
+                let (role, rid, manual) = waiters[i]
+                let skipped = !manual && ctx.update_reminder_choice == "skip" && ctx.update_reminder_ver == m.version
+                let resp = if newer && !skipped { avail_resp } else { none_resp }
+                reply_role(role, atelier, companion_slot, chat_slot, rid, true, "desktop_update_check", resp)
+            }
+        }
+        .Err(err_msg) => {
+            if any_manual {
+                set_update_state(atelier, mut ctx, UpdateStatePatch {
+                    phase: "failed",
+                    version: "",
+                    status_text: "",
+                    error_text: err_msg.clone(),
+                    can_cancel: false,
+                    progress: .None,
+                })
+            }
+            for i in 0u64..waiters.len() {
+                let (role, rid, _) = waiters[i]
+                reply_role(role, atelier, companion_slot, chat_slot, rid, false, "desktop_update_check", err_msg)
+            }
+        }
+    }
+}
+
+priv fn poll_update_check_tick(
+    atelier: ShellWindow,
+    companion_slot: Vec<ShellWindow>,
+    chat_slot: Vec<ShellWindow>,
+    mut ctx: ShellAppContext,
+) needs { ShellNative } {
+    if ctx.update_check_job == 0u64 { return }
+    match poll_async_http_get(ctx.update_check_job) {
+        .Pending => {}
+        .Completed { status, body } => {
+            ctx.update_check_job = 0u64
+            let res: Result<UpdaterManifestWin64, str> = if status < 200u16 || status >= 300u16 {
+                .Err("更新清单接口返回 HTTP ${status}")
+            } else {
+                match extract_updater_manifest_win64(body) {
+                    .Some(m) => .Ok(m)
+                    .None => .Err("更新清单缺少有效的 windows-x86_64 安装包或签名")
+                }
+            }
+            finish_update_check_result(atelier, companion_slot, chat_slot, mut ctx, res)
+        }
+        .Failed { message } => {
+            ctx.update_check_job = 0u64
+            finish_update_check_result(atelier, companion_slot, chat_slot, mut ctx, .Err("检查更新网络请求失败：${message}"))
+        }
+    }
+}
+
 priv fn poll_updater_tick(
     atelier: ShellWindow,
     mut update_dl_slot: Vec<huiyu_net_ffi.DownloadJob>,
@@ -1531,53 +1634,17 @@ priv fn handle_shell_ipc(
                 progress: .None,
             })
         }
-        match fetch_updater_manifest() {
-            .Ok(m) => {
-                let newer = is_newer_semver(m.version, SHELL_APP_VERSION)
-                let skipped = !manual && ctx.update_reminder_choice == "skip" && ctx.update_reminder_ver == m.version
-                if newer && !skipped {
-                    ctx.update_avail_ver = m.version.clone()
-                    ctx.update_avail_notes = m.notes.clone()
-                    ctx.update_avail_url = m.url.clone()
-                    ctx.update_avail_sig = m.signature.clone()
-                    set_update_state(atelier, mut ctx, UpdateStatePatch {
-                        phase: "idle",
-                        version: m.version.clone(),
-                        status_text: "",
-                        error_text: "",
-                        can_cancel: false,
-                        progress: .None,
-                    })
-                    post_event(atelier, "desktop-update-found", std.json.encode(m.version))
-                    let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":{\"version\":${std.json.encode(m.version)},\"notes\":${std.json.encode(m.notes)}}}"
-                    reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
-                } else {
-                    if manual || ctx.update_phase != "idle" || !ctx.update_status_text.is_empty() {
-                        set_update_state(atelier, mut ctx, UpdateStatePatch {
-                            phase: "idle",
-                            version: "",
-                            status_text: "",
-                            error_text: "",
-                            can_cancel: false,
-                            progress: .None,
-                        })
-                    }
-                    let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":null}"
-                    reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
+        ctx.update_check_waiters.push((sender_role.clone(), msg.id.clone(), manual))
+        if ctx.update_check_job == 0u64 {
+            let endpoint = resolve_update_endpoint()
+            let allow_lo = is_loopback_http_url(endpoint)
+            match start_async_http_get(endpoint, 65_536u64, allow_lo, 10_000i32) {
+                .Some(job_id) => {
+                    ctx.update_check_job = job_id
                 }
-            }
-            .Err(err_msg) => {
-                if manual {
-                    set_update_state(atelier, mut ctx, UpdateStatePatch {
-                        phase: "failed",
-                        version: "",
-                        status_text: "",
-                        error_text: err_msg.clone(),
-                        can_cancel: false,
-                        progress: .None,
-                    })
+                .None => {
+                    finish_update_check_result(atelier, companion_slot, chat_slot, mut ctx, .Err("无法启动后台更新检查线程"))
                 }
-                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "desktop_update_check", err_msg)
             }
         }
         return
@@ -1876,7 +1943,7 @@ priv fn handle_shell_ipc(
         let ok = if cv.len() > 0u64 {
             cv[0u64].set_ignore_mouse(msg.enabled)
         } else {
-            atelier.set_ignore_mouse(msg.enabled)
+            true
         }
         broadcast_event(atelier, companion_slot, chat_slot, "aics:interaction-mode", if msg.enabled { "true" } else { "false" })
         reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "set_ignore_mouse_events", "")
@@ -2233,9 +2300,12 @@ priv fn supervise_gateway_tick(
     if ctx.gateway_last_probe_ns != 0u64 && (now_ns - ctx.gateway_last_probe_ns) < interval_ns {
         return
     }
-    ctx.gateway_last_probe_ns = now_ns
 
-    let rc = probe_gateway_health(ctx.gateway_port, ctx.gateway_secret)
+    let rc = probe_gateway_health_async(ctx.gateway_port, ctx.gateway_secret)
+    if rc == -2i32 {
+        return
+    }
+    ctx.gateway_last_probe_ns = now_ns
     if rc == 1i32 {
         if ctx.gateway_phase != "ready" {
             ctx.gateway_healthy_since_ns = now_ns
@@ -2296,7 +2366,7 @@ priv fn run_shell_loop(
                 init_gw_reason = "gateway_desktop_proof_mismatch"
                 break true
             }
-            std.sys.Clock.sleep(std.time.millis(100i64))
+            std.sys.Clock.sleep(std.time.millis(25i64))
         } else {
             false
         }
@@ -2412,6 +2482,8 @@ priv fn run_shell_loop(
         update_last_poll_ns: 0u64,
         update_reminder_ver: loaded_rem.version,
         update_reminder_choice: loaded_rem.choice,
+        update_check_job: 0u64,
+        update_check_waiters: [],
         restart_requested: false,
     }
 
@@ -2430,6 +2502,9 @@ priv fn run_shell_loop(
 
         // 1. Supervise child gateway health + HMAC desktopProof + crash recovery
         supervise_gateway_tick(win, mut gw_slot, mut ctx, now_ns)
+
+        // 1a. Poll non-blocking background update manifest check
+        poll_update_check_tick(win, companion_slot, chat_slot, mut ctx)
 
         // 1b. Poll active online auto-update download & Ed25519/Minisign signature verification
         poll_updater_tick(win, mut update_dl_slot, mut ctx, now_ns)
@@ -2551,8 +2626,6 @@ priv fn run_shell_loop(
                 if smoke_mode && !smoke_injected {
                     smoke_injected = true
                     let _ = win.eval_js(build_smoke_probe_script())
-                } else if !smoke_mode && tray_menu_slot.len() == 0u64 {
-                    let _ = ensure_tray_menu_window(mut tray_menu_slot, ctx)
                 }
             }
             .NavigationError { detail } => {

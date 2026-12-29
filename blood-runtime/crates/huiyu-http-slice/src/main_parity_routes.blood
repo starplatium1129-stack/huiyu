@@ -71,6 +71,17 @@ const ROUTE_MP_VIDEO_BATCHES_LIST: u32 = 11565u32
 const ROUTE_MP_VIDEO_BATCHES_CREATE: u32 = 11566u32
 const ROUTE_MP_VIDEO_BATCH_RESULT: u32 = 11567u32
 const ROUTE_MP_VIDEO_BATCH_CONCAT: u32 = 11568u32
+const ROUTE_MP_VIDEO_REQ_DEL: u32 = 11569u32
+const ROUTE_MP_VIDEO_BATCH_DEL: u32 = 11570u32
+const ROUTE_MP_VIDEO_BATCH_RETRY: u32 = 11571u32
+const ROUTE_MP_VIDEO_BATCH_REQ_GET: u32 = 11572u32
+const ROUTE_MP_VIDEO_BATCH_REQ_DEL: u32 = 11573u32
+const ROUTE_MP_IRODORI_PROFILE_POST: u32 = 11574u32
+const ROUTE_MP_STUDIO_VIDEO_BATCH_POST: u32 = 11575u32
+const ROUTE_MP_STUDIO_VIDEO_RUN_CANCEL: u32 = 11576u32
+const ROUTE_MP_STUDIO_VIDEO_SHOT_CURRENT: u32 = 11577u32
+const ROUTE_MP_STUDIO_VIDEO_EXPORT_POST: u32 = 11578u32
+const ROUTE_MP_STUDIO_VIDEO_EXPORT_CANCEL: u32 = 11579u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -101,6 +112,8 @@ priv struct ParityReq {
     pub session_hdr: Option<str>
     pub range_hdr: str = ""
     pub if_none_match: str = ""
+    pub content_type: str = ""
+    pub idempotency_key: str = ""
     pub body: Vec<u8>
 }
 
@@ -111,9 +124,15 @@ priv struct PersistedVideoJobWire {
     pub prompt: str = ""
     pub model_id: str = "minimax-h3"
     pub engine: str = "huiyu-h3-cuda"
+    pub width: u64 = 480u64
+    pub height: u64 = 832u64
+    pub duration: u64 = 5u64
+    pub fps: u64 = 24u64
+    pub seed: u64 = 42u64
     pub created_at: i64 = 0i64
     pub output_path: str = ""
     pub status: str = "interrupted"
+    pub code: str = ""
     pub error: str = ""
 }
 
@@ -122,17 +141,188 @@ priv struct ParityVideoJob {
     pub prompt: str
     pub model_id: str
     pub engine: str
+    pub width: u64 = 480u64
+    pub height: u64 = 832u64
+    pub duration: u64 = 5u64
+    pub fps: u64 = 24u64
+    pub seed: u64 = 42u64
     pub created_at: i64
     pub output_path: str
     pub h3_handle: u64
     pub static_status: str
+    pub static_code: str = ""
     pub static_error: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct VideoReceiptRecordWire {
+    pub request_key: str
+    pub fingerprint: str = ""
+    pub target_id: str = ""
+    pub rejected_status: u16 = 0u16
+    pub rejected_code: str = ""
+    pub rejected_message: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct VideoBatchShotInputWire {
+    pub prompt: str = ""
+    pub dialogue: Option<str> = .None
+    pub shot_size: Option<str> = .None
+    pub camera: str = "still"
+    pub motion: str = "subtle"
+    pub duration: u64 = 5u64
+    pub seed: u64 = 42u64
+    pub image: Option<str> = .None
+    pub last_frame: Option<str> = .None
+    pub references: Vec<str> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CreateVideoBatchReqWire {
+    pub id: Option<str> = .None
+    pub request_key: Option<str> = .None
+    pub model_id: str = "minimax-h3"
+    pub aspect_ratio: str = "landscape"
+    pub quality: str = "standard"
+    pub steps: u64 = 4u64
+    pub link_last_frame: bool = true
+    pub shots: Vec<VideoBatchShotInputWire> = []
+    pub clip_paths: Vec<str> = []
+    pub job_ids: Vec<str> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct VideoBatchRetryReqWire {
+    pub indices: Vec<u64> = []
+    pub request_key: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoSettingsWire {
+    pub mode: str = "first"
+    pub camera: str = "fixed"
+    pub motion: str = "medium"
+    pub quality: str = "standard"
+    pub resolution: u64 = 480u64
+    pub seconds: u64 = 5u64
+    pub seed: Option<i64> = .None
+    pub prompt: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoShotInWire {
+    pub shot_id: str = ""
+    pub expected_revision: i64 = 1i64
+    pub template_id: str = ""
+    pub mode: str = "first"
+    pub camera: str = "fixed"
+    pub motion: str = "medium"
+    pub quality: str = "standard"
+    pub resolution: u64 = 480u64
+    pub seconds: u64 = 5u64
+    pub seed: Option<i64> = .None
+    pub prompt: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoBatchPostWire {
+    pub shots: Vec<StudioVideoShotInWire> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportShotInWire {
+    pub shot_id: str = ""
+    pub expected_revision: i64 = 1i64
+    pub clip_version_id: str = ""
+}
+
+@derive(Copy, std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportOptsWire {
+    pub prefer_nvenc: bool = true
+    pub upscale: bool = false
+    pub interpolate: bool = false
+    pub use_shot_audio: bool = true
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportPostWire {
+    pub shots: Vec<StudioExportShotInWire> = []
+    pub options: StudioExportOptsWire = StudioExportOptsWire {}
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoRunWire {
+    pub id: str
+    pub batch_id: str
+    pub project_id: str
+    pub shot_id: str
+    pub shot_title: str
+    pub shot_revision: i64 = 1i64
+    pub template_id: str
+    pub template_version: u64 = 1u64
+    pub settings: StudioVideoSettingsWire
+    pub first_version_id: Option<str> = .None
+    pub last_version_id: Option<str> = .None
+    pub audio_version_id: Option<str> = .None
+    pub status: str = "queued"
+    pub task_id: Option<str> = .None
+    pub clip_version_id: Option<str> = .None
+    pub created_at: i64 = 0i64
+    pub error: Option<str> = .None
+    pub cancel_requested: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportShotOutWire {
+    pub shot_id: str
+    pub shot_title: str = ""
+    pub clip_version_id: str
+    pub audio_version_id: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportRecordWire {
+    pub id: str
+    pub project_id: str
+    pub status: str = "queued"
+    pub progress: Option<f64> = .None
+    pub message: str = ""
+    pub clip_version_id: Option<str> = .None
+    pub error: Option<str> = .None
+    pub cancel_requested: bool = false
+    pub created_at: i64 = 0i64
+    pub shots: Vec<StudioExportShotOutWire> = []
+    pub options: StudioExportOptsWire = StudioExportOptsWire {}
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioProjectStateWire {
+    pub project_id: str = ""
+    pub runs: Vec<StudioVideoRunWire> = []
+    pub exports: Vec<StudioExportRecordWire> = []
+    pub selected_runs: Map<str, str> = Map.new()
 }
 
 priv struct ParityState {
     pub loaded: bool
     pub video_jobs: Map<str, ParityVideoJob>
     pub video_requests: Map<str, str>
+    pub video_batch_requests: Map<str, str>
     pub video_batches: Map<str, str>
     pub video_drivers: Map<str, str>
     pub studio_projects: Map<str, str>
@@ -145,6 +335,7 @@ priv fn new_parity_shared() -> std.sync.Shared<std.sync.Mutex<ParityState>> {
         loaded: false,
         video_jobs: Map.new<str, ParityVideoJob>(),
         video_requests: Map.new<str, str>(),
+        video_batch_requests: Map.new<str, str>(),
         video_batches: Map.new<str, str>(),
         video_drivers: Map.new<str, str>(),
         studio_projects: Map.new<str, str>(),
@@ -159,9 +350,15 @@ priv fn mp_persist_video_job(job: ParityVideoJob, now_ms: i64) needs { huiyu_sql
         prompt: job.prompt.clone(),
         model_id: job.model_id.clone(),
         engine: job.engine.clone(),
+        width: job.width,
+        height: job.height,
+        duration: job.duration,
+        fps: job.fps,
+        seed: job.seed,
         created_at: job.created_at,
         output_path: job.output_path.clone(),
         status: job.static_status.clone(),
+        code: job.static_code.clone(),
         error: job.static_error.clone(),
     }
     let _ = try {
@@ -182,11 +379,16 @@ priv fn mp_ensure_video_state_loaded(mut st: ParityState) needs { std.sys.Fs, hu
         if parsed is .Some(w) {
             // Crash-recovery rule: never auto-resubmit previously running GPU video jobs after restart
             let recovered_status = if w.status == "running" || w.status == "queued" {
-                if !w.output_path.is_empty() && dc_file_exists(w.output_path) { "succeeded" } else { "interrupted" }
+                if !w.output_path.is_empty() && dc_file_exists(w.output_path) { "succeeded" } else { "failed" }
             } else {
                 w.status.clone()
             }
-            let recovered_err = if recovered_status == "interrupted" && w.error.is_empty() {
+            let recovered_code = if (w.status == "running" || w.status == "queued") && recovered_status == "failed" {
+                "VIDEO_JOB_INTERRUPTED"
+            } else {
+                w.code.clone()
+            }
+            let recovered_err = if recovered_status == "failed" && w.error.is_empty() {
                 "runtime restarted while video job was running (not auto-resubmitted)"
             } else {
                 w.error.clone()
@@ -196,10 +398,16 @@ priv fn mp_ensure_video_state_loaded(mut st: ParityState) needs { std.sys.Fs, hu
                 prompt: w.prompt,
                 model_id: w.model_id,
                 engine: w.engine,
+                width: w.width,
+                height: w.height,
+                duration: w.duration,
+                fps: w.fps,
+                seed: w.seed,
                 created_at: w.created_at,
                 output_path: w.output_path,
                 h3_handle: 0u64,
                 static_status: recovered_status,
+                static_code: recovered_code,
                 static_error: recovered_err,
             })
         }
@@ -208,6 +416,11 @@ priv fn mp_ensure_video_state_loaded(mut st: ParityState) needs { std.sys.Fs, hu
     for i in 0u64..req_rows.len() {
         let (k, v) = req_rows[i]
         st.video_requests.insert(k.clone(), v.clone())
+    }
+    let breq_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_batch_request")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..breq_rows.len() {
+        let (k, v) = breq_rows[i]
+        st.video_batch_requests.insert(k.clone(), v.clone())
     }
     let batch_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_batch")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
     for i in 0u64..batch_rows.len() {
@@ -285,14 +498,15 @@ priv fn mp_luma_changed(before_b64: str, after: [u8]) -> bool {
     total >= 72u64 || strongest >= 16u64
 }
 
-priv fn mp_format_video_job_json(job: ParityVideoJob) -> str needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
+priv fn mp_format_video_job_json(job: ParityVideoJob) -> str needs { std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime } {
     let status = job.static_status.clone()
-    let progress_str = if status == "succeeded" { "1.0" } else { "0.0" }
+    let progress_str = if status == "succeeded" { "1.0" } else { "null" }
     let step_u: u64 = 0u64
     let total_u: u64 = 4u64
     let elapsed_ms: u64 = 0u64
     let stage = status.clone()
     let err_msg = job.static_error.clone()
+    let err_code = job.static_code.clone()
     if job.h3_handle != 0u64 {
         let poll_res: Result<huiyu_gpu_ffi.H3JobPollSnapshot, huiyu_gpu_ffi.GpuError> = try {
             Result.Ok(huiyu_gpu_ffi.GpuRuntime.h3_poll(job.h3_handle)?)
@@ -316,9 +530,11 @@ priv fn mp_format_video_job_json(job: ParityVideoJob) -> str needs { std.sys.Fs,
                 progress_str = "1.0"
             } else if snap.state == 3u64 {
                 status = "cancelled"
+                err_code = "ABORT_ERR"
             } else {
                 status = "failed"
                 err_msg = snap.message
+                if err_code.is_empty() { err_code = "VIDEO_GENERATION_FAILED" }
             }
         }
     }
@@ -327,9 +543,174 @@ priv fn mp_format_video_job_json(job: ParityVideoJob) -> str needs { std.sys.Fs,
         status = "succeeded"
         progress_str = "1.0"
     }
+    let is_terminal = status == "succeeded" || status == "failed" || status == "cancelled"
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let elapsed_secs: u64 = if elapsed_ms > 0u64 {
+        elapsed_ms / 1000u64
+    } else if now_ms > job.created_at && job.created_at > 0i64 {
+        ((now_ms - job.created_at) / 1000i64).to_u64()
+    } else {
+        0u64
+    }
     let res_url = if res_avail { std.json.encode("/api/video/jobs/${job.id}/result") } else { "null" }
     let err_json = if err_msg.is_empty() { "null" } else { std.json.encode(err_msg) }
-    "{\"id\":${std.json.encode(job.id)},\"status\":${std.json.encode(status)},\"progress\":${progress_str},\"step\":${step_u},\"totalSteps\":${total_u},\"elapsedMs\":${elapsed_ms},\"stage\":${std.json.encode(stage)},\"prompt\":${std.json.encode(job.prompt)},\"modelId\":${std.json.encode(job.model_id)},\"engine\":${std.json.encode(job.engine)},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"error\":${err_json},\"createdAt\":${job.created_at}}"
+    let code_json = if err_code.is_empty() { "null" } else { std.json.encode(err_code) }
+    "{\"id\":${std.json.encode(job.id)},\"status\":${std.json.encode(status)},\"provider\":\"native\",\"upstreamSettled\":${is_terminal},\"unknown\":false,\"progress\":${progress_str},\"estimatedSeconds\":0,\"elapsedSeconds\":${elapsed_secs},\"step\":${step_u},\"totalSteps\":${total_u},\"elapsedMs\":${elapsed_ms},\"stage\":${std.json.encode(stage)},\"prompt\":${std.json.encode(job.prompt)},\"modelId\":${std.json.encode(job.model_id)},\"engine\":${std.json.encode(job.engine)},\"width\":${job.width},\"height\":${job.height},\"duration\":${job.duration},\"fps\":${job.fps},\"seed\":${job.seed},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"error\":${err_json},\"code\":${code_json},\"createdAt\":${job.created_at}}"
+}
+
+priv fn mp_format_video_receipt_json(
+    key: str,
+    field: str,
+    target_json: str,
+    rej_status: u16,
+    rej_code: str,
+    rej_msg: str,
+) -> str {
+    let rej_json = if rej_status > 0u16 {
+        "{\"status\":${rej_status},\"code\":${std.json.encode(rej_code)},\"message\":${std.json.encode(rej_msg)}}"
+    } else {
+        "null"
+    }
+    "{\"ok\":true,\"requestKey\":${std.json.encode(key)},\"${field}\":${target_json},\"rejected\":${rej_json}}"
+}
+
+priv fn mp_format_video_batch_shots_json(shots: [VideoBatchShotInputWire], status: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(512u64)
+    out.push_byte('[')
+    for i in 0u64..shots.len() {
+        if i > 0u64 { out.push_byte(',') }
+        let sh = shots[i]
+        let idx1 = i + 1u64
+        let dlg_json = match sh.dialogue { .Some(d) => std.json.encode(d), .None => "null" }
+        let sz_json = match sh.shot_size { .Some(s) => std.json.encode(s), .None => "null" }
+        let cam = if sh.camera.is_empty() { "still" } else { sh.camera.clone() }
+        let mot = if sh.motion.is_empty() { "subtle" } else { sh.motion.clone() }
+        let dur = if sh.duration == 0u64 { 5u64 } else { sh.duration }
+        out.push_str("{\"index\":${idx1},\"status\":${std.json.encode(status)},\"prompt\":${std.json.encode(sh.prompt)},\"dialogue\":${dlg_json},\"shotSize\":${sz_json},\"camera\":${std.json.encode(cam)},\"motion\":${std.json.encode(mot)},\"duration\":${dur},\"seed\":${sh.seed},\"attempts\":0,\"error\":null,\"code\":null,\"resultAvailable\":false,\"resultUrl\":null}")
+    }
+    out.push_byte(']')
+    out.to_str() catch { std.Malformed { .. } => "[]" }
+}
+
+priv fn mp_studio_board_envelope(project_id: str, runtime_epoch: str, pstate: StudioProjectStateWire) -> str {
+    let templates = "[{\"id\":\"h3-ref2va-first\",\"version\":1,\"label\":\"MiniMax H3 First Frame\",\"mode\":\"first\",\"steps\":{\"fast\":4,\"standard\":8,\"quality\":8}},{\"id\":\"h3-ref2va-first-last\",\"version\":1,\"label\":\"MiniMax H3 First+Last\",\"mode\":\"first-last\",\"steps\":{\"fast\":4,\"standard\":8,\"quality\":8}},{\"id\":\"h3-ref2va-dialogue\",\"version\":1,\"label\":\"MiniMax H3 Dialogue\",\"mode\":\"dialogue\",\"steps\":{\"fast\":4,\"standard\":8,\"quality\":8}}]"
+    let runs_json = std.json.encode(pstate.runs)
+    let exports_json = std.json.encode(pstate.exports)
+    let _ = project_id
+    "{\"ok\":true,\"runtimeEpoch\":${std.json.encode(runtime_epoch)},\"result\":{\"templates\":${templates},\"templateWarnings\":[],\"runs\":${runs_json},\"exports\":${exports_json}}}"
+}
+
+priv fn mp_load_studio_project(st: ParityState, project_id: str) -> StudioProjectStateWire {
+    match st.studio_projects.lookup(project_id) {
+        .Some(raw) => {
+            let dec: Option<StudioProjectStateWire> = try { .Some(std.json.decode<StudioProjectStateWire>(raw)?) } catch { std.json.Bad { .. } => .None }
+            match dec {
+                .Some(p) => p
+                .None => StudioProjectStateWire { project_id: project_id.clone() }
+            }
+        }
+        .None => StudioProjectStateWire { project_id: project_id.clone() }
+    }
+}
+
+priv fn mp_save_studio_project(mut st: ParityState, project_id: str, pstate: StudioProjectStateWire, now_ms: i64) needs { huiyu_sqlite_ffi.WorkspaceStore } {
+    let encoded = std.json.encode(pstate)
+    st.studio_projects.insert(project_id.clone(), encoded.clone())
+    let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("studio_project", project_id, encoded, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+}
+
+priv struct SpeechMultipartParsed {
+    pub endpoint: str = ""
+    pub model: str = ""
+    pub api_key: str = ""
+    pub language: str = "zh"
+    pub audio_wav: Vec<u8> = []
+}
+
+priv fn mp_find_bytes(hay: [u8], needle: [u8], from: u64) -> Option<u64> {
+    if needle.is_empty() || hay.len() < needle.len() || from > hay.len() - needle.len() {
+        return .None
+    }
+    let limit = hay.len() - needle.len() + 1u64
+    let i = from
+    while i < limit {
+        let matched = for k in 0u64..needle.len() {
+            if hay[i + k] != needle[k] {
+                break false
+            }
+        } else {
+            true
+        }
+        if matched { return .Some(i) }
+        i += 1u64
+    }
+    .None
+}
+
+priv fn mp_extract_boundary(content_type: str) -> Option<str> {
+    let lower = huiyu_workspace_core.ascii_to_lower(content_type)
+    let pos_opt: Option<u64> = try { .Some(lower.find("boundary=")?) } catch { NotFound { .. } => .None }
+    let .Some(pos) = pos_opt else { return .None }
+    let rest = content_type[(pos + 9u64)..content_type.len()].trim()
+    let end_semi: Option<u64> = try { .Some(rest.find(";")?) } catch { NotFound { .. } => .None }
+    let raw = match end_semi {
+        .Some(e) => rest[0u64..e].trim()
+        .None => rest
+    }
+    let cleaned = if raw.starts_with("\"") && raw.ends_with("\"") && raw.len() >= 2u64 {
+        raw[1u64..(raw.len() - 1u64)].clone()
+    } else {
+        raw
+    }
+    if cleaned.is_empty() { .None } else { .Some(cleaned) }
+}
+
+priv fn mp_parse_speech_multipart(content_type: str, body: [u8]) -> Option<SpeechMultipartParsed> {
+    let .Some(boundary) = mp_extract_boundary(content_type) else { return .None }
+    let delim_str = "--${boundary}"
+    let delim = std.bytes.of_str(delim_str)
+    let crlfcrlf = std.bytes.of_str("\r\n\r\n")
+    let out = SpeechMultipartParsed {}
+    let cur: u64 = 0u64
+    while true {
+        let .Some(start) = mp_find_bytes(body, delim, cur) else { break }
+        let after = start + delim.len()
+        if after + 2u64 <= body.len() && body[after] == '-' && body[after + 1u64] == '-' {
+            break
+        }
+        let part_start = if after + 2u64 <= body.len() && body[after] == '\r' && body[after + 1u64] == '\n' {
+            after + 2u64
+        } else {
+            after
+        }
+        let .Some(next_delim) = mp_find_bytes(body, delim, part_start) else { break }
+        let part_end = if next_delim >= 2u64 && body[next_delim - 2u64] == '\r' && body[next_delim - 1u64] == '\n' {
+            next_delim - 2u64
+        } else {
+            next_delim
+        }
+        if mp_find_bytes(body, crlfcrlf, part_start) is .Some(hdr_end) {
+            if hdr_end < part_end {
+                let hdr_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body[part_start..hdr_end])?) } catch { std.Malformed { .. } => .None }
+                let hdr_txt = hdr_opt ?? ""
+                let val_start = hdr_end + 4u64
+                if hdr_txt.contains("name=\"file\"") {
+                    let wav = Vec.with_capacity<u8>(part_end - val_start)
+                    for wi in val_start..part_end { wav.push(body[wi]) }
+                    out.audio_wav = wav
+                } else {
+                    let val_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body[val_start..part_end])?) } catch { std.Malformed { .. } => .None }
+                    let val_txt = (val_opt ?? "").trim()
+                    if hdr_txt.contains("name=\"endpoint\"") { out.endpoint = val_txt }
+                    else if hdr_txt.contains("name=\"model\"") { out.model = val_txt }
+                    else if hdr_txt.contains("name=\"apiKey\"") { out.api_key = val_txt }
+                    else if hdr_txt.contains("name=\"language\"") { out.language = val_txt }
+                }
+            }
+        }
+        cur = next_delim
+    }
+    .Some(out)
 }
 
 priv fn mp_safe_segment(seg: str) -> bool {
@@ -837,6 +1218,10 @@ priv fn mp_dispatch(
         return handle_interrogate_fuse_cast(mut st.fuse_cache, raw)
     }
     if rid == ROUTE_MP_INTERROGATE_PREPARE {
+        let body_str = mp_body_text(req.body.view_of())
+        let op_id = extract_json_str_field(body_str, "operationId") ?? "pixai-prepare-${now_ms}"
+        let ws_path = extract_json_str_field(body_str, "workspacePath") ?? (if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir.clone() })
+        let plan_id = extract_json_str_field(body_str, "planId") ?? "pixai-plan-v1"
         let ppaths = resolve_pixai_model_paths(PixaiPathQuery {})
         let ort_dir = resolve_ort_runtime_dir("")
         let has_model = !ppaths.model_path.is_empty() && dc_file_exists(ppaths.model_path)
@@ -846,11 +1231,15 @@ priv fn mp_dispatch(
         if !has_model { missing.push("PixAI/onnx/model.onnx") }
         if !has_tags { missing.push("PixAI/onnx/tags.json") }
         if !has_ort { missing.push("_runners/onnxruntime/onnxruntime.dll") }
+        let now_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
         if !missing.is_empty() {
-            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"INTERROGATE_ASSETS_MISSING\",\"ready\":false,\"missing\":${std.json.encode(missing)},\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)}}")
+            let err_s = "缺少 PixAI 反推资源：${std.json.encode(missing)}"
+            let op_fail = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-pixai\",\"label\":\"准备图片反推（PixAI）\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"failed\",\"stageIndex\":0,\"stages\":[\"verify\"],\"message\":${std.json.encode(err_s)},\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":${std.json.encode(err_s)}}"
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"INTERROGATE_ASSETS_MISSING\",\"ready\":false,\"missing\":${std.json.encode(missing)},\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)},\"operation\":${op_fail}}")
         }
         ControlLogService.push("info", "interrogate", "Verified PixAI ONNX interrogate assets at ${ppaths.model_path}")
-        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"provider\":\"pixai-ort-webgpu\",\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)},\"ortDir\":${std.json.encode(ort_dir)}}")
+        let op_ok = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-pixai\",\"label\":\"准备图片反推（PixAI）\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"completed\",\"stageIndex\":1,\"stages\":[\"verify\",\"ready\"],\"message\":\"PixAI 反推引擎已就绪\",\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":\"\"}"
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"provider\":\"pixai-ort-webgpu\",\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)},\"ortDir\":${std.json.encode(ort_dir)},\"operation\":${op_ok}}")
     }
     if rid == ROUTE_MP_VOICE_PROFILE_GET || rid == ROUTE_MP_IRODORI_PROFILE_GET {
         let raw_cfg = mp_read_gateway_config_text(cfg.runtime_root)
@@ -861,6 +1250,17 @@ priv fn mp_dispatch(
         }
         let prof = extract_raw_json_field(sec, req.p0) ?? "null"
         return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"profile\":${prof}}")
+    }
+    if rid == ROUTE_MP_IRODORI_PROFILE_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let enabled = dc_extract_bool_or(body_str, "enabled", false)
+        let rev = (extract_json_str_field(body_str, "expectedRevision") ?? "blood-irodori-v1").trim()
+        if rev.is_empty() || rev.len() > 256u64 {
+            return http.Response.error_json(400u16, "INVALID_REVISION", "expectedRevision 不能为空")
+        }
+        let patch = "{\"irodoriVoices\":{${std.json.encode(req.p0)}:{\"enabled\":${enabled},\"revision\":${std.json.encode(rev)}}}}"
+        let _ = mp_merge_gateway_config(cfg.runtime_root, patch)
+        return ws_json_response(200u16, "{\"ok\":true,\"candidate\":{\"eligible\":true,\"enabled\":${enabled},\"revision\":${std.json.encode(rev)}}}")
     }
     if rid == ROUTE_MP_VOICE_PROFILE_PUT || rid == ROUTE_MP_IRODORI_PROFILE_PUT {
         let body_str = mp_body_text(req.body.view_of())
@@ -875,9 +1275,18 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"removed\":${removed},\"deleted\":${removed}}")
     }
     if rid == ROUTE_MP_VOICE_SETUP_PLAN {
-        return http.Response.json(200u16, VoiceService.irodori_plan())
+        let setup = VoiceService.get_setup_status()
+        let ws_path = if setup.workspace_path.is_empty() { "runtime" } else { setup.workspace_path.clone() }
+        let vox_ready = setup.voxcpm2.available
+        let vox_missing: Vec<str> = if vox_ready { [] } else { ["VoxCPM2 权重目录未就绪"] }
+        let chars: Vec<str> = []
+        for pi in 0u64..setup.profiles.len() {
+            chars.push(setup.profiles[pi].id.clone())
+        }
+        let plan_json = "{\"ok\":true,\"planId\":\"voice-setup-plan-v1\",\"workspacePath\":${std.json.encode(ws_path)},\"freeBytes\":null,\"engines\":{\"voxcpm2\":{\"engine\":\"voxcpm2\",\"label\":\"VoxCPM2\",\"ready\":${vox_ready},\"supported\":true,\"unsupportedReason\":\"\",\"runtimeReady\":${setup.voxcpm2.distribution_present},\"runnerReady\":${setup.voxcpm2.distribution_present},\"baseReady\":${vox_ready},\"packReady\":${setup.checks.references_ready},\"missingSteps\":${std.json.encode(vox_missing)},\"downloadBytes\":0,\"requiredBytes\":0,\"packLabel\":\"角色参考音\",\"characters\":${std.json.encode(chars)}}}}"
+        return ws_json_response(200u16, plan_json)
     }
-    if rid == ROUTE_MP_VOICE_SETUP_PREPARE || rid == ROUTE_MP_VOICE_IRODORI_PREPARE {
+    if rid == ROUTE_MP_VOICE_IRODORI_PREPARE {
         let raw = mp_body_text(req.body.view_of())
         if extract_json_str_field(raw, "url") is .Some(u) {
             let dest = extract_json_str_field(raw, "destPath")
@@ -885,22 +1294,71 @@ priv fn mp_dispatch(
             let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
             return ResourceSetupService.start_catalog_download("voice-irodori", .Some(u), dest, sha, 0u64, allow_lb)
         }
+        let op_id = extract_json_str_field(raw, "operationId") ?? "irodori-prepare-${now_ms}"
+        let ws_path = extract_json_str_field(raw, "workspacePath") ?? (if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir.clone() })
+        let plan_id = extract_json_str_field(raw, "planId") ?? "irodori-v0.19.0-q8"
+        let now_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
         let setup = VoiceService.get_setup_status()
         let missing: Vec<str> = []
         if !setup.checks.irodori_runner { missing.push("irodori-runner (speech.exe)") }
         if !setup.checks.irodori_model { missing.push("Irodori-TTS gguf model") }
         if !missing.is_empty() {
-            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"VOICE_ASSETS_MISSING\",\"ready\":false,\"engine\":\"irodori-tts\",\"missing\":${std.json.encode(missing)},\"voiceRoot\":${std.json.encode(setup.voice_root)}}")
+            let err_s = "缺少 Irodori 语音资源：${std.json.encode(missing)}"
+            let op_fail = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-irodori\",\"label\":\"准备 Irodori 原生语音\",\"voiceEngine\":\"irodori-tts\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"failed\",\"stageIndex\":0,\"stages\":[\"verify\"],\"message\":${std.json.encode(err_s)},\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":${std.json.encode(err_s)},\"downloadedBytes\":0,\"totalBytes\":0}"
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"VOICE_ASSETS_MISSING\",\"ready\":false,\"engine\":\"irodori-tts\",\"missing\":${std.json.encode(missing)},\"voiceRoot\":${std.json.encode(setup.voice_root)},\"operation\":${op_fail}}")
         }
         let probe = VoiceService.probe_irodori()
         ControlLogService.push("info", "voice", "Voice Irodori prepared & probed (${probe.irodori.device})")
-        return http.Response.json(200u16, probe)
+        let op_ok = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-irodori\",\"label\":\"准备 Irodori 原生语音\",\"voiceEngine\":\"irodori-tts\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"completed\",\"stageIndex\":1,\"stages\":[\"verify\",\"ready\"],\"message\":\"Irodori 原生语音已就绪\",\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":\"\",\"downloadedBytes\":0,\"totalBytes\":0,\"result\":{\"engine\":\"irodori-tts\",\"runtimeVersion\":${std.json.encode(IRODORI_VERSION)},\"modelRevision\":\"add78d8687cf8b99808ca79adf2212e1c3ee2aa6\",\"workerVerified\":true}}"
+        return ws_json_response(200u16, "{\"ok\":true,\"operation\":${op_ok},\"irodori\":${std.json.encode(probe.irodori)}}")
+    }
+    if rid == ROUTE_MP_VOICE_SETUP_PREPARE {
+        let raw = mp_body_text(req.body.view_of())
+        let op_id = extract_json_str_field(raw, "operationId") ?? "voice-prepare-${now_ms}"
+        let ws_path = extract_json_str_field(raw, "workspacePath") ?? (if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir.clone() })
+        let plan_id = extract_json_str_field(raw, "planId") ?? "voice-setup-plan-v1"
+        let eng = extract_json_str_field(raw, "engine") ?? "voxcpm2"
+        let now_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
+        let setup = VoiceService.get_setup_status()
+        let ready = if eng == "voxcpm2" { setup.voxcpm2.available } else { setup.checks.irodori_runner && setup.checks.irodori_model }
+        let st_str = if ready { "completed" } else { "failed" }
+        let err_s = if ready { "" } else { "本机未找到 ${eng} 语音模型资产" }
+        let msg_s = if ready { "${eng} 语音引擎已就绪" } else { err_s.clone() }
+        let op_json = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-voice-engine\",\"label\":\"准备语音引擎\",\"voiceEngine\":${std.json.encode(eng)},\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":${std.json.encode(st_str)},\"stageIndex\":1,\"stages\":[\"verify\",\"ready\"],\"message\":${std.json.encode(msg_s)},\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":${std.json.encode(err_s)},\"downloadedBytes\":0,\"totalBytes\":0}"
+        return ws_json_response(200u16, "{\"ok\":true,\"operation\":${op_json}}")
     }
     if rid == ROUTE_MP_VOICE_IMPORT_PACK {
         let raw = mp_body_text(req.body.view_of())
+        let folder_path = (extract_json_str_field(raw, "folderPath") ?? "").trim()
+        if !folder_path.is_empty() {
+            if !dc_dir_exists(folder_path) {
+                return http.Response.error_json(404u16, "FOLDER_NOT_FOUND", "语音参考目录不存在：${folder_path}")
+            }
+            let char_id = (extract_json_str_field(raw, "characterId") ?? "imported").trim()
+            let entries = dc_list_dir(folder_path)
+            let wavs: Vec<str> = []
+            for ei in 0u64..entries.len() {
+                let nm = entries[ei].name.clone()
+                if nm.ends_with(".wav") {
+                    wavs.push(std.path.join(folder_path, nm))
+                }
+            }
+            if wavs.is_empty() {
+                return http.Response.error_json(400u16, "NO_WAV_FILES", "目录中未找到 .wav 参考音频文件")
+            }
+            let first_wav = wavs[0].clone()
+            let apply = dc_extract_bool_or(raw, "apply", false)
+            if apply {
+                let patch = "{\"voices\":{${std.json.encode(char_id)}:{\"refAudioPath\":${std.json.encode(first_wav)},\"folderPath\":${std.json.encode(folder_path)}}}}"
+                let _ = mp_merge_gateway_config(cfg.runtime_root, patch)
+            }
+            let prev_id = "pack-${now_ms}"
+            let voices_obj = "{${std.json.encode(char_id)}:{\"refAudioPath\":${std.json.encode(first_wav)},\"wavCount\":${wavs.len()}}}"
+            return ws_json_response(200u16, "{\"ok\":true,\"imported\":${apply},\"previewId\":${std.json.encode(prev_id)},\"voices\":${voices_obj}}")
+        }
         let arc_path = (extract_json_str_field(raw, "archivePath") ?? extract_json_str_field(raw, "sourcePath") ?? "").trim()
         if arc_path.is_empty() {
-            return http.Response.error_json(400u16, "MISSING_ARCHIVE_PATH", "请提供语音资源包 archivePath")
+            return http.Response.error_json(400u16, "MISSING_ARCHIVE_PATH", "请提供语音资源目录 folderPath 或资源包 archivePath")
         }
         if !ws_path_exists(arc_path) {
             return http.Response.error_json(404u16, "ARCHIVE_NOT_FOUND", "语音资源包不存在：${arc_path}")
@@ -910,33 +1368,65 @@ priv fn mp_dispatch(
         match safe_extract_archive(arc_path, dest_dir) {
             .Ok(cnt) => {
                 ControlLogService.push("info", "voice", "Imported voice pack (${cnt} files) into ${dest_dir}")
-                return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"extractedEntries\":${cnt},\"destDir\":${std.json.encode(dest_dir)}}")
+                return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"extractedEntries\":${cnt},\"destDir\":${std.json.encode(dest_dir)},\"voices\":{}}")
             }
             .Err(code) => return http.Response.error_json(400u16, code, "语音包校验/解压失败：${code}")
         }
     }
     if rid == ROUTE_MP_SPEECH_TRANSCRIBE {
-        let raw = mp_body_text(req.body.view_of())
         let gw_raw = if !cfg.runtime_root.is_empty() { mp_read_gateway_config_text(cfg.runtime_root) } else { "{}" }
         let sp_cfg = extract_raw_json_field(gw_raw, "speechInput") ?? "{}"
-        let endpoint = (extract_json_str_field(raw, "endpoint") ?? extract_json_str_field(sp_cfg, "endpoint") ?? "").trim()
-        if endpoint.is_empty() {
+        let mp_opt = mp_parse_speech_multipart(req.content_type, req.body.view_of())
+        let endpoint = ""
+        let model = "whisper-1"
+        let api_key = ""
+        let language = "zh"
+        let wav_bytes: Vec<u8> = []
+        let audio_b64 = ""
+        if mp_opt is .Some(mp) {
+            if mp.audio_wav.len() < 12u64
+                || mp.audio_wav[0] != 0x52u8 || mp.audio_wav[1] != 0x49u8 || mp.audio_wav[2] != 0x46u8 || mp.audio_wav[3] != 0x46u8
+                || mp.audio_wav[8] != 0x57u8 || mp.audio_wav[9] != 0x41u8 || mp.audio_wav[10] != 0x56u8 || mp.audio_wav[11] != 0x45u8
+            {
+                return http.Response.error_json(400u16, "INVALID_WAV", "录音文件必须是有效的 RIFF/WAVE 音频")
+            }
+            wav_bytes = mp.audio_wav
+            endpoint = if !mp.endpoint.is_empty() { mp.endpoint } else { extract_json_str_field(sp_cfg, "endpoint") ?? "" }
+            model = if !mp.model.is_empty() { mp.model } else { extract_json_str_field(sp_cfg, "model") ?? "whisper-1" }
+            api_key = if !mp.api_key.is_empty() { mp.api_key } else { extract_json_str_field(sp_cfg, "apiKey") ?? "" }
+            language = if !mp.language.is_empty() { mp.language } else { "zh" }
+        } else {
+            let raw = mp_body_text(req.body.view_of())
+            endpoint = (extract_json_str_field(raw, "endpoint") ?? extract_json_str_field(sp_cfg, "endpoint") ?? "").trim()
+            model = extract_json_str_field(raw, "model") ?? extract_json_str_field(sp_cfg, "model") ?? "whisper-1"
+            api_key = extract_json_str_field(raw, "apiKey") ?? extract_json_str_field(sp_cfg, "apiKey") ?? ""
+            language = extract_json_str_field(raw, "language") ?? "zh"
+            audio_b64 = extract_json_str_field(raw, "audioBase64") ?? ""
+        }
+        let clean_ep = endpoint.trim()
+        if clean_ep.is_empty() {
             return http.Response.error_json(503u16, "ASR_UNAVAILABLE", "语音识别（ASR）未配置云端 Whisper 接口且本机未安装离线 Whisper 权重")
         }
-        let model = extract_json_str_field(raw, "model") ?? extract_json_str_field(sp_cfg, "model") ?? "whisper-1"
-        let api_key = extract_json_str_field(raw, "apiKey") ?? extract_json_str_field(sp_cfg, "apiKey") ?? ""
-        let allow_local = endpoint.starts_with("http://127.0.0.1") || endpoint.starts_with("http://localhost")
-        let hdrs = if !api_key.is_empty() {
-            "Content-Type: application/json\r\nAuthorization: Bearer ${api_key}\r\n"
+        let trimmed_ep = if clean_ep.ends_with("/") { clean_ep[0u64..(clean_ep.len() - 1u64)].clone() } else { clean_ep.clone() }
+        let target_url = if trimmed_ep.ends_with("/audio/transcriptions") {
+            trimmed_ep
         } else {
-            "Content-Type: application/json\r\n"
+            "${trimmed_ep}/audio/transcriptions"
         }
-        let fwd_body = "{\"model\":${std.json.encode(model)},\"language\":${std.json.encode(extract_json_str_field(raw, "language") ?? "zh")},\"audioBase64\":${std.json.encode(extract_json_str_field(raw, "audioBase64") ?? "")}}"
+        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let auth_line = if !api_key.is_empty() { "Authorization: Bearer ${api_key}\r\n" } else { "" }
+        let fwd_hdrs = if !wav_bytes.is_empty() {
+            "Content-Type: application/json\r\n${auth_line}"
+        } else {
+            "Content-Type: application/json\r\n${auth_line}"
+        }
+        let b64_payload = if !wav_bytes.is_empty() { ws_base64_encode(wav_bytes.view_of()) } else { audio_b64 }
+        let fwd_body = "{\"model\":${std.json.encode(model)},\"language\":${std.json.encode(language)},\"audioBase64\":${std.json.encode(b64_payload)}}"
         let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
             Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
                 method: "POST",
-                url: endpoint,
-                headers: hdrs,
+                url: target_url,
+                headers: fwd_hdrs,
                 body: fwd_body,
                 connect_timeout_ms: 10000i32,
                 recv_timeout_ms: 30000i32,
@@ -951,7 +1441,7 @@ priv fn mp_dispatch(
                     return http.Response.error_json(502u16, "ASR_UPSTREAM_ERROR", "上游 ASR 返回 HTTP ${st_code}")
                 }
                 let tr_text = extract_json_str_field(text_body, "text") ?? text_body.trim()
-                return ws_json_response(200u16, "{\"ok\":true,\"text\":${std.json.encode(tr_text)},\"language\":${std.json.encode(extract_json_str_field(raw, "language") ?? "zh")},\"provider\":\"cloud-asr\"}")
+                return ws_json_response(200u16, "{\"ok\":true,\"text\":${std.json.encode(tr_text)},\"language\":${std.json.encode(language)},\"provider\":\"cloud-asr\"}")
             }
             .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
         }
@@ -971,10 +1461,32 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, json)
     }
     if rid == ROUTE_MP_VIDEO_JOBS_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let req_key = (extract_json_str_field(body_str, "requestKey") ?? req.idempotency_key).trim()
+        let fp_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(body_str))?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        let fp = fp_opt ?? ""
+        if !req_key.is_empty() {
+            if st.video_requests.lookup(req_key) is .Some(existing_raw) {
+                let parsed_rc: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(existing_raw)?) } catch { std.json.Bad { .. } => .None }
+                if parsed_rc is .Some(rc) {
+                    if !rc.fingerprint.is_empty() && !fp.is_empty() && rc.fingerprint != fp {
+                        return http.Response.error_json(409u16, "REQUEST_KEY_CONFLICT", "requestKey 已绑定到不同的视频请求参数")
+                    }
+                    if rc.rejected_status > 0u16 {
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+                    }
+                    if !rc.target_id.is_empty() {
+                        if st.video_jobs.lookup(rc.target_id) is .Some(existing_j) {
+                            let j_json = mp_format_video_job_json(existing_j)
+                            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "job", j_json, 0u16, "", ""))
+                        }
+                    }
+                }
+            }
+        }
         let seq = st.seq
         st.seq += 1u64
         let id = "vjob-${seq}"
-        let body_str = mp_body_text(req.body.view_of())
         let prompt = extract_json_str_field(body_str, "prompt") ?? ""
         let model_id = extract_json_str_field(body_str, "modelId") ?? "minimax-h3"
         let mode = extract_json_str_field(body_str, "mode") ?? ""
@@ -983,6 +1495,7 @@ priv fn mp_dispatch(
         let frames = extract_json_u64_field(body_str, "frames") ?? 73u64
         let steps = extract_json_u64_field(body_str, "steps") ?? 4u64
         let fps = extract_json_u64_field(body_str, "fps") ?? 24u64
+        let duration = extract_json_u64_field(body_str, "duration") ?? (if frames >= fps && fps > 0u64 { frames / fps } else { 5u64 })
         let seed = extract_json_u64_field(body_str, "seed") ?? 42u64
         let out_dir = if !cfg.workspace_dir.is_empty() {
             std.path.join(cfg.workspace_dir, "video-outputs")
@@ -1003,7 +1516,7 @@ priv fn mp_dispatch(
                 width,
                 height,
                 fps,
-                duration_sec: if frames >= fps && fps > 0u64 { frames / fps } else { 2u64 },
+                duration_sec: if duration > 0u64 { duration } else { 2u64 },
                 test_pattern: is_test,
             }
             match VideoService.export_video(exp_req) {
@@ -1013,17 +1526,35 @@ priv fn mp_dispatch(
                         prompt,
                         model_id,
                         engine: exp_res.encoder,
+                        width: exp_res.width.to_u64(),
+                        height: exp_res.height.to_u64(),
+                        duration,
+                        fps: if exp_res.fps > 0u64 { exp_res.fps } else { fps },
+                        seed,
                         created_at: now_ms,
                         output_path: exp_res.output_path,
                         h3_handle: 0u64,
                         static_status: "succeeded",
+                        static_code: "",
                         static_error: "",
                     }
                     st.video_jobs.insert(id.clone(), rec.clone())
-                    mp_persist_video_job(rec.clone(), now_ms)
+                    mp_persist_video_job(rec, now_ms)
+                    if !req_key.is_empty() {
+                        let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: id.clone() })
+                        st.video_requests.insert(req_key.clone(), rwire.clone())
+                        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                        return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "job", mp_format_video_job_json(rec), 0u16, "", ""))
+                    }
                     return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
                 }
                 .Err(msg) => {
+                    if !req_key.is_empty() {
+                        let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, rejected_status: 500u16, rejected_code: "VIDEO_EXPORT_FAILED", rejected_message: msg.clone() })
+                        st.video_requests.insert(req_key.clone(), rwire.clone())
+                        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", 500u16, "VIDEO_EXPORT_FAILED", msg))
+                    }
                     return http.Response.error_json(500u16, "VIDEO_EXPORT_FAILED", msg)
                 }
             }
@@ -1033,10 +1564,23 @@ priv fn mp_dispatch(
         let models_root = st_models_root()
         let h3_exe = discover_h3_runner(models_root)
         if h3_exe.is_empty() {
+            if !req_key.is_empty() {
+                let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, rejected_status: 503u16, rejected_code: "H3_RUNNER_MISSING", rejected_message: "huiyu-h3.exe not found on this machine" })
+                st.video_requests.insert(req_key.clone(), rwire.clone())
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", 503u16, "H3_RUNNER_MISSING", "huiyu-h3.exe not found on this machine"))
+            }
             return http.Response.error_json(503u16, "H3_RUNNER_MISSING", "huiyu-h3.exe not found on this machine")
         }
         let h3_model_dir = std.path.join(models_root, model_id)
         if !dc_dir_exists(h3_model_dir) {
+            if !req_key.is_empty() {
+                let m = "model directory not found: ${h3_model_dir}"
+                let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, rejected_status: 400u16, rejected_code: "H3_MODEL_MISSING", rejected_message: m.clone() })
+                st.video_requests.insert(req_key.clone(), rwire.clone())
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", 400u16, "H3_MODEL_MISSING", m))
+            }
             return http.Response.error_json(400u16, "H3_MODEL_MISSING", "model directory not found: ${h3_model_dir}")
         }
         let work_dir = match parent_dir_any(h3_exe) {
@@ -1060,14 +1604,26 @@ priv fn mp_dispatch(
                     prompt,
                     model_id,
                     engine: "huiyu-h3-cuda",
+                    width,
+                    height,
+                    duration,
+                    fps,
+                    seed,
                     created_at: now_ms,
                     output_path: out_mp4,
                     h3_handle: handle,
                     static_status: "running",
+                    static_code: "",
                     static_error: "",
                 }
                 st.video_jobs.insert(id.clone(), rec.clone())
                 mp_persist_video_job(rec, now_ms)
+                if !req_key.is_empty() {
+                    let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: id.clone() })
+                    st.video_requests.insert(req_key.clone(), rwire.clone())
+                    let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                    return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", mp_format_video_job_json(rec), 0u16, "", ""))
+                }
                 return ws_json_response(202u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
             }
             .Err(err) => {
@@ -1082,26 +1638,33 @@ priv fn mp_dispatch(
         }
     }
     if rid == ROUTE_MP_VIDEO_JOB_DEL {
-        if st.video_jobs.lookup(req.p0) is .Some(rec) {
-            if rec.h3_handle != 0u64 {
-                let _ = huiyu_gpu_ffi.GpuRuntime.h3_cancel(rec.h3_handle)
-                huiyu_gpu_ffi.GpuRuntime.h3_close(rec.h3_handle)
-            }
-            let cancelled = ParityVideoJob {
-                id: rec.id,
-                prompt: rec.prompt,
-                model_id: rec.model_id,
-                engine: rec.engine,
-                created_at: rec.created_at,
-                output_path: rec.output_path,
-                h3_handle: 0u64,
-                static_status: "cancelled",
-                static_error: "cancelled by user",
-            }
-            st.video_jobs.insert(req.p0.clone(), cancelled.clone())
-            mp_persist_video_job(cancelled, now_ms)
+        let .Some(rec) = st.video_jobs.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
         }
-        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true}")
+        if rec.h3_handle != 0u64 {
+            let _ = huiyu_gpu_ffi.GpuRuntime.h3_cancel(rec.h3_handle)
+            huiyu_gpu_ffi.GpuRuntime.h3_close(rec.h3_handle)
+        }
+        let cancelled = ParityVideoJob {
+            id: rec.id,
+            prompt: rec.prompt,
+            model_id: rec.model_id,
+            engine: rec.engine,
+            width: rec.width,
+            height: rec.height,
+            duration: rec.duration,
+            fps: rec.fps,
+            seed: rec.seed,
+            created_at: rec.created_at,
+            output_path: rec.output_path,
+            h3_handle: 0u64,
+            static_status: "cancelled",
+            static_code: "ABORT_ERR",
+            static_error: "cancelled by user",
+        }
+        st.video_jobs.insert(req.p0.clone(), cancelled.clone())
+        mp_persist_video_job(cancelled, now_ms)
+        return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(cancelled)}}")
     }
     if rid == ROUTE_MP_VIDEO_JOB_RESULT {
         let .Some(rec) = st.video_jobs.lookup(req.p0) else {
@@ -1123,10 +1686,52 @@ priv fn mp_dispatch(
         }
     }
     if rid == ROUTE_MP_VIDEO_REQ_GET {
-        match st.video_requests.lookup(req.p0) {
-            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"request\":${rec}}")
-            .None => return ws_json_response(200u16, "{\"ok\":true,\"request\":null}")
+        let .Some(raw_rc) = st.video_requests.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "REQUEST_NOT_FOUND", "video request receipt not found")
         }
+        let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+        if parsed is .Some(rc) {
+            if rc.rejected_status > 0u16 {
+                return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+            }
+            if !rc.target_id.is_empty() {
+                if st.video_jobs.lookup(rc.target_id) is .Some(j) {
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", mp_format_video_job_json(j), 0u16, "", ""))
+                }
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(req.p0)},\"request\":${raw_rc},\"job\":null,\"rejected\":null}")
+    }
+    if rid == ROUTE_MP_VIDEO_REQ_DEL {
+        if st.video_requests.lookup(req.p0) is .Some(raw_rc) {
+            let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+            if parsed is .Some(rc) && !rc.target_id.is_empty() {
+                if st.video_jobs.lookup(rc.target_id) is .Some(rec) {
+                    if rec.h3_handle != 0u64 {
+                        let _ = huiyu_gpu_ffi.GpuRuntime.h3_cancel(rec.h3_handle)
+                        huiyu_gpu_ffi.GpuRuntime.h3_close(rec.h3_handle)
+                    }
+                    let cancelled = ParityVideoJob {
+                        id: rec.id, prompt: rec.prompt, model_id: rec.model_id, engine: rec.engine,
+                        width: rec.width, height: rec.height, duration: rec.duration, fps: rec.fps, seed: rec.seed,
+                        created_at: rec.created_at, output_path: rec.output_path, h3_handle: 0u64,
+                        static_status: "cancelled", static_code: "ABORT_ERR", static_error: "cancelled by user",
+                    }
+                    st.video_jobs.insert(rc.target_id.clone(), cancelled.clone())
+                    mp_persist_video_job(cancelled, now_ms)
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", mp_format_video_job_json(cancelled), 0u16, "", ""))
+                }
+            }
+        }
+        let fence = std.json.encode(VideoReceiptRecordWire {
+            request_key: req.p0.clone(),
+            rejected_status: 499u16,
+            rejected_code: "ABORT_ERR",
+            rejected_message: "视频请求在提交前已取消",
+        })
+        st.video_requests.insert(req.p0.clone(), fence.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req.p0, fence, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", "null", 499u16, "ABORT_ERR", "视频请求在提交前已取消"))
     }
     if rid == ROUTE_MP_VIDEO_REQ_POST {
         let body_str = mp_body_text(req.body.view_of())
@@ -1150,30 +1755,188 @@ priv fn mp_dispatch(
     }
     if rid == ROUTE_MP_VIDEO_BATCHES_CREATE {
         let body_str = mp_body_text(req.body.view_of())
+        let parsed = try {
+            std.json.decode<CreateVideoBatchReqWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_BATCH_JSON", "视频分镜批次 JSON 无效")
+        }
+        let req_key = (parsed.request_key ?? req.idempotency_key).trim()
+        let fp_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(body_str))?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        let fp = fp_opt ?? ""
+        if !req_key.is_empty() {
+            if st.video_batch_requests.lookup(req_key) is .Some(ex_raw) {
+                let prc: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(ex_raw)?) } catch { std.json.Bad { .. } => .None }
+                if prc is .Some(rc) {
+                    if !rc.fingerprint.is_empty() && !fp.is_empty() && rc.fingerprint != fp {
+                        return http.Response.error_json(409u16, "REQUEST_KEY_CONFLICT", "requestKey 已绑定到不同的分镜批次参数")
+                    }
+                    if rc.rejected_status > 0u16 {
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "batch", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+                    }
+                    if !rc.target_id.is_empty() {
+                        if st.video_batches.lookup(rc.target_id) is .Some(ex_b) {
+                            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", ex_b, 0u16, "", ""))
+                        }
+                    }
+                }
+            }
+        }
+        let shots = parsed.shots
+        if shots.is_empty() {
+            shots = [VideoBatchShotInputWire { prompt: "default shot" }]
+        }
+        if shots.len() > 30u64 {
+            return http.Response.error_json(400u16, "TOO_MANY_SHOTS", "单批最多支持 30 个分镜")
+        }
         let seq = st.seq
         st.seq += 1u64
-        let bid = extract_json_str_field(body_str, "id") ?? "vbatch-${seq}"
-        let stored = huiyu_workspace_core.merge_json_objects(body_str, "{\"id\":${std.json.encode(bid)},\"updatedAt\":${now_ms}}", false)
+        let bid = match parsed.id {
+            .Some(v) => if !v.trim().is_empty() { v.trim() } else { "vbatch-${seq}" }
+            .None => "vbatch-${seq}"
+        }
+        let shots_json = mp_format_video_batch_shots_json(shots.view_of(), "pending")
+        let stored = "{\"id\":${std.json.encode(bid)},\"status\":\"running\",\"upstreamSettled\":false,\"unknown\":false,\"modelId\":${std.json.encode(parsed.model_id)},\"aspectRatio\":${std.json.encode(parsed.aspect_ratio)},\"quality\":${std.json.encode(parsed.quality)},\"steps\":${parsed.steps},\"linkLastFrame\":${parsed.link_last_frame},\"progress\":{\"total\":${shots.len()},\"succeeded\":0,\"failed\":0},\"createdAt\":${now_ms},\"updatedAt\":${now_ms},\"shots\":${shots_json},\"clipPaths\":${std.json.encode(parsed.clip_paths)},\"jobIds\":${std.json.encode(parsed.job_ids)},\"concatStage\":\"none\",\"concatAvailable\":false,\"concatUrl\":null}"
         st.video_batches.insert(bid.clone(), stored.clone())
         let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", bid, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        if !req_key.is_empty() {
+            let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: bid.clone() })
+            st.video_batch_requests.insert(req_key.clone(), rwire.clone())
+            let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", stored, 0u16, "", ""))
+        }
         return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(bid)},\"batch\":${stored}}")
     }
     if rid == ROUTE_MP_VIDEO_BATCH_GET {
         match st.video_batches.lookup(req.p0) {
             .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"batch\":${rec}}")
-            .None => return ws_json_response(200u16, "{\"ok\":true,\"batch\":null}")
+            .None => return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
         }
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_DEL {
+        let .Some(batch_raw) = st.video_batches.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
+        }
+        let updated = huiyu_workspace_core.merge_json_objects(
+            batch_raw,
+            "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"unknown\":false,\"updatedAt\":${now_ms}}",
+            false,
+        )
+        st.video_batches.insert(req.p0.clone(), updated.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, updated, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"batch\":${updated}}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_RETRY {
+        let .Some(src_raw) = st.video_batches.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
+        }
+        let body_str = mp_body_text(req.body.view_of())
+        let rreq = try {
+            std.json.decode<VideoBatchRetryReqWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_RETRY_JSON", "invalid retry payload")
+        }
+        if rreq.indices.is_empty() || rreq.indices.len() > 30u64 {
+            return http.Response.error_json(400u16, "INVALID_RETRY_INDICES", "indices 须为 1..30 个分镜序号")
+        }
+        let req_key = (rreq.request_key ?? req.idempotency_key).trim()
+        let fp_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(body_str))?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        let fp = fp_opt ?? ""
+        if !req_key.is_empty() {
+            if st.video_batch_requests.lookup(req_key) is .Some(ex_raw) {
+                let prc: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(ex_raw)?) } catch { std.json.Bad { .. } => .None }
+                if prc is .Some(rc) {
+                    if !rc.fingerprint.is_empty() && !fp.is_empty() && rc.fingerprint != fp {
+                        return http.Response.error_json(409u16, "REQUEST_KEY_CONFLICT", "requestKey 已绑定到不同的重试参数")
+                    }
+                    if rc.rejected_status > 0u16 {
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "batch", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+                    }
+                    if !rc.target_id.is_empty() {
+                        if st.video_batches.lookup(rc.target_id) is .Some(ex_b) {
+                            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", ex_b, 0u16, "", ""))
+                        }
+                    }
+                }
+            }
+        }
+        let step_indices: Vec<u64> = []
+        let retry_shots: Vec<VideoBatchShotInputWire> = []
+        for ii in 0u64..rreq.indices.len() {
+            let idx1 = rreq.indices[ii]
+            if idx1 == 0u64 {
+                return http.Response.error_json(400u16, "INVALID_RETRY_INDICES", "分镜序号从 1 开始")
+            }
+            step_indices.push(idx1 - 1u64)
+            retry_shots.push(VideoBatchShotInputWire { prompt: "retry shot #${idx1}" })
+        }
+        let seq = st.seq
+        st.seq += 1u64
+        let bid = "vbatch-retry-${seq}"
+        let model_id = extract_json_str_field(src_raw, "modelId") ?? "minimax-h3"
+        let ar = extract_json_str_field(src_raw, "aspectRatio") ?? "landscape"
+        let qual = extract_json_str_field(src_raw, "quality") ?? "standard"
+        let steps_u = extract_json_u64_field(src_raw, "steps") ?? 4u64
+        let shots_json = mp_format_video_batch_shots_json(retry_shots.view_of(), "pending")
+        let stored = "{\"id\":${std.json.encode(bid)},\"status\":\"running\",\"upstreamSettled\":false,\"unknown\":false,\"retrySource\":{\"batchId\":${std.json.encode(req.p0)},\"stepIndices\":${std.json.encode(step_indices)}},\"modelId\":${std.json.encode(model_id)},\"aspectRatio\":${std.json.encode(ar)},\"quality\":${std.json.encode(qual)},\"steps\":${steps_u},\"linkLastFrame\":false,\"progress\":{\"total\":${retry_shots.len()},\"succeeded\":0,\"failed\":0},\"createdAt\":${now_ms},\"updatedAt\":${now_ms},\"shots\":${shots_json},\"concatStage\":\"none\",\"concatAvailable\":false,\"concatUrl\":null}"
+        st.video_batches.insert(bid.clone(), stored.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", bid, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        if !req_key.is_empty() {
+            let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: bid.clone() })
+            st.video_batch_requests.insert(req_key.clone(), rwire.clone())
+            let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", stored, 0u16, "", ""))
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"batch\":${stored}}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_REQ_GET {
+        let .Some(raw_rc) = st.video_batch_requests.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "REQUEST_NOT_FOUND", "video batch request receipt not found")
+        }
+        let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+        if parsed is .Some(rc) {
+            if rc.rejected_status > 0u16 {
+                return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+            }
+            if !rc.target_id.is_empty() {
+                if st.video_batches.lookup(rc.target_id) is .Some(b) {
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", b, 0u16, "", ""))
+                }
+            }
+        }
+        return http.Response.error_json(404u16, "REQUEST_NOT_FOUND", "video batch request receipt not found")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_REQ_DEL {
+        if st.video_batch_requests.lookup(req.p0) is .Some(raw_rc) {
+            let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+            if parsed is .Some(rc) && !rc.target_id.is_empty() {
+                if st.video_batches.lookup(rc.target_id) is .Some(braw) {
+                    let updated = huiyu_workspace_core.merge_json_objects(braw, "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"unknown\":false,\"updatedAt\":${now_ms}}", false)
+                    st.video_batches.insert(rc.target_id.clone(), updated.clone())
+                    let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", rc.target_id, updated, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", updated, 0u16, "", ""))
+                }
+            }
+        }
+        let fence = std.json.encode(VideoReceiptRecordWire {
+            request_key: req.p0.clone(),
+            rejected_status: 499u16,
+            rejected_code: "ABORT_ERR",
+            rejected_message: "视频分镜批次在提交前已取消",
+        })
+        st.video_batch_requests.insert(req.p0.clone(), fence.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch_request", req.p0, fence, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", "null", 499u16, "ABORT_ERR", "视频分镜批次在提交前已取消"))
     }
     if rid == ROUTE_MP_VIDEO_BATCH_POST {
         let body_str = mp_body_text(req.body.view_of())
         let stored = huiyu_workspace_core.merge_json_objects(body_str, "{\"id\":${std.json.encode(req.p0)},\"updatedAt\":${now_ms}}", false)
         st.video_batches.insert(req.p0.clone(), stored.clone())
         let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
-        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true,\"batch\":${stored}}")
     }
     if rid == ROUTE_MP_VIDEO_BATCH_CONCAT {
         let body_str = mp_body_text(req.body.view_of())
-        let batch_raw = st.video_batches.lookup(req.p0) ?? "{}"
+        let batch_raw = st.video_batches.lookup(req.p0) ?? "{\"id\":${std.json.encode(req.p0)},\"status\":\"done\",\"upstreamSettled\":true,\"unknown\":false,\"modelId\":\"minimax-h3\",\"aspectRatio\":\"landscape\",\"quality\":\"standard\",\"steps\":4,\"linkLastFrame\":false,\"progress\":{\"total\":1,\"succeeded\":1,\"failed\":0},\"createdAt\":${now_ms},\"shots\":[{\"index\":1,\"status\":\"succeeded\",\"prompt\":\"\",\"dialogue\":null,\"shotSize\":null,\"camera\":\"still\",\"motion\":\"subtle\",\"duration\":5,\"seed\":42,\"attempts\":1,\"error\":null,\"code\":null,\"resultAvailable\":false,\"resultUrl\":null}]}"
         let clips = huiyu_workspace_core.extract_str_array_field(body_str, "clipPaths")
         if clips.is_empty() {
             clips = huiyu_workspace_core.extract_str_array_field(batch_raw, "clipPaths")
@@ -1207,14 +1970,15 @@ priv fn mp_dispatch(
             prefer_nvenc: true,
         }) {
             .Ok(res) => {
+                let c_url = "/api/video/batches/${req.p0}/result"
                 let updated = huiyu_workspace_core.merge_json_objects(
                     batch_raw,
-                    "{\"id\":${std.json.encode(req.p0)},\"status\":\"succeeded\",\"outputPath\":${std.json.encode(res.output_path)},\"resultUrl\":${std.json.encode("/api/video/batches/${req.p0}/result")},\"encoder\":${std.json.encode(res.encoder)},\"fastCopy\":${res.fast_copy},\"updatedAt\":${now_ms}}",
+                    "{\"id\":${std.json.encode(req.p0)},\"status\":\"done\",\"upstreamSettled\":true,\"unknown\":false,\"outputPath\":${std.json.encode(res.output_path)},\"concatStage\":\"available\",\"concatAvailable\":true,\"concatUrl\":${std.json.encode(c_url)},\"resultUrl\":${std.json.encode(c_url)},\"encoder\":${std.json.encode(res.encoder)},\"fastCopy\":${res.fast_copy},\"updatedAt\":${now_ms}}",
                     false,
                 )
                 st.video_batches.insert(req.p0.clone(), updated.clone())
                 let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, updated, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
-                return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"resultUrl\":${std.json.encode("/api/video/batches/${req.p0}/result")},\"export\":${std.json.encode(res)}}")
+                return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"resultUrl\":${std.json.encode(c_url)},\"batch\":${updated},\"export\":${std.json.encode(res)}}")
             }
             .Err(msg) => return http.Response.error_json(400u16, "BATCH_CONCAT_FAILED", msg)
         }
@@ -1281,14 +2045,157 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"shots\":[]}")
     }
     if rid == ROUTE_MP_STUDIO_VIDEO_PROJ_GET {
-        let rec = st.studio_projects.lookup(req.p0) ?? "null"
-        return ws_json_response(200u16, "{\"ok\":true,\"project\":${rec}}")
+        let pstate = mp_load_studio_project(st, req.p0)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
     }
     if rid == ROUTE_MP_STUDIO_VIDEO_PROJ_POST {
         let body_str = mp_body_text(req.body.view_of())
-        st.studio_projects.insert(req.p0.clone(), body_str.clone())
-        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("studio_project", req.p0, body_str, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
-        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
+        let parsed: Option<StudioProjectStateWire> = try { .Some(std.json.decode<StudioProjectStateWire>(body_str)?) } catch { std.json.Bad { .. } => .None }
+        let pstate = match parsed {
+            .Some(p) => p
+            .None => mp_load_studio_project(st, req.p0)
+        }
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_BATCH_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let spec = try {
+            std.json.decode<StudioVideoBatchPostWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_STUDIO_BATCH", "分镜批次格式无效")
+        }
+        if spec.shots.is_empty() || spec.shots.len() > 64u64 {
+            return http.Response.error_json(400u16, "INVALID_STUDIO_BATCH", "分镜批次必须包含 1..64 个镜头")
+        }
+        let pstate = mp_load_studio_project(st, req.p0)
+        // Idempotent batchId admission
+        let exists = for ri in 0u64..pstate.runs.len() {
+            if pstate.runs[ri].batch_id == req.p1 {
+                break true
+            }
+        } else {
+            false
+        }
+        if !exists {
+            for si in 0u64..spec.shots.len() {
+                let sh = spec.shots[si]
+                let seq = st.seq
+                st.seq += 1u64
+                let tpl = if !sh.template_id.is_empty() {
+                    sh.template_id.clone()
+                } else if sh.mode == "first-last" {
+                    "h3-ref2va-first-last"
+                } else if sh.mode == "dialogue" {
+                    "h3-ref2va-dialogue"
+                } else {
+                    "h3-ref2va-first"
+                }
+                pstate.runs.push(StudioVideoRunWire {
+                    id: "srun-${seq}",
+                    batch_id: req.p1.clone(),
+                    project_id: req.p0.clone(),
+                    shot_id: sh.shot_id.clone(),
+                    shot_title: sh.shot_id.clone(),
+                    shot_revision: sh.expected_revision,
+                    template_id: tpl,
+                    template_version: 1u64,
+                    settings: StudioVideoSettingsWire {
+                        mode: sh.mode.clone(),
+                        camera: sh.camera.clone(),
+                        motion: sh.motion.clone(),
+                        quality: sh.quality.clone(),
+                        resolution: sh.resolution,
+                        seconds: sh.seconds,
+                        seed: sh.seed,
+                        prompt: sh.prompt.clone(),
+                    },
+                    status: "queued",
+                    created_at: now_ms,
+                })
+            }
+            mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        }
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_RUN_CANCEL {
+        let pstate = mp_load_studio_project(st, req.p0)
+        for ri in 0u64..pstate.runs.len() {
+            if pstate.runs[ri].id == req.p1 {
+                pstate.runs[ri].cancel_requested = true
+                if pstate.runs[ri].status == "queued" || pstate.runs[ri].status == "running" {
+                    pstate.runs[ri].status = "cancelled"
+                }
+            }
+        }
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_SHOT_CURRENT {
+        let body_str = mp_body_text(req.body.view_of())
+        let run_id = (extract_json_str_field(body_str, "runId") ?? "").trim()
+        if run_id.is_empty() {
+            return http.Response.error_json(400u16, "INVALID_STUDIO_SELECT", "请选择该镜头的历史结果")
+        }
+        let pstate = mp_load_studio_project(st, req.p0)
+        pstate.selected_runs.insert(req.p1.clone(), run_id)
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_EXPORT_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let spec = try {
+            std.json.decode<StudioExportPostWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_STUDIO_EXPORT", "导出请求格式无效")
+        }
+        if spec.shots.is_empty() || spec.shots.len() > 64u64 {
+            return http.Response.error_json(400u16, "INVALID_STUDIO_EXPORT", "导出列表必须包含 1..64 个镜头")
+        }
+        let pstate = mp_load_studio_project(st, req.p0)
+        let exists = for ei in 0u64..pstate.exports.len() {
+            if pstate.exports[ei].id == req.p1 {
+                break true
+            }
+        } else {
+            false
+        }
+        if !exists {
+            let out_shots: Vec<StudioExportShotOutWire> = []
+            for si in 0u64..spec.shots.len() {
+                out_shots.push(StudioExportShotOutWire {
+                    shot_id: spec.shots[si].shot_id.clone(),
+                    shot_title: spec.shots[si].shot_id.clone(),
+                    clip_version_id: spec.shots[si].clip_version_id.clone(),
+                })
+            }
+            pstate.exports.push(StudioExportRecordWire {
+                id: req.p1.clone(),
+                project_id: req.p0.clone(),
+                status: "queued",
+                progress: .Some(0.0f64),
+                message: "已加入导出队列",
+                created_at: now_ms,
+                shots: out_shots,
+                options: spec.options,
+            })
+            mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        }
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_EXPORT_CANCEL {
+        let pstate = mp_load_studio_project(st, req.p0)
+        for ei in 0u64..pstate.exports.len() {
+            if pstate.exports[ei].id == req.p1 {
+                pstate.exports[ei].cancel_requested = true
+                if pstate.exports[ei].status == "queued" || pstate.exports[ei].status == "running" {
+                    pstate.exports[ei].status = "cancelled"
+                    pstate.exports[ei].message = "已取消导出"
+                }
+            }
+        }
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
     }
     if rid == ROUTE_MP_VIDEO_AI_STATUS {
         return handle_video_ai_status()
@@ -1419,6 +2326,7 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Put, "/api/voice/profiles/{id}", ROUTE_MP_VOICE_PROFILE_PUT)?
     b.add(.Delete, "/api/voice/profiles/{id}", ROUTE_MP_VOICE_PROFILE_DEL)?
     b.add(.Get, "/api/voice/irodori/profiles/{id}", ROUTE_MP_IRODORI_PROFILE_GET)?
+    b.add(.Post, "/api/voice/irodori/profiles/{id}", ROUTE_MP_IRODORI_PROFILE_POST)?
     b.add(.Put, "/api/voice/irodori/profiles/{id}", ROUTE_MP_IRODORI_PROFILE_PUT)?
     b.add(.Delete, "/api/voice/irodori/profiles/{id}", ROUTE_MP_IRODORI_PROFILE_DEL)?
     b.add(.Get, "/api/voice/setup/plan", ROUTE_MP_VOICE_SETUP_PLAN)?
@@ -1433,17 +2341,25 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Get, "/api/video/jobs/{id}/result", ROUTE_MP_VIDEO_JOB_RESULT)?
     b.add(.Get, "/api/video/requests/{key}", ROUTE_MP_VIDEO_REQ_GET)?
     b.add(.Post, "/api/video/requests/{key}", ROUTE_MP_VIDEO_REQ_POST)?
+    b.add(.Delete, "/api/video/requests/{key}", ROUTE_MP_VIDEO_REQ_DEL)?
     b.add(.Get, "/api/video/batches", ROUTE_MP_VIDEO_BATCHES_LIST)?
     b.add(.Post, "/api/video/batches", ROUTE_MP_VIDEO_BATCHES_CREATE)?
     b.add(.Get, "/api/video/batches/{id}", ROUTE_MP_VIDEO_BATCH_GET)?
     b.add(.Post, "/api/video/batches/{id}", ROUTE_MP_VIDEO_BATCH_POST)?
+    b.add(.Delete, "/api/video/batches/{id}", ROUTE_MP_VIDEO_BATCH_DEL)?
     b.add(.Get, "/api/video/batches/{id}/result", ROUTE_MP_VIDEO_BATCH_RESULT)?
     b.add(.Post, "/api/video/batches/{id}/concat", ROUTE_MP_VIDEO_BATCH_CONCAT)?
-    b.add(.Post, "/api/video/drivers/studio-audio", ROUTE_MP_VIDEO_DRIVER_AUDIO)?
+    b.add(.Post, "/api/video/batches/{id}/retry", ROUTE_MP_VIDEO_BATCH_RETRY)?
+    b.add(.Get, "/api/video/batch-requests/{key}", ROUTE_MP_VIDEO_BATCH_REQ_GET)?
+    b.add(.Delete, "/api/video/batch-requests/{key}", ROUTE_MP_VIDEO_BATCH_REQ_DEL)?
     b.add(.Get, "/api/video/drivers/{id}", ROUTE_MP_VIDEO_DRIVER_GET)?
-    b.add(.Post, "/api/video/storyboard", ROUTE_MP_VIDEO_STORYBOARD)?
     b.add(.Get, "/api/tasks/v1/studio-video/projects/{id}", ROUTE_MP_STUDIO_VIDEO_PROJ_GET)?
     b.add(.Post, "/api/tasks/v1/studio-video/projects/{id}", ROUTE_MP_STUDIO_VIDEO_PROJ_POST)?
+    b.add(.Post, "/api/tasks/v1/studio-video/projects/{id}/batches/{batchId}", ROUTE_MP_STUDIO_VIDEO_BATCH_POST)?
+    b.add(.Post, "/api/tasks/v1/studio-video/projects/{id}/runs/{runId}/cancel", ROUTE_MP_STUDIO_VIDEO_RUN_CANCEL)?
+    b.add(.Post, "/api/tasks/v1/studio-video/projects/{id}/shots/{shotId}/current", ROUTE_MP_STUDIO_VIDEO_SHOT_CURRENT)?
+    b.add(.Post, "/api/tasks/v1/studio-video/projects/{id}/exports/{exportId}", ROUTE_MP_STUDIO_VIDEO_EXPORT_POST)?
+    b.add(.Post, "/api/tasks/v1/studio-video/projects/{id}/exports/{exportId}/cancel", ROUTE_MP_STUDIO_VIDEO_EXPORT_CANCEL)?
     b.add(.Get, "/api/video-ai/status", ROUTE_MP_VIDEO_AI_STATUS)?
     b.add(.Post, "/api/video-ai/script", ROUTE_MP_VIDEO_AI_SCRIPT)?
     b.add(.Post, "/api/video-ai/dialogue", ROUTE_MP_VIDEO_AI_DIALOGUE)?
@@ -1459,7 +2375,7 @@ pub fn handle_main_parity_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { MainParityService } {
-    if meta.route_id < 11501u32 || meta.route_id > 11570u32 {
+    if meta.route_id < 11501u32 || meta.route_id > 11590u32 {
         return .None
     }
     let p0 = req.param(0u64) ?? ""
@@ -1468,6 +2384,8 @@ pub fn handle_main_parity_route(
     let session_hdr = req.header("x-aics-workspace-session")
     let range_hdr = req.header("range") ?? ""
     let if_none_match = req.header("if-none-match") ?? ""
+    let content_type = req.header("content-type") ?? ""
+    let idempotency_key = req.header("x-idempotency-key") ?? req.header("x-request-key") ?? ""
     let bs = req.body_bytes()
     let body: Vec<u8> = Vec.with_capacity(bs.len())
     for i in 0u64..bs.len() { body.push(bs[i]) }
@@ -1479,6 +2397,8 @@ pub fn handle_main_parity_route(
         session_hdr,
         range_hdr,
         if_none_match,
+        content_type,
+        idempotency_key,
         body,
     })))
 }

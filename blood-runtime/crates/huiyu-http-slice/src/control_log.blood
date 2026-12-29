@@ -94,7 +94,9 @@ pub layer ControlLogService.Live: ControlLogService needs { std.sys.Clock } {
             let emitted: u64 = 0u64
             for i in start..matched.len() {
                 if emitted > 0u64 { out.push_byte(',') }
-                out.push_str(std.json.encode(matched[i]))
+                let e = matched[i]
+                let line = "[${e.level}] [${e.source}] ${e.message}"
+                out.push_str(std.json.encode(line))
                 emitted += 1u64
             }
             let op_part = if op_json.trim().is_empty() { "null" } else { op_json }

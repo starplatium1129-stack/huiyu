@@ -239,6 +239,8 @@ pub fn is_projected_file(name: str) -> bool {
         || name == "scenes-shared.json"
         || name == "scenes-core.json"
         || name == "scenes-index.json"
+        || name == "prompt-pinned-scenes.json"
+        || name == "retired-scenes.json"
 }
 
 priv fn has_control_char(s: str) -> bool {

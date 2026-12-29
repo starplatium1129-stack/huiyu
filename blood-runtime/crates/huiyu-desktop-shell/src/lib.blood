@@ -99,6 +99,20 @@ pub extern service ShellNative {
     ) -> i32 = "huiyu_shell_spawn_gateway_env"
     fn gateway_alive(handle: u64) -> i32 = "huiyu_shell_gateway_alive"
     fn probe_gateway_health(port: u16, @ptr secret_ptr: [u8], secret_len: i32) -> i32 = "huiyu_shell_probe_gateway_health"
+    fn probe_gateway_health_async(port: u16, @ptr secret_ptr: [u8], secret_len: i32) -> i32 = "huiyu_shell_probe_gateway_async"
+    fn http_get_async_start(
+        @ptr url_ptr: [u8], url_len: i32,
+        max_bytes: u64,
+        allow_loopback: i32,
+        timeout_ms: i32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_shell_http_get_async_start"
+    fn http_get_async_poll(
+        handle: u64,
+        @ptr mut out_status: [u16],
+        @ptr mut out_body: [u8], body_cap: i32, @ptr mut out_body_len: [i32],
+        @ptr mut out_err: [u8], err_cap: i32, @ptr mut out_err_len: [i32],
+    ) -> i32 = "huiyu_shell_http_get_async_poll"
     fn l2d_start(@ptr exe_ptr: [u8], exe_len: i32, @ptr mut out_handle: [u64]) -> i32 = "huiyu_shell_l2d_start"
     fn l2d_call(
         handle: u64,
@@ -635,6 +649,79 @@ pub fn probe_gateway_health(port: u16, secret: str) -> i32 needs { ShellNative }
         if sb.is_empty() { dummy[0u64..1u64] } else { sb.view_of() },
         sb.len().to_i32(),
     )
+}
+
+/// Non-blocking UI-thread gateway health probe (runs WinHTTP on a background worker thread).
+/// Returns: `1` = healthy & verified, `0` = unreachable/starting, `-1` = HMAC mismatch, `-2` = probe in flight.
+pub fn probe_gateway_health_async(port: u16, secret: str) -> i32 needs { ShellNative } {
+    let sb = std.bytes.of_str(secret)
+    let dummy: [u8; 1] = [0u8]
+    ShellNative.probe_gateway_health_async(
+        port,
+        if sb.is_empty() { dummy[0u64..1u64] } else { sb.view_of() },
+        sb.len().to_i32(),
+    )
+}
+
+@derive(Eq, Show)
+pub enum AsyncHttpPoll {
+    Pending
+    Completed { status: u16, body: str }
+    Failed { message: str }
+}
+
+/// Starts a background WinHTTP GET request without blocking the Win32 UI thread.
+pub fn start_async_http_get(
+    url: str,
+    max_bytes: u64,
+    allow_loopback: bool,
+    timeout_ms: i32,
+) -> Option<u64> needs { ShellNative } {
+    let ub = std.bytes.of_str(url)
+    if ub.is_empty() { return .None }
+    let out_h: [u64; 1] = [0u64]
+    let rc = ShellNative.http_get_async_start(
+        ub.view_of(),
+        ub.len().to_i32(),
+        max_bytes,
+        if allow_loopback { 1i32 } else { 0i32 },
+        timeout_ms,
+        mut out_h,
+    )
+    if rc == 0i32 && out_h[0u64] != 0u64 { .Some(out_h[0u64]) } else { .None }
+}
+
+/// Non-blocking poll for `start_async_http_get`. Frees the native job handle once Completed or Failed.
+pub fn poll_async_http_get(handle: u64) -> AsyncHttpPoll needs { ShellNative } {
+    if handle == 0u64 {
+        return .Failed { message: "invalid async http handle" }
+    }
+    let out_status: [u16; 1] = [0u16]
+    let out_body: [u8; 65536] = [0u8; 65536]
+    let out_body_len: [i32; 1] = [0i32]
+    let out_err: [u8; 512] = [0u8; 512]
+    let out_err_len: [i32; 1] = [0i32]
+    let rc = ShellNative.http_get_async_poll(
+        handle,
+        mut out_status,
+        mut out_body, 65536i32, mut out_body_len,
+        mut out_err, 512i32, mut out_err_len,
+    )
+    if rc == 0i32 {
+        return .Pending
+    }
+    if rc == 1i32 {
+        let blen = if out_body_len[0u64] > 0i32 { out_body_len[0u64].to_u64() } else { 0u64 }
+        let body = if blen > 0u64 {
+            std.text.from_utf8_slice(out_body[0u64..blen]) ?? ""
+        } else { "" }
+        return .Completed { status: out_status[0u64], body }
+    }
+    let elen = if out_err_len[0u64] > 0i32 { out_err_len[0u64].to_u64() } else { 0u64 }
+    let msg = if elen > 0u64 {
+        std.text.from_utf8_slice(out_err[0u64..elen]) ?? "network request failed"
+    } else { "network request failed" }
+    .Failed { message: msg }
 }
 
 pub fn Live2DChild.start(exe_path: str) -> Live2DChild needs { ShellNative } fails { ShellError } {

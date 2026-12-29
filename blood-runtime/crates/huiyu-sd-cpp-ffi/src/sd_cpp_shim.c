@@ -532,7 +532,7 @@ int32_t huiyu_sd_spawn_self_worker(
         NULL,
         NULL,
         FALSE,
-        CREATE_SUSPENDED,
+        CREATE_NO_WINDOW | CREATE_SUSPENDED,
         NULL,
         NULL,
         &si,

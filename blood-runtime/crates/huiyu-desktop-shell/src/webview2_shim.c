@@ -93,7 +93,7 @@ typedef struct {
     void *add_ZoomFactorChanged;
     void *remove_ZoomFactorChanged;
     void *SetBoundsAndZoomFactor;
-    void *MoveFocus;
+    HRESULT (__stdcall *MoveFocus)(void *This, int32_t reason);
     void *add_MoveFocusRequested;
     void *remove_MoveFocusRequested;
     void *add_GotFocus;
@@ -104,7 +104,7 @@ typedef struct {
     void *remove_AcceleratorKeyPressed;
     void *ParentWindow;
     void *SetParentWindow;
-    void *NotifyParentWindowPositionChanged;
+    HRESULT (__stdcall *NotifyParentWindowPositionChanged)(void *This);
     HRESULT (__stdcall *Close)(void *This);
     HRESULT (__stdcall *CoreWebView2)(void *This, void **out_wv);
     // ICoreWebView2Controller2 extension (slots 26 & 27)
@@ -188,7 +188,7 @@ typedef HRESULT (__stdcall *FnCreateWv2EnvWithOptions)(
 //   6 = tray_action (payload: "open_atelier" | "toggle_companion" | "quit")
 //   7 = close_to_tray (user clicked X while close_to_tray enabled)
 
-#define SHELL_QUEUE_CAP 64
+#define SHELL_QUEUE_CAP 256
 
 typedef struct {
     int32_t kind;
@@ -236,6 +236,7 @@ struct ShellWindow {
     int effective_transparent;
     int capture_excluded;
     int quit_on_destroy;
+    int mica_active;
     double pending_zoom;
     ITaskbarList3 *taskbar;
     UINT dpi;
@@ -432,6 +433,9 @@ static HRESULT __stdcall on_controller_created_invoke(void *This, HRESULT hr, Wv
         controller->lpVtbl->SetZoomFactor(controller, w->pending_zoom);
     }
     controller->lpVtbl->SetIsVisible(controller, TRUE);
+    if (!w->is_companion && !w->is_tray_menu && GetForegroundWindow() == w->hwnd) {
+        controller->lpVtbl->MoveFocus(controller, 0);
+    }
 
     ComHandler *nav_h = (ComHandler *)calloc(1, sizeof(ComHandler));
     nav_h->lpVtbl = &g_nav_vtbl;
@@ -592,8 +596,19 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                 return 0;
             }
             if (w && !w->is_companion) {
-                MARGINS m = { 0, 0, 1, 0 };
+                MARGINS m = w->mica_active ? (MARGINS){ -1, -1, -1, -1 } : (MARGINS){ 0, 0, 1, 0 };
                 DwmExtendFrameIntoClientArea(hwnd, &m);
+            }
+            return DefWindowProcW(hwnd, msg, wp, lp);
+        case WM_SETFOCUS:
+            if (w && w->controller) {
+                w->controller->lpVtbl->MoveFocus(w->controller, 0);
+            }
+            return 0;
+        case WM_MOVE:
+        case WM_MOVING:
+            if (w && w->controller) {
+                w->controller->lpVtbl->NotifyParentWindowPositionChanged(w->controller);
             }
             return DefWindowProcW(hwnd, msg, wp, lp);
         case WM_NCHITTEST:
@@ -786,7 +801,7 @@ int32_t huiyu_shell_create(
     int win_x = (x > -16000 && x < 16000) ? x : CW_USEDEFAULT;
     int win_y = (y > -16000 && y < 16000) ? y : CW_USEDEFAULT;
 
-    DWORD style = is_popup ? (WS_POPUP | WS_CLIPCHILDREN) : WS_OVERLAPPEDWINDOW;
+    DWORD style = is_popup ? (WS_POPUP | WS_CLIPCHILDREN) : (WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN);
     DWORD ex_style = is_popup ? (WS_EX_TOPMOST | WS_EX_TOOLWINDOW) : 0;
 
     w->hwnd = CreateWindowExW(
@@ -1005,6 +1020,7 @@ int32_t huiyu_shell_window_op(uint64_t handle, int32_t op, int32_t arg) {
             return ok ? 1 : 0;
         }
         case 7: {
+            if (!w->is_companion) return 0;
             w->ignore_mouse = arg ? 1 : 0;
             w->effective_transparent = w->ignore_mouse;
             LONG_PTR ex = GetWindowLongPtrW(w->hwnd, GWL_EXSTYLE);
@@ -1760,7 +1776,7 @@ int32_t huiyu_shell_launch_with_env(
 
     BOOL ok = CreateProcessW(
         NULL, wcmd, NULL, NULL, FALSE,
-        0,
+        CREATE_NO_WINDOW,
         NULL, NULL, &si, &pi
     );
 
@@ -1829,6 +1845,7 @@ int32_t huiyu_shell_set_backdrop(uint64_t handle, int32_t enable_mica, int32_t d
     if (FAILED(hr)) return -1;
 
     MARGINS m;
+    w->mica_active = enable_mica ? 1 : 0;
     if (enable_mica) {
         m.cxLeftWidth = -1; m.cxRightWidth = -1; m.cyTopHeight = -1; m.cyBottomHeight = -1;
     } else {
@@ -2280,7 +2297,7 @@ int32_t huiyu_shell_probe_gateway_health(uint16_t port, const uint8_t *secret_pt
 
     HINTERNET h_sess = WinHttpOpen(L"HuiyuBloodShell/0.2", WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!h_sess) return 0;
-    WinHttpSetTimeouts(h_sess, 800, 800, 800, 1200);
+    WinHttpSetTimeouts(h_sess, 250, 250, 250, 400);
 
     HINTERNET h_conn = WinHttpConnect(h_sess, L"127.0.0.1", (INTERNET_PORT)port, 0);
     if (!h_conn) { WinHttpCloseHandle(h_sess); return 0; }
@@ -2339,6 +2356,320 @@ int32_t huiyu_shell_probe_gateway_health(uint16_t port, const uint8_t *secret_pt
     WinHttpCloseHandle(h_conn);
     WinHttpCloseHandle(h_sess);
     return result;
+}
+
+typedef struct {
+    uint16_t port;
+    uint8_t secret[128];
+    int32_t secret_len;
+} AsyncHealthProbeJob;
+
+static volatile LONG g_gw_probe_inflight = 0;
+static volatile LONG g_gw_probe_ready = 0;
+static volatile LONG g_gw_probe_result = 0;
+
+static DWORD WINAPI async_gateway_probe_thread(LPVOID param) {
+    AsyncHealthProbeJob *job = (AsyncHealthProbeJob *)param;
+    int32_t rc = huiyu_shell_probe_gateway_health(job->port, job->secret_len > 0 ? job->secret : NULL, job->secret_len);
+    free(job);
+    InterlockedExchange(&g_gw_probe_result, (LONG)rc);
+    InterlockedExchange(&g_gw_probe_ready, 1);
+    InterlockedExchange(&g_gw_probe_inflight, 0);
+    return 0;
+}
+
+// Non-blocking UI-thread gateway health probe.
+// Returns: 1 = healthy & verified, 0 = unreachable, -1 = proof mismatch, -2 = probe still in flight.
+int32_t huiyu_shell_probe_gateway_async(uint16_t port, const uint8_t *secret_ptr, int32_t secret_len) {
+    if (port == 0) return 0;
+    if (InterlockedExchange(&g_gw_probe_ready, 0) == 1) {
+        return (int32_t)InterlockedCompareExchange(&g_gw_probe_result, 0, 0);
+    }
+    if (InterlockedCompareExchange(&g_gw_probe_inflight, 1, 0) == 0) {
+        AsyncHealthProbeJob *job = (AsyncHealthProbeJob *)calloc(1, sizeof(AsyncHealthProbeJob));
+        if (!job) {
+            InterlockedExchange(&g_gw_probe_inflight, 0);
+            return -2;
+        }
+        job->port = port;
+        if (secret_ptr && secret_len > 0) {
+            int32_t n = secret_len < 128 ? secret_len : 128;
+            memcpy(job->secret, secret_ptr, (size_t)n);
+            job->secret_len = n;
+        }
+        HANDLE h = CreateThread(NULL, 0, async_gateway_probe_thread, job, 0, NULL);
+        if (h) {
+            CloseHandle(h);
+        } else {
+            free(job);
+            InterlockedExchange(&g_gw_probe_inflight, 0);
+        }
+    }
+    return -2;
+}
+
+// ---------------------------------------------------------------------------
+// 7b. Non-blocking UI-thread Async HTTP GET (used for background update check)
+// ---------------------------------------------------------------------------
+
+typedef struct {
+    wchar_t *url;
+    uint64_t max_bytes;
+    int32_t allow_loopback;
+    int32_t timeout_ms;
+    volatile LONG done; // 0 = running, 1 = ok, -1 = error
+    uint16_t status_code;
+    char *body;
+    size_t body_len;
+    char error_msg[256];
+} AsyncHttpGetJob;
+
+static int is_loopback_host_wide(const wchar_t *host, DWORD len) {
+    if (!host || len == 0) return 0;
+    if (len == 9 && _wcsnicmp(host, L"127.0.0.1", 9) == 0) return 1;
+    if (len == 9 && _wcsnicmp(host, L"localhost", 9) == 0) return 1;
+    if (len == 3 && _wcsnicmp(host, L"::1", 3) == 0) return 1;
+    if (len == 5 && _wcsnicmp(host, L"[::1]", 5) == 0) return 1;
+    return 0;
+}
+
+static DWORD WINAPI async_http_get_thread(LPVOID param) {
+    AsyncHttpGetJob *job = (AsyncHttpGetJob *)param;
+    URL_COMPONENTSW uc;
+    memset(&uc, 0, sizeof(uc));
+    uc.dwStructSize = sizeof(uc);
+    wchar_t host_buf[256];
+    wchar_t path_buf[2048];
+    uc.lpszHostName = host_buf;
+    uc.dwHostNameLength = (DWORD)(sizeof(host_buf) / sizeof(wchar_t));
+    uc.lpszUrlPath = path_buf;
+    uc.dwUrlPathLength = (DWORD)(sizeof(path_buf) / sizeof(wchar_t));
+
+    if (!WinHttpCrackUrl(job->url, 0, 0, &uc)) {
+        snprintf(job->error_msg, sizeof(job->error_msg), "invalid update URL (err=%lu)", (unsigned long)GetLastError());
+        MemoryBarrier();
+        InterlockedExchange(&job->done, -1);
+        return 0;
+    }
+
+    int is_https = (uc.nScheme == INTERNET_SCHEME_HTTPS);
+    int is_http = (uc.nScheme == INTERNET_SCHEME_HTTP);
+    if (!is_https && !(is_http && job->allow_loopback && is_loopback_host_wide(uc.lpszHostName, uc.dwHostNameLength))) {
+        snprintf(job->error_msg, sizeof(job->error_msg), "disallowed non-HTTPS update URL");
+        MemoryBarrier();
+        InterlockedExchange(&job->done, -1);
+        return 0;
+    }
+
+    int t_ms = job->timeout_ms > 0 ? job->timeout_ms : 10000;
+    DWORD access_type = is_loopback_host_wide(uc.lpszHostName, uc.dwHostNameLength)
+        ? WINHTTP_ACCESS_TYPE_NO_PROXY
+        : WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY;
+    HINTERNET h_sess = WinHttpOpen(
+        L"Huiyu-AI-CG-Studio/0.2.6 (Blood-WinHTTP)",
+        access_type,
+        WINHTTP_NO_PROXY_NAME,
+        WINHTTP_NO_PROXY_BYPASS,
+        0
+    );
+    if (!h_sess && access_type == WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY) {
+        h_sess = WinHttpOpen(
+            L"Huiyu-AI-CG-Studio/0.2.6 (Blood-WinHTTP)",
+            WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+            WINHTTP_NO_PROXY_NAME,
+            WINHTTP_NO_PROXY_BYPASS,
+            0
+        );
+    }
+    if (!h_sess) {
+        snprintf(job->error_msg, sizeof(job->error_msg), "WinHttpOpen failed (%lu)", (unsigned long)GetLastError());
+        MemoryBarrier();
+        InterlockedExchange(&job->done, -1);
+        return 0;
+    }
+
+    DWORD protos = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 | WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3;
+    if (!WinHttpSetOption(h_sess, WINHTTP_OPTION_SECURE_PROTOCOLS, &protos, sizeof(protos))) {
+        protos = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2;
+        WinHttpSetOption(h_sess, WINHTTP_OPTION_SECURE_PROTOCOLS, &protos, sizeof(protos));
+    }
+    WinHttpSetTimeouts(h_sess, t_ms, t_ms, t_ms, t_ms);
+
+    HINTERNET h_conn = WinHttpConnect(h_sess, uc.lpszHostName, uc.nPort, 0);
+    if (!h_conn) {
+        snprintf(job->error_msg, sizeof(job->error_msg), "WinHttpConnect failed (%lu)", (unsigned long)GetLastError());
+        WinHttpCloseHandle(h_sess);
+        MemoryBarrier();
+        InterlockedExchange(&job->done, -1);
+        return 0;
+    }
+
+    LPCWSTR req_path = (uc.dwUrlPathLength > 0 && uc.lpszUrlPath[0] != L'\0') ? uc.lpszUrlPath : L"/";
+    HINTERNET h_req = WinHttpOpenRequest(
+        h_conn,
+        L"GET",
+        req_path,
+        NULL,
+        WINHTTP_NO_REFERER,
+        WINHTTP_DEFAULT_ACCEPT_TYPES,
+        is_https ? WINHTTP_FLAG_SECURE : 0
+    );
+    if (!h_req) {
+        snprintf(job->error_msg, sizeof(job->error_msg), "WinHttpOpenRequest failed (%lu)", (unsigned long)GetLastError());
+        WinHttpCloseHandle(h_conn);
+        WinHttpCloseHandle(h_sess);
+        MemoryBarrier();
+        InterlockedExchange(&job->done, -1);
+        return 0;
+    }
+
+    WinHttpSetTimeouts(h_req, t_ms, t_ms, t_ms, t_ms);
+    DWORD resp_ms = (DWORD)t_ms;
+    WinHttpSetOption(h_req, WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT, &resp_ms, sizeof(resp_ms));
+    DWORD redir = WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP;
+    WinHttpSetOption(h_req, WINHTTP_OPTION_REDIRECT_POLICY, &redir, sizeof(redir));
+
+    int ok = 0;
+    if (WinHttpSendRequest(h_req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+        WinHttpReceiveResponse(h_req, NULL)) {
+        DWORD status = 0, st_sz = sizeof(status);
+        WinHttpQueryHeaders(h_req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, NULL, &status, &st_sz, NULL);
+        job->status_code = (uint16_t)status;
+
+        size_t cap = 8192;
+        size_t len = 0;
+        size_t limit = (job->max_bytes > 0 && job->max_bytes <= 4 * 1024 * 1024) ? (size_t)job->max_bytes : 524288u;
+        char *buf = (char *)malloc(cap + 1);
+        if (buf) {
+            ok = 1;
+            DWORD avail = 0;
+            while (WinHttpQueryDataAvailable(h_req, &avail) && avail > 0) {
+                if (len + avail > limit) {
+                    avail = (DWORD)(limit - len);
+                    if (avail == 0) break;
+                }
+                if (len + avail + 1 > cap) {
+                    size_t ncap = cap * 2;
+                    while (ncap < len + avail + 1) ncap *= 2;
+                    if (ncap > limit + 1) ncap = limit + 1;
+                    char *nb = (char *)realloc(buf, ncap);
+                    if (!nb) { ok = 0; break; }
+                    buf = nb;
+                    cap = ncap;
+                }
+                DWORD got = 0;
+                if (!WinHttpReadData(h_req, buf + len, avail, &got)) {
+                    ok = 0;
+                    snprintf(job->error_msg, sizeof(job->error_msg), "WinHttpReadData failed (%lu)", (unsigned long)GetLastError());
+                    break;
+                }
+                if (got == 0) break;
+                len += got;
+                if (len >= limit) break;
+            }
+            if (ok) {
+                buf[len] = '\0';
+                job->body = buf;
+                job->body_len = len;
+            } else {
+                free(buf);
+            }
+        } else {
+            snprintf(job->error_msg, sizeof(job->error_msg), "out of memory");
+        }
+    } else {
+        DWORD err = GetLastError();
+        if (err == ERROR_WINHTTP_TIMEOUT) {
+            snprintf(job->error_msg, sizeof(job->error_msg), "request timed out");
+        } else {
+            snprintf(job->error_msg, sizeof(job->error_msg), "WinHTTP error %lu", (unsigned long)err);
+        }
+    }
+
+    WinHttpCloseHandle(h_req);
+    WinHttpCloseHandle(h_conn);
+    WinHttpCloseHandle(h_sess);
+    MemoryBarrier();
+    InterlockedExchange(&job->done, ok ? 1 : -1);
+    return 0;
+}
+
+int32_t huiyu_shell_http_get_async_start(
+    const uint8_t *url_ptr, int32_t url_len,
+    uint64_t max_bytes,
+    int32_t allow_loopback,
+    int32_t timeout_ms,
+    uint64_t *out_handle
+) {
+    if (!url_ptr || url_len <= 0 || !out_handle) return -1;
+    *out_handle = 0;
+    wchar_t *wurl = utf8_to_wide((const char *)url_ptr, (size_t)url_len);
+    if (!wurl) return -2;
+
+    AsyncHttpGetJob *job = (AsyncHttpGetJob *)calloc(1, sizeof(AsyncHttpGetJob));
+    if (!job) {
+        free(wurl);
+        return -3;
+    }
+    job->url = wurl;
+    job->max_bytes = max_bytes;
+    job->allow_loopback = allow_loopback;
+    job->timeout_ms = timeout_ms;
+    job->done = 0;
+
+    HANDLE h = CreateThread(NULL, 0, async_http_get_thread, job, 0, NULL);
+    if (!h) {
+        free(job->url);
+        free(job);
+        return -4;
+    }
+    CloseHandle(h);
+    *out_handle = (uint64_t)(uintptr_t)job;
+    return 0;
+}
+
+// Non-blocking poll for `huiyu_shell_http_get_async_start`.
+// Returns: 0 = still in flight, 1 = completed (job freed), -1 = failed (job freed), -2 = invalid handle.
+int32_t huiyu_shell_http_get_async_poll(
+    uint64_t handle,
+    uint16_t *out_status,
+    uint8_t *out_body, int32_t body_cap, int32_t *out_body_len,
+    uint8_t *out_err, int32_t err_cap, int32_t *out_err_len
+) {
+    if (out_status) *out_status = 0;
+    if (out_body_len) *out_body_len = 0;
+    if (out_err_len) *out_err_len = 0;
+    if (!handle) return -2;
+
+    AsyncHttpGetJob *job = (AsyncHttpGetJob *)(uintptr_t)handle;
+    LONG st = InterlockedCompareExchange(&job->done, 0, 0);
+    if (st == 0) return 0;
+    MemoryBarrier();
+
+    if (st == 1) {
+        if (out_status) *out_status = job->status_code;
+        if (job->body && out_body && body_cap > 0) {
+            size_t n = job->body_len;
+            if (n > (size_t)body_cap) n = (size_t)body_cap;
+            if (n > 0) memcpy(out_body, job->body, n);
+            if (out_body_len) *out_body_len = (int32_t)n;
+        }
+        free(job->body);
+        free(job->url);
+        free(job);
+        return 1;
+    }
+
+    if (out_err && err_cap > 0) {
+        size_t n = strlen(job->error_msg);
+        if (n > (size_t)err_cap) n = (size_t)err_cap;
+        if (n > 0) memcpy(out_err, job->error_msg, n);
+        if (out_err_len) *out_err_len = (int32_t)n;
+    }
+    free(job->body);
+    free(job->url);
+    free(job);
+    return -1;
 }
 
 // ---------------------------------------------------------------------------

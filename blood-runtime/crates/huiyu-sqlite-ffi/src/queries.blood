@@ -40,6 +40,16 @@ const SQL_PROJ_SCENES_ALL: str =
     "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at) FROM content_records WHERE kind='scene' AND deleted=0 ORDER BY sort_order,id"
 const SQL_PROJ_SCENES_BY_CHAR: str =
     "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at) FROM content_records WHERE kind='scene' AND deleted=0 AND character_id=?1 ORDER BY sort_order,id"
+const SQL_PROJ_POPULAR_OUTFITS: str =
+    "SELECT COALESCE(NULLIF(character_id,''), payload->>'$.characterId'), payload->'$.outfit' FROM content_records WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_POPULAR_CHARS: str =
+    "SELECT id, payload->'$.popular', CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg' THEN 1 ELSE 0 END FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular') IS NOT NULL ORDER BY sort_order,id"
+const SQL_PROJ_CURATION_CORE_IDS: str =
+    "SELECT payload->'$.personaCoreSceneIds' FROM content_records WHERE kind='document' AND id='curation' AND deleted=0"
+const SQL_PROJ_SCENES_CORE: str =
+    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at) FROM content_records WHERE kind='scene' AND deleted=0 AND id IN (SELECT value FROM json_each(?1) WHERE type='text') ORDER BY sort_order,id"
+const SQL_PROJ_SCENES_INDEX: str =
+    "SELECT id, COALESCE(character_id, ''), sort_order, created_at, updated_at FROM content_records WHERE kind='scene' AND deleted=0 ORDER BY sort_order,id"
 
 pub fn exec_kind_counts_stmt(mut stmt: SqliteStmt) -> Vec<KindCount> needs { Sqlite3Native } fails { SqliteError } {
     defer stmt.reset()
@@ -1042,6 +1052,184 @@ pub fn exec_char_archive_stmt(mut stmt: SqliteStmt) -> str needs { Sqlite3Native
     }
 }
 
+priv fn append_popular_character_entry(
+    mut out: std.bytes.Bytes,
+    popular_raw: str,
+    portrait_pending: bool,
+    outfits: Vec<str>,
+) {
+    let trimmed = popular_raw.trim()
+    if !trimmed.starts_with("{") || !trimmed.ends_with("}") {
+        out.push_str(trimmed)
+        return
+    }
+    let pending_lit = if portrait_pending { "\"portraitPending\":true," } else { "\"portraitPending\":false," }
+    if !trimmed.contains("\"portraitPending\"") && !trimmed.contains("\"outfits\"") {
+        let inner = trimmed[0u64..(trimmed.len() - 1u64)].trim()
+        out.push_str(inner)
+        if inner.len() > 1u64 {
+            out.push_byte(',')
+        }
+        out.push_str(pending_lit)
+        push_outfits_field(mut out, outfits)
+        out.push_byte('}')
+        return
+    }
+    let bs = std.bytes.of_str(trimmed)
+    let p = std.json.Pull.new(bs.view_of())
+    let item = std.bytes.Bytes.with_capacity(trimmed.len() + 64u64)
+    item.push_byte('{')
+    let first = true
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "outfits") || std.json.key_eq(key, "portraitPending") {
+                p.skip_value()?
+            } else {
+                if !first {
+                    item.push_byte(',')
+                }
+                first = false
+                item.push_byte('"')
+                item.push_bytes(key)
+                item.push_str("\":")
+                item.push_bytes(p.read_raw()?)
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if !ok {
+        out.push_str(trimmed)
+        return
+    }
+    if !first {
+        item.push_byte(',')
+    }
+    item.push_str(pending_lit)
+    push_outfits_field(mut item, outfits)
+    item.push_byte('}')
+    out.push_bytes(item.view_of())
+}
+
+pub fn exec_popular_characters_projection(mut db: SqliteDb) -> str needs { Sqlite3Native } fails { SqliteError } {
+    let outfits_map: Map<str, Vec<str>> = Map.new()
+    {
+        let os = db.prepare(SQL_PROJ_POPULAR_OUTFITS)?
+        defer SqliteStmt.finalize(move os)
+        while os.step()? == SQLITE_ROW {
+            let cid = os.col_opt_text(0i32)? ?? ""
+            let ojson = os.col_opt_text(1i32)? ?? ""
+            if !cid.is_empty() && !ojson.is_empty() {
+                let list = outfits_map.lookup(cid) ?? Vec.new<str>()
+                list.push(ojson)
+                outfits_map.insert(cid, list)
+            }
+        }
+    }
+    let cs = db.prepare(SQL_PROJ_POPULAR_CHARS)?
+    defer SqliteStmt.finalize(move cs)
+    let out = std.bytes.Bytes.with_capacity(1048576u64)
+    out.push_str("{\"version\":1,\"characters\":[")
+    let first = true
+    while cs.step()? == SQLITE_ROW {
+        let id = cs.col_text(0i32)?
+        let pop_raw = cs.col_opt_text(1i32)? ?? "{}"
+        let pending = cs.col_i64(2i32) != 0i64
+        let char_outfits = outfits_map.lookup(id) ?? Vec.new<str>()
+        if !first {
+            out.push_byte(',')
+        }
+        first = false
+        append_popular_character_entry(mut out, pop_raw, pending, char_outfits)
+    }
+    out.push_str("]}")
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in popular-characters projection" }
+    }
+}
+
+priv fn read_curation_core_ids_json(mut db: SqliteDb) -> str needs { Sqlite3Native } fails { SqliteError } {
+    let s = db.prepare(SQL_PROJ_CURATION_CORE_IDS)?
+    defer SqliteStmt.finalize(move s)
+    if s.step()? != SQLITE_ROW {
+        return "[]"
+    }
+    let raw = s.col_opt_text(0i32)? ?? "[]"
+    let t = raw.trim()
+    if t.starts_with("[") && t.ends_with("]") { t } else { "[]" }
+}
+
+pub fn exec_scenes_core_projection(mut db: SqliteDb) -> str needs { Sqlite3Native } fails { SqliteError } {
+    let core_json = read_curation_core_ids_json(mut db)?
+    let s = db.prepare(SQL_PROJ_SCENES_CORE)?
+    defer SqliteStmt.finalize(move s)
+    exec_join_json_array_bind1_stmt(mut s, core_json, "[", "]", 65536u64)?
+}
+
+pub fn exec_scenes_index_projection(mut db: SqliteDb) -> str needs { Sqlite3Native } fails { SqliteError } {
+    let core_json = read_curation_core_ids_json(mut db)?
+    let s = db.prepare(SQL_PROJ_SCENES_INDEX)?
+    defer SqliteStmt.finalize(move s)
+    let ids_buf = std.bytes.Bytes.with_capacity(8192u64)
+    let meta_buf = std.bytes.Bytes.with_capacity(32768u64)
+    let total: u64 = 0u64
+    let nene_cnt: u64 = 0u64
+    let natsume_cnt: u64 = 0u64
+    let shared_cnt: u64 = 0u64
+    while s.step()? == SQLITE_ROW {
+        let id = s.col_text(0i32)?
+        let ch = s.col_text(1i32)?
+        let sort_ord = s.col_i64(2i32)
+        let created = s.col_opt_text(3i32)?
+        let updated = s.col_opt_text(4i32)?
+        if ch == "nene" {
+            nene_cnt += 1u64
+        } else if ch == "natsume" {
+            natsume_cnt += 1u64
+        } else if ch == "triad" {
+            shared_cnt += 1u64
+        }
+        if total > 0u64 {
+            ids_buf.push_byte(',')
+            meta_buf.push_byte(',')
+        }
+        let enc_id = std.json.encode(id)
+        ids_buf.push_str(enc_id)
+        meta_buf.push_str(enc_id)
+        meta_buf.push_str(":{\"sortOrder\":")
+        meta_buf.push_i64(sort_ord)
+        meta_buf.push_str(",\"createdAt\":")
+        match created {
+            .Some(v) => meta_buf.push_str(std.json.encode(v))
+            .None => meta_buf.push_str("null")
+        }
+        meta_buf.push_str(",\"updatedAt\":")
+        match updated {
+            .Some(v) => meta_buf.push_str(std.json.encode(v))
+            .None => meta_buf.push_str("null")
+        }
+        meta_buf.push_byte('}')
+        total += 1u64
+    }
+    let out = std.bytes.Bytes.with_capacity(ids_buf.len() + meta_buf.len() + core_json.len() + 256u64)
+    out.push_str("{\"version\":2,\"total\":${total},\"shards\":{\"nene\":{\"file\":\"scenes-nene.json\",\"count\":${nene_cnt}},\"natsume\":{\"file\":\"scenes-natsume.json\",\"count\":${natsume_cnt}},\"shared\":{\"file\":\"scenes-shared.json\",\"count\":${shared_cnt}}},\"tiers\":{\"core\":")
+    out.push_str(core_json)
+    out.push_str("},\"orderedIds\":[")
+    out.push_bytes(ids_buf.view_of())
+    out.push_str("],\"metadata\":{")
+    out.push_bytes(meta_buf.view_of())
+    out.push_str("}}")
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in scenes-index projection" }
+    }
+}
+
 pub fn query_projection_json(mut db: SqliteDb, name: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
     db.exec("BEGIN DEFERRED")?
     let committed = false
@@ -1070,6 +1258,8 @@ pub fn query_projection_json(mut db: SqliteDb, name: str) -> Option<str> needs {
         let s = db.prepare(SQL_PROJ_POPULAR_DIR)?
         defer SqliteStmt.finalize(move s)
         .Some(exec_join_json_array_stmt(mut s, "[", "]", 131072u64)?)
+    } else if name == "popular-characters.json" {
+        .Some(exec_popular_characters_projection(mut db)?)
     } else if name == "characters.json" {
         let s = db.prepare(SQL_PROJ_CHARACTERS)?
         defer SqliteStmt.finalize(move s)
@@ -1098,6 +1288,10 @@ pub fn query_projection_json(mut db: SqliteDb, name: str) -> Option<str> needs {
         let s = db.prepare(SQL_PROJ_SCENES_BY_CHAR)?
         defer SqliteStmt.finalize(move s)
         .Some(exec_join_json_array_bind1_stmt(mut s, "triad", "[", "]", 131072u64)?)
+    } else if name == "scenes-core.json" {
+        .Some(exec_scenes_core_projection(mut db)?)
+    } else if name == "scenes-index.json" {
+        .Some(exec_scenes_index_projection(mut db)?)
     } else if name == "curation.json" || name == "tags.json" || name == "loras.json" || name == "prompt-pinned-scenes.json" || name == "retired-scenes.json" {
         let doc_id = name[0u64..(name.len() - 5u64)].clone()
         let s = db.prepare(SQL_DOCUMENT_PAYLOAD)?

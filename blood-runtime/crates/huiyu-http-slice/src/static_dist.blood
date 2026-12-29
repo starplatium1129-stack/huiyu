@@ -442,7 +442,7 @@ priv fn try_image_with_siblings(base: str, rel: str, req: StaticServeReq) -> Opt
 }
 
 priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req: StaticServeReq) -> Option<http.Response> needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
-    if req.path.starts_with("/api/") {
+    if req.path.starts_with("/api/") && !req.path.starts_with("/api/live2d-local/") {
         return .None
     }
     let decoded = static_path_decode(req.path)
@@ -564,10 +564,44 @@ pub fn register_static_routes(mut b: http.RouterBuilder) fails { http.RouteConfl
     b.add(.Head, "/*path", ROUTE_STATIC_HEAD_CATCHALL)?
 }
 
+priv fn try_serve_projected_data(rel: str, head_only: bool) -> Option<http.Response> needs { CatalogApi } {
+    let clean = if rel.starts_with("/") { rel[1u64..rel.len()].clone() } else { rel.clone() }
+    let q_pos: Option<u64> = try { .Some(clean.find("?")?) } catch { NotFound { .. } => .None }
+    if q_pos is .Some(qi) {
+        clean = clean[0u64..qi].clone()
+    }
+    if !clean.starts_with("data/") {
+        return .None
+    }
+    let name = clean[5u64..clean.len()].clone()
+    if name.contains("/") || name.contains("\\") || !is_projected_file(name) {
+        return .None
+    }
+    let proj_opt: Option<RawJsonBody> = try {
+        .Some(CatalogApi.catalog_projection(name)?)
+    } catch {
+        std.Malformed { .. } => .None
+        std.NotFound { .. } => .None
+        StorageUnavailable { .. } => .None
+    }
+    match proj_opt {
+        .Some(raw) => {
+            let body = if head_only { http.Body.Empty } else { http.Body.Bytes(std.bytes.of_str(raw.json)) }
+            .Some(http.Response {
+                status: 200u16,
+                content_type: "application/json; charset=utf-8",
+                headers: "Cache-Control: no-store\r\n",
+                body,
+            })
+        }
+        .None => .None
+    }
+}
+
 pub fn handle_static_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { StaticDist } {
+) -> Option<http.Outcome> needs { StaticDist, CatalogApi } {
     let ae = req.header("accept-encoding") ?? ""
     let inm = req.header("if-none-match") ?? ""
     let rng = req.header("range") ?? ""
@@ -586,12 +620,16 @@ pub fn handle_static_route(
     }
     if meta.route_id == ROUTE_STATIC_CATCHALL || meta.route_id == ROUTE_STATIC_HEAD_CATCHALL {
         let rel = req.param(0u64) ?? ""
+        let is_head = meta.route_id == ROUTE_STATIC_HEAD_CATCHALL
+        if try_serve_projected_data(rel, is_head) is .Some(proj_resp) {
+            return .Some(.Reply(proj_resp))
+        }
         let sreq = StaticServeReq {
             path: rel,
             accept_encoding: ae,
             if_none_match: inm,
             range_header: rng,
-            head_only: meta.route_id == ROUTE_STATIC_HEAD_CATCHALL,
+            head_only: is_head,
         }
         return match StaticDist.try_serve_req(sreq) {
             .Some(resp) => .Some(.Reply(resp))

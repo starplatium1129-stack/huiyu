@@ -58,6 +58,7 @@ pub struct VoxCpmStatusWire {
 @std.Json(rename_all: "camelCase")
 pub struct TtsStatusResponse {
     pub ok: bool
+    pub engine_id: str
     pub online: bool
     pub available: bool
     pub voice_revision: str
@@ -649,6 +650,49 @@ pub service VoiceService {
     fn irodori_plan() -> IrodoriInstallPlanResponse
 }
 
+priv fn extract_top_level_json_keys(obj: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let bs = std.bytes.of_str(obj)
+    let depth: i32 = 0i32
+    let in_str = false
+    let esc = false
+    let str_start: u64 = 0u64
+    let i: u64 = 0u64
+    while i < bs.len() {
+        let b = bs[i]
+        if in_str {
+            if esc {
+                esc = false
+            } else if b == '\\' {
+                esc = true
+            } else if b == '"' {
+                in_str = false
+                if depth == 1i32 {
+                    let j = i + 1u64
+                    while j < bs.len() && (bs[j] == ' ' || bs[j] == '\t' || bs[j] == '\r' || bs[j] == '\n') {
+                        j += 1u64
+                    }
+                    if j < bs.len() && bs[j] == ':' {
+                        let k = obj[str_start..i].clone()
+                        if !k.is_empty() {
+                            out.push(k)
+                        }
+                    }
+                }
+            }
+        } else if b == '"' {
+            in_str = true
+            str_start = i + 1u64
+        } else if b == '{' || b == '[' {
+            depth += 1i32
+        } else if b == '}' || b == ']' {
+            depth -= 1i32
+        }
+        i += 1u64
+    }
+    out
+}
+
 priv fn build_tts_status(
     state: view std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>>,
 ) -> TtsStatusResponse needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
@@ -664,6 +708,21 @@ priv fn build_tts_status(
     for i in 0u64..profiles.len() {
         voices_map.insert(profiles[i].id.clone(), true)
     }
+    if !cfg.runtime_root.is_empty() {
+        let gw_cfg = mp_read_gateway_config_text(cfg.runtime_root)
+        if extract_raw_json_field(gw_cfg, "voices") is .Some(vsec) {
+            let vkeys = extract_top_level_json_keys(vsec)
+            for vi in 0u64..vkeys.len() {
+                voices_map.insert(vkeys[vi].clone(), true)
+            }
+        }
+        if extract_raw_json_field(gw_cfg, "irodoriVoices") is .Some(ivsec) {
+            let ivkeys = extract_top_level_json_keys(ivsec)
+            for vi in 0u64..ivkeys.len() {
+                voices_map.insert(ivkeys[vi].clone(), true)
+            }
+        }
+    }
     let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
     let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
     let snap = huiyu_control.InferenceMemorySnapshot {
@@ -673,6 +732,11 @@ priv fn build_tts_status(
     }
     let coexist_ok = huiyu_control.voice_coexist_launch_ok(.Irodori, snap, false)
     let last_dev = std.sync.Shared.with_mutex(state) { mut s => s.last_device.clone() }
+    let wire_dev = if last_dev.starts_with("Vulkan") || last_dev == "CPU" || last_dev == "cpu" {
+        last_dev
+    } else {
+        "CPU"
+    }
     let phase = if !runner_ok {
         "missing-runtime"
     } else if !model_ok {
@@ -680,12 +744,21 @@ priv fn build_tts_status(
     } else {
         "ready"
     }
-    let avail = (runner_ok && model_ok) || vox.available
+    let irodori_ok = runner_ok && model_ok
+    let avail = irodori_ok || vox.available
+    let engine_id = if irodori_ok {
+        "irodori-tts"
+    } else if vox.available {
+        "voxcpm2"
+    } else {
+        "off"
+    }
     TtsStatusResponse {
         ok: true,
+        engine_id,
         online: avail,
         available: avail,
-        voice_revision: "blood-voice-v1-${profiles.len()}",
+        voice_revision: "blood-voice-v1-${voices_map.len()}",
         voices: voices_map,
         coexist_ok,
         irodori: IrodoriStatusWire {
@@ -694,7 +767,7 @@ priv fn build_tts_status(
             model_present: model_ok,
             protocol: IRODORI_PROTOCOL,
             version: IRODORI_VERSION,
-            device: last_dev,
+            device: wire_dev,
             runner_path,
             model_path,
         },
@@ -970,12 +1043,17 @@ pub layer VoiceService.Live: VoiceService
                 }
             }
         }
+        let eff_engine = if req.expected_engine_id.is_empty() || req.expected_engine_id == "irodori" {
+            "irodori-tts"
+        } else {
+            req.expected_engine_id.clone()
+        }
         VoicePrepareResponseWire {
             ok: true,
             voice: req.voice.clone(),
             translation: req.translation,
             prepared,
-            engine_id: if req.expected_engine_id.is_empty() { "irodori" } else { req.expected_engine_id.clone() },
+            engine_id: eff_engine,
             device: dev,
             coexist_ok: st.coexist_ok,
         }
@@ -1158,7 +1236,7 @@ pub layer VoiceService.Live: VoiceService
         let installed = st.irodori.runner_present && st.irodori.model_present
         IrodoriInstallPlanResponse {
             ok: true,
-            engine: "irodori",
+            engine: "irodori-tts",
             plan_id: "irodori-v0.19.0-q8",
             workspace_path: if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir },
             supported: true,
