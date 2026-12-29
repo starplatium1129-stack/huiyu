@@ -1,0 +1,10 @@
+namespace huiyu_mcp_bin
+
+pub fn main() needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } {
+    provide { huiyu_net_ffi.NetRuntime.Native } {
+        let code = huiyu_cli_bin.run_mcp_server()
+        if code != 0i32 {
+            std.sys.Process.exit(code.to_u8())
+        }
+    }
+}

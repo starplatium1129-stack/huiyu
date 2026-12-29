@@ -354,8 +354,13 @@ priv fn l2d_handle_import_post(
     let now_ms = std.time.wall_ns() / 1_000_000i64
     let rev = "rev-${now_ms}"
     let model_url = "/api/live2d-local/${id}/${manifest_rel}"
-    let char_json = "{\"id\":${std.json.encode(id)},\"name\":${std.json.encode(name)},\"personaPrompt\":${std.json.encode(persona)},\"description\":\"本机导入模型\",\"icon\":\"character\",\"greeting\":\"你好，今天想聊些什么？\",\"roomCode\":\"LOCAL · LIVE2D\",\"roomMood\":\"一起聊聊今天的生活与灵感\",\"starters\":[\"聊聊今天吧\"],\"voice\":\"\",\"accent\":\"var(--accent)\",\"live2dLayout\":{\"scale\":1,\"anchorX\":0.5,\"bottomOffset\":0}}"
-    let avatar_json = "{\"id\":${std.json.encode("avatar-${id}")},\"characterId\":${std.json.encode(id)},\"name\":${std.json.encode(name)},\"modelPath\":${std.json.encode(model_url)},\"version\":\"1.0.0\",\"profileId\":${std.json.encode(id)},\"defaultOutfitId\":\"default\",\"outfits\":[{\"id\":\"default\",\"name\":\"默认\",\"modelPath\":${std.json.encode(model_url)}}]}"
+    let prof_avatar_id = (extract_json_str_field(profile_raw, "avatarId") ?? "").trim()
+    let avatar_id = if !prof_avatar_id.is_empty() { prof_avatar_id } else { "avatar-${id}" }
+    let prof_id_in = (extract_json_str_field(profile_raw, "profileId") ?? "").trim()
+    let profile_id = if !prof_id_in.is_empty() { prof_id_in } else { "profile-${id}" }
+    let presentation_json = "{\"id\":${std.json.encode(id)},\"name\":${std.json.encode(name)},\"image\":\"/assets/logo.svg\",\"voice\":\"\",\"icon\":\"character\",\"caption\":\"\",\"description\":\"本机导入模型\",\"greeting\":\"你好，今天想聊些什么？\",\"roomCode\":\"LOCAL · LIVE2D\",\"roomMood\":\"一起聊聊今天的生活与灵感\",\"starters\":[\"聊聊今天吧\"],\"accent\":\"var(--accent)\",\"live2dLayout\":{\"scale\":1,\"anchorX\":0.5,\"bottomOffset\":0}}"
+    let char_json = "{\"id\":${std.json.encode(id)},\"name\":${std.json.encode(name)},\"shortName\":${std.json.encode(name)},\"defaultAvatarId\":${std.json.encode(avatar_id)},\"tags\":[\"local-import\"],\"personaPrompt\":${std.json.encode(persona)},\"description\":\"本机导入模型\",\"icon\":\"character\",\"greeting\":\"你好，今天想聊些什么？\",\"roomCode\":\"LOCAL · LIVE2D\",\"roomMood\":\"一起聊聊今天的生活与灵感\",\"starters\":[\"聊聊今天吧\"],\"voice\":\"\",\"accent\":\"var(--accent)\",\"live2dLayout\":{\"scale\":1,\"anchorX\":0.5,\"bottomOffset\":0},\"presentation\":${presentation_json}}"
+    let avatar_json = "{\"id\":${std.json.encode(avatar_id)},\"characterId\":${std.json.encode(id)},\"name\":${std.json.encode(name)},\"modelPath\":${std.json.encode(model_url)},\"version\":\"1.0.0\",\"profileId\":${std.json.encode(profile_id)},\"defaultOutfitId\":\"default\",\"outfits\":[{\"id\":\"default\",\"name\":\"默认\",\"modelPath\":${std.json.encode(model_url)}}]}"
     let receipt_json = "{\"id\":${std.json.encode(id)},\"revision\":${std.json.encode(rev)},\"fingerprint\":${std.json.encode(fp)},\"disabled\":false,\"character\":${char_json},\"avatar\":${avatar_json},\"profile\":${profile_raw},\"history\":[]}"
 
     let rpath = std.path.join(base_dir, "receipt.json")

@@ -88,10 +88,11 @@ const ROUTE_MP_STUDIO_VIDEO_EXPORT_CANCEL: u32 = 11579u32
 priv struct CatalogImportRecordWire {
     pub kind: str
     pub id: str
-    pub revision: i64 = 1i64
-    pub expected_revision: i64 = 0i64
+    pub revision: i64 = 0i64
+    pub expected_revision: Option<i64> = .None
     pub sort_order: Option<i64> = .None
     pub created_at: Option<str> = .None
+    pub updated_at: Option<str> = .None
     pub data: Option<RawJsonBody> = .None
 }
 
@@ -100,6 +101,16 @@ priv struct CatalogImportRecordWire {
 priv struct CatalogImportSnapshotWire {
     pub version: i64 = 0i64
     pub preview: bool = false
+    pub records: Vec<CatalogImportRecordWire> = []
+    pub retired: Vec<CatalogImportRecordWire> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportEnvelopeWire {
+    pub snapshot: Option<CatalogImportSnapshotWire> = .None
+    pub preview: bool = false
+    pub version: i64 = 0i64
     pub records: Vec<CatalogImportRecordWire> = []
     pub retired: Vec<CatalogImportRecordWire> = []
 }
@@ -114,6 +125,7 @@ priv struct ParityReq {
     pub if_none_match: str = ""
     pub content_type: str = ""
     pub idempotency_key: str = ""
+    pub query: str = ""
     pub body: Vec<u8>
 }
 
@@ -931,51 +943,83 @@ priv fn mp_dispatch(
     }
     if rid == ROUTE_MP_CATALOG_IMPORT {
         let body_str = mp_body_text(req.body.view_of())
-        let snap = try {
-            std.json.decode<CatalogImportSnapshotWire>(body_str)?
+        let env = try {
+            std.json.decode<CatalogImportEnvelopeWire>(body_str)?
         } catch {
             std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_SNAPSHOT", "无效的目录导入快照 JSON")
         }
-        if snap.version != 1i64 {
+        let (snap_ver, preview_flag, records, retired) = match move env.snapshot {
+            .Some(s) => (s.version, env.preview || s.preview, s.records, s.retired)
+            .None => (env.version, env.preview, env.records, env.retired)
+        }
+        if snap_ver != 1i64 {
             return http.Response.error_json(400u16, "INVALID_SNAPSHOT_VERSION", "快照版本无效（仅支持 version=1）")
         }
-        if snap.records.is_empty() && snap.retired.is_empty() {
+        if records.is_empty() && retired.is_empty() {
             return http.Response.error_json(400u16, "EMPTY_SNAPSHOT", "快照不能为空")
         }
-        let changes = Vec.with_capacity<huiyu_sqlite_ffi.CatalogChange>(snap.records.len() + snap.retired.len())
-        for i in 0u64..snap.records.len() {
-            let r = snap.records[i]
+        let changes = Vec.with_capacity<huiyu_sqlite_ffi.CatalogChange>(records.len() + retired.len())
+        for i in 0u64..records.len() {
+            let r = records[i]
             let dj: Option<str> = match r.data {
                 .Some(raw) => .Some(raw.json.clone())
                 .None => .None
             }
+            let exp_rev = r.expected_revision ?? -1i64
             changes.push(huiyu_sqlite_ffi.CatalogChange {
                 kind: r.kind.clone(),
                 id: r.id.clone(),
-                expected_revision: r.expected_revision,
+                expected_revision: exp_rev,
                 data_json: dj,
                 sort_order: r.sort_order,
                 created_at: r.created_at.clone(),
                 remove: false,
             })
         }
-        for i in 0u64..snap.retired.len() {
-            let r = snap.retired[i]
+        for i in 0u64..retired.len() {
+            let r = retired[i]
+            let exp_rev = r.expected_revision ?? -1i64
             changes.push(huiyu_sqlite_ffi.CatalogChange {
                 kind: r.kind.clone(),
                 id: r.id.clone(),
-                expected_revision: r.expected_revision,
+                expected_revision: exp_rev,
                 remove: true,
             })
         }
         let applied = try {
-            huiyu_sqlite_ffi.CatalogMaintenanceStore.import_changes(changes, snap.preview)?
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.import_changes(changes, preview_flag)?
         } catch {
             huiyu_sqlite_ffi.CatalogWriteError { status, code, message } => {
                 return http.Response.error_json(status, code, message)
             }
         }
-        return ws_json_response(200u16, "{\"ok\":true,\"version\":${applied.version},\"applied\":${applied.items.len()},\"preview\":${applied.preview},\"batch\":${std.json.encode(applied.batch)}}")
+        let items = Vec.with_capacity<AppliedChangeItemWire>(applied.items.len())
+        for it in move applied.items {
+            items.push(AppliedChangeItemWire {
+                kind: it.kind,
+                id: it.id,
+                revision: it.revision,
+                removed: it.removed,
+            })
+        }
+        let diffs = Vec.with_capacity<ChangeDiffWire>(applied.diffs.len())
+        for d in move applied.diffs {
+            diffs.push(ChangeDiffWire {
+                kind: d.kind,
+                id: d.id,
+                before: d.before_json,
+                after: d.after_json,
+            })
+        }
+        let resp = ApplyChangesResponse {
+            ok: true,
+            preview: applied.preview,
+            batch: applied.batch,
+            version: applied.version,
+            items,
+            diffs,
+        }
+        return http.Response.json(200u16, resp)
     }
     if rid == ROUTE_MP_CLIENT {
         let port_u64 = cfg.port.to_u64()
@@ -983,7 +1027,7 @@ priv fn mp_dispatch(
     }
     if rid == ROUTE_MP_SHARE_LINK {
         let port_u64 = cfg.port.to_u64()
-        return ws_json_response(200u16, "{\"ok\":true,\"available\":false,\"url\":null,\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":\"disabled\"}")
+        return ws_json_response(200u16, "{\"ok\":true,\"shareLink\":\"\",\"available\":false,\"url\":null,\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":\"disabled\"}")
     }
     if rid == ROUTE_MP_MUSE_RELAY_STATUS {
         return ws_json_response(200u16, "{\"ok\":true,\"connected\":false,\"enabled\":false,\"status\":\"idle\",\"peers\":[]}")
@@ -2255,6 +2299,7 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"width\":${cap.width},\"height\":${cap.height},\"changed\":${changed},\"luma\":${std.json.encode(luma_b64)},\"sourceTitle\":${std.json.encode(cap.title)}${img_part}}")
     }
     if rid == ROUTE_MP_LIVE2D_COMPANIONS {
+        let filter_id = ws_query_param(req.query, "id")
         let imports_dir = if !cfg.runtime_root.is_empty() {
             std.path.join(cfg.runtime_root, "live2d-imports")
         } else {
@@ -2266,6 +2311,9 @@ priv fn mp_dispatch(
         let cnt: u64 = 0u64
         for i in 0u64..entries.len() {
             let cid = entries[i].name.clone()
+            if filter_id is .Some(fid) {
+                if !fid.is_empty() && cid != fid { continue }
+            }
             let rpath = std.path.join(std.path.join(imports_dir, cid), "receipt.json")
             if !dc_file_exists(rpath) { continue }
             let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(rpath)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
@@ -2386,6 +2434,8 @@ pub fn handle_main_parity_route(
     let if_none_match = req.header("if-none-match") ?? ""
     let content_type = req.header("content-type") ?? ""
     let idempotency_key = req.header("x-idempotency-key") ?? req.header("x-request-key") ?? ""
+    let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+    let query = q_opt ?? ""
     let bs = req.body_bytes()
     let body: Vec<u8> = Vec.with_capacity(bs.len())
     for i in 0u64..bs.len() { body.push(bs[i]) }
@@ -2399,6 +2449,7 @@ pub fn handle_main_parity_route(
         if_none_match,
         content_type,
         idempotency_key,
+        query,
         body,
     })))
 }

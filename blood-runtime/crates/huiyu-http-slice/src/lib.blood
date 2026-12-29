@@ -381,10 +381,12 @@ pub layer CatalogApi.Fixture: CatalogApi {
         CatalogBrowseResponse {
             ok: true,
             version: 1i64,
+            character_version: 1i64,
             items: out,
             total,
             page: page.to_i64(),
             page_size: size.to_i64(),
+            facets: CatalogBrowseFacets {},
         }
     }
 
@@ -725,10 +727,12 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
         CatalogBrowseResponse {
             ok: true,
             version: 0i64,
+            character_version: 0i64,
             total: items.len().to_i64(),
             items,
             page: page.to_i64(),
             page_size: size.to_i64(),
+            facets: CatalogBrowseFacets {},
         }
     }
 
@@ -886,16 +890,18 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
                     else if c.kind == "document" { docs = n }
                 }
             }
+            let ver_i64 = huiyu_sqlite_ffi.SqliteCatalog.catalog_version()?
+            let ver_u64 = if ver_i64 > 0i64 { ver_i64.to_u64() } else { 1u64 }
             CatalogStats {
                 ok: true,
-                version: 1u64,
+                version: ver_u64,
                 counts: CatalogKindCounts { character: chars, outfit: outfits, scene: scenes, blueprint: bps, document: docs },
                 next_scene_id: "scene-${scenes + 1u64}",
                 total_records: total,
                 characters: chars,
                 scenes,
                 blueprints: bps,
-                revision: 20261227u64,
+                revision: ver_u64,
             }
         } catch {
             e => fail sqlite_ffi_err(e)
@@ -1046,10 +1052,16 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
         CatalogBrowseResponse {
             ok: true,
             version: res.version,
+            character_version: res.character_version,
             items,
             total: res.total,
             page: res.page,
             page_size: res.page_size,
+            facets: CatalogBrowseFacets {
+                characters: res.facets.characters,
+                categories: res.facets.categories,
+                ratings: res.facets.ratings,
+            },
         }
     }
 

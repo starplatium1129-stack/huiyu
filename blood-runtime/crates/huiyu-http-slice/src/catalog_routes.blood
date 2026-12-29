@@ -45,13 +45,23 @@ pub struct CatalogBrowseItem {
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
+pub struct CatalogBrowseFacets {
+    pub characters: Vec<str> = []
+    pub categories: Vec<str> = []
+    pub ratings: Vec<str> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
 pub struct CatalogBrowseResponse {
     pub ok: bool
     pub version: i64
+    pub character_version: i64 = 0i64
     pub items: Vec<CatalogBrowseItem>
     pub total: i64
     pub page: i64
     pub page_size: i64
+    pub facets: CatalogBrowseFacets = CatalogBrowseFacets {}
 }
 
 @derive(std.Json, Eq, Show)

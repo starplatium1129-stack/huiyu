@@ -53,6 +53,20 @@ const ROUTE_REM_VOICE_STATUS: u32 = 11743u32
 const ROUTE_REM_INTERROGATE_STATUS: u32 = 11744u32
 const ROUTE_REM_INBOX_PULL: u32 = 11745u32
 const ROUTE_REM_INBOX_REPLY: u32 = 11746u32
+const ROUTE_REM_JOB_RESULT: u32 = 11747u32
+const ROUTE_REM_BATCH_ITEM_GET: u32 = 11748u32
+const ROUTE_REM_BATCH_ITEM_DELETE: u32 = 11749u32
+const ROUTE_REM_INPUTS_UPLOAD: u32 = 11750u32
+const ROUTE_REM_INPUT_GET: u32 = 11751u32
+const ROUTE_REM_INTERROGATE_POST: u32 = 11752u32
+const ROUTE_REM_VOICE_SAY: u32 = 11753u32
+const ROUTE_REM_VIDEO_BATCHES_POST: u32 = 11754u32
+const ROUTE_REM_VIDEO_BATCH_GET: u32 = 11755u32
+const ROUTE_REM_VIDEO_BATCH_DEL: u32 = 11756u32
+const ROUTE_REM_VIDEO_BATCH_CONCAT: u32 = 11757u32
+const ROUTE_REM_VIDEO_BATCH_RETRY: u32 = 11758u32
+const ROUTE_REM_STUDIO_PROJECTS: u32 = 11759u32
+const ROUTE_REM_STUDIO_PROJECT_ONE: u32 = 11760u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -378,17 +392,22 @@ priv fn rem_format_share_link_json(mut st: RemoteRelayState) -> str needs { std.
     let cf_bin = rem_discover_cloudflared()
     let tunnel_disabled = (std.sys.Env.var("DISABLE_TUNNEL") ?? "") == "1"
     let tunnel_available = !cf_bin.is_empty() && !tunnel_disabled
-    let share_url_json = if st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty() {
-        std.json.encode("${st.tunnel.origin_url}/try#${st.tunnel.invite_secret}")
+    let share_link_str = if st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty() {
+        "${st.tunnel.origin_url}/try#${st.tunnel.invite_secret}"
+    } else {
+        ""
+    }
+    let share_url_json = if !share_link_str.is_empty() {
+        std.json.encode(share_link_str)
     } else {
         "null"
     }
-    let available = st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty()
+    let available = !share_link_str.is_empty()
     let err_json = match st.tunnel.last_error {
         .Some(e) => std.json.encode(e)
         .None => "null"
     }
-    "{\"ok\":true,\"available\":${available},\"url\":${share_url_json},\"localUrl\":${std.json.encode(local_url)},\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"tunnelManaged\":${st.tunnel.managed},\"tunnelAvailable\":${tunnel_available},\"cloudflaredPath\":${std.json.encode(cf_bin)},\"lastError\":${err_json}}"
+    "{\"ok\":true,\"shareLink\":${std.json.encode(share_link_str)},\"available\":${available},\"url\":${share_url_json},\"localUrl\":${std.json.encode(local_url)},\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"tunnelManaged\":${st.tunnel.managed},\"tunnelAvailable\":${tunnel_available},\"cloudflaredPath\":${std.json.encode(cf_bin)},\"lastError\":${err_json}}"
 }
 
 priv fn rem_prune_expired_turns(mut st: RemoteRelayState, now_ms: i64) {
@@ -406,7 +425,25 @@ priv fn rem_prune_expired_turns(mut st: RemoteRelayState, now_ms: i64) {
     st.turns = kept
 }
 
-priv fn rem_format_status_json(mut st: RemoteRelayState, now_ms: i64) -> str needs { WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+priv fn rem_effective_url(st: RemoteRelayState) -> str needs { WorkspaceEnv } {
+    if st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty() {
+        return st.tunnel.origin_url.clone()
+    }
+    let cfg = WorkspaceEnv.config()
+    "http://127.0.0.1:${cfg.port.to_u64()}"
+}
+
+priv fn rem_unseal_token(sealed: Option<str>) -> Option<str> needs { huiyu_net_ffi.NetRuntime } {
+    let .Some(hex) = sealed else { return .None }
+    if hex.is_empty() { return .None }
+    try {
+        .Some(huiyu_net_ffi.NetRuntime.dpapi_unprotect(hex)?)
+    } catch {
+        huiyu_net_ffi.NetError { .. } => .None
+    }
+}
+
+priv fn rem_format_status_json(mut st: RemoteRelayState, now_ms: i64, voice_online: bool) -> str needs { WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
     rem_poll_tunnel_locked(mut st)
     rem_prune_expired_turns(mut st, now_ms)
     let cfg = WorkspaceEnv.config()
@@ -437,12 +474,14 @@ priv fn rem_format_status_json(mut st: RemoteRelayState, now_ms: i64) -> str nee
     }
     let connected = active_receiving > 0u64
     let status_lbl = if connected { "connected" } else if enabled_cnt > 0u64 { "ready" } else { "idle" }
+    let eff_url = rem_effective_url(st)
     let share_url_json = if st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty() {
         std.json.encode("${st.tunnel.origin_url}/try#${st.tunnel.invite_secret}")
     } else {
         "null"
     }
-    "{\"ok\":true,\"protocolVersion\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"enabled\":${enabled_cnt > 0u64},\"connected\":${connected},\"status\":${std.json.encode(status_lbl)},\"clientCount\":${st.disk.clients.len()},\"enabledClients\":${enabled_cnt},\"activeReceivers\":${active_receiving},\"pendingInboxTurns\":${pending_turns},\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"shareUrl\":${share_url_json},\"peers\":${peers_json}}"
+    let seen_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
+    "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"laptopOnline\":true,\"lastSeenAt\":${seen_u},\"storage\":{\"usedBytes\":0,\"maxBytes\":1073741824,\"readyFiles\":0,\"transferringFiles\":0,\"oldestExpiresAt\":null},\"capabilities\":{\"voice\":${voice_online},\"modelRead\":true},\"protocolVersion\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"enabled\":${enabled_cnt > 0u64},\"connected\":${connected},\"status\":${std.json.encode(status_lbl)},\"clientCount\":${st.disk.clients.len()},\"enabledClients\":${enabled_cnt},\"activeReceivers\":${active_receiving},\"pendingInboxTurns\":${pending_turns},\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"shareUrl\":${share_url_json},\"peers\":${peers_json}}"
 }
 
 priv fn rem_format_chat_bridge_status_json(mut st: RemoteRelayState, now_ms: i64) -> str {
@@ -474,14 +513,139 @@ priv fn rem_build_guide_json() -> str {
     "{\"ok\":true,\"protocol\":\"huiyu-remote-relay\",\"version\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"compatibleClients\":[\"muse\",\"grok-bot\",\"cli\",\"custom\"],\"auth\":{\"scheme\":\"Bearer\",\"header\":\"Authorization\",\"scopes\":[\"read\",\"draw\",\"video\",\"voice\",\"interrogate\",\"chat\",\"admin\"]},\"idempotency\":{\"headerOrField\":\"requestKey\",\"conflictStatus\":409,\"autoResubmitOnTimeout\":false},\"endpoints\":{\"health\":\"GET /api/remote/v1/health\",\"queue\":\"GET /api/remote/v1/queue\",\"options\":\"GET /api/remote/v1/options\",\"catalog\":\"GET /api/remote/v1/catalog\",\"catalogItem\":\"GET /api/remote/v1/catalog/{kind}/{id}\",\"gallery\":\"GET /api/remote/v1/gallery\",\"galleryItem\":\"GET /api/remote/v1/gallery/{id}\",\"galleryFile\":\"GET /api/remote/v1/gallery/{id}/file\",\"jobPreview\":\"POST /api/remote/v1/jobs/preview\",\"jobs\":\"GET|POST /api/remote/v1/jobs\",\"job\":\"GET|DELETE /api/remote/v1/jobs/{key}\",\"batches\":\"POST /api/remote/v1/batches\",\"batch\":\"GET|DELETE /api/remote/v1/batches/{key}\",\"upscale\":\"POST /api/remote/v1/upscale\",\"videoStatus\":\"GET /api/remote/v1/video/status\",\"videoJobs\":\"POST /api/remote/v1/video/jobs\",\"voiceStatus\":\"GET /api/remote/v1/voice/status\",\"interrogateStatus\":\"GET /api/remote/v1/interrogate/status\",\"inbox\":\"GET /api/remote/v1/inbox\",\"reply\":\"POST /api/remote/v1/reply\"},\"museCompatPrefix\":\"/api/muse/*\"}"
 }
 
-priv fn rem_handle_job_preview(body_str: str) -> http.Response {
+priv fn rem_catalog_prompt_snippet(kind: str, id: str) -> Option<(str, str)> needs { CatalogApi } {
+    if id.trim().is_empty() { return .None }
+    let rec_opt: Option<RecordDetailResponse> = try {
+        .Some(CatalogApi.record_detail(RecordKeyQuery { kind: kind.clone(), id: id.trim() })?)
+    } catch {
+        std.Malformed { .. } => .None
+        std.NotFound { .. } => .None
+        StorageUnavailable { .. } => .None
+    }
+    let .Some(rec) = rec_opt else { return .None }
+    let raw = rec.record.data
+    let label = extract_json_str_field(raw, "name")
+        ?? extract_json_str_field(raw, "title")
+        ?? id.clone()
+    let prompt_part = extract_json_str_field(raw, "prompt")
+        ?? extract_json_str_field(raw, "positivePrompt")
+        ?? extract_json_str_field(raw, "appearance")
+        ?? extract_json_str_field(raw, "tags")
+        ?? extract_json_str_field(raw, "danbooruTag")
+        ?? label.clone()
+    .Some((label, prompt_part.trim()))
+}
+
+/// Resolves Muse `cast` (character/outfit/action), top-level `characterId`/`outfitId`,
+/// and `kind`+`id` (`scene`/`blueprint`/`outfit`) against live `CatalogApi`.
+priv fn rem_compile_cast_prompt(body_str: str) -> (str, Vec<str>) needs { CatalogApi } {
+    let parts: Vec<str> = []
+    let resolved: Vec<str> = []
+
+    // 1. Optional `cast` array (objects or `"charId[:outfitId|=custom][:action]"` shorthands)
+    let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(body_str)?) } catch { std.json.Bad { .. } => .None }
+    if doc_opt is .Some(doc) {
+        if doc.root().get("cast") is .Some(cast_arr) {
+            if cast_arr.is_array() {
+                let it = cast_arr.elems()
+                while it.next(cast_arr) is .Some(entry) {
+                    if entry.as_str() is .Some(sh) {
+                        let segs = sh.split(":")
+                        let cid = if !segs.is_empty() { segs[0].trim() } else { "" }
+                        let outfit_seg = if segs.len() >= 2u64 { segs[1].trim() } else { "" }
+                        let action_seg = if segs.len() >= 3u64 { segs[2].trim() } else { "" }
+                        if !cid.is_empty() && cid != "oc" {
+                            if rem_catalog_prompt_snippet("character", cid) is .Some((lbl, pr)) {
+                                parts.push(pr)
+                                resolved.push("character:${cid}:${lbl}")
+                            } else {
+                                parts.push(cid)
+                            }
+                        }
+                        if outfit_seg.starts_with("=") {
+                            let custom_o = outfit_seg[1u64..outfit_seg.len()].trim()
+                            if !custom_o.is_empty() { parts.push(custom_o) }
+                        } else if !outfit_seg.is_empty() && outfit_seg != "none" {
+                            if rem_catalog_prompt_snippet("outfit", outfit_seg) is .Some((lbl, pr)) {
+                                parts.push(pr)
+                                resolved.push("outfit:${outfit_seg}:${lbl}")
+                            } else {
+                                parts.push(outfit_seg)
+                            }
+                        }
+                        if !action_seg.is_empty() { parts.push(action_seg) }
+                    } else if entry.is_object() {
+                        let cid = match entry.get("characterId") { .Some(v) => (v.as_str() ?? "").trim(), .None => "" }
+                        let cname = match entry.get("name") { .Some(v) => (v.as_str() ?? "").trim(), .None => "" }
+                        let capp = match entry.get("appearance") { .Some(v) => (v.as_str() ?? "").trim(), .None => "" }
+                        let oid = match entry.get("outfitId") { .Some(v) => (v.as_str() ?? "").trim(), .None => "" }
+                        let opr = match entry.get("outfitPrompt") { .Some(v) => (v.as_str() ?? "").trim(), .None => "" }
+                        let act = match entry.get("action") { .Some(v) => (v.as_str() ?? "").trim(), .None => "" }
+                        if !cid.is_empty() && cid != "oc" {
+                            if rem_catalog_prompt_snippet("character", cid) is .Some((lbl, pr)) {
+                                parts.push(pr)
+                                resolved.push("character:${cid}:${lbl}")
+                            }
+                        } else if !capp.is_empty() {
+                            parts.push(capp)
+                            if !cname.is_empty() { resolved.push("oc:${cname}") }
+                        }
+                        if !opr.is_empty() {
+                            parts.push(opr)
+                        } else if !oid.is_empty() && oid != "none" {
+                            if rem_catalog_prompt_snippet("outfit", oid) is .Some((lbl, pr)) {
+                                parts.push(pr)
+                                resolved.push("outfit:${oid}:${lbl}")
+                            }
+                        }
+                        if !act.is_empty() { parts.push(act) }
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. Top-level characterId / outfitId / scene or blueprint reference
+    let top_char = (extract_json_str_field(body_str, "characterId") ?? extract_json_str_field(body_str, "character") ?? "").trim()
+    if !top_char.is_empty() && resolved.is_empty() {
+        if rem_catalog_prompt_snippet("character", top_char) is .Some((lbl, pr)) {
+            parts.push(pr)
+            resolved.push("character:${top_char}:${lbl}")
+        }
+    }
+    let top_outfit = (extract_json_str_field(body_str, "outfitId") ?? "").trim()
+    if !top_outfit.is_empty() && top_outfit != "none" {
+        if rem_catalog_prompt_snippet("outfit", top_outfit) is .Some((lbl, pr)) {
+            parts.push(pr)
+            resolved.push("outfit:${top_outfit}:${lbl}")
+        }
+    }
+    let ref_kind = (extract_json_str_field(body_str, "kind") ?? "").trim()
+    let ref_id = (extract_json_str_field(body_str, "id") ?? extract_json_str_field(body_str, "sceneId") ?? "").trim()
+    if !ref_id.is_empty() && (ref_kind == "scene" || ref_kind == "blueprint" || ref_kind == "outfit" || !extract_json_str_field(body_str, "sceneId").is_none()) {
+        let eff_kind = if ref_kind == "blueprint" || ref_kind == "outfit" { ref_kind } else { "scene" }
+        if rem_catalog_prompt_snippet(eff_kind, ref_id) is .Some((lbl, pr)) {
+            parts.push(pr)
+            resolved.push("${eff_kind}:${ref_id}:${lbl}")
+        }
+    }
+
+    let interaction = (extract_json_str_field(body_str, "interaction") ?? "").trim()
+    if !interaction.is_empty() { parts.push(interaction) }
+    let base_prompt = (extract_json_str_field(body_str, "prompt") ?? "").trim()
+    if !base_prompt.is_empty() { parts.push(base_prompt) }
+
+    (std.text.join(parts, ", "), resolved)
+}
+
+priv fn rem_handle_job_preview(body_str: str) -> http.Response needs { CatalogApi } {
     let model_id = (extract_json_str_field(body_str, "modelId") ?? extract_json_str_field(body_str, "model") ?? "anima-miaomiao-v1.6-sdcpp").trim()
     let .Some(spec) = huiyu_contracts.lookup_image_model_spec(model_id) else {
         return http.Response.error_json(400u16, "UNKNOWN_MODEL", "未知模型 ID：${model_id}")
     }
-    let prompt = extract_json_str_field(body_str, "prompt") ?? ""
+    let (compiled_prompt, cast_resolved) = rem_compile_cast_prompt(body_str)
     let neg = extract_json_str_field(body_str, "negativePrompt") ?? ""
-    let parsed_lora = match huiyu_contracts.parse_lora_prompt(prompt) {
+    let parsed_lora = match huiyu_contracts.parse_lora_prompt(compiled_prompt) {
         .Ok(p) => p
         .Err(m) => return http.Response.error_json(400u16, "BAD_LORA_SYNTAX", m)
     }
@@ -511,7 +675,7 @@ priv fn rem_handle_job_preview(body_str: str) -> http.Response {
     }
     let sched = huiyu_contracts.map_sd_cpp_scheduler(extract_json_str_field(body_str, "scheduler") ?? spec.scheduler)
     let steps = extract_json_u64_field(body_str, "steps") ?? spec.steps
-    ws_json_response(200u16, "{\"ok\":true,\"dryRun\":true,\"modelId\":${std.json.encode(spec.id)},\"family\":${std.json.encode(spec.family)},\"architecture\":${std.json.encode(spec.architecture)},\"runner\":${std.json.encode(spec.runner)},\"prompt\":${std.json.encode(parsed_lora.clean_prompt)},\"negativePrompt\":${std.json.encode(neg)},\"inlineLoraCount\":${parsed_lora.tags.len()},\"width\":${w},\"height\":${h},\"hiresWidth\":${hr_w},\"hiresHeight\":${hr_h},\"steps\":${steps},\"cfg\":${spec.cfg},\"sampler\":${std.json.encode(spec.sampler)},\"scheduler\":${std.json.encode(sched)}}")
+    ws_json_response(200u16, "{\"ok\":true,\"dryRun\":true,\"modelId\":${std.json.encode(spec.id)},\"family\":${std.json.encode(spec.family)},\"architecture\":${std.json.encode(spec.architecture)},\"runner\":${std.json.encode(spec.runner)},\"prompt\":${std.json.encode(parsed_lora.clean_prompt)},\"negativePrompt\":${std.json.encode(neg)},\"castResolved\":${std.json.encode(cast_resolved)},\"inlineLoraCount\":${parsed_lora.tags.len()},\"width\":${w},\"height\":${h},\"hiresWidth\":${hr_w},\"hiresHeight\":${hr_h},\"steps\":${steps},\"cfg\":${spec.cfg},\"sampler\":${std.json.encode(spec.sampler)},\"scheduler\":${std.json.encode(sched)}}")
 }
 
 priv fn rem_handle_options() -> http.Response {
@@ -661,8 +825,8 @@ priv fn rem_handle_jobs_create(
     principal: RemoteAuthPrincipal,
     body_str: str,
     now_ms: i64,
-) -> http.Response needs { WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, ControlLogService } {
-    let req_key = (extract_json_str_field(body_str, "requestKey") ?? "").trim()
+) -> http.Response needs { WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.WorkspaceStore, CatalogApi, SdRenderService, ControlLogService } {
+    let req_key = (extract_json_str_field(body_str, "requestKey") ?? extract_json_str_field(body_str, "batchKey") ?? "").trim()
     if !huiyu_contracts.validate_remote_request_key(req_key) {
         return http.Response.error_json(400u16, "INVALID_REQUEST_KEY", "requestKey 必填且须为 1..=128 字符的安全 ASCII 标识")
     }
@@ -689,7 +853,7 @@ priv fn rem_handle_jobs_create(
         if !prev_sha.is_empty() && prev_sha != payload_sha {
             return http.Response.error_json(409u16, "REQUEST_KEY_CONFLICT", "requestKey 已被不同请求体占用，请使用新的 requestKey")
         }
-        return ws_json_response(200u16, "{\"ok\":true,\"replayed\":true,\"taskId\":${std.json.encode(ex.task_id)},\"requestKey\":${std.json.encode(ex.request_key)},\"status\":${std.json.encode(ex.status)},\"statusPath\":${std.json.encode("/api/remote/v1/jobs/${ex.request_key}")},\"cancelPath\":${std.json.encode("/api/remote/v1/jobs/${ex.request_key}")},\"record\":${ex.record_json}}")
+        return ws_json_response(200u16, "{\"ok\":true,\"replayed\":true,\"taskId\":${std.json.encode(ex.task_id)},\"requestKey\":${std.json.encode(ex.request_key)},\"status\":${std.json.encode(ex.status)},\"statusPath\":${std.json.encode("/api/remote/v1/jobs/${ex.request_key}")},\"resultPath\":${std.json.encode("/api/remote/v1/jobs/${ex.request_key}/result")},\"cancelPath\":${std.json.encode("/api/remote/v1/jobs/${ex.request_key}")},\"record\":${ex.record_json}}")
     }
 
     let (task_id, rev) = try {
@@ -698,7 +862,7 @@ priv fn rem_handle_jobs_create(
         e => return ws_db_err_response(e)
     }
     let cfg = WorkspaceEnv.config()
-    let prompt = extract_json_str_field(body_str, "prompt") ?? ""
+    let (prompt, cast_resolved) = rem_compile_cast_prompt(body_str)
     let dry_submit = huiyu_workspace_core.extract_bool_field(body_str, "queueOnly") ?? false
     let sd_job_id_json = "null"
     let status = "queued"
@@ -728,7 +892,7 @@ priv fn rem_handle_jobs_create(
             status = "running"
         }
     }
-    let rec_json = "{\"taskId\":${std.json.encode(task_id)},\"requestKey\":${std.json.encode(req_key)},\"clientId\":${std.json.encode(principal.client_id)},\"clientKind\":${std.json.encode(principal.kind)},\"modelId\":${std.json.encode(spec.id)},\"family\":${std.json.encode(spec.family)},\"sdJobId\":${sd_job_id_json},\"payloadSha256\":${std.json.encode(payload_sha)},\"status\":${std.json.encode(status)},\"createdAt\":${now_ms}}"
+    let rec_json = "{\"taskId\":${std.json.encode(task_id)},\"requestKey\":${std.json.encode(req_key)},\"clientId\":${std.json.encode(principal.client_id)},\"clientKind\":${std.json.encode(principal.kind)},\"modelId\":${std.json.encode(spec.id)},\"family\":${std.json.encode(spec.family)},\"prompt\":${std.json.encode(prompt)},\"castResolved\":${std.json.encode(cast_resolved)},\"sdJobId\":${sd_job_id_json},\"payloadSha256\":${std.json.encode(payload_sha)},\"status\":${std.json.encode(status)},\"createdAt\":${now_ms}}"
     try {
         huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
             task_id: task_id.clone(),
@@ -749,7 +913,7 @@ priv fn rem_handle_jobs_create(
         e => return ws_db_err_response(e)
     }
     ControlLogService.push("info", "remote-relay", "Accepted remote job ${task_id} (key=${req_key}, client=${principal.client_id}/${principal.kind})")
-    ws_json_response(202u16, "{\"ok\":true,\"replayed\":false,\"taskId\":${std.json.encode(task_id)},\"requestKey\":${std.json.encode(req_key)},\"status\":${std.json.encode(status)},\"statusPath\":${std.json.encode("/api/remote/v1/jobs/${req_key}")},\"cancelPath\":${std.json.encode("/api/remote/v1/jobs/${req_key}")},\"record\":${rec_json}}")
+    ws_json_response(202u16, "{\"ok\":true,\"replayed\":false,\"taskId\":${std.json.encode(task_id)},\"requestKey\":${std.json.encode(req_key)},\"status\":${std.json.encode(status)},\"statusPath\":${std.json.encode("/api/remote/v1/jobs/${req_key}")},\"resultPath\":${std.json.encode("/api/remote/v1/jobs/${req_key}/result")},\"cancelPath\":${std.json.encode("/api/remote/v1/jobs/${req_key}")},\"record\":${rec_json}}")
 }
 
 priv fn rem_handle_jobs_list(principal: RemoteAuthPrincipal, query: str) -> http.Response needs { huiyu_sqlite_ffi.WorkspaceStore } {
@@ -815,14 +979,111 @@ priv fn rem_handle_job_one(
         }
         return ws_json_response(200u16, "{\"ok\":true,\"taskId\":${std.json.encode(row.task_id)},\"requestKey\":${std.json.encode(row.request_key)},\"status\":\"cancelled\",\"sdCancelled\":${sd_cancelled}}")
     }
+    let eff_status = row.status.clone()
+    let result_avail = false
     let live_sd_json = match sd_job_opt {
         .Some(jid) => match SdRenderService.get_status(jid) {
-            .Some(wire) => std.json.encode(wire)
+            .Some(wire) => {
+                if wire.state == "succeeded" || wire.state == "completed" {
+                    eff_status = "succeeded"
+                    result_avail = true
+                } else if wire.state == "failed" || wire.state == "error" {
+                    eff_status = "failed"
+                } else if wire.state == "cancelled" {
+                    eff_status = "cancelled"
+                }
+                std.json.encode(wire)
+            }
             .None => "null"
         }
         .None => "null"
     }
-    ws_json_response(200u16, "{\"ok\":true,\"taskId\":${std.json.encode(row.task_id)},\"requestKey\":${std.json.encode(row.request_key)},\"status\":${std.json.encode(row.status)},\"recoveryState\":${std.json.encode(row.recovery_state)},\"record\":${row.record_json},\"live\":${live_sd_json}}")
+    if eff_status != row.status {
+        let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { e => return ws_db_err_response(e) }
+        let updated = row.clone()
+        updated.status = eff_status.clone()
+        updated.upstream_settled = eff_status == "succeeded" || eff_status == "failed" || eff_status == "cancelled"
+        updated.revision = rev
+        updated.updated_at = now_ms
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(updated)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+    }
+    ws_json_response(200u16, "{\"ok\":true,\"taskId\":${std.json.encode(row.task_id)},\"requestKey\":${std.json.encode(row.request_key)},\"status\":${std.json.encode(eff_status)},\"resultAvailable\":${result_avail},\"resultPath\":${std.json.encode("/api/remote/v1/jobs/${row.request_key}/result")},\"recoveryState\":${std.json.encode(row.recovery_state)},\"record\":${row.record_json},\"live\":${live_sd_json}}")
+}
+
+priv fn rem_handle_job_result(
+    principal: RemoteAuthPrincipal,
+    key_or_id: str,
+) -> http.Response needs { huiyu_sqlite_ffi.WorkspaceStore, SdRenderService } {
+    let principal_id = "remote:${principal.client_id}"
+    let by_key = try {
+        huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key(principal_id, key_or_id)?
+    } catch {
+        e => return ws_db_err_response(e)
+    }
+    let row_opt: Option<huiyu_sqlite_ffi.WsTaskRow> = match by_key {
+        .Some(r) => .Some(r)
+        .None => try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(key_or_id)? } catch { e => return ws_db_err_response(e) }
+    }
+    let .Some(row) = row_opt else {
+        return http.Response.error_json(404u16, "REMOTE_JOB_NOT_FOUND", "找不到远程任务：${key_or_id}")
+    }
+    if row.principal_id != principal_id {
+        return http.Response.error_json(404u16, "REMOTE_JOB_NOT_FOUND", "找不到远程任务：${key_or_id}")
+    }
+    let .Some(sd_jid) = extract_json_str_field(row.record_json, "sdJobId") else {
+        return http.Response.error_json(404u16, "REMOTE_RESULT_NOT_READY", "该远程任务尚未产生图片结果")
+    }
+    if SdRenderService.get_image(sd_jid) is .Some(img_bytes) {
+        return http.Response {
+            status: 200u16,
+            content_type: "image/png",
+            headers: "Cache-Control: private, no-store\r\n",
+            body: http.Body.Bytes(move img_bytes),
+        }
+    }
+    if SdRenderService.get_status(sd_jid) is .Some(w) {
+        if w.state == "queued" || w.state == "running" {
+            return ws_json_response(202u16, "{\"ok\":true,\"ready\":false,\"status\":${std.json.encode(w.state)}}")
+        }
+    }
+    http.Response.error_json(404u16, "REMOTE_RESULT_NOT_READY", "远程任务结果不可用")
+}
+
+priv fn rem_handle_batch_item(
+    principal: RemoteAuthPrincipal,
+    batch_key: str,
+    item_key: str,
+    do_cancel: bool,
+    now_ms: i64,
+) -> http.Response needs { huiyu_sqlite_ffi.WorkspaceStore } {
+    let scoped_id = "${principal.client_id}:${batch_key}"
+    let plan_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(scoped_id)? } catch { e => return ws_db_err_response(e) }
+    let .Some(plan) = plan_opt else {
+        return http.Response.error_json(404u16, "REMOTE_BATCH_NOT_FOUND", "找不到远程批次：${batch_key}")
+    }
+    let idx_opt: Option<u64> = for i in 0u64..plan.steps.len() {
+        if plan.steps[i].request_key == item_key || "${i + 1u64}" == item_key {
+            break .Some(i)
+        }
+    } else {
+        .None
+    }
+    let .Some(idx) = idx_opt else {
+        return http.Response.error_json(404u16, "REMOTE_BATCH_ITEM_NOT_FOUND", "找不到批次项：${item_key}")
+    }
+    if do_cancel {
+        let mut_p = plan.clone()
+        mut_p.steps[idx].state = "cancelled"
+        mut_p.revision += 1u64
+        mut_p.updated_at = now_ms
+        try {
+            huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(mut_p)?
+        } catch {
+            e => return ws_db_err_response(e)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"batchKey\":${std.json.encode(batch_key)},\"item\":${std.json.encode(mut_p.steps[idx])},\"cancelled\":true}")
+    }
+    ws_json_response(200u16, "{\"ok\":true,\"batchKey\":${std.json.encode(batch_key)},\"item\":${std.json.encode(plan.steps[idx])}}")
 }
 
 priv fn rem_handle_batches_create(
@@ -942,6 +1203,7 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
     StudioTaskService,
     VoiceService,
     VideoService,
+    OrtService,
     MainParityService,
 } {
     let shared: std.sync.Shared<std.sync.Mutex<RemoteRelayState>> = new_remote_relay_shared()
@@ -949,9 +1211,10 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
 
     fn status_json() -> str {
         let now_ms = std.time.wall_ns() / 1_000_000i64
+        let voice_online = VoiceService.get_status().online
         std.sync.Shared.with_mutex(shared) { mut st =>
             rem_ensure_loaded(mut st)
-            rem_format_status_json(mut st, now_ms)
+            rem_format_status_json(mut st, now_ms, voice_online)
         }
     }
 
@@ -1217,9 +1480,10 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
         }
 
         if rid == ROUTE_REM_STATUS || rid == ROUTE_REM_MUSE_RELAY_ALIAS {
+            let voice_online = VoiceService.get_status().online
             return ws_json_response(200u16, std.sync.Shared.with_mutex(shared) { mut st =>
                 rem_ensure_loaded(mut st)
-                rem_format_status_json(mut st, now_ms)
+                rem_format_status_json(mut st, now_ms, voice_online)
             })
         }
 
@@ -1258,6 +1522,7 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
                     }
                 }
                 let clear = huiyu_workspace_core.extract_bool_field(body_str, "clear") ?? false
+                let eff_url = rem_effective_url(st)
                 if clear {
                     let kept: Vec<StoredRemoteClient> = []
                     for i in 0u64..st.disk.clients.len() {
@@ -1268,9 +1533,19 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
                     st.disk.clients = kept
                     rem_save_disk(st)
                     ControlLogService.push("info", "remote-relay", "Cleared muse-default remote token")
-                    return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"tokenMasked\":\"\",\"clientId\":null}")
+                    return ws_json_response(200u16, "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"token\":\"\",\"configured\":false,\"tokenMasked\":\"\",\"clientId\":null}")
                 }
                 let supplied = (extract_json_str_field(body_str, "token") ?? "").trim()
+                let want_rotate = huiyu_workspace_core.extract_bool_field(body_str, "rotate") ?? false
+                if supplied.is_empty() && !want_rotate {
+                    for i in 0u64..st.disk.clients.len() {
+                        if st.disk.clients[i].id == "muse-default" && st.disk.clients[i].enabled {
+                            if rem_unseal_token(st.disk.clients[i].sealed_token.clone()) is .Some(existing_tok) {
+                                return ws_json_response(200u16, "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"token\":${std.json.encode(existing_tok)},\"configured\":true,\"clientId\":\"muse-default\",\"tokenMasked\":${std.json.encode(st.disk.clients[i].token_masked)}}")
+                            }
+                        }
+                    }
+                }
                 let plain_tok = if !supplied.is_empty() {
                     supplied
                 } else {
@@ -1308,7 +1583,7 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
                 }
                 rem_save_disk(st)
                 ControlLogService.push("info", "remote-relay", "Configured muse-default remote token (DPAPI sealed)")
-                ws_json_response(200u16, "{\"ok\":true,\"configured\":true,\"clientId\":\"muse-default\",\"token\":${std.json.encode(plain_tok)},\"tokenMasked\":${std.json.encode(masked)}}")
+                ws_json_response(200u16, "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"configured\":true,\"clientId\":\"muse-default\",\"token\":${std.json.encode(plain_tok)},\"tokenMasked\":${std.json.encode(masked)}}")
             }
         }
 
@@ -1436,13 +1711,15 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
             }
         }
 
-        // --- 2. Authenticated Remote Data Plane (11720..11746) ---
+        // --- 2. Authenticated Remote Data Plane (11720..11760) ---
         let required_scope = if rid == ROUTE_REM_JOB_PREVIEW
             || rid == ROUTE_REM_JOBS_CREATE
             || rid == ROUTE_REM_JOB_DELETE
             || rid == ROUTE_REM_BATCHES_CREATE
             || rid == ROUTE_REM_BATCH_DELETE
+            || rid == ROUTE_REM_BATCH_ITEM_DELETE
             || rid == ROUTE_REM_UPSCALE
+            || rid == ROUTE_REM_INPUTS_UPLOAD
         {
             "draw"
         } else if rid == ROUTE_REM_VIDEO_STATUS
@@ -1450,11 +1727,16 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
             || rid == ROUTE_REM_VIDEO_JOB_GET
             || rid == ROUTE_REM_VIDEO_JOB_DEL
             || rid == ROUTE_REM_VIDEO_JOB_RESULT
+            || rid == ROUTE_REM_VIDEO_BATCHES_POST
+            || rid == ROUTE_REM_VIDEO_BATCH_GET
+            || rid == ROUTE_REM_VIDEO_BATCH_DEL
+            || rid == ROUTE_REM_VIDEO_BATCH_CONCAT
+            || rid == ROUTE_REM_VIDEO_BATCH_RETRY
         {
             "video"
-        } else if rid == ROUTE_REM_VOICE_STATUS {
+        } else if rid == ROUTE_REM_VOICE_STATUS || rid == ROUTE_REM_VOICE_SAY {
             "voice"
-        } else if rid == ROUTE_REM_INTERROGATE_STATUS {
+        } else if rid == ROUTE_REM_INTERROGATE_STATUS || rid == ROUTE_REM_INTERROGATE_POST {
             "interrogate"
         } else if rid == ROUTE_REM_INBOX_PULL || rid == ROUTE_REM_INBOX_REPLY {
             "chat"
@@ -1527,6 +1809,9 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
         if rid == ROUTE_REM_JOB_DELETE {
             return rem_handle_job_one(principal, req.p0, true, now_ms)
         }
+        if rid == ROUTE_REM_JOB_RESULT {
+            return rem_handle_job_result(principal, req.p0)
+        }
         if rid == ROUTE_REM_BATCHES_CREATE {
             return rem_handle_batches_create(principal, body_str, now_ms)
         }
@@ -1535,6 +1820,48 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
         }
         if rid == ROUTE_REM_BATCH_DELETE {
             return rem_handle_batch_one(principal, req.p0, true, now_ms)
+        }
+        if rid == ROUTE_REM_BATCH_ITEM_GET {
+            return rem_handle_batch_item(principal, req.p0, req.p1, false, now_ms)
+        }
+        if rid == ROUTE_REM_BATCH_ITEM_DELETE {
+            return rem_handle_batch_item(principal, req.p0, req.p1, true, now_ms)
+        }
+        if rid == ROUTE_REM_INPUTS_UPLOAD {
+            let raw_bytes: Vec<u8> = if body_str.trim().starts_with("{") {
+                let b64 = extract_json_str_field(body_str, "imageBase64")
+                    ?? extract_json_str_field(body_str, "image")
+                    ?? ""
+                match decode_data_url_or_b64(b64) {
+                    .Ok(v) => v
+                    .Err(m) => return http.Response.error_json(400u16, "INVALID_INPUT_IMAGE", m)
+                }
+            } else {
+                req.body.clone()
+            }
+            match save_controlled_image_upload("muse-inputs", "muse_in", raw_bytes.view_of()) {
+                .Ok(w) => return http.Response.json(200u16, w)
+                .Err(m) => return http.Response.error_json(400u16, "INPUT_UPLOAD_FAILED", m)
+            }
+        }
+        if rid == ROUTE_REM_INPUT_GET {
+            let fname = req.p0.trim()
+            if fname.is_empty() || fname.contains("..") || fname.contains("/") || fname.contains("\\") {
+                return http.Response.error_json(400u16, "INVALID_INPUT_ID", "无效的输入图 ID")
+            }
+            let cfg = WorkspaceEnv.config()
+            let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+            let abs = std.path.join(std.path.join(base, "muse-inputs"), fname)
+            let bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs)?) } catch { std.sys.IoError { .. } => .None }
+            let .Some(bs) = bytes_opt else {
+                return http.Response.error_json(404u16, "INPUT_NOT_FOUND", "找不到远程输入图：${fname}")
+            }
+            return http.Response {
+                status: 200u16,
+                content_type: mime_for_path(fname),
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move bs),
+            }
         }
         if rid == ROUTE_REM_UPSCALE {
             return StudioTaskService.handle_request(ROUTE_SD_UPSCALE, "", "", req.query, req.session_hdr, req.body)
@@ -1554,13 +1881,107 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
         if rid == ROUTE_REM_VIDEO_JOB_RESULT {
             return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_JOB_RESULT, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
         }
+        if rid == ROUTE_REM_VIDEO_BATCHES_POST {
+            return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCHES_CREATE, p0: "", p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+        }
+        if rid == ROUTE_REM_VIDEO_BATCH_GET {
+            return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_GET, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+        }
+        if rid == ROUTE_REM_VIDEO_BATCH_DEL {
+            return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_DEL, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+        }
+        if rid == ROUTE_REM_VIDEO_BATCH_CONCAT {
+            return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_CONCAT, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+        }
+        if rid == ROUTE_REM_VIDEO_BATCH_RETRY {
+            return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_RETRY, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+        }
         if rid == ROUTE_REM_VOICE_STATUS {
             return http.Response.json(200u16, VoiceService.get_status())
+        }
+        if rid == ROUTE_REM_VOICE_SAY {
+            let parsed = try {
+                std.json.decode<VoiceTtsRequestWire>(body_str)?
+            } catch {
+                std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "voice/say 参数 JSON 格式无效")
+            }
+            match VoiceService.synthesize(parsed) {
+                .Ok(out) => return http.Response {
+                    status: 200u16,
+                    content_type: "audio/wav",
+                    headers: "X-Voice-Engine: ${out.engine}\r\nX-Voice-Sample-Rate: ${out.sample_rate}\r\nX-Voice-Duration-Ms: ${out.duration_ms}\r\n",
+                    body: http.Body.Bytes(move out.wav_bytes),
+                }
+                .Err(msg) => return http.Response.error_json(503u16, "VOICE_SYNTH_FAILED", msg)
+            }
         }
         if rid == ROUTE_REM_INTERROGATE_STATUS {
             let ppaths = resolve_pixai_model_paths(PixaiPathQuery {})
             let ready = !ppaths.model_path.is_empty() && dc_file_exists(ppaths.model_path) && !ppaths.tags_path.is_empty() && dc_file_exists(ppaths.tags_path)
             return ws_json_response(200u16, "{\"ok\":true,\"ready\":${ready},\"provider\":\"pixai-ort-webgpu\",\"modelPath\":${std.json.encode(ppaths.model_path)}}")
+        }
+        if rid == ROUTE_REM_INTERROGATE_POST {
+            let b64 = extract_json_str_field(body_str, "imageBase64")
+                ?? extract_json_str_field(body_str, "image")
+                ?? ""
+            let init_id = (extract_json_str_field(body_str, "initImage") ?? "").trim()
+            let cfg = WorkspaceEnv.config()
+            let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+            let img_path = if !b64.trim().is_empty() {
+                let raw_bs = match decode_data_url_or_b64(b64) {
+                    .Ok(v) => v
+                    .Err(m) => return http.Response.error_json(400u16, "INVALID_IMAGE", m)
+                }
+                match save_controlled_image_upload("muse-inputs", "muse_tag", raw_bs.view_of()) {
+                    .Ok(w) => std.path.join(std.path.join(base, "muse-inputs"), w.name)
+                    .Err(m) => return http.Response.error_json(400u16, "INPUT_SAVE_FAILED", m)
+                }
+            } else if !init_id.is_empty() && !init_id.contains("..") && !init_id.contains("/") && !init_id.contains("\\") {
+                std.path.join(std.path.join(base, "muse-inputs"), init_id)
+            } else {
+                return http.Response.error_json(400u16, "MISSING_IMAGE", "interrogate 需要提供 imageBase64 或已上传的 initImage")
+            }
+            let thresh = 0.35f64
+            let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+            let ort_res: Result<OrtPixaiTagResponse, huiyu_ort_ffi.OrtError> = try {
+                OrtService.run_pixai_tag(OrtPixaiTagRequest {
+                    image_path: img_path,
+                    threshold: thresh,
+                    runtime_dir: resolve_ort_runtime_dir(""),
+                    model_path: pp.model_path,
+                    tags_path: pp.tags_path,
+                })?
+            }
+            match ort_res {
+                .Ok(res) => return ws_json_response(200u16, format_pixai_interrogate_json(res.result, thresh))
+                .Err(err) => return http.Response.error_json(503u16, "INTERROGATE_FAILED", err.message)
+            }
+        }
+        if rid == ROUTE_REM_STUDIO_PROJECTS {
+            let items = try { huiyu_sqlite_ffi.WorkspaceStore.studio_list_projects()? } catch { e => return ws_db_err_response(e) }
+            let out = std.bytes.Bytes.with_capacity(256u64)
+            out.push_str("{\"ok\":true,\"projects\":[")
+            for i in 0u64..items.len() {
+                if i > 0u64 { out.push_byte(',') }
+                out.push_str(items[i])
+            }
+            out.push_str("]}")
+            return ws_json_response(200u16, out.to_str() ?? "{\"ok\":true,\"projects\":[]}")
+        }
+        if rid == ROUTE_REM_STUDIO_PROJECT_ONE {
+            let snap_opt = try { huiyu_sqlite_ffi.WorkspaceStore.studio_get_project(req.p0)? } catch { e => return ws_db_err_response(e) }
+            let .Some((proj, shots, assets, versions)) = snap_opt else {
+                return http.Response.error_json(404u16, "STUDIO_PROJECT_NOT_FOUND", "工作室项目不存在：${req.p0}")
+            }
+            let out = std.bytes.Bytes.with_capacity(512u64)
+            out.push_str("{\"ok\":true,\"project\":${proj},\"shots\":[")
+            for i in 0u64..shots.len() { if i > 0u64 { out.push_byte(',') }; out.push_str(shots[i]) }
+            out.push_str("],\"assets\":[")
+            for i in 0u64..assets.len() { if i > 0u64 { out.push_byte(',') }; out.push_str(assets[i]) }
+            out.push_str("],\"versions\":[")
+            for i in 0u64..versions.len() { if i > 0u64 { out.push_byte(',') }; out.push_str(versions[i]) }
+            out.push_str("]}")
+            return ws_json_response(200u16, out.to_str() ?? "{\"ok\":true,\"project\":null}")
         }
 
         if rid == ROUTE_REM_INBOX_PULL {
@@ -1668,17 +2089,31 @@ pub fn register_remote_relay_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Get, "/api/remote/v1/jobs", ROUTE_REM_JOBS_LIST)?
     b.add(.Get, "/api/remote/v1/jobs/{key}", ROUTE_REM_JOB_GET)?
     b.add(.Delete, "/api/remote/v1/jobs/{key}", ROUTE_REM_JOB_DELETE)?
+    b.add(.Get, "/api/remote/v1/jobs/{key}/result", ROUTE_REM_JOB_RESULT)?
     b.add(.Post, "/api/remote/v1/batches", ROUTE_REM_BATCHES_CREATE)?
     b.add(.Get, "/api/remote/v1/batches/{key}", ROUTE_REM_BATCH_GET)?
     b.add(.Delete, "/api/remote/v1/batches/{key}", ROUTE_REM_BATCH_DELETE)?
+    b.add(.Get, "/api/remote/v1/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_GET)?
+    b.add(.Delete, "/api/remote/v1/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_DELETE)?
+    b.add(.Post, "/api/remote/v1/inputs", ROUTE_REM_INPUTS_UPLOAD)?
+    b.add(.Get, "/api/remote/v1/inputs/{id}", ROUTE_REM_INPUT_GET)?
     b.add(.Post, "/api/remote/v1/upscale", ROUTE_REM_UPSCALE)?
     b.add(.Get, "/api/remote/v1/video/status", ROUTE_REM_VIDEO_STATUS)?
     b.add(.Post, "/api/remote/v1/video/jobs", ROUTE_REM_VIDEO_JOBS_POST)?
     b.add(.Get, "/api/remote/v1/video/jobs/{id}", ROUTE_REM_VIDEO_JOB_GET)?
     b.add(.Delete, "/api/remote/v1/video/jobs/{id}", ROUTE_REM_VIDEO_JOB_DEL)?
     b.add(.Get, "/api/remote/v1/video/jobs/{id}/result", ROUTE_REM_VIDEO_JOB_RESULT)?
+    b.add(.Post, "/api/remote/v1/video/batches", ROUTE_REM_VIDEO_BATCHES_POST)?
+    b.add(.Get, "/api/remote/v1/video/batches/{id}", ROUTE_REM_VIDEO_BATCH_GET)?
+    b.add(.Delete, "/api/remote/v1/video/batches/{id}", ROUTE_REM_VIDEO_BATCH_DEL)?
+    b.add(.Post, "/api/remote/v1/video/batches/{id}/concat", ROUTE_REM_VIDEO_BATCH_CONCAT)?
+    b.add(.Post, "/api/remote/v1/video/batches/{id}/retry", ROUTE_REM_VIDEO_BATCH_RETRY)?
     b.add(.Get, "/api/remote/v1/voice/status", ROUTE_REM_VOICE_STATUS)?
+    b.add(.Post, "/api/remote/v1/voice/say", ROUTE_REM_VOICE_SAY)?
     b.add(.Get, "/api/remote/v1/interrogate/status", ROUTE_REM_INTERROGATE_STATUS)?
+    b.add(.Post, "/api/remote/v1/interrogate", ROUTE_REM_INTERROGATE_POST)?
+    b.add(.Get, "/api/remote/v1/studio/projects", ROUTE_REM_STUDIO_PROJECTS)?
+    b.add(.Get, "/api/remote/v1/studio/projects/{id}", ROUTE_REM_STUDIO_PROJECT_ONE)?
     b.add(.Get, "/api/remote/v1/inbox", ROUTE_REM_INBOX_PULL)?
     b.add(.Post, "/api/remote/v1/reply", ROUTE_REM_INBOX_REPLY)?
 
@@ -1697,17 +2132,31 @@ pub fn register_remote_relay_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Get, "/api/muse/jobs", ROUTE_REM_JOBS_LIST + 100u32)?
     b.add(.Get, "/api/muse/jobs/{key}", ROUTE_REM_JOB_GET + 100u32)?
     b.add(.Delete, "/api/muse/jobs/{key}", ROUTE_REM_JOB_DELETE + 100u32)?
+    b.add(.Get, "/api/muse/jobs/{key}/result", ROUTE_REM_JOB_RESULT + 100u32)?
     b.add(.Post, "/api/muse/batches", ROUTE_REM_BATCHES_CREATE + 100u32)?
     b.add(.Get, "/api/muse/batches/{key}", ROUTE_REM_BATCH_GET + 100u32)?
     b.add(.Delete, "/api/muse/batches/{key}", ROUTE_REM_BATCH_DELETE + 100u32)?
+    b.add(.Get, "/api/muse/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_GET + 100u32)?
+    b.add(.Delete, "/api/muse/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_DELETE + 100u32)?
+    b.add(.Post, "/api/muse/inputs", ROUTE_REM_INPUTS_UPLOAD + 100u32)?
+    b.add(.Get, "/api/muse/inputs/{id}", ROUTE_REM_INPUT_GET + 100u32)?
     b.add(.Post, "/api/muse/upscale", ROUTE_REM_UPSCALE + 100u32)?
     b.add(.Get, "/api/muse/video/status", ROUTE_REM_VIDEO_STATUS + 100u32)?
     b.add(.Post, "/api/muse/video/jobs", ROUTE_REM_VIDEO_JOBS_POST + 100u32)?
     b.add(.Get, "/api/muse/video/jobs/{id}", ROUTE_REM_VIDEO_JOB_GET + 100u32)?
     b.add(.Delete, "/api/muse/video/jobs/{id}", ROUTE_REM_VIDEO_JOB_DEL + 100u32)?
     b.add(.Get, "/api/muse/video/jobs/{id}/result", ROUTE_REM_VIDEO_JOB_RESULT + 100u32)?
+    b.add(.Post, "/api/muse/video/batches", ROUTE_REM_VIDEO_BATCHES_POST + 100u32)?
+    b.add(.Get, "/api/muse/video/batches/{id}", ROUTE_REM_VIDEO_BATCH_GET + 100u32)?
+    b.add(.Delete, "/api/muse/video/batches/{id}", ROUTE_REM_VIDEO_BATCH_DEL + 100u32)?
+    b.add(.Post, "/api/muse/video/batches/{id}/concat", ROUTE_REM_VIDEO_BATCH_CONCAT + 100u32)?
+    b.add(.Post, "/api/muse/video/batches/{id}/retry", ROUTE_REM_VIDEO_BATCH_RETRY + 100u32)?
     b.add(.Get, "/api/muse/voice/status", ROUTE_REM_VOICE_STATUS + 100u32)?
+    b.add(.Post, "/api/muse/voice/say", ROUTE_REM_VOICE_SAY + 100u32)?
     b.add(.Get, "/api/muse/interrogate/status", ROUTE_REM_INTERROGATE_STATUS + 100u32)?
+    b.add(.Post, "/api/muse/interrogate", ROUTE_REM_INTERROGATE_POST + 100u32)?
+    b.add(.Get, "/api/muse/studio/projects", ROUTE_REM_STUDIO_PROJECTS + 100u32)?
+    b.add(.Get, "/api/muse/studio/projects/{id}", ROUTE_REM_STUDIO_PROJECT_ONE + 100u32)?
     b.add(.Get, "/api/muse/desktop/inbox", ROUTE_REM_INBOX_PULL + 100u32)?
     b.add(.Post, "/api/muse/desktop/reply", ROUTE_REM_INBOX_REPLY + 100u32)?
 }
@@ -1729,7 +2178,10 @@ pub fn handle_remote_relay_route(
     let auth_hdr = req.header("authorization")
     let alt_hdr: Option<str> = match req.header("x-remote-token") {
         .Some(v) => .Some(v)
-        .None => req.header("x-muse-token")
+        .None => match req.header("x-muse-token") {
+            .Some(v) => .Some(v)
+            .None => req.header("x-token")
+        }
     }
     let agent_hdr: Option<str> = match req.header("x-remote-agent") {
         .Some(v) => .Some(v)

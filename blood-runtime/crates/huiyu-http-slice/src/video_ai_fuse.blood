@@ -56,17 +56,29 @@ priv fn extract_json_object_from_llm(content: str) -> Option<str> {
 }
 
 priv fn extract_chat_config_overrides(body_str: str) -> (str, str, str) {
+    let top_model = extract_json_str_field(body_str, "model") ?? ""
+    if extract_raw_json_field(body_str, "api") is .Some(top_api) {
+        let url = extract_json_str_field(top_api, "baseUrl")
+            ?? extract_json_str_field(top_api, "apiUrl")
+            ?? ""
+        let model = extract_json_str_field(top_api, "model") ?? top_model.clone()
+        let key = extract_json_str_field(top_api, "apiKey") ?? ""
+        if !url.is_empty() || !model.is_empty() || !key.is_empty() {
+            return (url, model, key)
+        }
+    }
     let .Some(cc) = extract_raw_json_field(body_str, "chatConfig") else {
-        return ("", "", "")
+        return ("", top_model, "")
     }
     let api_obj = extract_raw_json_field(cc, "api") ?? cc.clone()
     let url = extract_json_str_field(api_obj, "apiUrl")
         ?? extract_json_str_field(api_obj, "baseUrl")
         ?? extract_json_str_field(cc, "apiUrl")
+        ?? extract_json_str_field(cc, "baseUrl")
         ?? ""
     let model = extract_json_str_field(api_obj, "model")
         ?? extract_json_str_field(cc, "model")
-        ?? ""
+        ?? top_model
     let key = extract_json_str_field(api_obj, "apiKey")
         ?? extract_json_str_field(cc, "apiKey")
         ?? ""

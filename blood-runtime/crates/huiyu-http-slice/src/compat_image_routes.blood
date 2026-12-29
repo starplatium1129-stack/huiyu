@@ -170,6 +170,7 @@ priv struct ActiveTaskBinding {
     pub manga_op: str = ""
     pub created_at: i64 = 0i64
     pub last_ping_ms: i64 = 0i64
+    pub last_preview_ver: str = ""
 }
 
 priv struct DirectJobMeta {
@@ -196,6 +197,7 @@ priv struct DirectJobMeta {
     pub last_state: str
     pub last_step: u64
     pub last_ping_ms: i64
+    pub last_preview_ver: str = ""
 }
 
 priv struct DirectMangaTrack {
@@ -507,7 +509,12 @@ priv fn format_direct_job_json(route_family: str, job_id: str, meta_opt: Option<
             let metadata_json = huiyu_workspace_core.merge_json_objects(base_input, meta_patch, false)
             let char_part = match char_opt { .Some(c) => ",\"character\":${std.json.encode(c)}", .None => "" }
             let lora_part = match lora_opt { .Some(l) => ",\"loraId\":${std.json.encode(l)}", .None => "" }
-            .Some("{\"id\":${std.json.encode(job_id)},\"status\":${std.json.encode(st_str)},\"provider\":\"native\",\"modelId\":${std.json.encode(eff_model_id)}${char_part}${lora_part},\"progress\":${prog},\"progressText\":${std.json.encode(prog_text)},\"currentNode\":${std.json.encode(node)},\"seed\":${seed_val},\"elapsedSeconds\":${elapsed_s},\"createdAt\":${created_at},\"finishedAt\":${fin_json},\"generationMs\":${gen_ms_json},\"rcasStrength\":${wire.rcas_strength},\"queuePosition\":${wire.queue_position},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"resultBytes\":${bytes_json},\"resultSha256\":${sha_json},\"upstreamSettled\":${settled},\"unknown\":false,\"metadata\":${metadata_json},\"error\":${err_json},\"code\":${code_json}}")
+            let prev_part = if !settled && !wire.preview_version.is_empty() {
+                ",\"previewVersion\":${std.json.encode(wire.preview_version)},\"previewDataUrl\":null"
+            } else {
+                ""
+            }
+            .Some("{\"id\":${std.json.encode(job_id)},\"status\":${std.json.encode(st_str)},\"provider\":\"native\",\"modelId\":${std.json.encode(eff_model_id)}${char_part}${lora_part},\"progress\":${prog},\"progressText\":${std.json.encode(prog_text)},\"currentNode\":${std.json.encode(node)},\"seed\":${seed_val},\"elapsedSeconds\":${elapsed_s},\"createdAt\":${created_at},\"finishedAt\":${fin_json},\"generationMs\":${gen_ms_json},\"rcasStrength\":${wire.rcas_strength},\"queuePosition\":${wire.queue_position},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"resultBytes\":${bytes_json},\"resultSha256\":${sha_json},\"upstreamSettled\":${settled},\"unknown\":false${prev_part},\"metadata\":${metadata_json},\"error\":${err_json},\"code\":${code_json}}")
         }
         .None => .None
     }
@@ -1900,7 +1907,7 @@ priv fn sync_active_tasks_and_batches(
             "running"
         }
         let terminal = st_str == "succeeded" || st_str == "failed" || st_str == "cancelled"
-        let changed = wire.state != m.last_state || wire.current_step != m.last_step || terminal
+        let changed = wire.state != m.last_state || wire.current_step != m.last_step || wire.preview_version != m.last_preview_ver || terminal
         if changed {
             let next_bytes = m.result_bytes
             let next_sha = m.result_sha256.clone()
@@ -1941,6 +1948,7 @@ priv fn sync_active_tasks_and_batches(
                 last_state: wire.state.clone(),
                 last_step: wire.current_step,
                 last_ping_ms: now_ms,
+                last_preview_ver: wire.preview_version.clone(),
             }
             st.direct_jobs.insert(jid.clone(), updated_meta)
             if format_direct_job_json(m.route_family, jid, st.direct_jobs.lookup(jid)) is .Some(job_json) {
@@ -2232,7 +2240,8 @@ priv fn sync_active_tasks_and_batches(
             }
         }
         let cur_step: i32 = match wire_opt { .Some(w) => w.current_step.to_i32(), .None => b.last_step }
-        let changed = next_status != b.last_status || cur_step != b.last_step
+        let cur_pver: str = match wire_opt { .Some(w) => w.preview_version.clone(), .None => b.last_preview_ver.clone() }
+        let changed = next_status != b.last_status || cur_step != b.last_step || cur_pver != b.last_preview_ver
         let next_ping_ms = b.last_ping_ms
 
         if changed {
@@ -2278,7 +2287,12 @@ priv fn sync_active_tasks_and_batches(
                     } else {
                         "正在加载模型…"
                     }
-                    "{\"status\":\"running\",\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":{\"value\":${prog_v},\"message\":${std.json.encode(msg_s)},\"currentNode\":${std.json.encode(node_s)},\"elapsedSeconds\":${elapsed_s},\"previewDataUrl\":null}}"
+                    let pver_part = if !cur_pver.is_empty() {
+                        ",\"previewVersion\":${std.json.encode(cur_pver)}"
+                    } else {
+                        ""
+                    }
+                    "{\"status\":\"running\",\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":{\"value\":${prog_v},\"message\":${std.json.encode(msg_s)},\"currentNode\":${std.json.encode(node_s)},\"elapsedSeconds\":${elapsed_s},\"previewDataUrl\":null${pver_part}}}"
                 }
                 let updated_json = huiyu_workspace_core.merge_json_objects(row.record_json, extra_patch, false)
                 let _ = try {
@@ -2324,6 +2338,7 @@ priv fn sync_active_tasks_and_batches(
                 last_status: next_status,
                 created_at: b.created_at,
                 last_ping_ms: next_ping_ms,
+                last_preview_ver: cur_pver,
             })
         }
     }
@@ -3014,6 +3029,27 @@ priv fn studio_task_dispatch(
     if route_id == ROUTE_ANIMA_JOB_GET || route_id == ROUTE_DIRECT_CREATIVE_JOB_GET
         || route_id == ROUTE_DIRECT_MOSS_JOB_GET || route_id == ROUTE_DIRECT_QWEN_JOB_GET || route_id == ROUTE_DIRECT_KEYFRAME_JOB_GET {
         let fam = direct_family_for_route(route_id)
+        if ws_query_param(query, "previewFrame") is .Some(_) {
+            if st.direct_jobs.lookup(param0) is .Some(m) {
+                if m.route_family != fam {
+                    return http.Response { status: 204u16, content_type: "", headers: "Cache-Control: no-store\r\n", body: http.Body.Empty }
+                }
+            }
+            match SdRenderService.get_preview_jpeg(param0) {
+                .Some((_, jpg)) => {
+                    if !jpg.is_empty() && jpg.len() <= 512u64 * 1024u64 {
+                        return http.Response {
+                            status: 200u16,
+                            content_type: "image/jpeg",
+                            headers: "Cache-Control: no-store\r\n",
+                            body: http.Body.Bytes(move jpg),
+                        }
+                    }
+                }
+                .None => {}
+            }
+            return http.Response { status: 204u16, content_type: "", headers: "Cache-Control: no-store\r\n", body: http.Body.Empty }
+        }
         if st.direct_jobs.lookup(param0) is .Some(m) {
             if m.route_family != fam {
                 return http.Response.error_json(404u16, "JOB_NOT_FOUND", "生成任务不存在")
@@ -3211,6 +3247,28 @@ priv fn studio_task_dispatch(
     }
 
     if route_id == ROUTE_TASKS_GET || route_id == ROUTE_TASKS_RECONCILE {
+        if route_id == ROUTE_TASKS_GET && ws_query_param(query, "previewFrame") is .Some(_) {
+            let sd_id_opt: Option<str> = .None
+            for i in 0u64..st.active.len() {
+                if st.active[i].task_id == param0 && !st.active[i].is_manga {
+                    sd_id_opt = .Some(st.active[i].sd_job_id.clone())
+                    break
+                }
+            }
+            if sd_id_opt is .Some(sd_jid) {
+                if SdRenderService.get_preview_jpeg(sd_jid) is .Some((_, jpg)) {
+                    if !jpg.is_empty() && jpg.len() <= 512u64 * 1024u64 {
+                        return http.Response {
+                            status: 200u16,
+                            content_type: "image/jpeg",
+                            headers: "Cache-Control: no-store\r\n",
+                            body: http.Body.Bytes(move jpg),
+                        }
+                    }
+                }
+            }
+            return http.Response { status: 204u16, content_type: "", headers: "Cache-Control: no-store\r\n", body: http.Body.Empty }
+        }
         let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
         match row_opt {
             .Some(row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}")

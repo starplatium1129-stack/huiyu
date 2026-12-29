@@ -292,6 +292,44 @@ pub fn sort_order_sql(sort: str, has_search: bool) -> Option<str> {
     }
 }
 
+/// Collects sorted distinct non-empty facet values (`character_id`, `category`, `rating`)
+/// for the requested catalog `kind` (matching `runtime-rs/crates/huiyu-catalog/src/catalog/query.rs`).
+pub fn query_catalog_facets(mut db: SqliteDb, kind: str) -> CatalogFacets needs { Sqlite3Native } fails { SqliteError } {
+    let is_media = kind == "media"
+    let where_k = if is_media { "kind IN ('scene','blueprint') AND deleted=0" } else { "kind=? AND deleted=0" }
+    let chars = Vec.new<str>()
+    let cats = Vec.new<str>()
+    let ratings = Vec.new<str>()
+    {
+        let s = db.prepare("SELECT DISTINCT character_id FROM content_records WHERE ${where_k} AND character_id != '' ORDER BY character_id")?
+        defer SqliteStmt.finalize(move s)
+        if !is_media { s.bind_text(1i32, kind)? }
+        while s.step()? == SQLITE_ROW {
+            let v = s.col_text(0i32)?
+            if !v.is_empty() { chars.push(v) }
+        }
+    }
+    {
+        let s = db.prepare("SELECT DISTINCT category FROM content_records WHERE ${where_k} AND category != '' ORDER BY category")?
+        defer SqliteStmt.finalize(move s)
+        if !is_media { s.bind_text(1i32, kind)? }
+        while s.step()? == SQLITE_ROW {
+            let v = s.col_text(0i32)?
+            if !v.is_empty() { cats.push(v) }
+        }
+    }
+    {
+        let s = db.prepare("SELECT DISTINCT rating FROM content_records WHERE ${where_k} AND rating != '' ORDER BY rating")?
+        defer SqliteStmt.finalize(move s)
+        if !is_media { s.bind_text(1i32, kind)? }
+        while s.step()? == SQLITE_ROW {
+            let v = s.col_text(0i32)?
+            if !v.is_empty() { ratings.push(v) }
+        }
+    }
+    CatalogFacets { characters: chars, categories: cats, ratings }
+}
+
 /// Filtered, sorted, FTS5-narrowed paginated browse matching `runtime-rs/crates/huiyu-catalog/src/catalog/query.rs`.
 pub fn query_catalog_filtered_with_version(mut db: SqliteDb, version: i64, filter: CatalogFilter) -> CatalogPageResult needs { Sqlite3Native } fails { SqliteError } {
     let page = if filter.page < 1i64 { 1i64 } else { filter.page }
@@ -412,12 +450,15 @@ pub fn query_catalog_filtered_with_version(mut db: SqliteDb, version: i64, filte
         }
     }
 
+    let facets = query_catalog_facets(mut db, filter.kind)?
     CatalogPageResult {
         version,
+        character_version: version,
         items,
         total,
         page: selected_page,
         page_size: size,
+        facets,
     }
 }
 

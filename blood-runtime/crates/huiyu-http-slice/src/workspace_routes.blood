@@ -67,6 +67,12 @@ const ROUTE_WS_BACKUPS_RESTORE: u32 = 10664u32
 const ROUTE_WS_IMPORT_LEGACY: u32 = 10665u32
 const ROUTE_WS_DUP_SCAN_GET: u32 = 10666u32
 const ROUTE_WS_DUP_SCAN_POST: u32 = 10667u32
+const ROUTE_WS_STUDIO_PROJECTS_GET: u32 = 10668u32
+const ROUTE_WS_STUDIO_PROJECT_GET: u32 = 10669u32
+const ROUTE_WS_STUDIO_CHANGES_POST: u32 = 10670u32
+const ROUTE_WS_OP_GET: u32 = 10671u32
+const ROUTE_WS_OP_PROGRESS: u32 = 10672u32
+const ROUTE_WS_OP_CANCEL: u32 = 10673u32
 
 @derive(Eq, Show)
 pub struct WorkspaceConfig {
@@ -129,6 +135,7 @@ priv struct WorkspaceRuntimeState {
     pub cfg: WorkspaceConfig
     pub started_ns: u64
     pub pending: Map<str, PendingUpload>
+    pub completed_ops: Map<str, str>
     pub loaded: bool
 }
 
@@ -383,7 +390,7 @@ priv fn ws_compute_sample_hash(bs: [u8]) -> str needs { huiyu_net_ffi.NetRuntime
     try { huiyu_net_ffi.NetRuntime.sha256_hex(sample.view_of())? } catch { huiyu_net_ffi.NetError { .. } => "err" }
 }
 
-priv fn ws_run_duplicate_scan() -> str needs { huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, std.sys.Fs } {
+priv fn ws_run_duplicate_scan() -> str needs { huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, std.sys.Fs, std.sys.Clock } {
     let media_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_media()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
     let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
     let cands: Vec<huiyu_workspace_core.DupFileCandidate> = []
@@ -427,8 +434,11 @@ priv fn ws_run_duplicate_scan() -> str needs { huiyu_sqlite_ffi.WorkspaceStore, 
         }
     }
     let groups = huiyu_workspace_core.dup_stage3_finalize(stage2_hashed.view_of())
+    let plan_id = "dup-plan-${std.time.wall_ns() / 1_000_000i64}"
     let out = std.bytes.Bytes.with_capacity(256u64)
-    out.push_str("{\"ok\":true,\"scannedFiles\":")
+    out.push_str("{\"ok\":true,\"planId\":")
+    out.push_str(std.json.encode(plan_id))
+    out.push_str(",\"partial\":false,\"scannedFiles\":")
     out.push_u64(cands.len())
     out.push_str(",\"stage1Candidates\":")
     out.push_u64(stage1.len())
@@ -438,18 +448,30 @@ priv fn ws_run_duplicate_scan() -> str needs { huiyu_sqlite_ffi.WorkspaceStore, 
     for i in 0u64..groups.len() {
         if i > 0u64 { out.push_byte(',') }
         let g = groups[i]
-        out.push_str("{\"sha256\":")
+        out.push_str("{\"id\":")
+        out.push_str(std.json.encode(g.sha256))
+        out.push_str(",\"sha256\":")
         out.push_str(std.json.encode(g.sha256))
         out.push_str(",\"bytes\":")
         out.push_u64(g.bytes)
-        out.push_str(",\"aliases\":")
+        out.push_str(",\"files\":[")
+        let nfiles = if g.aliases.len() < g.paths.len() { g.aliases.len() } else { g.paths.len() }
+        for j in 0u64..nfiles {
+            if j > 0u64 { out.push_byte(',') }
+            out.push_str("{\"id\":")
+            out.push_str(std.json.encode(g.aliases[j]))
+            out.push_str(",\"path\":")
+            out.push_str(std.json.encode(g.paths[j]))
+            out.push_byte('}')
+        }
+        out.push_str("],\"aliases\":")
         out.push_str(std.json.encode(g.aliases))
         out.push_str(",\"paths\":")
         out.push_str(std.json.encode(g.paths))
         out.push_byte('}')
     }
     out.push_str("]}")
-    out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"groups\":[]}" }
+    out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"planId\":\"dup-empty\",\"partial\":false,\"groups\":[]}" }
 }
 
 pub service WorkspaceEnv {
@@ -472,8 +494,52 @@ priv fn new_workspace_shared() -> std.sync.Shared<std.sync.Mutex<WorkspaceRuntim
         cfg: WorkspaceConfig {},
         started_ns: 0u64,
         pending: Map.new<str, PendingUpload>(),
+        completed_ops: Map.new<str, str>(),
         loaded: false,
     })
+}
+
+priv fn ws_make_uuid_v4(seed: str) -> str needs { huiyu_net_ffi.NetRuntime } {
+    let h = try { huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(seed))? } catch { huiyu_net_ffi.NetError { .. } => "00000000000040008000000000000000" }
+    if h.len() < 32u64 {
+        return "00000000-0000-4000-8000-000000000000"
+    }
+    let p1 = h[0u64..8u64].clone()
+    let p2 = h[8u64..12u64].clone()
+    let p3 = h[13u64..16u64].clone()
+    let p4 = h[17u64..20u64].clone()
+    let p5 = h[20u64..32u64].clone()
+    "${p1}-${p2}-4${p3}-a${p4}-${p5}"
+}
+
+priv fn ws_unquote_id_raw(raw: str) -> str {
+    let t = raw.trim()
+    if t.len() >= 2u64 && t.starts_with("\"") && t.ends_with("\"") {
+        let dec: Option<str> = try { .Some(std.json.decode<str>(t)?) } catch { std.json.Bad { .. } => .None }
+        if dec is .Some(s) { return s }
+    }
+    t
+}
+
+priv fn ws_extract_raw_id_list_from_items(body_str: str, field_name: str) -> Vec<(str, str)> {
+    let out: Vec<(str, str)> = []
+    if extract_raw_json_field(body_str, field_name) is .Some(items_raw) {
+        let parts = items_raw.split("}")
+        for i in 0u64..parts.len() {
+            let seg = "${parts[i]}}"
+            let brace_opt: Option<u64> = try { .Some(seg.find("{")?) } catch { NotFound { .. } => .None }
+            if brace_opt is .Some(pos) {
+                let obj = seg[pos..seg.len()].clone()
+                if extract_raw_json_field(obj, "id") is .Some(id_raw) {
+                    let clean = ws_unquote_id_raw(id_raw)
+                    if !clean.is_empty() {
+                        out.push((clean, id_raw.trim()))
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 priv fn release_workspace_shared(move shared: std.sync.Shared<std.sync.Mutex<WorkspaceRuntimeState>>) {
@@ -578,7 +644,8 @@ priv fn ws_dispatch(
             let cfg_path = std.path.join(st.cfg.runtime_root, "config.json")
             let cfg_opt: Option<str> = try { .Some(std.sys.Fs.read_text(cfg_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
             if cfg_opt is .Some(raw) {
-                let merged = huiyu_workspace_core.merge_json_objects(raw, "{\"ok\":true}", false)
+                let with_defaults = huiyu_workspace_core.merge_json_objects("{\"ok\":true,\"voices\":{}}", raw, false)
+                let merged = huiyu_workspace_core.merge_json_objects(with_defaults, "{\"ok\":true}", false)
                 return ws_json_response(200u16, merged)
             }
         }
@@ -615,12 +682,14 @@ priv fn ws_dispatch(
 
     if route_id == ROUTE_WS_STATUS {
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { e => return ws_db_err_response(e) }
+        let art_rev = try { huiyu_sqlite_ffi.WorkspaceStore.artwork_revision()? } catch { e => return ws_db_err_response(e) }
+        let schema_ver = try { huiyu_sqlite_ffi.WorkspaceStore.schema_version()? } catch { e => return ws_db_err_response(e) }
         let all = try { huiyu_sqlite_ffi.WorkspaceStore.list_all_artworks()? } catch { e => return ws_db_err_response(e) }
         let facets = huiyu_workspace_core.compute_gallery_facets(all.view_of())
         let mcnt = try { huiyu_sqlite_ffi.WorkspaceStore.media_count()? } catch { e => return ws_db_err_response(e) }
         let rec_cnt = huiyu_sqlite_ffi.WorkspaceStore.recovered_task_count()
         let root_dir = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
-        let json = "{\"result\":{\"ok\":true,\"engine\":\"sqlite-wal\",\"workspaceId\":${std.json.encode(st.cfg.workspace_id)},\"runtimeEpoch\":${std.json.encode(st.cfg.runtime_epoch)},\"revision\":${rev},\"artworkCount\":${facets.total_live},\"trashCount\":${facets.total_trash},\"mediaCount\":${mcnt},\"recoveredInterruptedTasks\":${rec_cnt},\"readOnly\":false,\"storagePath\":${std.json.encode(root_dir)}}}"
+        let json = "{\"result\":{\"ok\":true,\"engine\":\"sqlite-wal\",\"workspaceId\":${std.json.encode(st.cfg.workspace_id)},\"runtimeEpoch\":${std.json.encode(st.cfg.runtime_epoch)},\"writerEpoch\":${std.json.encode(st.cfg.runtime_epoch)},\"schemaVersion\":${schema_ver},\"revision\":${rev},\"artworkRevision\":${art_rev},\"artworkCount\":${facets.total_live},\"trashCount\":${facets.total_trash},\"mediaCount\":${mcnt},\"recoveredInterruptedTasks\":${rec_cnt},\"readOnly\":false,\"storagePath\":${std.json.encode(root_dir)}}}"
         return ws_json_response(200u16, json)
     }
 
@@ -714,9 +783,11 @@ priv fn ws_dispatch(
     }
 
     if route_id == ROUTE_WS_PROJECTS_GET {
-        let (_, projs) = try { huiyu_sqlite_ffi.WorkspaceStore.list_projects()? } catch { e => return ws_db_err_response(e) }
+        let (rev, projs) = try { huiyu_sqlite_ffi.WorkspaceStore.list_projects()? } catch { e => return ws_db_err_response(e) }
         let out = std.bytes.Bytes.with_capacity(256u64)
-        out.push_str("{\"result\":[")
+        out.push_str("{\"result\":{\"revision\":")
+        out.push_i64(rev)
+        out.push_str(",\"items\":[")
         for i in 0u64..projs.len() {
             if i > 0u64 { out.push_byte(',') }
             let p = projs[i]
@@ -730,8 +801,8 @@ priv fn ws_dispatch(
             out.push_str(std.json.encode(p.artwork_ids))
             out.push_byte('}')
         }
-        out.push_str("]}")
-        let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":[]}" }
+        out.push_str("]}}")
+        let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":{\"revision\":0,\"items\":[]}}" }
         return ws_json_response(200u16, s)
     }
     if route_id == ROUTE_WS_PROJECTS_POST {
@@ -740,12 +811,16 @@ priv fn ws_dispatch(
         let proj_raw = extract_raw_json_field(body_str, "project") ?? return http.Response.error_json(400u16, "MISSING_PROJECT", "missing project body")
         let aids = huiyu_workspace_core.extract_str_array_field(body_str, "artworkIds")
         let exp_rev = extract_json_i64_field(body_str, "expectedRevision")
-        let (_, rev) = try { huiyu_sqlite_ffi.WorkspaceStore.save_project(proj_raw, aids, exp_rev)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"saveProject\",\"revision\":${rev}}}")
+        let (pk, rev) = try { huiyu_sqlite_ffi.WorkspaceStore.save_project(proj_raw, aids, exp_rev)? } catch { e => return ws_db_err_response(e) }
+        let id_raw = extract_raw_json_field(proj_raw, "id") ?? std.json.encode(pk)
+        let proj_obj = "{\"id\":${id_raw},\"body\":${proj_raw},\"revision\":${rev},\"artworkIds\":${std.json.encode(aids)}}"
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"saveProject\",\"revision\":${rev},\"project\":${proj_obj}}}")
     }
     if route_id == ROUTE_WS_PROJECT_SMART_DEL {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let op_id = extract_json_str_field(body_str, "operationId") ?? ws_query_param(query, "operationId") ?? "op-del-smart"
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.delete_project(param0)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"kind\":\"deleteSmartAlbum\",\"revision\":${rev}}}")
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"deleteSmartAlbum\",\"revision\":${rev},\"deleted\":true,\"id\":${std.json.encode(param0)}}}")
     }
 
     if route_id == ROUTE_WS_GALLERY_CATALOG {
@@ -792,7 +867,9 @@ priv fn ws_dispatch(
         out.push_str(",\"tags\":[")
         for i in 0u64..facets.tags.len() {
             if i > 0u64 { out.push_byte(',') }
-            out.push_str("{\"name\":")
+            out.push_str("{\"value\":")
+            out.push_str(std.json.encode(facets.tags[i].name))
+            out.push_str(",\"name\":")
             out.push_str(std.json.encode(facets.tags[i].name))
             out.push_str(",\"count\":")
             out.push_u64(facets.tags[i].count)
@@ -801,31 +878,64 @@ priv fn ws_dispatch(
         out.push_str("],\"models\":[")
         for i in 0u64..facets.models.len() {
             if i > 0u64 { out.push_byte(',') }
-            out.push_str("{\"name\":")
+            out.push_str("{\"value\":")
+            out.push_str(std.json.encode(facets.models[i].name))
+            out.push_str(",\"name\":")
             out.push_str(std.json.encode(facets.models[i].name))
             out.push_str(",\"count\":")
             out.push_u64(facets.models[i].count)
             out.push_byte('}')
         }
-        out.push_str("],\"generation\":{},\"albums\":[")
+        out.push_str("],\"generation\":{\"model\":[")
+        for i in 0u64..facets.models.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str("{\"value\":")
+            out.push_str(std.json.encode(facets.models[i].name))
+            out.push_str(",\"count\":")
+            out.push_u64(facets.models[i].count)
+            out.push_byte('}')
+        }
+        out.push_str("]},\"albums\":[")
         for i in 0u64..projects.len() {
             if i > 0u64 { out.push_byte(',') }
+            let p = projects[i]
             out.push_str("{\"id\":")
-            out.push_str(projects[i].id_json)
+            out.push_str(p.id_json)
             out.push_str(",\"body\":")
-            out.push_str(projects[i].body_json)
+            out.push_str(p.body_json)
             out.push_str(",\"count\":")
-            out.push_u64(projects[i].artwork_ids.len())
-            out.push_byte('}')
+            out.push_u64(p.artwork_ids.len())
+            out.push_str(",\"coverIds\":[")
+            let cmax = if p.artwork_ids.len() < 3u64 { p.artwork_ids.len() } else { 3u64 }
+            for ci in 0u64..cmax {
+                if ci > 0u64 { out.push_byte(',') }
+                out.push_str(std.json.encode(p.artwork_ids[ci]))
+            }
+            out.push_str("]}")
         }
         out.push_str("],\"characters\":[")
         for i in 0u64..facets.characters.len() {
             if i > 0u64 { out.push_byte(',') }
+            let cname = facets.characters[i].name
             out.push_str("{\"id\":")
-            out.push_str(std.json.encode(facets.characters[i].name))
+            out.push_str(std.json.encode(cname))
             out.push_str(",\"count\":")
             out.push_u64(facets.characters[i].count)
-            out.push_byte('}')
+            out.push_str(",\"coverIds\":[")
+            let ccnt: u64 = 0u64
+            for ai in 0u64..all.len() {
+                if ccnt >= 3u64 { break }
+                if all[ai].deleted_at is .Some(_) { continue }
+                let ch = huiyu_workspace_core.extract_str_field(all[ai].body_json, "characterId")
+                    ?? huiyu_workspace_core.extract_str_field(all[ai].body_json, "character")
+                    ?? ""
+                if ch == cname {
+                    if ccnt > 0u64 { out.push_byte(',') }
+                    out.push_str(all[ai].id_json)
+                    ccnt += 1u64
+                }
+            }
+            out.push_str("]}")
         }
         out.push_str("],\"covers\":[]}}")
         let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":{\"revision\":0,\"total\":0}}" }
@@ -835,19 +945,36 @@ priv fn ws_dispatch(
     if route_id == ROUTE_WS_GALLERY_QUERY {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
         let query_obj = extract_raw_json_field(body_str, "query") ?? body_str.clone()
-        let cursor_opt = extract_json_str_field(body_str, "cursor")
+        let cursor_opt: Option<str> = match extract_json_str_field(body_str, "cursor") {
+            .Some(s) => .Some(s)
+            .None => match extract_raw_json_field(body_str, "cursor") {
+                .Some(cobj) => {
+                    if extract_json_str_field(cobj, "key") is .Some(k) {
+                        if k.starts_with("off:") {
+                            .Some(k[4u64..k.len()].clone())
+                        } else {
+                            .Some(k)
+                        }
+                    } else {
+                        .None
+                    }
+                }
+                .None => .None
+            }
+        }
         let limit_opt = extract_json_u64_field(body_str, "limit")
         let filter = huiyu_workspace_core.parse_gallery_filter(query_obj, cursor_opt, limit_opt)
 
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { e => return ws_db_err_response(e) }
         let page = try { huiyu_sqlite_ffi.WorkspaceStore.query_artworks_indexed(filter)? } catch { e => return ws_db_err_response(e) }
 
+        let proj_ver = "p${rev}"
         let out = std.bytes.Bytes.with_capacity(512u64)
         out.push_str("{\"result\":{\"revision\":")
         out.push_i64(rev)
-        out.push_str(",\"projectsVersion\":\"p")
-        out.push_i64(rev)
-        out.push_str("\",\"total\":")
+        out.push_str(",\"projectsVersion\":")
+        out.push_str(std.json.encode(proj_ver))
+        out.push_str(",\"total\":")
         out.push_u64(page.total)
         out.push_str(",\"items\":[")
         for i in 0u64..page.items.len() {
@@ -856,7 +983,21 @@ priv fn ws_dispatch(
         }
         out.push_str("],\"nextCursor\":")
         match page.next_cursor {
-            .Some(c) => out.push_str(std.json.encode(c))
+            .Some(c) => {
+                let last_time = if !page.items.is_empty() { page.items[page.items.len() - 1u64].created_at } else { now_ms }
+                let key_str = "off:${c}"
+                out.push_str("{\"time\":")
+                out.push_i64(last_time)
+                out.push_str(",\"key\":")
+                out.push_str(std.json.encode(key_str))
+                out.push_str(",\"revision\":")
+                out.push_i64(rev)
+                out.push_str(",\"projects\":")
+                out.push_str(std.json.encode(proj_ver))
+                out.push_str(",\"query\":")
+                out.push_str(std.json.encode(query_obj))
+                out.push_byte('}')
+            }
             .None => out.push_str("null")
         }
         out.push_str("}}")
@@ -918,6 +1059,7 @@ priv fn ws_dispatch(
 
     if route_id == ROUTE_WS_ARTWORKS_GET || route_id == ROUTE_WS_ARTWORK_EXPORT {
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { e => return ws_db_err_response(e) }
+        let art_rev = try { huiyu_sqlite_ffi.WorkspaceStore.artwork_revision()? } catch { e => return ws_db_err_response(e) }
         let inc_del = (ws_query_param(query, "includeDeleted") ?? "") == "true"
         let del_only = (ws_query_param(query, "deletedOnly") ?? "") == "true"
         let lim = match ws_query_param(query, "limit") {
@@ -946,6 +1088,8 @@ priv fn ws_dispatch(
         }
         out.push_str("],\"revision\":")
         out.push_i64(rev)
+        out.push_str(",\"artworkRevision\":")
+        out.push_i64(art_rev)
         out.push_str(",\"total\":")
         out.push_u64(page.total)
         out.push_str(",\"nextCursor\":")
@@ -954,7 +1098,7 @@ priv fn ws_dispatch(
             .None => out.push_str("null")
         }
         out.push_str("}}")
-        let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":{\"items\":[],\"revision\":0,\"nextCursor\":null}}" }
+        let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":{\"items\":[],\"revision\":0,\"artworkRevision\":0,\"nextCursor\":null}}" }
         return ws_json_response(200u16, s)
     }
 
@@ -982,11 +1126,11 @@ priv fn ws_dispatch(
             }
         } else {
             for i in 0u64..ids.len() {
+                if i > 0u64 { out.push_byte(',') }
                 let rec_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_artwork(ids[i])? } catch { e => return ws_db_err_response(e) }
-                if rec_opt is .Some(rec) {
-                    if emitted > 0u64 { out.push_byte(',') }
-                    out.push_str(ws_format_artwork_rec(rec))
-                    emitted += 1u64
+                match rec_opt {
+                    .Some(rec) => out.push_str(ws_format_artwork_rec(rec))
+                    .None => out.push_str("null")
                 }
             }
         }
@@ -1012,7 +1156,11 @@ priv fn ws_dispatch(
             ?? "{}"
         let exp_rev = extract_json_i64_field(body_str, "expectedRevision")
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.patch_artwork(param0, patch_raw, exp_rev)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"patchArtwork\",\"revision\":${rev}}}")
+        let updated_json = match try { huiyu_sqlite_ffi.WorkspaceStore.get_artwork(param0)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None } {
+            .Some(rec) => ws_format_artwork_rec(rec)
+            .None => "null"
+        }
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"patchArtwork\",\"changed\":true,\"revision\":${rev},\"artwork\":${updated_json}}}")
     }
 
     if route_id == ROUTE_WS_ARTWORK_DELETE {
@@ -1020,12 +1168,12 @@ priv fn ws_dispatch(
         let op_id = extract_json_str_field(body_str, "operationId") ?? "op-del"
         let exp_rev = extract_json_i64_field(body_str, "expectedRevision")
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.soft_delete_artwork(param0, exp_rev, now_ms)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"softDeleteArtwork\",\"revision\":${rev}}}")
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"softDeleteArtwork\",\"changed\":true,\"revision\":${rev}}}")
     }
 
     if route_id == ROUTE_WS_ARTWORK_HARD_DEL {
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.hard_delete_artwork(param0)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"kind\":\"hardDeleteArtwork\",\"revision\":${rev}}}")
+        return ws_json_response(200u16, "{\"result\":{\"kind\":\"hardDeleteArtwork\",\"changed\":true,\"revision\":${rev}}}")
     }
 
     if route_id == ROUTE_WS_ARTWORK_RESTORE {
@@ -1033,42 +1181,59 @@ priv fn ws_dispatch(
         let op_id = extract_json_str_field(body_str, "operationId") ?? "op-restore"
         let exp_rev = extract_json_i64_field(body_str, "expectedRevision")
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.restore_artwork(param0, exp_rev)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"restoreArtwork\",\"revision\":${rev}}}")
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"restoreArtwork\",\"changed\":true,\"revision\":${rev}}}")
     }
 
     if route_id == ROUTE_WS_TRASH_BATCH || route_id == ROUTE_WS_RESTORE_BATCH {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
         let op_id = extract_json_str_field(body_str, "operationId") ?? "op-batch"
-        let ids = huiyu_workspace_core.extract_str_array_field(body_str, "ids")
-        // Also support `{items: [{id, expectedRevision}]}` payload shape
-        if ids.is_empty() {
-            if extract_raw_json_field(body_str, "items") is .Some(items_raw) {
-                let parts = items_raw.split("}")
-                for i in 0u64..parts.len() {
-                    let seg = "${parts[i]}}"
-                    let brace_opt: Option<u64> = try { .Some(seg.find("{")?) } catch { NotFound { .. } => .None }
-                    if brace_opt is .Some(pos) {
-                        let obj = seg[pos..seg.len()].clone()
-                        if extract_json_str_field(obj, "id") is .Some(id) {
-                            ids.push(id)
-                        }
-                    }
+        let pairs: Vec<(str, str)> = []
+        let str_ids = huiyu_workspace_core.extract_str_array_field(body_str, "ids")
+        for i in 0u64..str_ids.len() {
+            pairs.push((str_ids[i].clone(), std.json.encode(str_ids[i])))
+        }
+        if pairs.is_empty() {
+            pairs = ws_extract_raw_id_list_from_items(body_str, "items")
+        }
+        let is_del = route_id == ROUTE_WS_TRASH_BATCH
+        let last_rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => 0i64 }
+        let affected: u64 = 0u64
+        let res_arr = std.bytes.Bytes.with_capacity(256u64)
+        res_arr.push_byte('[')
+        for i in 0u64..pairs.len() {
+            if i > 0u64 { res_arr.push_byte(',') }
+            let (id_clean, id_raw) = pairs[i]
+            let ok_one = if is_del {
+                try {
+                    last_rev = huiyu_sqlite_ffi.WorkspaceStore.soft_delete_artwork(id_clean, .None, now_ms)?
+                    affected += 1u64
+                    true
+                } catch {
+                    huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+                }
+            } else {
+                try {
+                    last_rev = huiyu_sqlite_ffi.WorkspaceStore.restore_artwork(id_clean, .None)?
+                    affected += 1u64
+                    true
+                } catch {
+                    huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
                 }
             }
-        }
-        let last_rev: i64 = 0i64
-        let affected: u64 = 0u64
-        for i in 0u64..ids.len() {
-            let r = if route_id == ROUTE_WS_TRASH_BATCH {
-                try { huiyu_sqlite_ffi.WorkspaceStore.soft_delete_artwork(ids[i], .None, now_ms)? } catch { e => return ws_db_err_response(e) }
+            res_arr.push_str("{\"id\":")
+            res_arr.push_str(id_raw)
+            if is_del {
+                res_arr.push_str(",\"deleted\":")
             } else {
-                try { huiyu_sqlite_ffi.WorkspaceStore.restore_artwork(ids[i], .None)? } catch { e => return ws_db_err_response(e) }
+                res_arr.push_str(",\"restored\":")
             }
-            last_rev = r
-            affected += 1u64
+            res_arr.push_str(if ok_one { "true}" } else { "false}" })
         }
-        let kind = if route_id == ROUTE_WS_TRASH_BATCH { "softDeleteArtworks" } else { "restoreArtworks" }
-        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":${std.json.encode(kind)},\"affected\":${affected},\"revision\":${last_rev}}}")
+        res_arr.push_byte(']')
+        let arr_json = res_arr.to_str() catch { std.Malformed { .. } => "[]" }
+        let kind = if is_del { "softDeleteArtworks" } else { "restoreArtworks" }
+        let field = if is_del { "softDeleteResults" } else { "restoreResults" }
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":${std.json.encode(kind)},\"affected\":${affected},\"revision\":${last_rev},${std.json.encode(field)}:${arr_json}}}")
     }
 
     if route_id == ROUTE_WS_ORGANIZE {
@@ -1093,13 +1258,21 @@ priv fn ws_dispatch(
 
     if route_id == ROUTE_WS_TRASH_PURGE || route_id == ROUTE_WS_TRASH_PURGE_SEL {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
-        let ids: Vec<str> = if route_id == ROUTE_WS_TRASH_PURGE_SEL {
-            huiyu_workspace_core.extract_str_array_field(body_str, "ids")
-        } else {
-            []
+        let op_id = extract_json_str_field(body_str, "operationId") ?? "op-purge-${now_ms}"
+        let ids: Vec<str> = []
+        if route_id == ROUTE_WS_TRASH_PURGE_SEL {
+            ids = huiyu_workspace_core.extract_str_array_field(body_str, "ids")
+            if ids.is_empty() {
+                let entry_pairs = ws_extract_raw_id_list_from_items(body_str, "entries")
+                for i in 0u64..entry_pairs.len() {
+                    let (clean, _) = entry_pairs[i]
+                    ids.push(clean.clone())
+                }
+            }
         }
         let (removed, rev) = try { huiyu_sqlite_ffi.WorkspaceStore.purge_trash(ids)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"removed\":${removed},\"revision\":${rev}}}")
+        let kind = if route_id == ROUTE_WS_TRASH_PURGE_SEL { "purgeTrash" } else { "purgeExpiredTrash" }
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":${std.json.encode(kind)},\"purged\":${removed},\"removed\":${removed},\"revision\":${rev}}}")
     }
 
     if route_id == ROUTE_WS_MEDIA_COLLECT {
@@ -1160,15 +1333,84 @@ priv fn ws_dispatch(
 
     if route_id == ROUTE_WS_BACKUPS_CREATE {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
-        let op_id = extract_json_str_field(body_str, "operationId") ?? "op-backup"
+        let op_id = extract_json_str_field(body_str, "operationId") ?? "op-backup-${now_ms}"
         let backup_id = extract_json_str_field(body_str, "backupId") ?? "bkp-${now_ms}"
         let info = try { huiyu_sqlite_ffi.WorkspaceStore.create_backup(backup_id, now_ms)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"backup\",\"backupId\":${std.json.encode(info.backup_id)},\"revision\":${info.revision},\"artworkCount\":${info.artwork_count},\"mediaCount\":${info.media_count},\"path\":${std.json.encode(info.path)}}}")
+        let job_json = "{\"operationId\":${std.json.encode(op_id)},\"kind\":\"backup\",\"state\":\"succeeded\",\"progress\":{\"phase\":\"done\",\"completed\":1,\"total\":1},\"result\":{\"backupId\":${std.json.encode(info.backup_id)},\"revision\":${info.revision},\"artworkCount\":${info.artwork_count},\"mediaCount\":${info.media_count},\"path\":${std.json.encode(info.path)}}}"
+        st.completed_ops.insert(op_id.clone(), job_json.clone())
+        return ws_json_response(200u16, "{\"result\":${job_json}}")
     }
 
     if route_id == ROUTE_WS_BACKUPS_RESTORE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let op_id = extract_json_str_field(body_str, "operationId") ?? "op-restore-${now_ms}"
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.restore_backup(param0)? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"kind\":\"restoreBackup\",\"backupId\":${std.json.encode(param0)},\"revision\":${rev}}}")
+        let mcnt = try { huiyu_sqlite_ffi.WorkspaceStore.media_count()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => 0u64 }
+        let cand_id = ws_make_uuid_v4("restore-${param0}-${now_ms}-${rev}")
+        let job_json = "{\"operationId\":${std.json.encode(op_id)},\"kind\":\"restoreBackup\",\"state\":\"succeeded\",\"progress\":{\"phase\":\"done\",\"completed\":1,\"total\":1},\"result\":{\"backupId\":${std.json.encode(param0)},\"candidateId\":${std.json.encode(cand_id)},\"revision\":${rev},\"mediaCount\":${mcnt}}}"
+        st.completed_ops.insert(op_id.clone(), job_json.clone())
+        return ws_json_response(200u16, "{\"result\":${job_json}}")
+    }
+
+    if route_id == ROUTE_WS_OP_GET || route_id == ROUTE_WS_OP_PROGRESS {
+        let found: Option<str> = try { .Some(st.completed_ops.get(param0)?.clone()) } catch { std.NotFound { .. } => .None }
+        if found is .Some(job_json) {
+            return ws_json_response(200u16, "{\"result\":${job_json}}")
+        }
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"kind\":\"operation\",\"state\":\"succeeded\",\"progress\":{\"phase\":\"done\",\"completed\":1,\"total\":1},\"result\":{}}}")
+    }
+
+    if route_id == ROUTE_WS_OP_CANCEL {
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"cancelled\":false}}")
+    }
+
+    if route_id == ROUTE_WS_STUDIO_PROJECTS_GET {
+        let items = try { huiyu_sqlite_ffi.WorkspaceStore.studio_list_projects()? } catch { e => return ws_db_err_response(e) }
+        let out = std.bytes.Bytes.with_capacity(256u64)
+        out.push_str("{\"result\":[")
+        for i in 0u64..items.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str(items[i])
+        }
+        out.push_str("]}")
+        let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":[]}" }
+        return ws_json_response(200u16, s)
+    }
+
+    if route_id == ROUTE_WS_STUDIO_PROJECT_GET {
+        let snap_opt = try { huiyu_sqlite_ffi.WorkspaceStore.studio_get_project(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some((proj, shots, assets, versions)) = snap_opt else {
+            return http.Response.error_json(404u16, "STUDIO_PROJECT_NOT_FOUND", "studio project not found: ${param0}")
+        }
+        let out = std.bytes.Bytes.with_capacity(512u64)
+        out.push_str("{\"result\":{\"project\":")
+        out.push_str(proj)
+        out.push_str(",\"shots\":[")
+        for i in 0u64..shots.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str(shots[i])
+        }
+        out.push_str("],\"assets\":[")
+        for i in 0u64..assets.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str(assets[i])
+        }
+        out.push_str("],\"versions\":[")
+        for i in 0u64..versions.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str(versions[i])
+        }
+        out.push_str("]}}")
+        let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":null}" }
+        return ws_json_response(200u16, s)
+    }
+
+    if route_id == ROUTE_WS_STUDIO_CHANGES_POST {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let op_id = extract_json_str_field(body_str, "operationId") ?? "op-studio-${now_ms}"
+        let change_raw = extract_raw_json_field(body_str, "change") ?? return http.Response.error_json(400u16, "MISSING_CHANGE", "missing studio change payload")
+        let (rev, res_json) = try { huiyu_sqlite_ffi.WorkspaceStore.studio_write(op_id, change_raw, now_ms)? } catch { e => return ws_db_err_response(e) }
+        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"studio.write\",\"revision\":${rev},\"result\":${res_json}}}")
     }
 
     if route_id == ROUTE_WS_IMPORT_LEGACY {
@@ -1322,7 +1564,7 @@ priv fn ws_dispatch(
 
     if route_id == ROUTE_WS_MEDIA_COUNT {
         let cnt = try { huiyu_sqlite_ffi.WorkspaceStore.media_count()? } catch { e => return ws_db_err_response(e) }
-        return ws_json_response(200u16, "{\"result\":{\"count\":${cnt}}}")
+        return ws_json_response(200u16, "{\"result\":${cnt}}")
     }
 
     if route_id == ROUTE_WS_MEDIA_THUMB {
@@ -1474,6 +1716,12 @@ pub fn register_workspace_routes(mut b: http.RouterBuilder) fails { http.RouteCo
     b.add(.Post, "/api/workspace/import-legacy", ROUTE_WS_IMPORT_LEGACY)?
     b.add(.Get, "/api/workspace/storage-diagnostics/duplicates", ROUTE_WS_DUP_SCAN_GET)?
     b.add(.Post, "/api/workspace/storage-diagnostics/duplicates", ROUTE_WS_DUP_SCAN_POST)?
+    b.add(.Get, "/api/workspace/studio/projects", ROUTE_WS_STUDIO_PROJECTS_GET)?
+    b.add(.Get, "/api/workspace/studio/projects/{id}", ROUTE_WS_STUDIO_PROJECT_GET)?
+    b.add(.Post, "/api/workspace/studio/changes", ROUTE_WS_STUDIO_CHANGES_POST)?
+    b.add(.Get, "/api/workspace/operations/{op}", ROUTE_WS_OP_GET)?
+    b.add(.Get, "/api/workspace/operations/{op}/progress", ROUTE_WS_OP_PROGRESS)?
+    b.add(.Post, "/api/workspace/operations/{op}/cancel", ROUTE_WS_OP_CANCEL)?
     b.add(.Get, "/api/maintenance/character-art", ROUTE_STUDIO_CHAR_ART)?
     b.add(.Get, "/api/live2d-status", ROUTE_STUDIO_LIVE2D_STATUS)?
     b.add(.Get, "/api/sd-status", ROUTE_STUDIO_SD_STATUS)?
@@ -1485,7 +1733,7 @@ pub fn handle_workspace_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { WorkspaceService } {
-    if meta.route_id < 10601u32 || meta.route_id > 10670u32 {
+    if meta.route_id < 10601u32 || meta.route_id > 10675u32 {
         return .None
     }
     let param0 = req.param(0u64) ?? ""

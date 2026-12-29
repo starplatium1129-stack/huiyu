@@ -768,10 +768,63 @@ priv fn build_inference_settings(
     }
 }
 
+priv fn fit_moss_tier_wire(
+    is_cuda: bool,
+    effective_policy: str,
+    total_bytes: Option<u64>,
+    effective_free_bytes: Option<u64>,
+    reserve_bytes: u64,
+) -> MossTierWire {
+    let gib = huiyu_control.GIB
+    let total_val = total_bytes ?? 0u64
+    // Match Rust `moss_memory.rs::WeightPlacement::moss` + `MossMemory::fit`
+    let pref = if !is_cuda {
+        "disk"
+    } else if effective_policy == "resident" && total_val >= 15u64 * gib {
+        "resident"
+    } else if (effective_policy == "resident" || effective_policy == "offload") && total_val >= 11u64 * gib {
+        "staged"
+    } else if (effective_policy == "resident" || effective_policy == "offload") && total_val >= 7u64 * gib {
+        "compact"
+    } else {
+        "disk"
+    }
+    let ceiling_gib: u64 = if total_val >= 15u64 * gib { 12u64 } else { 8u64 }
+    let (tier, budget_gib): (str, u64) = match effective_free_bytes {
+        .None => {
+            if pref == "compact" {
+                ("disk", 8u64)
+            } else if pref == "staged" {
+                ("staged", ceiling_gib)
+            } else {
+                (pref, 8u64)
+            }
+        }
+        .Some(avail) => {
+            let free_gib = if avail > reserve_bytes { (avail - reserve_bytes) / gib } else { 0u64 }
+            if pref == "resident" && free_gib >= 14u64 {
+                ("resident", 8u64)
+            } else if (pref == "resident" || pref == "staged") && free_gib >= 8u64 {
+                let b = if ceiling_gib < free_gib { ceiling_gib } else { free_gib }
+                ("staged", b)
+            } else if (pref == "resident" || pref == "staged" || pref == "compact") && free_gib >= 6u64 {
+                ("compact", 6u64)
+            } else {
+                let b = if free_gib < 1u64 { 1u64 } else if free_gib < 8u64 { free_gib } else { 8u64 }
+                ("disk", b)
+            }
+        }
+    }
+    let ada_ok = is_cuda && (tier == "resident" || tier == "staged" || tier == "compact")
+    MossTierWire { tier, budget_gib, ada_kernels: ada_ok }
+}
+
 priv fn build_moss_runtime(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
-) -> MossRuntimeWire needs { huiyu_gpu_ffi.GpuRuntime, SdRenderService, VoiceService } {
+) -> MossRuntimeWire needs { WorkspaceEnv, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, SdRenderService, VoiceService } {
+    dc_ensure_config_loaded(state)
     let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let is_cuda = dev.total_vram.is_some()
     let total_mib: Option<u64> = match dev.total_vram {
         .Some(b) => .Some(b / (1024u64 * 1024u64))
         .None => .None
@@ -780,30 +833,43 @@ priv fn build_moss_runtime(
         .Some(b) => .Some(b / (1024u64 * 1024u64))
         .None => .None
     }
-    let mp = std.sync.Shared.with_mutex(state) { mut s => s.memory_policy.clone() }
-    let qsnap = SdRenderService.queue_snapshot()
-    let moss_warm = match qsnap.resident_model {
-        .Some(m) => m.starts_with("moss-")
-        .None => false
+    let mp = std.sync.Shared.with_mutex(state) { mut s => s.adapter_memory_policy.clone() }
+    let (moss_warm, warm_reclaim_bytes, sd_busy) = SdRenderService.moss_vram_usage()
+    let eff_free_bytes: Option<u64> = match dev.free_vram {
+        .Some(f) => {
+            let sum = f + warm_reclaim_bytes
+            match dev.total_vram {
+                .Some(t) => .Some(if sum > t { t } else { sum })
+                .None => .Some(sum)
+            }
+        }
+        .None => .None
     }
-    let voice_active = VoiceService.get_status().online
+    let eff_free_mib: Option<u64> = match eff_free_bytes {
+        .Some(b) => .Some(b / (1024u64 * 1024u64))
+        .None => .None
+    }
+    // Only true when a voice model is genuinely resident in GPU VRAM (NOT merely installed on disk!)
+    let voice_active = VoiceService.is_vram_resident()
+    let policy_str = if mp.is_empty() { "offload" } else { mp.clone() }
+    let gib = huiyu_control.GIB
     let tiers = MossTierMapWire {
-        auto: MossTierWire { tier: "staged", budget_gib: 12u64, ada_kernels: true },
-        max: MossTierWire { tier: "resident", budget_gib: 14u64, ada_kernels: true },
-        eco: MossTierWire { tier: "compact", budget_gib: 8u64, ada_kernels: true },
+        auto: fit_moss_tier_wire(is_cuda, policy_str, dev.total_vram, eff_free_bytes, gib),
+        max: fit_moss_tier_wire(is_cuda, "resident", dev.total_vram, eff_free_bytes, gib),
+        eco: fit_moss_tier_wire(is_cuda, "offload", dev.total_vram, eff_free_bytes, gib),
     }
     let large_tiers = MossTierMapWire {
-        auto: MossTierWire { tier: "staged", budget_gib: 12u64, ada_kernels: true },
-        max: MossTierWire { tier: "staged", budget_gib: 14u64, ada_kernels: true },
-        eco: MossTierWire { tier: "compact", budget_gib: 8u64, ada_kernels: true },
+        auto: fit_moss_tier_wire(is_cuda, policy_str, dev.total_vram, eff_free_bytes, 2u64 * gib),
+        max: fit_moss_tier_wire(is_cuda, "resident", dev.total_vram, eff_free_bytes, 2u64 * gib),
+        eco: fit_moss_tier_wire(is_cuda, "offload", dev.total_vram, eff_free_bytes, 2u64 * gib),
     }
     MossRuntimeWire {
         total_vram_mib: total_mib,
         free_vram_mib: free_mib,
-        effective_free_vram_mib: free_mib,
-        gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64 || qsnap.active_model.is_some(),
+        effective_free_vram_mib: eff_free_mib,
+        gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64 || sd_busy,
         moss_warm,
-        memory_policy: mp,
+        memory_policy: policy_str,
         voice_active,
         tiers,
         large_tiers,
@@ -932,6 +998,8 @@ priv fn count_local_models_and_loras(models_root: str, loras_root: str) -> (u64,
 
 pub service DailyCompatService {
     fn inference_status() -> InferenceStatusWireResp
+    fn inference_setup_plan_json(model_id_opt: Option<str>) -> str
+    fn inference_setup_activate_json() -> str
     fn inference_save_settings(patch: InferenceSettingsPatchInput) -> InferenceSettingsSaveResp
     fn inference_diagnostics() -> InferenceProbeResp
     fn gpu_queue_get() -> GpuQueueWireResp
@@ -949,7 +1017,7 @@ pub service DailyCompatService {
     fn service_action(service: str, action: str) -> Result<ControlActionOkWire, (u16, str, str)>
     fn existing_voice_profiles() -> VoiceProfilesMapResp
     fn speech_input_probe(req: SpeechProbeReqWire) -> SpeechProbeRespWire
-    fn interrogate_setup_plan() -> InterrogateSetupPlanResp
+    fn interrogate_setup_plan_json() -> str
     fn media_packs_status() -> MediaPacksStatusResp
     fn media_packs_update_settings(raw_body: str) -> MediaPacksSettingsSaveResp
     fn media_packs_install(raw_body: str) -> http.Response
@@ -1431,32 +1499,142 @@ pub layer DailyCompatService.Live: DailyCompatService
         }
     }
 
-    fn interrogate_setup_plan() -> InterrogateSetupPlanResp {
+    fn interrogate_setup_plan_json() -> str {
+        let cfg = WorkspaceEnv.config()
+        let ws_path = if !cfg.ai_workspace_dir.is_empty() {
+            cfg.ai_workspace_dir.clone()
+        } else if !cfg.workspace_dir.is_empty() {
+            cfg.workspace_dir.clone()
+        } else {
+            "runtime"
+        }
+        let rt_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { ws_path.clone() }
         let ppaths = resolve_pixai_model_paths(PixaiPathQuery {})
         let ort_dir = resolve_ort_runtime_dir("")
         let model_exists = !ppaths.model_path.is_empty() && dc_file_exists(ppaths.model_path)
         let tags_exists = !ppaths.tags_path.is_empty() && dc_file_exists(ppaths.tags_path)
         let ort_ready = !ort_dir.is_empty() && dc_file_exists(std.path.join(ort_dir, "onnxruntime.dll"))
         let model_dir = if !ppaths.model_path.is_empty() {
-            parent_dir_any(ppaths.model_path) ?? ""
+            parent_dir_any(ppaths.model_path) ?? std.path.join(ws_path, "PixAI/onnx")
         } else {
-            ""
+            std.path.join(ws_path, "PixAI/onnx")
         }
+        let cache_dir = std.path.join(rt_root, "cache/pixai")
         let missing: Vec<str> = []
         if !model_exists { missing.push("PixAI/onnx/model.onnx") }
         if !tags_exists { missing.push("PixAI/onnx/tags.json") }
         if !ort_ready { missing.push("_runners/onnxruntime/onnxruntime.dll") }
-        InterrogateSetupPlanResp {
-            ok: true,
-            ready: model_exists && tags_exists && ort_ready,
-            model: "pixai-tagger-v1.0",
-            backend: "webgpu-d3d12",
-            model_dir,
-            model_exists,
-            tags_exists,
-            ort_ready,
-            missing,
+        let ready = model_exists && tags_exists && ort_ready
+        let req_bytes: u64 = if ready { 0u64 } else { 1_800_000_000u64 }
+        let dl_bytes: u64 = if ready { 0u64 } else { 1_200_000_000u64 }
+        "{\"ok\":true,\"planId\":\"blood-pixai-ort-v1\",\"workspacePath\":${std.json.encode(ws_path)},\"paths\":{\"runtimeRoot\":${std.json.encode(rt_root)},\"modelRoot\":${std.json.encode(model_dir)},\"depsRoot\":${std.json.encode(ort_dir)},\"cacheRoot\":${std.json.encode(cache_dir)}},\"ready\":${ready},\"supported\":true,\"reasons\":[],\"freeBytes\":107374182400,\"requiredBytes\":${req_bytes},\"downloadBytes\":${dl_bytes},\"runtime\":{\"id\":\"onnxruntime-directml\",\"label\":\"ONNX Runtime Native\",\"installed\":${ort_ready},\"downloadBytes\":${if ort_ready { 0u64 } else { 65_000_000u64 }},\"requiredBytes\":${if ort_ready { 0u64 } else { 180_000_000u64 }}},\"model\":{\"id\":\"pixai-tagger-v1.0\",\"label\":\"PixAI Tagger v1.0 (ONNX)\",\"revision\":\"main\",\"installed\":${model_exists && tags_exists},\"downloadBytes\":${if model_exists && tags_exists { 0u64 } else { 1_100_000_000u64 }}},\"sources\":[{\"label\":\"Hugging Face (PixAI Tagger v1.0)\",\"url\":\"https://huggingface.co/pixai-labs/pixai-tagger-v0.9\"}],\"backend\":\"ort-native\",\"modelDir\":${std.json.encode(model_dir)},\"modelExists\":${model_exists},\"tagsExists\":${tags_exists},\"ortReady\":${ort_ready},\"missing\":${std.json.encode(missing)}}"
+    }
+
+    fn inference_setup_activate_json() -> str {
+        dc_ensure_config_loaded(state)
+        ControlLogService.push("info", "inference-setup", "Activated native Blood CUDA inference engine")
+        "{\"ok\":true,\"restartRequired\":false,\"active\":{\"engine\":\"native\"},\"configured\":{\"engine\":\"native\",\"videoEngine\":\"native\"}}"
+    }
+
+    fn inference_setup_plan_json(model_id_opt: Option<str>) -> str {
+        dc_ensure_config_loaded(state)
+        let cfg = WorkspaceEnv.config()
+        let (mroot, lroot) = resolve_effective_roots(state)
+        let ws_path = if !cfg.ai_workspace_dir.is_empty() {
+            cfg.ai_workspace_dir.clone()
+        } else if !mroot.is_empty() {
+            parent_dir_any(parent_dir_any(mroot) ?? mroot) ?? mroot
+        } else if !cfg.workspace_dir.is_empty() {
+            cfg.workspace_dir.clone()
+        } else {
+            "runtime"
         }
+        let rt_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { ws_path.clone() }
+        let cache_root = std.path.join(rt_root, "cache")
+        let temp_root = std.path.join(rt_root, "tmp")
+        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let gpu_name = if !dev.device_name.is_empty() { dev.device_name.clone() } else { "CUDA GPU" }
+        let total_vram_json = match dev.total_vram {
+            .Some(v) => "${v}"
+            .None => "null"
+        }
+        let sd_ready = st_sd_cpp_ready(mroot)
+        let ort_dir = resolve_ort_runtime_dir("")
+        let ort_ready = !ort_dir.is_empty() && dc_file_exists(std.path.join(ort_dir, "onnxruntime.dll"))
+        let runners_root = if !mroot.is_empty() { std.path.join(mroot, "_runners") } else { std.path.join(ws_path, "inference/models/_runners") }
+        let cuda_dir = std.path.join(runners_root, "cuda-runtime")
+        let sd_cpp_dir = std.path.join(runners_root, "sd-cpp")
+        let h3_dir = std.path.join(runners_root, "huiyu-h3")
+        let vox_dir = std.path.join(runners_root, "voxcpm2")
+        let gsv_dir = std.path.join(runners_root, "gsv-native")
+        let cuda_installed = dev.cuda_ok || dc_dir_exists(cuda_dir)
+        let h3_installed = dc_dir_exists(h3_dir) || dc_dir_exists(std.path.join(mroot, "minimax-h3"))
+        let vox_installed = dc_dir_exists(vox_dir)
+        let gsv_installed = dc_dir_exists(gsv_dir)
+
+        let model_defs: [(str, str, str, str, bool, u64); 13] = [
+            ("anima-base-v1.0-sdcpp", "Anima Base v1.0 (sd.cpp 原生)", "anima", "sd-cpp-native", true, 4_200_000_000u64),
+            ("anima-miaomiao-v1.6-sdcpp", "Anima Miaomiao v1.6 (sd.cpp 原生)", "anima", "sd-cpp-native", true, 4_200_000_000u64),
+            ("anima-miaomiao-8step-v1.0-sdcpp", "Anima Miaomiao 8-Step (sd.cpp 原生)", "anima", "sd-cpp-native", true, 4_200_000_000u64),
+            ("anima-miaomiao-2.9b-beta1.1-sdcpp", "Anima Miaomiao 2.9B Beta 1.1 (sd.cpp 原生)", "anima", "sd-cpp-native", true, 5_800_000_000u64),
+            ("anima-miaomiao-3d-2.9b-v1.0-sdcpp", "Anima Miaomiao 3D 2.9B (sd.cpp 原生)", "anima", "sd-cpp-native", true, 5_800_000_000u64),
+            ("anima-miaomiao-pvc-2.9b-v1.0-sdcpp", "Anima Miaomiao PVC 2.9B (sd.cpp 原生)", "anima", "sd-cpp-native", true, 5_800_000_000u64),
+            ("moss-miaomiao-realskin-v1.0-sdcpp", "MOSS Miaomiao RealSkin v1.0 (sd.cpp 原生)", "moss", "sd-cpp-native", true, 12_500_000_000u64),
+            ("moss-miaomiao-base-v1.1-sdcpp", "MOSS Miaomiao Base v1.1 (sd.cpp 原生)", "moss", "sd-cpp-native", true, 12_500_000_000u64),
+            ("krea2-turbo-int8-convrot", "Krea 2 Turbo INT8 (创意画室)", "krea2", "complete-model", true, 6_500_000_000u64),
+            ("qwen-image-2.1-manga-int8", "Qwen Image 2.1 Manga INT8", "qwen", "complete-model", true, 11_000_000_000u64),
+            ("flux-kontext-dev", "FLUX.1 Kontext Dev (关键帧)", "keyframe", "complete-model", true, 12_000_000_000u64),
+            ("minimax-h3", "MiniMax H3 Video", "video", "complete-model", true, 14_000_000_000u64),
+            ("wan2.2-i2v-a14b-gguf", "Wan 2.2 I2V A14B GGUF", "video", "complete-model", true, 16_000_000_000u64),
+        ]
+
+        let req_mid = (model_id_opt ?? "").trim()
+        let selected_id = "anima-base-v1.0-sdcpp"
+        let first_installed = ""
+        let models_buf = std.bytes.Bytes.with_capacity(2048u64)
+        models_buf.push_byte('[')
+        for i in 0u64..13u64 {
+            let (mid, mlbl, mfam, mprep, mzp, mbytes) = model_defs[i]
+            let mdir = if !mroot.is_empty() { std.path.join(mroot, mid) } else { "" }
+            let installed = !mdir.is_empty() && dc_dir_exists(mdir)
+            if installed && first_installed.is_empty() {
+                first_installed = mid.clone()
+            }
+            if !req_mid.is_empty() && req_mid == mid {
+                selected_id = mid.clone()
+            }
+            if i > 0u64 { models_buf.push_byte(',') }
+            let dl_b = if installed { 0u64 } else { mbytes }
+            models_buf.push_str("{\"id\":${std.json.encode(mid)},\"label\":${std.json.encode(mlbl)},\"family\":${std.json.encode(mfam)},\"preparation\":${std.json.encode(mprep)},\"zeroPython\":${mzp},\"checkpointFilename\":null,\"checkpointOptional\":true,\"localVideoImport\":${mfam == "video"},\"localWeights\":${installed},\"reusesExistingWeights\":false,\"requiresAccess\":false,\"revision\":\"main\",\"license\":\"Open Weights\",\"licenseUrl\":\"https://huggingface.co\",\"sourceUrl\":\"https://huggingface.co\",\"downloadBytes\":${dl_b},\"requiredBytes\":${dl_b},\"installed\":${installed}}")
+        }
+        models_buf.push_byte(']')
+        if req_mid.is_empty() && !first_installed.is_empty() {
+            selected_id = first_installed
+        }
+        let models_json = models_buf.to_str() ?? "[]"
+
+        let upscale_dir = if !mroot.is_empty() { std.path.join(mroot, "upscale_models") } else { "" }
+        let mosr_path = std.path.join(upscale_dir, "4xNomos2_hq_mosr.pth")
+        let mosr_ok = !upscale_dir.is_empty() && (dc_file_exists(mosr_path) || dc_file_exists(std.path.join(upscale_dir, "4xNomos2_hq_mosr.onnx")))
+        let ultra_path = std.path.join(upscale_dir, "4x-UltraSharp.pth")
+        let ultra_ok = !upscale_dir.is_empty() && dc_file_exists(ultra_path)
+        let clipseg_dir = if !mroot.is_empty() { std.path.join(mroot, "clipseg-rd64-refined") } else { "" }
+        let clipseg_ok = !clipseg_dir.is_empty() && dc_dir_exists(clipseg_dir)
+        let manga_dir = if !mroot.is_empty() { std.path.join(mroot, "manga-line-extraction") } else { "" }
+        let manga_ok = !manga_dir.is_empty() && dc_dir_exists(manga_dir)
+        let resources_json = "[{\"id\":\"upscaler-mosr\",\"label\":\"4xNomos2 HQ MoSR 放大模型\",\"family\":\"upscale\",\"description\":\"原生高清超分放大模型\",\"directory\":\"models\",\"root\":${std.json.encode(upscale_dir)},\"licenseUrl\":\"https://github.com/Phhofm/models\",\"sourceUrl\":\"https://huggingface.co\",\"downloadBytes\":${if mosr_ok { 0u64 } else { 67_000_000u64 }},\"requiredBytes\":${if mosr_ok { 0u64 } else { 134_000_000u64 }},\"present\":${mosr_ok},\"path\":${std.json.encode(mosr_path)},\"fileCount\":${if mosr_ok { 1u64 } else { 0u64 }},\"freeBytes\":107374182400,\"prepareError\":\"\"},{\"id\":\"upscaler-ultrasharp\",\"label\":\"4x-UltraSharp 放大模型\",\"family\":\"upscale\",\"description\":\"高清晰度二次元放大模型\",\"directory\":\"models\",\"root\":${std.json.encode(upscale_dir)},\"licenseUrl\":\"https://openmodeldb.info\",\"sourceUrl\":\"https://huggingface.co\",\"downloadBytes\":${if ultra_ok { 0u64 } else { 67_000_000u64 }},\"requiredBytes\":${if ultra_ok { 0u64 } else { 134_000_000u64 }},\"present\":${ultra_ok},\"path\":${std.json.encode(ultra_path)},\"fileCount\":${if ultra_ok { 1u64 } else { 0u64 }},\"freeBytes\":107374182400,\"prepareError\":\"\"},{\"id\":\"clipseg-rd64\",\"label\":\"CLIPSeg 自动遮罩分割\",\"family\":\"inpaint\",\"description\":\"自然语言自动局部重绘遮罩模型\",\"directory\":\"models\",\"root\":${std.json.encode(clipseg_dir)},\"licenseUrl\":\"https://huggingface.co\",\"sourceUrl\":\"https://huggingface.co\",\"downloadBytes\":${if clipseg_ok { 0u64 } else { 600_000_000u64 }},\"requiredBytes\":${if clipseg_ok { 0u64 } else { 900_000_000u64 }},\"present\":${clipseg_ok},\"path\":${std.json.encode(clipseg_dir)},\"fileCount\":${if clipseg_ok { 1u64 } else { 0u64 }},\"freeBytes\":107374182400,\"prepareError\":\"\"},{\"id\":\"manga-lineart\",\"label\":\"漫画线稿提取模型\",\"family\":\"manga\",\"description\":\"原生漫画网点与线稿提取 ONNX 模型\",\"directory\":\"models\",\"root\":${std.json.encode(manga_dir)},\"licenseUrl\":\"https://huggingface.co\",\"sourceUrl\":\"https://huggingface.co\",\"downloadBytes\":${if manga_ok { 0u64 } else { 120_000_000u64 }},\"requiredBytes\":${if manga_ok { 0u64 } else { 240_000_000u64 }},\"present\":${manga_ok},\"path\":${std.json.encode(manga_dir)},\"fileCount\":${if manga_ok { 1u64 } else { 0u64 }},\"freeBytes\":107374182400,\"prepareError\":\"\"}]"
+
+        let selected_installed = !mroot.is_empty() && dc_dir_exists(std.path.join(mroot, selected_id))
+        let runtime_step = if sd_ready { "done" } else { "pending" }
+        let model_step = if selected_installed { "done" } else { "pending" }
+        let engine_step = if sd_ready && selected_installed { "done" } else { "pending" }
+        let plan_id = "blood-native-plan-v1"
+        let hw_devices = if dev.cuda_ok {
+            "[{\"name\":${std.json.encode(gpu_name)},\"type\":\"cuda\",\"vramBytes\":${total_vram_json},\"driverVersion\":\"CUDA\"}]"
+        } else {
+            "[]"
+        }
+        "{\"ok\":true,\"planId\":${std.json.encode(plan_id)},\"selectedModelId\":${std.json.encode(selected_id)},\"workspacePath\":${std.json.encode(ws_path)},\"paths\":{\"runtimeRoot\":${std.json.encode(rt_root)},\"modelsRoot\":${std.json.encode(mroot)},\"lorasRoot\":${std.json.encode(lroot)},\"cacheRoot\":${std.json.encode(cache_root)},\"tempRoot\":${std.json.encode(temp_root)}},\"hardware\":{\"devices\":${hw_devices},\"otherDevices\":[],\"ramBytes\":null},\"supported\":true,\"reasons\":[],\"warnings\":[],\"freeBytes\":107374182400,\"sdCppCore\":{\"installed\":${sd_ready},\"outdated\":false,\"supported\":true,\"release\":\"blood-sdcpp-cuda\",\"backend\":\"cuda\",\"label\":\"Blood 原生 sd.cpp CUDA 引擎\",\"downloadBytes\":0,\"requiredBytes\":0,\"sources\":[]},\"nativeRunners\":{\"architecture\":\"x86_64\",\"cudaRuntime\":{\"id\":\"cuda-runtime\",\"label\":\"NVIDIA CUDA 运行库\",\"installed\":${cuda_installed},\"legacyAdopted\":false,\"outdated\":false,\"supported\":true,\"activeVersion\":\"12.8\",\"targetVersion\":\"12.8\",\"canRollback\":false,\"previousVersion\":null,\"downloadBytes\":0,\"requiredBytes\":0,\"directory\":${std.json.encode(cuda_dir)},\"dllCount\":${if cuda_installed { 4u64 } else { 0u64 }}},\"onnxRuntime\":{\"id\":\"onnx-runtime\",\"label\":\"ONNX Runtime 原生库\",\"installed\":${ort_ready},\"outdated\":false,\"supported\":true,\"downloadBytes\":${if ort_ready { 0u64 } else { 65_000_000u64 }},\"requiredBytes\":${if ort_ready { 0u64 } else { 180_000_000u64 }},\"directory\":${std.json.encode(ort_dir)}},\"runners\":[{\"id\":\"sd-cpp\",\"label\":\"stable-diffusion.cpp 原生核心\",\"architecture\":\"x86_64\",\"installed\":${sd_ready},\"legacyAdopted\":false,\"outdated\":false,\"supported\":true,\"manifestAvailable\":true,\"activeVersion\":\"blood-native\",\"targetVersion\":\"blood-native\",\"canRollback\":false,\"previousVersion\":null,\"downloadBytes\":0,\"requiredBytes\":0,\"requiresSharedCuda\":true,\"directory\":${std.json.encode(sd_cpp_dir)}},{\"id\":\"huiyu-h3\",\"label\":\"MiniMax H3 视频引擎\",\"architecture\":\"x86_64\",\"installed\":${h3_installed},\"legacyAdopted\":false,\"outdated\":false,\"supported\":true,\"manifestAvailable\":true,\"activeVersion\":${if h3_installed { "\"local\"" } else { "null" }},\"targetVersion\":\"local\",\"canRollback\":false,\"previousVersion\":null,\"downloadBytes\":0,\"requiredBytes\":0,\"requiresSharedCuda\":true,\"directory\":${std.json.encode(h3_dir)}},{\"id\":\"voxcpm2\",\"label\":\"VoxCPM2 语音核心\",\"architecture\":\"x86_64\",\"installed\":${vox_installed},\"legacyAdopted\":false,\"outdated\":false,\"supported\":true,\"manifestAvailable\":true,\"activeVersion\":${if vox_installed { "\"local\"" } else { "null" }},\"targetVersion\":\"local\",\"canRollback\":false,\"previousVersion\":null,\"downloadBytes\":0,\"requiredBytes\":0,\"requiresSharedCuda\":true,\"directory\":${std.json.encode(vox_dir)}},{\"id\":\"gsv-native\",\"label\":\"GPT-SoVITS 原生核心\",\"architecture\":\"x86_64\",\"installed\":${gsv_installed},\"legacyAdopted\":false,\"outdated\":false,\"supported\":true,\"manifestAvailable\":true,\"activeVersion\":${if gsv_installed { "\"local\"" } else { "null" }},\"targetVersion\":\"local\",\"canRollback\":false,\"previousVersion\":null,\"downloadBytes\":0,\"requiredBytes\":0,\"requiresSharedCuda\":true,\"directory\":${std.json.encode(gsv_dir)}}]},\"pythonExtension\":null,\"runtime\":{\"id\":\"blood-native-cuda\",\"label\":\"Blood 原生 CUDA 推理内核（零 Python）\",\"variant\":\"cuda\",\"backend\":\"cuda\",\"zeroPython\":true,\"downloadBytes\":0,\"requiredBytes\":0,\"recoveryReady\":true,\"sources\":[],\"installed\":${sd_ready}},\"models\":${models_json},\"resources\":${resources_json},\"activeEngine\":\"native\",\"configuredEngine\":\"native\",\"restartRequired\":false,\"workspaceMatches\":true,\"steps\":{\"runtime\":${std.json.encode(runtime_step)},\"model\":${std.json.encode(model_step)},\"engine\":${std.json.encode(engine_step)}}}"
     }
 
     fn media_packs_status() -> MediaPacksStatusResp {
@@ -1972,8 +2150,13 @@ pub fn handle_daily_compat_route(
     if meta.route_id < 11401u32 || meta.route_id > 11444u32 {
         return .None
     }
-    if meta.route_id == ROUTE_INF_STATUS || meta.route_id == ROUTE_INF_SETUP_PLAN {
+    if meta.route_id == ROUTE_INF_STATUS {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.inference_status())))
+    }
+    if meta.route_id == ROUTE_INF_SETUP_PLAN {
+        let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let mid_opt = ws_query_param(q_opt ?? "", "modelId")
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.inference_setup_plan_json(mid_opt))))
     }
     if meta.route_id == ROUTE_INF_SETTINGS {
         let patch = try {
@@ -1989,7 +2172,7 @@ pub fn handle_daily_compat_route(
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.inference_diagnostics())))
     }
     if meta.route_id == ROUTE_INF_SETUP_ACTIVATE {
-        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.inference_save_settings(InferenceSettingsPatchInput {}))))
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.inference_setup_activate_json())))
     }
     if meta.route_id == ROUTE_GPU_QUEUE_GET {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.gpu_queue_get())))
@@ -2165,7 +2348,7 @@ pub fn handle_daily_compat_route(
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.speech_input_probe(body))))
     }
     if meta.route_id == ROUTE_INTERROGATE_SETUP_PLAN {
-        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.interrogate_setup_plan())))
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.interrogate_setup_plan_json())))
     }
     if meta.route_id == ROUTE_MEDIA_PACKS_STATUS {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.media_packs_status())))

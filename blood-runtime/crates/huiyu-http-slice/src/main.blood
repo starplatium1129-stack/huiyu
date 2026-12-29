@@ -207,6 +207,7 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             ControlLogService.Live,
             GpuJobService.Live,
             OrtService.Live,
+            VoiceService.Live,
             MangaJobService.Live,
             SdRenderService.Live,
             NetDownloadService.Live,
@@ -219,7 +220,6 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             ChatGptOAuthService.Live,
             ChatStreamService.Live,
             MultiModelService.Live,
-            VoiceService.Live,
             VideoService.Live,
             DailyCompatService.Live,
         } {

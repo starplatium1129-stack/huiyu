@@ -610,12 +610,21 @@ pub struct CatalogFilter {
 }
 
 @derive(Eq, Show)
+pub struct CatalogFacets {
+    pub characters: Vec<str> = []
+    pub categories: Vec<str> = []
+    pub ratings: Vec<str> = []
+}
+
+@derive(Eq, Show)
 pub struct CatalogPageResult {
     pub version: i64
+    pub character_version: i64 = 0i64
     pub items: Vec<CatalogPageItem>
     pub total: i64
     pub page: i64
     pub page_size: i64
+    pub facets: CatalogFacets = CatalogFacets {}
 }
 
 @derive(Eq, Show)
@@ -655,6 +664,7 @@ pub struct PoolStats {
 /// Safe, FFI-encapsulated Blood service boundary for read-only catalog queries over native `sqlite3`.
 /// Consumer crates (like `huiyu_http_slice`) only depend on `SqliteCatalog` and never touch `Sqlite3Native`.
 pub service SqliteCatalog {
+    fn catalog_version() -> i64 fails { SqliteError }
     fn kind_counts() -> Vec<KindCount> fails { SqliteError }
     fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError }
     fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError }
@@ -675,6 +685,12 @@ pub service SqliteCatalog {
 /// Legacy stateless open/close-per-request layer retained for apples-to-apples A/B benchmarking
 /// against the persistent pooled `SqliteCatalog.Native` layer.
 pub layer SqliteCatalog.Stateless(move db_path: str): SqliteCatalog needs { Sqlite3Native } {
+    fn catalog_version() -> i64 fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_catalog_version(mut db)?
+    }
+
     fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
         let db = SqliteDb.open_ro(db_path)?
         defer SqliteDb.close(move db)

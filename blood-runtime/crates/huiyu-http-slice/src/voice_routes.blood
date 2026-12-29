@@ -225,6 +225,7 @@ pub struct VoiceRuntimeState {
     pub seq: u64
     pub cache: Vec<VoiceCacheItem>
     pub cache_bytes: u64
+    pub vram_resident: bool = false
 }
 
 pub struct VoiceSynthPlan {
@@ -638,6 +639,7 @@ pub fn parse_speech_devices_gpu(stdout: str) -> str {
 
 pub service VoiceService {
     fn get_status() -> TtsStatusResponse
+    fn is_vram_resident() -> bool
     fn get_setup_status() -> VoiceSetupStatusResponse
     fn list_voices() -> VoiceListResponse
     fn prepare(req: VoicePrepareRequestWire) -> VoicePrepareResponseWire
@@ -942,6 +944,7 @@ priv fn new_voice_state() -> std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>> 
         seq: 0u64,
         cache: [],
         cache_bytes: 0u64,
+        vram_resident: false,
     })
 }
 
@@ -987,6 +990,12 @@ pub layer VoiceService.Live: VoiceService
 
     fn get_status() -> TtsStatusResponse {
         build_tts_status(state)
+    }
+
+    fn is_vram_resident() -> bool {
+        std.sync.Shared.with_mutex(state) { s =>
+            s.vram_resident
+        }
     }
 
     fn get_setup_status() -> VoiceSetupStatusResponse {
@@ -1219,6 +1228,7 @@ pub layer VoiceService.Live: VoiceService
     fn unload() -> VoiceUnloadResponse {
         std.sync.Shared.with_mutex(state) { mut s =>
             s.last_device = "cold"
+            s.vram_resident = false
             s.cache = []
             s.cache_bytes = 0u64
         }

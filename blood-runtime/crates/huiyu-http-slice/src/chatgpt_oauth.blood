@@ -26,7 +26,9 @@ const CGPT_REQUESTED_SCOPE: str = "openid profile email offline_access resource.
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
 pub struct ChatGptModelWire {
-    pub id: str
+    pub slug: str
+    pub display_name: str = ""
+    pub id: str = ""
     pub name: str = ""
 }
 
@@ -82,6 +84,9 @@ priv struct ChatGptRuntimeState {
     pub store: StoredChatGptFile
     pub pending: Option<PendingAuthAttempt>
     pub last_error: Option<str>
+    pub last_error_code: Option<str>
+    pub last_completed: bool
+    pub last_started_at: Option<i64>
 }
 
 priv fn new_chatgpt_shared() -> std.sync.Shared<std.sync.Mutex<ChatGptRuntimeState>> {
@@ -90,6 +95,9 @@ priv fn new_chatgpt_shared() -> std.sync.Shared<std.sync.Mutex<ChatGptRuntimeSta
         store: StoredChatGptFile {},
         pending: .None,
         last_error: .None,
+        last_error_code: .None,
+        last_completed: false,
+        last_started_at: .None,
     })
 }
 
@@ -218,21 +226,48 @@ priv fn cgpt_format_public_status(st: ChatGptRuntimeState) -> str {
     let accounts_buf = std.bytes.Bytes.with_capacity(512u64)
     accounts_buf.push_byte('[')
     let any_signed_in = false
+    let active_signed_in = false
+    let active_usage_paused = false
+    let active_model = "gpt-5"
+    let active_model_name = "GPT-5"
     for i in 0u64..st.store.accounts.len() {
         if i > 0u64 { accounts_buf.push_byte(',') }
         let a = st.store.accounts[i]
         let has_sess = match a.sealed_access_token { .Some(t) => !t.is_empty(), .None => false }
         if has_sess { any_signed_in = true }
         let is_active = st.store.active_client_id == .Some(a.client_id.clone())
+        if is_active {
+            active_signed_in = has_sess
+            active_usage_paused = a.usage_paused
+            active_model = a.selected_model.clone()
+            active_model_name = a.selected_model_name.clone()
+        }
         let exp_str = match a.expires_at { .Some(e) => "${e}", .None => "null" }
-        accounts_buf.push_str("{\"clientId\":${std.json.encode(a.client_id)},\"label\":${std.json.encode(a.label)},\"email\":${std.json.encode(a.email)},\"name\":${std.json.encode(a.name)},\"signedIn\":${has_sess},\"active\":${is_active},\"selectedModel\":${std.json.encode(a.selected_model)},\"selectedModelName\":${std.json.encode(a.selected_model_name)},\"usagePaused\":${a.usage_paused},\"expiresAt\":${exp_str},\"scopes\":${std.json.encode(a.scopes)}}")
+        accounts_buf.push_str("{\"clientId\":${std.json.encode(a.client_id)},\"label\":${std.json.encode(a.label)},\"email\":${std.json.encode(a.email)},\"name\":${std.json.encode(a.name)},\"hasSession\":${has_sess},\"planEnabled\":${has_sess},\"signedIn\":${has_sess},\"active\":${is_active},\"selectedModel\":${std.json.encode(a.selected_model)},\"selectedModelName\":${std.json.encode(a.selected_model_name)},\"usagePaused\":${a.usage_paused},\"expiresAt\":${exp_str},\"scopes\":${std.json.encode(a.scopes)}}")
     }
     accounts_buf.push_byte(']')
     let accts_json = accounts_buf.to_str() ?? "[]"
     let auth_pending = st.pending.is_some()
-    let flow_status = if auth_pending { "pending" } else if st.last_error.is_some() { "error" } else { "idle" }
+    let flow_status = if auth_pending {
+        "pending"
+    } else if st.last_error.is_some() {
+        "error"
+    } else if st.last_completed {
+        "completed"
+    } else {
+        "idle"
+    }
+    let started_at_json = match st.pending {
+        .Some(p) => "${p.started_at}"
+        .None => match st.last_started_at {
+            .Some(ts) => "${ts}"
+            .None => "null"
+        }
+    }
     let err_json = std.json.encode(st.last_error)
-    "{\"ok\":true,\"configured\":${any_signed_in},\"signedIn\":${any_signed_in},\"accounts\":${accts_json},\"activeClientId\":${std.json.encode(st.store.active_client_id)},\"authPending\":${auth_pending},\"welcomeConfirmed\":${st.store.welcome_confirmed},\"hostId\":${std.json.encode(st.store.host_id)},\"flow\":{\"status\":${std.json.encode(flow_status)},\"error\":${err_json}}}"
+    let err_code_json = std.json.encode(st.last_error_code)
+    let eff_signed_in = if st.store.active_client_id.is_some() { active_signed_in } else { any_signed_in }
+    "{\"ok\":true,\"supported\":true,\"configured\":${any_signed_in},\"signedIn\":${eff_signed_in},\"planEnabled\":${eff_signed_in},\"usagePaused\":${active_usage_paused},\"activeClientId\":${std.json.encode(st.store.active_client_id)},\"selectedModel\":${std.json.encode(active_model)},\"selectedModelName\":${std.json.encode(active_model_name)},\"welcomeConfirmed\":${st.store.welcome_confirmed},\"accounts\":${accts_json},\"authPending\":${auth_pending},\"hostId\":${std.json.encode(st.store.host_id)},\"authFlow\":{\"status\":${std.json.encode(flow_status)},\"error\":${err_json},\"errorCode\":${err_code_json},\"startedAt\":${started_at_json},\"retryRegistration\":false}}"
 }
 
 priv fn decode_jwt_payload_json(jwt: str) -> Option<str> {
@@ -368,6 +403,8 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
             if route_id == ROUTE_CGPT_AUTH_CANCEL {
                 st.pending = .None
                 st.last_error = .None
+                st.last_error_code = .None
+                st.last_completed = false
                 return ws_json_response(200u16, cgpt_format_public_status(st))
             }
 
@@ -430,8 +467,13 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
                     started_at: now_ms,
                 })
                 st.last_error = .None
+                st.last_error_code = .None
+                st.last_completed = false
+                st.last_started_at = .Some(now_ms)
                 ControlLogService.push("info", "chatgpt-oauth", "Started PKCE S256 OAuth flow (redirect=${redirect_uri})")
-                return ws_json_response(200u16, "{\"ok\":true,\"authPending\":true,\"authorizeUrl\":${std.json.encode(authorize_url)},\"redirectUri\":${std.json.encode(redirect_uri)},\"state\":${std.json.encode(state_tok)},\"codeChallengeMethod\":\"S256\",\"codeChallenge\":${std.json.encode(challenge)}}")
+                let status_json = cgpt_format_public_status(st)
+                let extra = "{\"authorizeUrl\":${std.json.encode(authorize_url)},\"redirectUri\":${std.json.encode(redirect_uri)},\"state\":${std.json.encode(state_tok)},\"codeChallengeMethod\":\"S256\",\"codeChallenge\":${std.json.encode(challenge)}}"
+                return ws_json_response(200u16, huiyu_workspace_core.merge_json_objects(status_json, extra, false))
             }
 
             if route_id == ROUTE_CGPT_AUTH_CALLBACK {
@@ -555,6 +597,8 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
                 st.store.active_client_id = .Some(assigned_cid.clone())
                 st.pending = .None
                 st.last_error = .None
+                st.last_error_code = .None
+                st.last_completed = true
                 cgpt_save_disk(st)
                 ControlLogService.push("info", "chatgpt-oauth", "Signed in ChatGPT account ${assigned_cid} (DPAPI sealed)")
                 return ws_json_response(200u16, cgpt_format_public_status(st))
@@ -563,15 +607,17 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
             if route_id == ROUTE_CHAT_CHATGPT_MODELS {
                 let force_refresh = ws_query_param(query, "refresh") == .Some("1") || ws_query_param(query, "refresh") == .Some("true")
                 let .Some(active_id) = st.store.active_client_id.clone() else {
-                    return ws_json_response(200u16, "{\"ok\":true,\"models\":[],\"signedIn\":false}")
+                    return ws_json_response(200u16, "{\"ok\":true,\"clientId\":\"\",\"models\":[],\"selectedModel\":\"gpt-5\",\"selectedModelName\":\"GPT-5\",\"signedIn\":false}")
                 }
                 let acc_idx = for i in 0u64..st.store.accounts.len() {
                     if st.store.accounts[i].client_id == active_id { break i }
                 } else {
-                    return ws_json_response(200u16, "{\"ok\":true,\"models\":[],\"signedIn\":false}")
+                    return ws_json_response(200u16, "{\"ok\":true,\"clientId\":\"\",\"models\":[],\"selectedModel\":\"gpt-5\",\"selectedModelName\":\"GPT-5\",\"signedIn\":false}")
                 }
+                let sel_m = st.store.accounts[acc_idx].selected_model.clone()
+                let sel_mn = st.store.accounts[acc_idx].selected_model_name.clone()
                 if !force_refresh && !st.store.accounts[acc_idx].cached_models.is_empty() {
-                    return ws_json_response(200u16, "{\"ok\":true,\"cached\":true,\"models\":${std.json.encode(st.store.accounts[acc_idx].cached_models)}}")
+                    return ws_json_response(200u16, "{\"ok\":true,\"cached\":true,\"clientId\":${std.json.encode(active_id)},\"models\":${std.json.encode(st.store.accounts[acc_idx].cached_models)},\"selectedModel\":${std.json.encode(sel_m)},\"selectedModelName\":${std.json.encode(sel_mn)}}")
                 }
                 let token = match cgpt_refresh_account_locked(mut st, active_id.clone(), now_sec) {
                     .Ok(t) => t
@@ -594,22 +640,34 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
                 match res_pair {
                     .Ok((200u16, mjson)) => {
                         let parsed_models: Vec<ChatGptModelWire> = []
-                        let data_raw = extract_raw_json_field(mjson, "data") ?? "[]"
+                        let data_raw = extract_raw_json_field(mjson, "data") ?? (extract_raw_json_field(mjson, "models") ?? "[]")
                         let segs = data_raw.split("}")
                         for si in 0u64..segs.len() {
                             let seg = "${segs[si]}}"
                             let b_opt: Option<u64> = try { .Some(seg.find("{")?) } catch { NotFound { .. } => .None }
                             if b_opt is .Some(bp) {
                                 let obj = seg[bp..seg.len()]
-                                if extract_json_str_field(obj, "id") is .Some(mid) {
-                                    let mname = extract_json_str_field(obj, "name") ?? mid.clone()
-                                    parsed_models.push(ChatGptModelWire { id: mid, name: mname })
+                                let slug_opt = match extract_json_str_field(obj, "slug") {
+                                    .Some(v) => Option.Some(v)
+                                    .None => extract_json_str_field(obj, "id")
+                                }
+                                if slug_opt is .Some(mid) {
+                                    let mname = extract_json_str_field(obj, "display_name")
+                                        ?? extract_json_str_field(obj, "displayName")
+                                        ?? extract_json_str_field(obj, "name")
+                                        ?? mid.clone()
+                                    parsed_models.push(ChatGptModelWire {
+                                        slug: mid.clone(),
+                                        display_name: mname.clone(),
+                                        id: mid,
+                                        name: mname,
+                                    })
                                 }
                             }
                         }
                         st.store.accounts[acc_idx].cached_models = parsed_models.clone()
                         cgpt_save_disk(st)
-                        return ws_json_response(200u16, "{\"ok\":true,\"cached\":false,\"models\":${std.json.encode(parsed_models)}}")
+                        return ws_json_response(200u16, "{\"ok\":true,\"cached\":false,\"clientId\":${std.json.encode(active_id)},\"models\":${std.json.encode(parsed_models)},\"selectedModel\":${std.json.encode(sel_m)},\"selectedModelName\":${std.json.encode(sel_mn)}}")
                     }
                     .Ok((sc, _)) => return http.Response.error_json(502u16, "CHATGPT_MODELS_FAILED", "获取模型列表失败（HTTP ${sc}）")
                     .Err(err) => return http.Response.error_json(502u16, "CHATGPT_MODELS_FAILED", err.message)
@@ -693,7 +751,7 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
                     }
                 }
                 cgpt_save_disk(st)
-                return ws_json_response(200u16, cgpt_format_public_status(st))
+                return ws_json_response(200u16, "{\"ok\":true,\"remoteRevoked\":true,\"status\":${cgpt_format_public_status(st)}}")
             }
 
             if route_id == ROUTE_CGPT_SIGN_OUT {
@@ -713,7 +771,7 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
                     }
                 }
                 cgpt_save_disk(st)
-                return ws_json_response(200u16, cgpt_format_public_status(st))
+                return ws_json_response(200u16, "{\"ok\":true,\"remoteRevoked\":true,\"status\":${cgpt_format_public_status(st)}}")
             }
 
             http.Response.error_json(404u16, "NOT_FOUND", "unknown chatgpt oauth route")

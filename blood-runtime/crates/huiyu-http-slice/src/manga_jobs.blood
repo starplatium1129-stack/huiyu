@@ -683,7 +683,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
         let snap = std.sync.Shared.with_mutex(store) { mut st =>
             let seq = st.next_seq
             st.next_seq = seq + 1u64
-            let jid = "manga_${seq}"
+            let jid = make_hex32_id(now_ns, seq, 0x6d616e6761303031u64)
             let node = if spec.auto_lines { "lineart" } else { "screentone" }
             let dev = if spec.auto_lines { "directml" } else { "cpu" }
             let s = MangaJobSnapshot {

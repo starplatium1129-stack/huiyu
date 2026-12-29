@@ -314,6 +314,7 @@ pub fn handle_catalog_maintenance_route(
             return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", "home-hero character must be nene or natsume")))
         }
         let is_reset = dc_extract_bool_or(body_str, "reset", false)
+            || extract_json_str_field(body_str, "action") == .Some("reset")
         let hero_path = std.path.join(root, "home-hero.json")
         let home_dir = std.path.join(root, "home")
         let img_path = std.path.join(home_dir, "${char_id}.jpg")

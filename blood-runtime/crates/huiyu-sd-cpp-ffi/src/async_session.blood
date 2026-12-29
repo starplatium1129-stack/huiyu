@@ -216,6 +216,7 @@ pub service SdRuntime {
     fn dilate_mask_gray8(mask: [u8], width: u32, height: u32, passes: u32) -> Vec<u8> fails { SdError }
     fn prepare_manual_mask_gray8(mask_rgb: [u8], mask_w: u32, mask_h: u32, target_w: u32, target_h: u32, grow: u32) -> Vec<u8> fails { SdError }
     fn composite_inpaint_rgb8(generated_rgb: [u8], reference_rgb: [u8], mask_gray: [u8], width: u32, height: u32) -> Vec<u8> fails { SdError }
+    fn encode_rgb8_jpeg(rgb: [u8], width: u32, height: u32, quality: i32) -> Vec<u8> fails { SdError }
 }
 
 priv fn upscaler_cstr_to_str(buf: [u8]) -> str {
@@ -646,5 +647,25 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
             fail SdError { code: rc, message: "composite_inpaint_rgb8 failed (rc=${rc})" }
         }
         out
+    }
+
+    fn encode_rgb8_jpeg(rgb: [u8], width: u32, height: u32, quality: i32) -> Vec<u8> fails { SdError } {
+        let expected = width.to_u64() * height.to_u64() * 3u64
+        if width == 0u32 || height == 0u32 || rgb.len() != expected {
+            fail SdError { code: 400i32, message: "invalid RGB8 buffer for JPEG encoding" }
+        }
+        let cap: u64 = 512u64 * 1024u64
+        let buf = Vec.filled<u8>(cap, 0u8)
+        let out_len_arr: [u64; 1] = [0u64]
+        let rc = SdCppNative.encode_rgb8_jpeg(rgb, width, height, quality, mut buf.items.slice_mut(0u64, cap), cap, mut out_len_arr)
+        if rc != 0i32 || out_len_arr[0] == 0u64 || out_len_arr[0] > cap {
+            fail SdError { code: rc, message: "encode_rgb8_jpeg failed (rc=${rc})" }
+        }
+        let n = out_len_arr[0]
+        let trimmed = Vec.with_capacity<u8>(n)
+        for i in 0u64..n {
+            trimmed.push(buf[i])
+        }
+        trimmed
     }
 }

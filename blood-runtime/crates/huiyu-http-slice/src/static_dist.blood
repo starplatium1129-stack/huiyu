@@ -456,6 +456,9 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req: StaticServeReq) -> O
     if clean == "api" || clean.starts_with("api/") {
         if clean.starts_with("api/live2d-local/") {
             let rel = clean[17u64..clean.len()].clone()
+            if !is_safe_asset_rel_path(rel) {
+                return .Some(http.Response.error_json(400u16, "BAD_ASSET_PATH", "invalid live2d asset path"))
+            }
             if try_read_static_file_ex(cfg.live2d_imports_root, rel, false, req) is .Some(r) {
                 return .Some(r)
             }

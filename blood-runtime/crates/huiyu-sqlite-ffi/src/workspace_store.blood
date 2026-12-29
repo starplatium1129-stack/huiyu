@@ -73,6 +73,8 @@ pub service WorkspaceStore {
     fn resolved_dir() -> str
     fn recovered_task_count() -> u64
     fn revision() -> i64 fails { WorkspaceDbError }
+    fn artwork_revision() -> i64 fails { WorkspaceDbError }
+    fn schema_version() -> i64 fails { WorkspaceDbError }
     fn chat_reset_epoch() -> str fails { WorkspaceDbError }
     fn list_profile(domain: str) -> (i64, Vec<WsProfileRow>) fails { WorkspaceDbError }
     fn save_profile(domain: str, key: str, value_json: str, expected_rev: Option<i64>, now_ms: i64) -> i64 fails { WorkspaceDbError }
@@ -118,6 +120,9 @@ pub service WorkspaceStore {
     fn get_video_record(kind: str, id: str) -> Option<str> fails { WorkspaceDbError }
     fn list_video_records(kind: str) -> Vec<(str, str)> fails { WorkspaceDbError }
     fn delete_video_record(kind: str, id: str) -> bool fails { WorkspaceDbError }
+    fn studio_list_projects() -> Vec<str> fails { WorkspaceDbError }
+    fn studio_get_project(project_id: str) -> Option<(str, Vec<str>, Vec<str>, Vec<str>)> fails { WorkspaceDbError }
+    fn studio_write(op_id: str, change_json: str, now_ms: i64) -> (i64, str) fails { WorkspaceDbError }
 }
 
 pub layer WorkspaceStore.Native(
@@ -161,6 +166,26 @@ pub layer WorkspaceStore.Native(
         std.sync.Shared.with_mutex(slot_shared) { mut slot =>
             let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
             let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.revision()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn artwork_revision() -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.artwork_revision()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn schema_version() -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.schema_version()?) } catch { e => Result.Err(e) }
             put_ws_db(mut slot, move wdb)
             match res { .Ok(v) => v, .Err(e) => fail e }
         }
@@ -603,6 +628,35 @@ pub layer WorkspaceStore.Native(
         std.sync.Shared.with_mutex(slot_shared) { mut slot =>
             let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
             let res: Result<bool, WorkspaceDbError> = try { Result.Ok(wdb.delete_video_record(kind, id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn studio_list_projects() -> Vec<str> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<str>, WorkspaceDbError> = try { Result.Ok(wdb.studio_list_projects()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn studio_get_project(project_id: str) -> Option<(str, Vec<str>, Vec<str>, Vec<str>)> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<(str, Vec<str>, Vec<str>, Vec<str>)>, WorkspaceDbError> = try { Result.Ok(wdb.studio_get_project(project_id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn studio_write(op_id: str, change_json: str, now_ms: i64) -> (i64, str) fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(i64, str), WorkspaceDbError> = try { Result.Ok(wdb.studio_write(op_id, change_json, now_ms)?) } catch { e => Result.Err(e) }
             put_ws_db(mut slot, move wdb)
             match res { .Ok(v) => v, .Err(e) => fail e }
         }

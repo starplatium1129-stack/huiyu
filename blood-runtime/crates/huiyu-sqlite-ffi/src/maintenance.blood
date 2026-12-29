@@ -433,10 +433,14 @@ pub fn run_catalog_export_all(
         if !created_at.is_empty() {
             buf.push_str(",\"createdAt\":")
             buf.push_str(std.json.encode(created_at))
+        } else {
+            buf.push_str(",\"createdAt\":null")
         }
         if !updated_at.is_empty() {
             buf.push_str(",\"updatedAt\":")
             buf.push_str(std.json.encode(updated_at))
+        } else {
+            buf.push_str(",\"updatedAt\":null")
         }
         buf.push_str(",\"data\":")
         buf.push_str(payload)
@@ -464,9 +468,42 @@ pub fn run_catalog_import_changes(
     if db_path.is_empty() {
         fail CatalogWriteError.read_only()
     }
+    // Resolve snapshot-import sentinel (`expected_revision < 0`) against current live revisions
+    let resolved = Vec.with_capacity<CatalogChange>(changes.len())
+    {
+        let ro = SqliteDb.open_ro(db_path) catch { e => fail CatalogWriteError.storage("catalog open failed: ${e.message}") }
+        defer SqliteDb.close(move ro)
+        let sel = ro.prepare("SELECT revision FROM content_records WHERE kind = ?1 AND id = ?2") catch { e => fail CatalogWriteError.storage("catalog prepare failed: ${e.message}") }
+        defer SqliteStmt.finalize(move sel)
+        for i in 0u64..changes.len() {
+            let ch = changes[i]
+            let exp_rev = if ch.expected_revision < 0i64 {
+                sel.reset()
+                sel.bind_text(1i32, ch.kind) catch { e => fail CatalogWriteError.storage(e.message) }
+                sel.bind_text(2i32, ch.id) catch { e => fail CatalogWriteError.storage(e.message) }
+                if (sel.step() catch { e => fail CatalogWriteError.storage(e.message) }) == SQLITE_ROW {
+                    sel.col_i64(0i32)
+                } else {
+                    0i64
+                }
+            } else {
+                ch.expected_revision
+            }
+            resolved.push(CatalogChange {
+                kind: ch.kind.clone(),
+                id: ch.id.clone(),
+                expected_revision: exp_rev,
+                data_json: ch.data_json.clone(),
+                patch_json: ch.patch_json.clone(),
+                sort_order: ch.sort_order,
+                created_at: ch.created_at.clone(),
+                remove: ch.remove,
+            })
+        }
+    }
     let w = PooledWriter.new(db_path.clone())
     defer PooledWriter.dispose(move w)
-    let res = PooledWriter.run_apply_changes(mut w, changes, preview)?
+    let res = PooledWriter.run_apply_changes(mut w, resolved, preview)?
     if !preview {
         let _ = try {
             let ac = SqliteDb.open_rw(db_path)?

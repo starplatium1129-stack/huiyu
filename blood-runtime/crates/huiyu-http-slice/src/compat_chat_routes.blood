@@ -29,6 +29,7 @@ const ROUTE_CHAT_SUMMARIZE: u32 = 10829u32
 const ROUTE_CHAT_ILLUSTRATE: u32 = 10830u32
 const ROUTE_CHAT_SEARCH: u32 = 10831u32
 const ROUTE_CGPT_AUTH_CALLBACK_GET: u32 = 10832u32
+const ROUTE_CGPT_ACCT_RESUME: u32 = 10833u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -121,12 +122,34 @@ priv fn chat_decrypt_key(hex_blob: str) -> str needs { huiyu_net_ffi.NetRuntime 
 priv fn format_host_config_json(st: ChatHostState, include_ok: bool) -> str needs { huiyu_net_ffi.NetRuntime } {
     let ok_prefix = if include_ok { "\"ok\":true," } else { "" }
     if !st.configured {
-        return "{${ok_prefix}\"configured\":false,\"apiUrl\":\"\",\"model\":\"\",\"hasApiKey\":false,\"apiKeyMasked\":\"\",\"providerType\":\"openai\"}"
+        return "{${ok_prefix}\"configured\":false,\"baseUrl\":\"\",\"apiUrl\":\"\",\"model\":\"\",\"hasApiKey\":false,\"apiKeyMasked\":\"\",\"providerType\":\"openai\"}"
     }
     let plain_key = chat_decrypt_key(st.saved.api_key_dpapi_hex)
     let has_key = !plain_key.is_empty()
     let masked = mask_api_key(plain_key)
-    "{${ok_prefix}\"configured\":true,\"apiUrl\":${std.json.encode(st.saved.api_url)},\"model\":${std.json.encode(st.saved.model)},\"hasApiKey\":${has_key},\"apiKeyMasked\":${std.json.encode(masked)},\"providerType\":${std.json.encode(st.saved.provider_type)}}"
+    "{${ok_prefix}\"configured\":true,\"baseUrl\":${std.json.encode(st.saved.api_url)},\"apiUrl\":${std.json.encode(st.saved.api_url)},\"model\":${std.json.encode(st.saved.model)},\"hasApiKey\":${has_key},\"apiKeyMasked\":${std.json.encode(masked)},\"providerType\":${std.json.encode(st.saved.provider_type)}}"
+}
+
+priv fn build_chat_models_url(base_url: str) -> str {
+    let clean = base_url.trim()
+    if clean.ends_with("/chat/completions") {
+        let root = clean[0u64..(clean.len() - 17u64)].clone()
+        return "${root}/models"
+    }
+    if clean.ends_with("/responses") {
+        let root = clean[0u64..(clean.len() - 10u64)].clone()
+        return "${root}/models"
+    }
+    if clean.ends_with("/models") {
+        return clean
+    }
+    if clean.ends_with("/") {
+        "${clean}models"
+    } else if clean.ends_with("/v1") {
+        "${clean}/models"
+    } else {
+        "${clean}/v1/models"
+    }
 }
 
 priv fn build_chat_endpoint_url(base_url: str) -> str {
@@ -160,7 +183,7 @@ pub struct ChatUpstreamTarget {
 }
 
 pub service ChatHostService {
-    fn handle_request(route_id: u32, param0: str, body: Vec<u8>) -> http.Response
+    fn handle_request(route_id: u32, param0: str, query: str, body: Vec<u8>) -> http.Response
     fn status_summary() -> ChatHostSummary
     fn resolve_host_upstream(override_url: str, override_model: str, override_key: str) -> Result<ChatUpstreamTarget, (u16, str, str)>
     fn complete_chat_text(
@@ -172,10 +195,77 @@ pub service ChatHostService {
     ) -> Result<(str, str, str), (u16, str, str)>
 }
 
+priv fn normalize_card_summary_json(id: str, raw_summary: str, has_avatar: bool) -> str {
+    let s = raw_summary.trim()
+    let avatar_url = if has_avatar { std.json.encode("/api/chat/cards/${id}/avatar") } else { "\"\"" }
+    if s.starts_with("{") && s.ends_with("}") {
+        let base_patch = "{\"id\":${std.json.encode(id)},\"hasAvatar\":${has_avatar},\"avatarUrl\":${avatar_url}}"
+        let merged = huiyu_workspace_core.merge_json_objects(s, base_patch, false)
+        let extra = std.bytes.Bytes.with_capacity(64u64)
+        extra.push_byte('{')
+        let added = false
+        if extract_json_str_field(merged, "description").is_none() {
+            extra.push_str("\"description\":\"\"")
+            added = true
+        }
+        if extract_json_str_field(merged, "greeting").is_none() {
+            if added { extra.push_byte(',') }
+            extra.push_str("\"greeting\":\"\"")
+            added = true
+        }
+        if extract_json_str_field(merged, "name").is_none() {
+            if added { extra.push_byte(',') }
+            extra.push_str("\"name\":${std.json.encode(id)}")
+            added = true
+        }
+        extra.push_byte('}')
+        if added {
+            let ex_s = extra.to_str() catch { std.Malformed { .. } => "{}" }
+            huiyu_workspace_core.merge_json_objects(merged, ex_s, false)
+        } else {
+            merged
+        }
+    } else {
+        "{\"id\":${std.json.encode(id)},\"name\":${std.json.encode(id)},\"description\":\"\",\"greeting\":\"\",\"hasAvatar\":${has_avatar},\"avatarUrl\":${avatar_url}}"
+    }
+}
+
+priv fn extract_openai_model_ids(raw_json: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(raw_json)?) } catch { std.json.Bad { .. } => .None }
+    let .Some(doc) = doc_opt else { return out }
+    let root = doc.root()
+    let arr_opt = match root.get("data") {
+        .Some(v) => Option.Some(v)
+        .None => root.get("models")
+    }
+    let .Some(arr) = arr_opt else { return out }
+    if !arr.is_array() { return out }
+    let it = arr.elems()
+    while it.next(arr) is .Some(el) {
+        if el.as_str() is .Some(s) {
+            let t = s.trim()
+            if !t.is_empty() { out.push(t) }
+        } else if el.get("id") is .Some(iv) {
+            if iv.as_str() is .Some(s) {
+                let t = s.trim()
+                if !t.is_empty() { out.push(t) }
+            }
+        } else if el.get("name") is .Some(nv) {
+            if nv.as_str() is .Some(s) {
+                let t = s.trim()
+                if !t.is_empty() { out.push(t) }
+            }
+        }
+    }
+    out
+}
+
 priv fn chat_host_dispatch(
     mut st: ChatHostState,
     route_id: u32,
     param0: str,
+    query: str,
     body: Vec<u8>,
 ) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.ChatCardsStore } {
     chat_ensure_loaded(mut st)
@@ -183,27 +273,20 @@ priv fn chat_host_dispatch(
     if route_id == ROUTE_CHAT_MUSE_STATUS {
         return ws_json_response(200u16, "{\"available\":false,\"receiving\":false,\"transport\":null}")
     }
-    if route_id == ROUTE_CHAT_CHATGPT_STATUS {
-        return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"signedIn\":false,\"accounts\":[],\"activeClientId\":null,\"authPending\":false,\"welcomeConfirmed\":true}")
-    }
-    if route_id == ROUTE_CHAT_CHATGPT_MODELS {
-        return ws_json_response(200u16, "{\"ok\":true,\"models\":[]}")
-    }
     if route_id == ROUTE_CHAT_CARDS {
+        let filter_id = ws_query_param(query, "id")
         let rows = try { huiyu_sqlite_ffi.ChatCardsStore.list_summaries()? } catch { huiyu_sqlite_ffi.SqliteError { .. } => [] }
         let out = std.bytes.Bytes.with_capacity(512u64)
         out.push_str("{\"ok\":true,\"cards\":[")
+        let emitted: u64 = 0u64
         for i in 0u64..rows.len() {
-            if i > 0u64 { out.push_byte(',') }
             let r = rows[i]
-            let s = r.summary_json.trim()
-            if s.starts_with("{") && s.ends_with("}") {
-                let avatar_url = if r.has_avatar { "\"/api/chat/cards/${r.id}/avatar\"" } else { "null" }
-                let enriched = huiyu_workspace_core.merge_json_objects(s, "{\"id\":${std.json.encode(r.id)},\"hasAvatar\":${r.has_avatar},\"avatarUrl\":${avatar_url}}", false)
-                out.push_str(enriched)
-            } else {
-                out.push_str("{\"id\":${std.json.encode(r.id)},\"name\":${std.json.encode(r.id)},\"hasAvatar\":${r.has_avatar}}")
+            if filter_id is .Some(fid) {
+                if !fid.is_empty() && r.id != fid { continue }
             }
+            if emitted > 0u64 { out.push_byte(',') }
+            out.push_str(normalize_card_summary_json(r.id, r.summary_json, r.has_avatar))
+            emitted += 1u64
         }
         out.push_str("]}")
         let json = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"cards\":[]}" }
@@ -214,7 +297,9 @@ priv fn chat_host_dispatch(
         let .Some(card) = card_opt else {
             return http.Response.error_json(404u16, "CARD_NOT_FOUND", "chat card not found")
         }
-        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(card.id)},\"summary\":${card.summary_json},\"document\":${card.document_json}}")
+        let has_av = !card.avatar.is_empty()
+        let norm_summary = normalize_card_summary_json(card.id, card.summary_json, has_av)
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(card.id)},\"source\":\"user\",\"overridden\":false,\"summary\":${norm_summary},\"document\":${card.document_json}}")
     }
     if route_id == ROUTE_CHAT_CARD_AVATAR {
         let card_opt = try { huiyu_sqlite_ffi.ChatCardsStore.get_card(param0)? } catch { huiyu_sqlite_ffi.SqliteError { .. } => .None }
@@ -252,7 +337,7 @@ priv fn chat_host_dispatch(
     }
     if route_id == ROUTE_CHAT_CARD_DEL {
         let _ = try { huiyu_sqlite_ffi.ChatCardsStore.delete_card(param0)? } catch { huiyu_sqlite_ffi.SqliteError { .. } => false }
-        return ws_json_response(200u16, "{\"ok\":true,\"deleted\":true,\"id\":${std.json.encode(param0)}}")
+        return ws_json_response(200u16, "{\"ok\":true,\"deleted\":true,\"restoredCatalog\":false,\"id\":${std.json.encode(param0)}}")
     }
     if route_id == ROUTE_CHAT_STATUS {
         let models_json = if st.configured && !st.saved.model.is_empty() {
@@ -304,7 +389,9 @@ priv fn chat_host_dispatch(
     }
     if route_id == ROUTE_CHAT_HOST_TEST {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
-        let api_url = (extract_json_str_field(body_str, "apiUrl") ?? st.saved.api_url).trim()
+        let api_url = (extract_json_str_field(body_str, "baseUrl")
+            ?? extract_json_str_field(body_str, "apiUrl")
+            ?? st.saved.api_url).trim()
         let model = (extract_json_str_field(body_str, "model") ?? st.saved.model).trim()
         let raw_key = extract_json_str_field(body_str, "apiKey") ?? ""
         let key = if !raw_key.is_empty() {
@@ -312,8 +399,40 @@ priv fn chat_host_dispatch(
         } else {
             chat_decrypt_key(st.saved.api_key_dpapi_hex)
         }
-        if api_url.is_empty() || model.is_empty() {
-            return http.Response.error_json(400u16, "INVALID_TEST_CONFIG", "请先填写 apiUrl 和 model")
+        if api_url.is_empty() {
+            return http.Response.error_json(400u16, "INVALID_TEST_CONFIG", "请先填写 baseUrl")
+        }
+        let allow_local = api_url.starts_with("http://127.0.0.1") || api_url.starts_with("http://localhost")
+        let models_url = build_chat_models_url(api_url)
+        let get_hdr = if !key.is_empty() {
+            "Accept: application/json\r\nAuthorization: Bearer ${key}\r\n"
+        } else {
+            "Accept: application/json\r\n"
+        }
+        let models_res: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: "GET",
+                url: models_url,
+                headers: get_hdr,
+                body: "",
+                connect_timeout_ms: 8000i32,
+                recv_timeout_ms: 15000i32,
+                allow_loopback_http: allow_local,
+            }, 524288u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        if models_res is .Ok((ms, mbody)) {
+            if ms >= 200u16 && ms < 300u16 {
+                let discovered = extract_openai_model_ids(mbody)
+                if !discovered.is_empty() {
+                    let eff_m = if !model.is_empty() { model.clone() } else { discovered[0].clone() }
+                    return ws_json_response(200u16, "{\"ok\":true,\"status\":${ms},\"model\":${std.json.encode(eff_m)},\"models\":${std.json.encode(discovered)}}")
+                }
+            }
+        }
+        if model.is_empty() {
+            return http.Response.error_json(400u16, "INVALID_TEST_CONFIG", "请先填写 model，或确保服务商支持 /models 列表接口")
         }
         let target_url = build_chat_endpoint_url(api_url)
         let auth_hdr = if !key.is_empty() {
@@ -322,7 +441,6 @@ priv fn chat_host_dispatch(
             "Content-Type: application/json\r\n"
         }
         let probe_body = "{\"model\":${std.json.encode(model)},\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":4,\"stream\":false}"
-        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
         let (status, _) = try {
             huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
                 method: "POST",
@@ -339,7 +457,8 @@ priv fn chat_host_dispatch(
             }
         }
         let ok = status >= 200u16 && status < 300u16
-        return ws_json_response(200u16, "{\"ok\":${ok},\"status\":${status},\"model\":${std.json.encode(model)}}")
+        let fallback_models: Vec<str> = if ok { [model.clone()] } else { [] }
+        return ws_json_response(200u16, "{\"ok\":${ok},\"status\":${status},\"model\":${std.json.encode(model)},\"models\":${std.json.encode(fallback_models)}}")
     }
     if route_id == ROUTE_CHAT_COMPLETIONS {
         if !st.configured {
@@ -446,9 +565,9 @@ pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Cloc
     let store: std.sync.Shared<std.sync.Mutex<ChatHostState>> = new_chat_host_shared()
     defer release_chat_host_shared(move store)
 
-    fn handle_request(route_id: u32, param0: str, body: Vec<u8>) -> http.Response {
+    fn handle_request(route_id: u32, param0: str, query: str, body: Vec<u8>) -> http.Response {
         std.sync.Shared.with_mutex(store) { mut st =>
-            chat_host_dispatch(mut st, route_id, param0, body)
+            chat_host_dispatch(mut st, route_id, param0, query, body)
         }
     }
 
@@ -552,13 +671,39 @@ pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Cloc
     }
 }
 
-// --- Non-Blocking `http.Outcome.Pull` Streaming Proxy Manager for `POST /api/chat` ---
+// --- Non-Blocking `http.Outcome.Pull` NDJSON Streaming Engine for `POST /api/chat` ---
 
-@derive(Copy)
+priv struct PendingStreamToolCall {
+    pub index: u64
+    pub id: str
+    pub name: str
+    pub arguments: str
+    pub thought_signature: str
+}
+
 priv struct ActiveChatPull {
     pub flight_raw: u64
     pub conn_raw: u64
     pub stream_handle: u64
+    pub model: str
+    pub matched_lore: Vec<str>
+    pub japanese_voice: bool
+    pub meta_emitted: bool
+    pub done_emitted: bool
+    pub saw_sse: bool
+    pub stream_closed: bool
+    pub line_buf: str
+    pub raw_fallback_buf: str
+    pub sse: huiyu_chat.SseFrameParser
+    pub responses: huiyu_chat.ResponsesDecoder
+    pub jp_splitter: huiyu_chat.JapaneseVoiceSplitter
+    pub tool_calls: Vec<PendingStreamToolCall>
+}
+
+pub struct ChatPullMeta {
+    pub model: str
+    pub matched_lore: Vec<str>
+    pub japanese_voice: bool
 }
 
 priv struct ChatPullStore {
@@ -576,24 +721,309 @@ priv fn new_chat_pull_shared() -> std.sync.Shared<std.sync.Mutex<ChatPullStore>>
 priv fn release_chat_pull_shared(move s: std.sync.Shared<std.sync.Mutex<ChatPullStore>>) needs { huiyu_net_ffi.NetRuntime } {
     std.sync.Shared.with_mutex(s) { mut st =>
         for i in 0u64..st.active.len() {
-            huiyu_net_ffi.NetRuntime.async_stream_close(st.active[i].stream_handle)
+            if !st.active[i].stream_closed {
+                huiyu_net_ffi.NetRuntime.async_stream_close(st.active[i].stream_handle)
+            }
         }
         st.active = []
     }
     std.sync.Shared.release_mutex(move s)
 }
 
+priv fn emit_ndjson_token_or_jp(mut ap: ActiveChatPull, text: str, mut out: std.bytes.Bytes) {
+    if text.is_empty() { return }
+    if !ap.japanese_voice {
+        out.push_str("{\"type\":\"token\",\"content\":${std.json.encode(text)}}\n")
+        return
+    }
+    let evs: Vec<huiyu_chat.StreamEvent> = []
+    ap.jp_splitter.push(text, true, mut evs)
+    for i in 0u64..evs.len() {
+        emit_stream_event_ndjson(evs[i], mut out)
+    }
+}
+
+priv fn emit_stream_event_ndjson(ev: huiyu_chat.StreamEvent, mut out: std.bytes.Bytes) {
+    match ev {
+        .Token { content } => {
+            if !content.is_empty() {
+                out.push_str("{\"type\":\"token\",\"content\":${std.json.encode(content)}}\n")
+            }
+        }
+        .Reasoning { content } => {
+            if !content.is_empty() {
+                out.push_str("{\"type\":\"reasoning\",\"content\":${std.json.encode(content)}}\n")
+            }
+        }
+        .JapaneseSpeechChunk { content } => {
+            out.push_str("{\"type\":\"japanese-speech-chunk\",\"content\":${std.json.encode(content)}}\n")
+        }
+        .JapaneseSpeech { content } => {
+            if !content.is_empty() {
+                out.push_str("{\"type\":\"japanese-speech\",\"content\":${std.json.encode(content)}}\n")
+            }
+        }
+        .ToolCall { call } => {
+            out.push_str("{\"type\":\"tool-call\",\"index\":${call.index},\"id\":${std.json.encode(call.id)},\"name\":${std.json.encode(call.name)},\"arguments\":${std.json.encode(call.arguments)}}\n")
+        }
+        .Done => {}
+    }
+}
+
+priv fn flush_pending_tool_calls_ndjson(mut ap: ActiveChatPull, mut out: std.bytes.Bytes) {
+    for i in 0u64..ap.tool_calls.len() {
+        let tc = ap.tool_calls[i]
+        if tc.name.is_empty() { continue }
+        let tid = if tc.id.is_empty() { "call_${tc.index}" } else { tc.id.clone() }
+        let args_s = if tc.arguments.trim().is_empty() { "{}" } else { tc.arguments.clone() }
+        let sig_part = if !tc.thought_signature.is_empty() {
+            ",\"thoughtSignature\":${std.json.encode(tc.thought_signature)}"
+        } else {
+            ""
+        }
+        out.push_str("{\"type\":\"tool-call\",\"index\":${tc.index},\"id\":${std.json.encode(tid)},\"name\":${std.json.encode(tc.name)},\"arguments\":${std.json.encode(args_s)}${sig_part}}\n")
+    }
+    ap.tool_calls = []
+}
+
+priv fn finish_ndjson_stream(mut ap: ActiveChatPull, mut out: std.bytes.Bytes) {
+    if ap.done_emitted { return }
+    if ap.japanese_voice {
+        let evs: Vec<huiyu_chat.StreamEvent> = []
+        ap.jp_splitter.finish(true, mut evs)
+        for i in 0u64..evs.len() {
+            emit_stream_event_ndjson(evs[i], mut out)
+        }
+    }
+    flush_pending_tool_calls_ndjson(mut ap, mut out)
+    out.push_str("{\"type\":\"done\"}\n")
+    ap.done_emitted = true
+}
+
+priv fn merge_delta_tool_call(mut ap: ActiveChatPull, tc_node: std.json.DocNode) {
+    let idx = match tc_node.get("index") {
+        .Some(v) => v.as_u64() ?? ap.tool_calls.len()
+        .None => ap.tool_calls.len()
+    }
+    let pos_opt: Option<u64> = for i in 0u64..ap.tool_calls.len() {
+        if ap.tool_calls[i].index == idx { break .Some(i) }
+    } else {
+        .None
+    }
+    let pos = match pos_opt {
+        .Some(p) => p
+        .None => {
+            ap.tool_calls.push(PendingStreamToolCall {
+                index: idx,
+                id: "",
+                name: "",
+                arguments: "",
+                thought_signature: "",
+            })
+            ap.tool_calls.len() - 1u64
+        }
+    }
+    if tc_node.get("id") is .Some(v) {
+        if v.as_str() is .Some(s) {
+            if !s.is_empty() { ap.tool_calls[pos].id = s }
+        }
+    }
+    if tc_node.get("function") is .Some(fn_node) {
+        if fn_node.get("name") is .Some(v) {
+            if v.as_str() is .Some(s) {
+                if !s.is_empty() { ap.tool_calls[pos].name.push(s) }
+            }
+        }
+        if fn_node.get("arguments") is .Some(v) {
+            if v.as_str() is .Some(s) {
+                if !s.is_empty() { ap.tool_calls[pos].arguments.push(s) }
+            }
+        }
+    }
+    if tc_node.get("extra_content") is .Some(ec) {
+        if ec.get("google") is .Some(g) {
+            if g.get("thought_signature") is .Some(sv) {
+                if sv.as_str() is .Some(s) {
+                    if !s.is_empty() { ap.tool_calls[pos].thought_signature = s }
+                }
+            }
+        }
+    }
+}
+
+priv fn decode_sse_event_to_ndjson(mut ap: ActiveChatPull, raw_json: str, mut out: std.bytes.Bytes) {
+    let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(raw_json)?) } catch { std.json.Bad { .. } => .None }
+    let .Some(doc) = doc_opt else { return }
+    let root = doc.root()
+
+    // 1. OpenAI Responses API events (`response.*`)
+    if root.get("type") is .Some(tv) {
+        if tv.as_str() is .Some(tstr) {
+            if tstr.starts_with("response.") || tstr == "error" {
+                let res: Result<Vec<huiyu_chat.StreamEvent>, huiyu_chat.ChatError> = try {
+                    .Ok(ap.responses.decode(raw_json)?)
+                } catch {
+                    e => .Err(e)
+                }
+                match res {
+                    .Ok(evs) => {
+                        for i in 0u64..evs.len() {
+                            match evs[i] {
+                                .Token { content } => emit_ndjson_token_or_jp(mut ap, content, mut out)
+                                .Done => finish_ndjson_stream(mut ap, mut out)
+                                other => emit_stream_event_ndjson(other, mut out)
+                            }
+                        }
+                    }
+                    .Err(err) => {
+                        if !ap.done_emitted {
+                            out.push_str("{\"type\":\"error\",\"code\":${std.json.encode(err.code)},\"error\":${std.json.encode(err.message)}}\n")
+                            ap.done_emitted = true
+                        }
+                    }
+                }
+                return
+            }
+            // Anthropic Messages SSE (`content_block_delta` / `message_stop`)
+            if tstr == "content_block_delta" {
+                if root.get("delta") is .Some(d) {
+                    if d.get("text") is .Some(tx) {
+                        if tx.as_str() is .Some(s) { emit_ndjson_token_or_jp(mut ap, s, mut out) }
+                    }
+                    if d.get("thinking") is .Some(th) {
+                        if th.as_str() is .Some(s) {
+                            if !s.is_empty() { out.push_str("{\"type\":\"reasoning\",\"content\":${std.json.encode(s)}}\n") }
+                        }
+                    }
+                }
+                return
+            }
+            if tstr == "message_stop" {
+                finish_ndjson_stream(mut ap, mut out)
+                return
+            }
+        }
+    }
+
+    // 2. Upstream OpenAI-style error object inside SSE
+    if root.get("error") is .Some(err_node) {
+        let msg = if err_node.as_str() is .Some(s) {
+            s
+        } else if err_node.get("message") is .Some(mv) {
+            mv.as_str() ?? "上游对话接口返回错误"
+        } else {
+            "上游对话接口返回错误"
+        }
+        if !ap.done_emitted {
+            out.push_str("{\"type\":\"error\",\"code\":\"CHAT_UPSTREAM_ERROR\",\"error\":${std.json.encode(msg)}}\n")
+            ap.done_emitted = true
+        }
+        return
+    }
+
+    // 3. OpenAI Chat Completions SSE (`choices[0].delta` or `choices[0].message`)
+    if root.get("choices") is .Some(choices) {
+        if choices.is_array() && choices.len() > 0u64 {
+            if choices.at(0u64) is .Some(c0) {
+                if c0.get("delta") is .Some(delta) {
+                    if delta.get("reasoning_content") is .Some(rc) {
+                        if rc.as_str() is .Some(s) {
+                            if !s.is_empty() { out.push_str("{\"type\":\"reasoning\",\"content\":${std.json.encode(s)}}\n") }
+                        }
+                    } else if delta.get("reasoning") is .Some(rc) {
+                        if rc.as_str() is .Some(s) {
+                            if !s.is_empty() { out.push_str("{\"type\":\"reasoning\",\"content\":${std.json.encode(s)}}\n") }
+                        }
+                    }
+                    if delta.get("content") is .Some(cv) {
+                        if cv.as_str() is .Some(s) {
+                            emit_ndjson_token_or_jp(mut ap, s, mut out)
+                        }
+                    }
+                    if delta.get("tool_calls") is .Some(tcs) {
+                        if tcs.is_array() {
+                            let it = tcs.elems()
+                            while it.next(tcs) is .Some(tc) {
+                                merge_delta_tool_call(mut ap, tc)
+                            }
+                        }
+                    }
+                } else if c0.get("message") is .Some(msg) {
+                    if msg.get("reasoning_content") is .Some(rc) {
+                        if rc.as_str() is .Some(s) {
+                            if !s.is_empty() { out.push_str("{\"type\":\"reasoning\",\"content\":${std.json.encode(s)}}\n") }
+                        }
+                    }
+                    if msg.get("content") is .Some(cv) {
+                        if cv.as_str() is .Some(s) {
+                            emit_ndjson_token_or_jp(mut ap, s, mut out)
+                        }
+                    }
+                    if msg.get("tool_calls") is .Some(tcs) {
+                        if tcs.is_array() {
+                            let it = tcs.elems()
+                            while it.next(tcs) is .Some(tc) {
+                                merge_delta_tool_call(mut ap, tc)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+priv fn process_upstream_line(mut ap: ActiveChatPull, raw_line: str, mut out: std.bytes.Bytes) {
+    let trimmed = raw_line.trim()
+    if ap.saw_sse || trimmed.starts_with("data:") || trimmed.starts_with("event:") || trimmed.starts_with(":") {
+        ap.saw_sse = true
+        let frame_res: Result<Option<huiyu_chat.SseFrame>, huiyu_chat.ChatError> = try {
+            .Ok(ap.sse.push(raw_line)?)
+        } catch {
+            e => .Err(e)
+        }
+        match frame_res {
+            .Ok(.Some(.Done)) => finish_ndjson_stream(mut ap, mut out)
+            .Ok(.Some(.Event { raw_json })) => decode_sse_event_to_ndjson(mut ap, raw_json, mut out)
+            .Ok(.None) => {}
+            .Err(err) => {
+                if !ap.done_emitted {
+                    out.push_str("{\"type\":\"error\",\"code\":${std.json.encode(err.code)},\"error\":${std.json.encode(err.message)}}\n")
+                    ap.done_emitted = true
+                }
+            }
+        }
+    } else if !trimmed.is_empty() && ap.raw_fallback_buf.len() < 262_144u64 {
+        ap.raw_fallback_buf.push(raw_line)
+        ap.raw_fallback_buf.push("\n")
+    }
+}
+
+priv fn pump_line_buffer(mut ap: ActiveChatPull, mut out: std.bytes.Bytes) {
+    loop {
+        let nl_opt: Option<u64> = try { .Some(ap.line_buf.find("\n")?) } catch { NotFound { .. } => .None }
+        let .Some(nl) = nl_opt else { break }
+        let line = ap.line_buf[0u64..nl].clone()
+        ap.line_buf = ap.line_buf[(nl + 1u64)..ap.line_buf.len()].clone()
+        process_upstream_line(mut ap, line, mut out)
+    }
+}
+
 pub service ChatStreamService {
-    fn open_pull(conn: http.ConnId, req: huiyu_net_ffi.StreamRequest) -> Result<http.FlightId, huiyu_net_ffi.NetError>
+    fn open_pull(conn: http.ConnId, req: huiyu_net_ffi.StreamRequest, meta: ChatPullMeta) -> Result<http.FlightId, huiyu_net_ffi.NetError>
     fn pull_chunk(flight: http.FlightId, mut out: std.bytes.Bytes) -> http.PullStep
     fn cancel_conn(conn: http.ConnId)
+}
+
+priv fn pop_chat_pull(mut v: Vec<ActiveChatPull>) -> Option<ActiveChatPull> {
+    try { Option.Some(v.pop()?) } catch { std.NotFound { .. } => Option.None }
 }
 
 pub layer ChatStreamService.Live: ChatStreamService needs { huiyu_net_ffi.NetRuntime } {
     let shared: std.sync.Shared<std.sync.Mutex<ChatPullStore>> = new_chat_pull_shared()
     defer release_chat_pull_shared(move shared)
 
-    fn open_pull(conn: http.ConnId, req: huiyu_net_ffi.StreamRequest) -> Result<http.FlightId, huiyu_net_ffi.NetError> {
+    fn open_pull(conn: http.ConnId, req: huiyu_net_ffi.StreamRequest, meta: ChatPullMeta) -> Result<http.FlightId, huiyu_net_ffi.NetError> {
         let h = try {
             huiyu_net_ffi.NetRuntime.async_stream_start(req)?
         } catch {
@@ -606,6 +1036,19 @@ pub layer ChatStreamService.Live: ChatStreamService needs { huiyu_net_ffi.NetRun
                 flight_raw: f,
                 conn_raw: http.ConnId.raw(conn),
                 stream_handle: h,
+                model: meta.model.clone(),
+                matched_lore: meta.matched_lore.clone(),
+                japanese_voice: meta.japanese_voice,
+                meta_emitted: false,
+                done_emitted: false,
+                saw_sse: false,
+                stream_closed: false,
+                line_buf: "",
+                raw_fallback_buf: "",
+                sse: huiyu_chat.SseFrameParser.new(),
+                responses: huiyu_chat.ResponsesDecoder.new(),
+                jp_splitter: huiyu_chat.JapaneseVoiceSplitter.new(),
+                tool_calls: [],
             })
             f
         }
@@ -614,54 +1057,138 @@ pub layer ChatStreamService.Live: ChatStreamService needs { huiyu_net_ffi.NetRun
 
     fn pull_chunk(flight: http.FlightId, mut out: std.bytes.Bytes) -> http.PullStep {
         let fraw = http.FlightId.raw(flight)
-        let handle_opt: Option<u64> = std.sync.Shared.with_mutex(shared) { st =>
+        let (handle_opt, already_closed, need_meta, meta_line) = std.sync.Shared.with_mutex(shared) { mut st =>
             for i in 0u64..st.active.len() {
                 if st.active[i].flight_raw == fraw {
-                    return .Some(st.active[i].stream_handle)
+                    let closed = st.active[i].stream_closed
+                    if !st.active[i].meta_emitted {
+                        st.active[i].meta_emitted = true
+                        let lore_part = if !st.active[i].matched_lore.is_empty() {
+                            ",\"matchedLore\":${std.json.encode(st.active[i].matched_lore)}"
+                        } else {
+                            ""
+                        }
+                        let jp_line = if st.active[i].japanese_voice {
+                            "{\"type\":\"japanese-speech-mode\",\"speechFirst\":false}\n"
+                        } else {
+                            ""
+                        }
+                        let mline = "{\"type\":\"meta\",\"model\":${std.json.encode(st.active[i].model)}${lore_part}}\n${jp_line}"
+                        return (Option.Some(st.active[i].stream_handle), closed, true, mline)
+                    }
+                    return (Option.Some(st.active[i].stream_handle), closed, false, "")
                 }
             }
-            Option.None
+            (Option.None, true, false, "")
         }
         let .Some(h) = handle_opt else { return .Done }
+        if need_meta && !meta_line.is_empty() {
+            out.push_str(meta_line)
+            return .More
+        }
+        if already_closed {
+            // Finalize and remove slot after terminal NDJSON chunk was flushed
+            let _ = std.sync.Shared.with_mutex(shared) { mut st =>
+                let prev = std.mem.take(mut st.active)
+                let kept: Vec<ActiveChatPull> = []
+                while pop_chat_pull(mut prev) is .Some(elem) {
+                    if elem.flight_raw != fraw {
+                        kept.push(move elem)
+                    }
+                }
+                st.active = kept
+                0u64
+            }
+            return .Done
+        }
+
         let buf: [u8; 16384] = [0u8; 16384]
         let pr = huiyu_net_ffi.NetRuntime.async_stream_pull(h, mut buf)
         if pr.bytes_read > 0u64 {
-            out.push_bytes(buf[0u64..pr.bytes_read])
-            return .More
+            let chunk_str = std.text.from_utf8_slice(buf[0u64..pr.bytes_read]) ?? ""
+            let wrote_any = std.sync.Shared.with_mutex(shared) { mut st =>
+                for i in 0u64..st.active.len() {
+                    if st.active[i].flight_raw == fraw {
+                        let before = out.len()
+                        st.active[i].line_buf.push(chunk_str)
+                        pump_line_buffer(mut st.active[i], mut out)
+                        return out.len() > before
+                    }
+                }
+                false
+            }
+            return if wrote_any { .More } else { .Wait }
         }
         if pr.state == 0u64 {
             return .Wait
         }
-        // Terminal state (1=done, 2=failed, 3=cancelled): close handle & remove slot
-        let removed_h: Option<u64> = std.sync.Shared.with_mutex(shared) { mut st =>
-            let kept: Vec<ActiveChatPull> = []
-            let found: Option<u64> = .None
+
+        // Terminal state (1=done, 2=failed, 3=cancelled): flush remainder & emit terminal NDJSON
+        let (to_close_h, emitted_final) = std.sync.Shared.with_mutex(shared) { mut st =>
             for i in 0u64..st.active.len() {
                 if st.active[i].flight_raw == fraw {
-                    found = .Some(st.active[i].stream_handle)
-                } else {
-                    kept.push(st.active[i])
+                    let before = out.len()
+                    if !st.active[i].line_buf.trim().is_empty() {
+                        let tail = std.mem.replace(mut st.active[i].line_buf, "")
+                        process_upstream_line(mut st.active[i], tail, mut out)
+                    }
+                    if !st.active[i].done_emitted {
+                        if pr.state == 1u64 {
+                            if !st.active[i].saw_sse && !st.active[i].raw_fallback_buf.trim().is_empty() {
+                                let fb = std.mem.replace(mut st.active[i].raw_fallback_buf, "")
+                                decode_sse_event_to_ndjson(mut st.active[i], fb.trim(), mut out)
+                            }
+                            if !st.active[i].done_emitted {
+                                finish_ndjson_stream(mut st.active[i], mut out)
+                            }
+                        } else if pr.state == 2u64 {
+                            out.push_str("{\"type\":\"error\",\"code\":\"CHAT_UPSTREAM_FAILED\",\"error\":\"上游对话流中断或连接失败\"}\n")
+                            st.active[i].done_emitted = true
+                        }
+                    }
+                    st.active[i].stream_closed = true
+                    let sh = st.active[i].stream_handle
+                    let wrote = out.len() > before
+                    if !wrote {
+                        let prev = std.mem.take(mut st.active)
+                        let kept: Vec<ActiveChatPull> = []
+                        while pop_chat_pull(mut prev) is .Some(elem) {
+                            if elem.flight_raw != fraw {
+                                kept.push(move elem)
+                            }
+                        }
+                        st.active = kept
+                    }
+                    return (Option.Some(sh), wrote)
                 }
             }
-            st.active = kept
-            found
+            (Option.None, false)
         }
-        if removed_h is .Some(rh) {
+        if to_close_h is .Some(rh) {
             huiyu_net_ffi.NetRuntime.async_stream_close(rh)
         }
-        if pr.state == 1u64 { .Done } else { .Abort }
+        if emitted_final {
+            .More
+        } else if pr.state == 1u64 {
+            .Done
+        } else {
+            .Abort
+        }
     }
 
     fn cancel_conn(conn: http.ConnId) {
         let craw = http.ConnId.raw(conn)
         let to_close: Vec<u64> = std.sync.Shared.with_mutex(shared) { mut st =>
+            let prev = std.mem.take(mut st.active)
             let kept: Vec<ActiveChatPull> = []
             let closing: Vec<u64> = []
-            for i in 0u64..st.active.len() {
-                if st.active[i].conn_raw == craw {
-                    closing.push(st.active[i].stream_handle)
+            while pop_chat_pull(mut prev) is .Some(elem) {
+                if elem.conn_raw == craw {
+                    if !elem.stream_closed {
+                        closing.push(elem.stream_handle)
+                    }
                 } else {
-                    kept.push(st.active[i])
+                    kept.push(move elem)
                 }
             }
             st.active = kept
@@ -671,6 +1198,173 @@ pub layer ChatStreamService.Live: ChatStreamService needs { huiyu_net_ffi.NetRun
             huiyu_net_ffi.NetRuntime.async_stream_close(to_close[i])
         }
     }
+}
+
+priv fn collect_recent_user_texts(body_str: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(body_str)?) } catch { std.json.Bad { .. } => .None }
+    let .Some(doc) = doc_opt else { return out }
+    let .Some(msgs) = doc.root().get("messages") else { return out }
+    if !msgs.is_array() { return out }
+    let it = msgs.elems()
+    while it.next(msgs) is .Some(m) {
+        if m.get("content") is .Some(cv) {
+            if cv.as_str() is .Some(s) {
+                let t = s.trim()
+                if !t.is_empty() { out.push(t) }
+            }
+        }
+    }
+    out
+}
+
+priv fn build_upstream_chat_turn(
+    body_str: str,
+    resolved_model: str,
+) -> (str, Vec<str>, bool) needs { huiyu_sqlite_ffi.ChatCardsStore } {
+    let japanese_voice = dc_extract_bool_or(body_str, "japaneseVoice", false)
+    let character = (extract_json_str_field(body_str, "character") ?? "").trim()
+    let matched_lore: Vec<str> = []
+    let sys_buf = std.bytes.Bytes.with_capacity(1024u64)
+
+    // 1. Optional RP preset prefix
+    if extract_raw_json_field(body_str, "rpPreset") is .Some(rp_raw) {
+        let pfx = (extract_json_str_field(rp_raw, "systemPrefix") ?? "").trim()
+        if !pfx.is_empty() {
+            sys_buf.push_str(pfx)
+            sys_buf.push_str("\n\n")
+        }
+    }
+
+    // 2. Character persona (SQLite V1/V2/V3 card + recursive Lorebook, or builtin Nene/Natsume)
+    if huiyu_chat.is_card_id(character) {
+        let card_opt = try { huiyu_sqlite_ffi.ChatCardsStore.get_card(character)? } catch { huiyu_sqlite_ffi.SqliteError { .. } => .None }
+        if card_opt is .Some(card_row) {
+            let parsed_opt: Option<huiyu_chat.ParsedCard> = try {
+                .Some(huiyu_chat.parse_card_document(std.bytes.of_str(card_row.document_json).view_of())?)
+            } catch {
+                huiyu_chat.ChatError { .. } => .None
+            }
+            if parsed_opt is .Some(parsed) {
+                let c = parsed.card
+                let recent = collect_recent_user_texts(body_str)
+                let lore_hits = huiyu_chat.match_lore(c.character_book, [], recent, .None, .None)
+                for li in 0u64..lore_hits.len() {
+                    let h = lore_hits[li]
+                    if !h.title.trim().is_empty() { matched_lore.push(h.title.trim()) }
+                    if h.position == .BeforeChar && !h.content.trim().is_empty() {
+                        sys_buf.push_str(h.content.trim())
+                        sys_buf.push_str("\n\n")
+                    }
+                }
+                if !c.system_prompt.trim().is_empty() {
+                    sys_buf.push_str(c.system_prompt.trim())
+                    sys_buf.push_str("\n\n")
+                }
+                if !c.name.trim().is_empty() {
+                    sys_buf.push_str("Character: ${c.name.trim()}\n")
+                }
+                if !c.description.trim().is_empty() {
+                    sys_buf.push_str("${c.description.trim()}\n")
+                }
+                if !c.personality.trim().is_empty() {
+                    sys_buf.push_str("Personality: ${c.personality.trim()}\n")
+                }
+                if !c.scenario.trim().is_empty() {
+                    sys_buf.push_str("Scenario: ${c.scenario.trim()}\n")
+                }
+                if !c.mes_example.trim().is_empty() {
+                    sys_buf.push_str("${c.mes_example.trim()}\n")
+                }
+                for li in 0u64..lore_hits.len() {
+                    let h = lore_hits[li]
+                    if h.position != .BeforeChar && !h.content.trim().is_empty() {
+                        sys_buf.push_str("\n${h.content.trim()}\n")
+                    }
+                }
+                if !c.post_history_instructions.trim().is_empty() {
+                    sys_buf.push_str("\n${c.post_history_instructions.trim()}\n")
+                }
+            }
+        }
+    } else if character == "nene" {
+        sys_buf.push_str("你是绫地宁宁（Nene），绘遇工作室的陪伴伙伴，温柔体贴、偶尔害羞，使用自然亲切的中文对话。\n")
+    } else if character == "natsume" {
+        sys_buf.push_str("你是四季夏目（Natsume），绘遇工作室的陪伴伙伴，冷静聪慧、带有一点傲娇与关心，使用自然生动的中文对话。\n")
+    }
+
+    // 3. Story summary, scene state, affection, memories, author note, Japanese voice directive
+    if extract_json_str_field(body_str, "storySummary") is .Some(ss) {
+        if !ss.trim().is_empty() {
+            sys_buf.push_str("\n【前情提要】\n${ss.trim()}\n")
+        }
+    }
+    if extract_raw_json_field(body_str, "sceneState") is .Some(sc) {
+        let loc = (extract_json_str_field(sc, "location") ?? "").trim()
+        let outf = (extract_json_str_field(sc, "outfit") ?? "").trim()
+        let mood = (extract_json_str_field(sc, "mood") ?? "").trim()
+        if !loc.is_empty() || !outf.is_empty() || !mood.is_empty() {
+            sys_buf.push_str("\n【当前场景】地点：${loc}；服装：${outf}；氛围：${mood}\n")
+        }
+    }
+    if extract_raw_json_field(body_str, "authorNote") is .Some(an) {
+        let ant = (extract_json_str_field(an, "text") ?? "").trim()
+        if !ant.is_empty() {
+            sys_buf.push_str("\n【作者注释】\n${ant}\n")
+        }
+    }
+    let memories = huiyu_workspace_core.extract_str_array_field(body_str, "memories")
+    if !memories.is_empty() {
+        sys_buf.push_str("\n【长期记忆】\n")
+        for mi in 0u64..memories.len() {
+            let m = memories[mi].trim()
+            if !m.is_empty() {
+                sys_buf.push_str("- ${m}\n")
+            }
+        }
+    }
+    if japanese_voice {
+        sys_buf.push_str("\n回复末尾可附一段 [[voice-ja]]自然日语配音台词[[/voice-ja]] 供语音播报。\n")
+    }
+
+    let sys_prompt = (sys_buf.to_str() ?? "").trim()
+    let raw_msgs = (extract_raw_json_field(body_str, "messages") ?? "[]").trim()
+    let msgs_json = if !sys_prompt.is_empty() && raw_msgs.starts_with("[") && raw_msgs.ends_with("]") {
+        let inner = raw_msgs[1u64..(raw_msgs.len() - 1u64)].trim()
+        let sys_msg = "{\"role\":\"system\",\"content\":${std.json.encode(sys_prompt)}}"
+        if inner.is_empty() {
+            "[${sys_msg}]"
+        } else {
+            "[${sys_msg},${inner}]"
+        }
+    } else if raw_msgs.starts_with("[") {
+        raw_msgs
+    } else {
+        "[]"
+    }
+
+    let out = std.bytes.Bytes.with_capacity(msgs_json.len() + 256u64)
+    out.push_str("{\"model\":${std.json.encode(resolved_model)},\"stream\":true,\"messages\":${msgs_json}")
+    if extract_raw_json_field(body_str, "sampling") is .Some(samp) {
+        if extract_raw_json_field(samp, "temperature") is .Some(v) {
+            if !v.is_empty() && v != "null" { out.push_str(",\"temperature\":${v}") }
+        }
+        if extract_raw_json_field(samp, "topP") is .Some(v) {
+            if !v.is_empty() && v != "null" { out.push_str(",\"top_p\":${v}") }
+        }
+        if extract_raw_json_field(samp, "maxTokens") is .Some(v) {
+            if !v.is_empty() && v != "null" { out.push_str(",\"max_tokens\":${v}") }
+        }
+        if extract_raw_json_field(samp, "presencePenalty") is .Some(v) {
+            if !v.is_empty() && v != "null" { out.push_str(",\"presence_penalty\":${v}") }
+        }
+        if extract_raw_json_field(samp, "frequencyPenalty") is .Some(v) {
+            if !v.is_empty() && v != "null" { out.push_str(",\"frequency_penalty\":${v}") }
+        }
+    }
+    out.push_byte('}')
+    let upstream_body = out.to_str() catch { std.Malformed { .. } => "{\"model\":${std.json.encode(resolved_model)},\"stream\":true,\"messages\":[]}" }
+    (upstream_body, matched_lore, japanese_voice)
 }
 
 pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
@@ -700,6 +1394,7 @@ pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Get, "/api/chat/chatgpt/auth/callback", ROUTE_CGPT_AUTH_CALLBACK_GET)?
     b.add(.Post, "/api/chat/chatgpt/accounts/select", ROUTE_CGPT_ACCT_SELECT)?
     b.add(.Post, "/api/chat/chatgpt/accounts/model", ROUTE_CGPT_ACCT_MODEL)?
+    b.add(.Post, "/api/chat/chatgpt/accounts/resume", ROUTE_CGPT_ACCT_RESUME)?
     b.add(.Post, "/api/chat/chatgpt/usage/resume", ROUTE_CGPT_USAGE_RESUME)?
     b.add(.Post, "/api/chat/chatgpt/accounts/remove", ROUTE_CGPT_ACCT_REMOVE)?
     b.add(.Post, "/api/chat/chatgpt/welcome-confirm", ROUTE_CGPT_WELCOME)?
@@ -728,8 +1423,15 @@ pub fn handle_compat_chat_route(
         || meta.route_id == ROUTE_CHAT_CHATGPT_MODELS
         || (meta.route_id >= 10820u32 && meta.route_id <= 10828u32)
         || meta.route_id == ROUTE_CGPT_AUTH_CALLBACK_GET
+        || meta.route_id == ROUTE_CGPT_ACCT_RESUME
     {
-        let eff_rid = if meta.route_id == ROUTE_CGPT_AUTH_CALLBACK_GET { ROUTE_CGPT_AUTH_CALLBACK } else { meta.route_id }
+        let eff_rid = if meta.route_id == ROUTE_CGPT_AUTH_CALLBACK_GET {
+            ROUTE_CGPT_AUTH_CALLBACK
+        } else if meta.route_id == ROUTE_CGPT_ACCT_RESUME {
+            ROUTE_CGPT_USAGE_RESUME
+        } else {
+            meta.route_id
+        }
         return .Some(.Reply(ChatGptOAuthService.handle_request(eff_rid, query, body)))
     }
 
@@ -762,7 +1464,7 @@ pub fn handle_compat_chat_route(
         return .Some(.Reply(handle_chat_search(bs_opt ?? "{}")))
     }
 
-    // 4. Non-blocking Pull-Streaming `POST /api/chat` (unified Cloud API + ChatGPT OAuth)
+    // 4. Non-blocking Pull-Streaming `POST /api/chat` (NDJSON protocol matching `src/utils/stream.ts::parseNdjsonResponse`)
     if meta.route_id == ROUTE_CHAT_COMPLETIONS {
         let body_str = try {
             std.text.from_utf8_slice(body.view_of())?
@@ -770,38 +1472,34 @@ pub fn handle_compat_chat_route(
             std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8")))
         }
         let provider = extract_json_str_field(body_str, "provider") ?? ""
-        let wants_stream = dc_extract_bool_or(body_str, "stream", true)
-        let (target_url, auth_headers, allow_local, fwd_body) = if provider == "chatgpt" {
-            let cid_opt = extract_json_str_field(body_str, "clientId")
+        if provider == "strata" || provider == "ollama" || provider == "llama" {
+            return .Some(.Reply(http.Response.error_json(410u16, "LOCAL_CHAT_RETIRED", "本地非云端聊天（Llama/Strata）已退役，请改用云端 API 或 ChatGPT")))
+        }
+        let (target_url, auth_headers, allow_local, eff_model) = if provider == "chatgpt" {
+            let cid_opt = match extract_json_str_field(body_str, "chatgptClientId") {
+                .Some(v) => Option.Some(v)
+                .None => extract_json_str_field(body_str, "clientId")
+            }
             match ChatGptOAuthService.resolve_active_bearer(cid_opt) {
                 .Ok((api_base, sel_model, bearer)) => {
                     let url = build_chat_endpoint_url(api_base)
                     let hdrs = "Content-Type: application/json\r\nAuthorization: Bearer ${bearer}\r\n"
                     let allow_lb = url.starts_with("http://127.0.0.1") || url.starts_with("http://localhost")
-                    let patched = if extract_json_str_field(body_str, "model").is_none() && !sel_model.is_empty() {
-                        huiyu_workspace_core.merge_json_objects(body_str, "{\"model\":${std.json.encode(sel_model)}}", false)
-                    } else {
-                        body_str.clone()
-                    }
-                    (url, hdrs, allow_lb, patched)
+                    let req_m = (extract_json_str_field(body_str, "model") ?? "").trim()
+                    let mdl = if !req_m.is_empty() { req_m } else { sel_model }
+                    (url, hdrs, allow_lb, mdl)
                 }
                 .Err((st, code, msg)) => return .Some(.Reply(http.Response.error_json(st, code, msg)))
             }
         } else {
             let (ov_url, ov_model, ov_key) = extract_chat_config_overrides(body_str)
             match ChatHostService.resolve_host_upstream(ov_url, ov_model, ov_key) {
-                .Ok(t) => {
-                    let patched = if extract_json_str_field(body_str, "model").is_none() && !t.model.is_empty() {
-                        huiyu_workspace_core.merge_json_objects(body_str, "{\"model\":${std.json.encode(t.model)}}", false)
-                    } else {
-                        body_str.clone()
-                    }
-                    (t.url, t.auth_headers, t.allow_loopback, patched)
-                }
+                .Ok(t) => (t.url, t.auth_headers, t.allow_loopback, t.model)
                 .Err((st, code, msg)) => return .Some(.Reply(http.Response.error_json(st, code, msg)))
             }
         }
 
+        let (fwd_body, matched_lore, jp_voice) = build_upstream_chat_turn(body_str, eff_model)
         let stream_req = huiyu_net_ffi.StreamRequest {
             method: "POST",
             url: target_url,
@@ -811,20 +1509,21 @@ pub fn handle_compat_chat_route(
             recv_timeout_ms: 90000i32,
             allow_loopback_http: allow_local,
         }
-        match ChatStreamService.open_pull(meta.conn_id, stream_req) {
+        let pull_meta = ChatPullMeta {
+            model: eff_model,
+            matched_lore,
+            japanese_voice: jp_voice,
+        }
+        match ChatStreamService.open_pull(meta.conn_id, stream_req, pull_meta) {
             .Ok(flight) => {
-                let head = if wants_stream {
-                    http.ResponseHead.sse()
-                } else {
-                    let base = http.ResponseHead.ok()
-                    try {
-                        base.with_content_type("application/json; charset=utf-8")?
-                    } catch {
-                        http.InvalidHeader.EmptyName => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "empty header name")))
-                        http.InvalidHeader.BadNameByte { .. } => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "bad header name byte")))
-                        http.InvalidHeader.BadValueByte { .. } => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "bad header value byte")))
-                        http.InvalidHeader.EmptyBearerToken => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "empty bearer token")))
-                    }
+                let base = http.ResponseHead.ok()
+                let head = try {
+                    base.with_content_type("application/x-ndjson; charset=utf-8")?
+                } catch {
+                    http.InvalidHeader.EmptyName => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "empty header name")))
+                    http.InvalidHeader.BadNameByte { .. } => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "bad header name byte")))
+                    http.InvalidHeader.BadValueByte { .. } => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "bad header value byte")))
+                    http.InvalidHeader.EmptyBearerToken => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "empty bearer token")))
                 }
                 return .Some(.Pull { head, flight })
             }
@@ -832,5 +1531,5 @@ pub fn handle_compat_chat_route(
         }
     }
 
-    .Some(.Reply(ChatHostService.handle_request(meta.route_id, param0, body)))
+    .Some(.Reply(ChatHostService.handle_request(meta.route_id, param0, query, body)))
 }

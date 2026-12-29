@@ -134,6 +134,7 @@ pub struct SdJobWire {
     pub error: str
     pub queue_position: u64 = 0u64
     pub oom_retried: bool = false
+    pub preview_version: str = ""
 }
 
 @derive(std.Json, Eq, Show)
@@ -243,8 +244,43 @@ priv linear struct SdRenderStore {
     pub finished: Map<str, SdJobWire>
     pub images: Map<str, Vec<u8>>
     pub previews: Map<str, Vec<u8>>
+    pub preview_jpegs: Map<str, (str, Vec<u8>)>
     pub image_order: Vec<str>
     pub next_seq: u64
+    pub last_used_ns: u64
+    pub last_pressure_check_ns: u64
+    pub resident_reclaimable_bytes: u64
+    pub resident_idle_ttl_ns: u64
+}
+
+@overflow(wrap)
+priv fn splitmix64_mix(seed: u64) -> u64 {
+    let x = seed ^ (seed >> 30u64)
+    x = x * 0xbf58476d1ce4e5b9u64
+    x = x ^ (x >> 27u64)
+    x = x * 0x94d049bb133111ebu64
+    x ^ (x >> 31u64)
+}
+
+priv fn push_hex16_u64(mut out: std.bytes.Bytes, v: u64) {
+    let digits = std.bytes.of_str("0123456789abcdef")
+    for i in 0u64..16u64 {
+        let shift = (15u64 - i) * 4u64
+        let nib = (v >> shift) & 0xfu64
+        out.push_byte(digits[nib])
+    }
+}
+
+/// Generates a strict 32-character lowercase hex identifier (`/^[0-9a-f]{32}$/`)
+/// matching Rust `Uuid::new_v4().simple()` and frontend `qwenStudioDraft.ts` / `samplerPreview.ts`.
+@overflow(wrap)
+pub fn make_hex32_id(a: u64, b: u64, salt: u64) -> str {
+    let hi = splitmix64_mix(a ^ salt ^ 0x517cc1b727220a95u64)
+    let lo = splitmix64_mix(b ^ (hi * 0x9e3779b97f4a7c15u64) ^ salt)
+    let buf = std.bytes.Bytes.with_capacity(32u64)
+    push_hex16_u64(mut buf, hi)
+    push_hex16_u64(mut buf, lo)
+    buf.to_str() catch { std.Malformed { .. } => "00000000000000000000000000000001" }
 }
 
 pub fn sd_job_topic(job_id: str) -> str {
@@ -434,7 +470,8 @@ priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.Gp
     let SdRenderStore {
         session, loaded_model_key: _, resident_model_id: _, upscaler, loaded_upscaler_path: _,
         active, pending_queue: _, queue_paused: _, sd_cpp_loads: _, last_wait_ms: _, last_run_ms: _,
-        finished: _, images: _, previews: _, image_order: _, next_seq: _,
+        finished: _, images: _, previews: _, preview_jpegs: _, image_order: _, next_seq: _,
+        last_used_ns: _, last_pressure_check_ns: _, resident_reclaimable_bytes: _, resident_idle_ttl_ns: _,
     } = store
     match active {
         .Some(a) => {
@@ -474,8 +511,13 @@ priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>>
         finished: Map.new<str, SdJobWire>(),
         images: Map.new<str, Vec<u8>>(),
         previews: Map.new<str, Vec<u8>>(),
+        preview_jpegs: Map.new<str, (str, Vec<u8>)>(),
         image_order: Vec.new<str>(),
         next_seq: 1u64,
+        last_used_ns: 0u64,
+        last_pressure_check_ns: 0u64,
+        resident_reclaimable_bytes: 0u64,
+        resident_idle_ttl_ns: 0u64,
     })
 }
 
@@ -847,6 +889,7 @@ priv fn cache_png_lru(mut st: SdRenderStore, job_id: str, move png: Vec<u8>) {
         let oldest = st.image_order[0].clone()
         let _ = st.images.remove(oldest)
         let _ = st.previews.remove(oldest)
+        let _ = st.preview_jpegs.remove(oldest)
         let kept = Vec.with_capacity<str>(MAX_CACHED_PNGS)
         for k in 1u64..st.image_order.len() {
             kept.push(st.image_order[k].clone())
@@ -857,23 +900,98 @@ priv fn cache_png_lru(mut st: SdRenderStore, job_id: str, move png: Vec<u8>) {
     st.images.insert(job_id.clone(), move png)
 }
 
+priv fn collect_vram_residents_locked(st: SdRenderStore) -> huiyu_control.VramResidentState needs { OrtService, VoiceService } {
+    let ort = OrtService.status()
+    let ort_loaded = ort.manga_line_loaded || ort.pixai_loaded || ort.clipseg_loaded
+    let voice_res: Option<huiyu_control.VoiceCoexistKind> = if VoiceService.is_vram_resident() {
+        .Some(.Irodori)
+    } else {
+        .None
+    }
+    huiyu_control.VramResidentState {
+        upscaler_resident: st.upscaler.is_some(),
+        standby_worker_resident: false,
+        interrogate_gpu_resident: ort_loaded,
+        voice_resident: voice_res,
+        llama_active: false,
+        comfy_active: false,
+    }
+}
+
+priv fn execute_reclamation_plan_locked(
+    mut st: SdRenderStore,
+    plan: huiyu_control.ReclamationPlan,
+) needs { huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    for i in 0u64..plan.evict.len() {
+        match plan.evict[i] {
+            .Upscaler => {
+                match std.mem.replace(mut st.upscaler, .None) {
+                    .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                    .None => {}
+                }
+                st.loaded_upscaler_path = ""
+            }
+            .Interrogate => {
+                let _ = OrtService.unload_all()
+            }
+            .Voice(_) => {
+                let _ = VoiceService.unload()
+            }
+            .SpeculativePrewarm | .StandbyWorker | .Llama | .Comfy => {}
+        }
+    }
+}
+
+priv fn compute_resident_vram_policy(model_id: str, cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig) -> (u64, u64) {
+    let gib = huiyu_control.GIB
+    if model_id.starts_with("moss-") {
+        if cfg.max_vram.is_empty() && cfg.params_backend != "cpu" {
+            // Full resident MOSS (14 GiB reclaimable, stays hot while card has headroom)
+            return (14u64 * gib, 0u64)
+        }
+        let parsed_gib = std.num.parse_u64(cfg.max_vram.replace("G", "").replace("g", "").trim()) catch {
+            std.Malformed { .. } => 8u64
+            std.Overflow { .. } => 8u64
+        }
+        let reclaim = (if parsed_gib < 6u64 { 6u64 } else { parsed_gib }) * gib
+        // Adaptive idle TTL matching Rust `moss_memory.rs`: 45s for staged (>=8G), 24s for compact (6G)
+        let ttl_ns = if parsed_gib <= 6u64 { 24_000_000_000u64 } else { 45_000_000_000u64 }
+        return (reclaim, ttl_ns)
+    }
+    (0u64, 0u64)
+}
+
 priv fn start_queued_job_locked(
     mut st: SdRenderStore,
     move job: QueuedSdJob,
     now_ns: u64,
-) -> Option<SseDispatch> needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+) -> Option<SseDispatch> needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
     let wait_ms = if now_ns >= job.enqueued_ns { (now_ns - job.enqueued_ns) / 1_000_000u64 } else { 0u64 }
     st.last_wait_ms = .Some(wait_ms)
+    st.last_used_ns = now_ns
 
+    // Release old model BEFORE probing VRAM when switching families/models so planner sees real free headroom
+    if st.loaded_model_key != job.model_key && st.session.is_some() {
+        match std.mem.replace(mut st.session, .None) {
+            .Some(old_sess) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_sess)
+            .None => {}
+        }
+        st.loaded_model_key = ""
+        st.resident_model_id = .None
+        st.resident_reclaimable_bytes = 0u64
+        st.resident_idle_ttl_ns = 0u64
+    }
+
+    let residents = collect_vram_residents_locked(st)
     let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
         .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
             0i32,
             .Comfy,
             job.reserved_vram,
-            huiyu_control.VramResidentState {},
+            residents,
             huiyu_control.VramDemand {
                 required_free_bytes: job.reserved_vram,
-                allow_voice_coexist: true,
+                allow_voice_coexist: !job.check_moss,
                 native_only: true,
                 is_foreground: job.priority == "foreground",
             },
@@ -919,7 +1037,8 @@ priv fn start_queued_job_locked(
             return .Some(SseDispatch { topic: sd_job_topic(job.job_id), frame })
         }
     }
-    let (lease, _snap, _plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+    let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+    execute_reclamation_plan_locked(mut st, plan)
     let lease_id = lease.id()
 
     if st.loaded_model_key != job.model_key {
@@ -929,6 +1048,8 @@ priv fn start_queued_job_locked(
         }
         st.loaded_model_key = ""
         st.resident_model_id = .None
+        st.resident_reclaimable_bytes = 0u64
+        st.resident_idle_ttl_ns = 0u64
     }
     let sess_opt = std.mem.replace(mut st.session, .None)
     let sess_res: Result<huiyu_sd_cpp_ffi.SdAsyncSession, huiyu_sd_cpp_ffi.SdError> = match sess_opt {
@@ -936,8 +1057,11 @@ priv fn start_queued_job_locked(
         .None => {
             try {
                 let opened = huiyu_sd_cpp_ffi.SdRuntime.open_async(job.sess_cfg)?
+                let (reclaim_b, ttl_ns) = compute_resident_vram_policy(job.model_id, job.sess_cfg)
                 st.loaded_model_key = job.model_key.clone()
                 st.resident_model_id = .Some(job.model_id.clone())
+                st.resident_reclaimable_bytes = reclaim_b
+                st.resident_idle_ttl_ns = ttl_ns
                 st.sd_cpp_loads += 1u64
                 .Ok(move opened)
             } catch {
@@ -1062,7 +1186,7 @@ priv fn start_queued_job_locked(
 priv fn dispatch_next_queued_locked(
     mut st: SdRenderStore,
     now_ns: u64,
-) -> Option<SseDispatch> needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+) -> Option<SseDispatch> needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
     if st.active.is_some() || st.queue_paused || st.pending_queue.is_empty() {
         return .None
     }
@@ -1117,10 +1241,12 @@ pub service SdRenderService {
     fn get_status(job_id: str) -> Option<SdJobWire>
     fn get_image(job_id: str) -> Option<Vec<u8>>
     fn get_preview(job_id: str) -> Option<Vec<u8>>
+    fn get_preview_jpeg(job_id: str) -> Option<(str, Vec<u8>)>
     fn cancel(job_id: str) -> bool
     fn wait_done(timeout_ms: u32) -> bool
     fn poll_and_collect_events() -> Vec<SseDispatch>
     fn queue_snapshot() -> LiveGpuQueueSnapshot
+    fn moss_vram_usage() -> (bool, u64, bool)
     fn set_queue_paused(paused: bool) -> LiveGpuQueueSnapshot
     fn prewarm(model_id: str, models_root: str) -> str
     fn cancel_prewarm() -> bool
@@ -1128,7 +1254,7 @@ pub service SdRenderService {
     fn has_resident_upscaler() -> bool
 }
 
-pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
+pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
     let state: std.sync.Shared<std.sync.Mutex<SdRenderStore>> = new_sd_render_shared()
     defer release_sd_render_shared(move state)
 
@@ -1370,10 +1496,12 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             let png_len = png.len()
             huiyu_gpu_ffi.VramLease.release(move lease)
             let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let now_up_ns = std.sys.Clock.now()
             let job_id = std.sync.Shared.with_mutex(state) { mut st =>
                 let id_num = st.next_seq
                 st.next_seq = id_num + 1u64
-                let jid = "sd_${id_num}"
+                st.last_used_ns = now_up_ns
+                let jid = make_hex32_id(now_up_ns, id_num, 0x75707363616c6531u64)
                 cache_png_lru(mut st, jid.clone(), move png)
                 st.finished.insert(jid.clone(), SdJobWire {
                     ok: true,
@@ -1680,7 +1808,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             }
             let id_num = st.next_seq
             st.next_seq = id_num + 1u64
-            let jid = "sd_${id_num}"
+            let jid = make_hex32_id(now_ns, id_num, 0x736467656e6a6f62u64)
             let queued = QueuedSdJob {
                 job_id: jid.clone(),
                 model_id: spec.id.clone(),
@@ -1755,10 +1883,14 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                             huiyu_sd_cpp_ffi.SdError { .. } => .None
                         }
                         if polled is .Some(p) {
-                            return .Some(make_sd_wire(
+                            let w = make_sd_wire(
                                 a.job_id, a.model_id, a.lease_id, a.mode, a.lora_count,
                                 p, 0u64, 0u64, a.rcas_strength, false, stats.active_leases, "", a.oom_retried,
-                            ))
+                            )
+                            if st.preview_jpegs.lookup(a.job_id) is .Some((pver, _)) {
+                                w.preview_version = pver
+                            }
+                            return .Some(w)
                         }
                     }
                 }
@@ -1781,6 +1913,12 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
     fn get_preview(job_id: str) -> Option<Vec<u8>> {
         std.sync.Shared.with_mutex(state) { mut st =>
             st.previews.lookup(job_id)
+        }
+    }
+
+    fn get_preview_jpeg(job_id: str) -> Option<(str, Vec<u8>)> {
+        std.sync.Shared.with_mutex(state) { mut st =>
+            st.preview_jpegs.lookup(job_id)
         }
     }
 
@@ -1860,6 +1998,28 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         }
     }
 
+    fn moss_vram_usage() -> (bool, u64, bool) {
+        let now_ns = std.sys.Clock.now()
+        std.sync.Shared.with_mutex(state) { st =>
+            let busy = st.active.is_some()
+            let is_moss_loaded = st.session.is_some() && match st.resident_model_id {
+                .Some(m) => m.starts_with("moss-")
+                .None => false
+            }
+            if !is_moss_loaded {
+                return (false, 0u64, busy)
+            }
+            let expired = !busy && st.resident_idle_ttl_ns > 0u64 && st.last_used_ns > 0u64
+                && now_ns > st.last_used_ns && (now_ns - st.last_used_ns) >= st.resident_idle_ttl_ns
+            if expired {
+                (false, 0u64, busy)
+            } else {
+                let reclaim = if st.resident_reclaimable_bytes > 0u64 { st.resident_reclaimable_bytes } else { 8u64 * huiyu_control.GIB }
+                (true, reclaim, busy)
+            }
+        }
+    }
+
     fn set_queue_paused(paused: bool) -> LiveGpuQueueSnapshot {
         let now_ns = std.sys.Clock.now()
         std.sync.Shared.with_mutex(state) { mut st =>
@@ -1886,12 +2046,13 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             if st.session.is_some() && st.loaded_model_key == target_key {
                 return "ready"
             }
+            let residents = collect_vram_residents_locked(st)
             let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
                 .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
                     0i32,
                     .SpeculativePrewarm,
                     2u64 * huiyu_control.GIB,
-                    huiyu_control.VramResidentState {},
+                    residents,
                     huiyu_control.VramDemand {
                         required_free_bytes: 2u64 * huiyu_control.GIB,
                         allow_voice_coexist: true,
@@ -1903,7 +2064,11 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 e => .Err(e)
             }
             let .Ok(planned) = planned_res else { return "busy" }
-            let (lease, _snap, _plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+            let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+            if !plan.allow_background {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                return "busy"
+            }
             let lease_id = lease.id()
 
             match std.mem.replace(mut st.session, .None) {
@@ -1912,6 +2077,8 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             }
             st.loaded_model_key = ""
             st.resident_model_id = .None
+            st.resident_reclaimable_bytes = 0u64
+            st.resident_idle_ttl_ns = 0u64
 
             let sess_res: Result<huiyu_sd_cpp_ffi.SdAsyncSession, huiyu_sd_cpp_ffi.SdError> = try {
                 .Ok(huiyu_sd_cpp_ffi.SdRuntime.open_async(sess_cfg.clone())?)
@@ -1922,8 +2089,12 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 huiyu_gpu_ffi.VramLease.release(move lease)
                 return "unsupported"
             }
+            let (reclaim_b, ttl_ns) = compute_resident_vram_policy(spec.id, sess_cfg)
             st.loaded_model_key = target_key
             st.resident_model_id = .Some(spec.id.clone())
+            st.resident_reclaimable_bytes = reclaim_b
+            st.resident_idle_ttl_ns = ttl_ns
+            st.last_used_ns = now_ns
             st.sd_cpp_loads += 1u64
 
             let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
@@ -2015,6 +2186,8 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             st.loaded_model_key = ""
             st.resident_model_id = .None
             st.loaded_upscaler_path = ""
+            st.resident_reclaimable_bytes = 0u64
+            st.resident_idle_ttl_ns = 0u64
             unloaded
         }
     }
@@ -2026,6 +2199,52 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             if st.active is .None {
                 if dispatch_next_queued_locked(mut st, now_ns) is .Some(ev) {
                     out.push(ev)
+                    return out
+                }
+                // Idle VRAM hygiene (runs only when completely idle & queue empty):
+                // 1) Auto-release idle upscaler after 90s without touching main diffusion model.
+                if st.upscaler.is_some() && st.last_used_ns > 0u64 && now_ns > st.last_used_ns
+                    && (now_ns - st.last_used_ns) >= 90_000_000_000u64
+                {
+                    match std.mem.replace(mut st.upscaler, .None) {
+                        .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                        .None => {}
+                    }
+                    st.loaded_upscaler_path = ""
+                }
+                // 2) Auto-release staged/compact MOSS session after its adaptive idle TTL (45s / 24s).
+                if st.session.is_some() && st.resident_idle_ttl_ns > 0u64 && st.last_used_ns > 0u64
+                    && now_ns > st.last_used_ns && (now_ns - st.last_used_ns) >= st.resident_idle_ttl_ns
+                {
+                    match std.mem.replace(mut st.session, .None) {
+                        .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
+                        .None => {}
+                    }
+                    st.loaded_model_key = ""
+                    st.resident_model_id = .None
+                    st.resident_reclaimable_bytes = 0u64
+                    st.resident_idle_ttl_ns = 0u64
+                }
+                // 3) External whole-card VRAM pressure guard (checked every 10s when idle >= 10s):
+                //    if another app drops free VRAM below 1.5 GiB, yield idle session cleanly.
+                if st.session.is_some() && st.last_used_ns > 0u64 && now_ns > st.last_used_ns
+                    && (now_ns - st.last_used_ns) >= 10_000_000_000u64
+                    && (st.last_pressure_check_ns == 0u64 || (now_ns > st.last_pressure_check_ns && (now_ns - st.last_pressure_check_ns) >= 10_000_000_000u64))
+                {
+                    st.last_pressure_check_ns = now_ns
+                    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                    if dev.free_vram is .Some(free_b) {
+                        if free_b < 1536u64 * 1024u64 * 1024u64 {
+                            match std.mem.replace(mut st.session, .None) {
+                                .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
+                                .None => {}
+                            }
+                            st.loaded_model_key = ""
+                            st.resident_model_id = .None
+                            st.resident_reclaimable_bytes = 0u64
+                            st.resident_idle_ttl_ns = 0u64
+                        }
+                    }
                 }
                 return out
             }
@@ -2058,6 +2277,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             // Prewarm jobs have no PNG output and never emit user SSE frames
             if is_prewarm {
                 if p.state.is_terminal() {
+                    st.last_used_ns = now_ns
                     huiyu_gpu_ffi.VramLease.release(move lease)
                     if dispatch_next_queued_locked(mut st, now_ns) is .Some(ev) { out.push(ev) }
                     return out
@@ -2071,7 +2291,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 return out
             }
 
-            // Capture any fresh mid-sampling preview frame into bounded PNG cache (< 0.5 ms)
+            // Capture any fresh mid-sampling preview frame into JPEG (for Vue 3 `?previewFrame=<32hex>`) + PNG cache (< 0.5 ms)
             let next_prev_seq = last_preview_seq
             if p.preview_seq > last_preview_seq && p.preview_width > 0u32 && p.preview_height > 0u32 {
                 let pbytes = p.preview_width.to_u64() * p.preview_height.to_u64() * 3u64
@@ -2085,6 +2305,16 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     .None
                 }
                 if prev_rgb is .Some(rgb) {
+                    let prev_jpg: Option<Vec<u8>> = try {
+                        .Some(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_jpeg(rgb.view_of(), p.preview_width, p.preview_height, 78i32)?)
+                    } catch {
+                        huiyu_sd_cpp_ffi.SdError { .. } => .None
+                    }
+                    if prev_jpg is .Some(jpg) {
+                        let pver = make_hex32_id(p.preview_seq, now_ns, jpg.len())
+                        st.preview_jpegs.insert(job_id.clone(), (pver, move jpg))
+                        next_prev_seq = p.preview_seq
+                    }
                     let prev_png: Option<Vec<u8>> = try {
                         .Some(huiyu_sd_cpp_ffi.encode_rgb8_png(p.preview_width, p.preview_height, rgb.view_of())?)
                     } catch {
@@ -2441,6 +2671,8 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     job_id, model_id, lease_id, mode, lora_count,
                     p_final, png_encode_ms, png_bytes, applied_rcas, true, stats_after.active_leases, err_override, oom_retried,
                 )
+                st.last_used_ns = now_ns
+                let _ = st.preview_jpegs.remove(job_id)
                 let frame = sd_wire_to_sse(wire_frame)
                 st.finished.insert(job_id.clone(), wire_frame)
                 out.push(SseDispatch { topic: sd_job_topic(job_id), frame })
@@ -2460,6 +2692,9 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     job_id, model_id, lease_id, mode, lora_count,
                     p, 0u64, 0u64, rcas_strength, false, stats_now.active_leases, "", oom_retried,
                 )
+                if st.preview_jpegs.lookup(job_id) is .Some((pver, _)) {
+                    wire.preview_version = pver
+                }
                 out.push(SseDispatch {
                     topic: sd_job_topic(job_id),
                     frame: sd_wire_to_sse(wire),

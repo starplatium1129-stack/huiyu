@@ -418,6 +418,18 @@ priv fn PooledSqlite.run_character_relations(mut p: PooledSqlite, id: str) -> Op
     res
 }
 
+priv fn PooledSqlite.run_catalog_version(mut p: PooledSqlite) -> i64 needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let ver_stmt = take_or_prepare(mut conn, mut p.stmts.version, SQL_VERSION, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.version, move ver_stmt)
+    exec_version_stmt(mut ver_stmt)?
+}
+
 priv fn PooledSqlite.run_query_catalog(mut p: PooledSqlite, filter: CatalogFilter) -> CatalogPageResult needs { Sqlite3Native } fails { SqliteError } {
     p.ensure_open()?
     p.queries += 1u64
@@ -467,14 +479,17 @@ priv fn PooledSqlite.run_query_catalog(mut p: PooledSqlite, filter: CatalogFilte
             defer put_stmt(mut p.stmts.browse_page_order, move ps)
             exec_browse_page_kind_stmt(mut ps, filter.kind, size, offset)?
         }
+        let facets = query_catalog_facets(mut conn, filter.kind)?
         conn.exec("COMMIT")?
         committed = true
         return CatalogPageResult {
             version,
+            character_version: version,
             items,
             total,
             page: selected_page,
             page_size: size,
+            facets,
         }
     }
 
@@ -593,6 +608,12 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     let shared: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared(move db_path)
     defer release_pooled_sqlite(move shared)
 
+    fn catalog_version() -> i64 fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_catalog_version()?
+        }
+    }
+
     fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
         std.sync.Shared.with_mutex(shared) { mut state =>
             state.run_kind_counts()?
@@ -698,6 +719,12 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     defer release_pooled_sqlite(move reader)
     let writer: std.sync.Shared<std.sync.Mutex<PooledWriter>> = new_writer_shared(move db_path)
     defer release_pooled_writer(move writer)
+
+    fn catalog_version() -> i64 fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_catalog_version()?
+        }
+    }
 
     fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
         std.sync.Shared.with_mutex(reader) { mut state =>

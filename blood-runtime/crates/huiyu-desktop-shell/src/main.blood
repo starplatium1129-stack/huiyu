@@ -1109,7 +1109,12 @@ priv fn build_bootstrap_json(ctx: ShellAppContext, role: str) -> str needs { std
         "null"
     }
     let conn_state = if ctx.gateway_phase == "failed" { "unavailable" } else { "ready" }
-    "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"${source_profile_id}\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"${conn_state}\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"workspace\":${ws_json}}}"
+    let runtime_json = if conn_state == "unavailable" {
+        "null"
+    } else {
+        "{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"workspace\":${ws_json}}"
+    }
+    "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"${source_profile_id}\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"${conn_state}\",\"runtime\":${runtime_json}}"
 }
 
 priv fn build_workspace_info_json(ctx: ShellAppContext, pending_restart: bool) -> str needs { ShellNative } {

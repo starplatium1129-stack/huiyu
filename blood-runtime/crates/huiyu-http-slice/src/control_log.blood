@@ -87,7 +87,7 @@ pub layer ControlLogService.Live: ControlLogService needs { std.sys.Clock } {
                 }
                 matched.push(e.clone())
             }
-            let total = st.entries.len()
+            let total = if st.next_seq > 0u64 { st.next_seq - 1u64 } else { st.entries.len() }
             let start = if matched.len() > lim { matched.len() - lim } else { 0u64 }
             let out = std.bytes.Bytes.with_capacity(512u64)
             out.push_str("{\"ok\":true,\"logs\":[")

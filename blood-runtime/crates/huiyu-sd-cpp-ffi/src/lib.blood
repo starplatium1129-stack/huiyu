@@ -173,6 +173,15 @@ pub extern service SdCppNative {
         height: u32,
         @ptr mut dst_rgb: [u8],
     ) -> i32 = "huiyu_sd_composite_inpaint_rgb8"
+    fn encode_rgb8_jpeg(
+        @ptr rgb: [u8],
+        width: u32,
+        height: u32,
+        quality: i32,
+        @ptr mut out_buf: [u8],
+        out_cap: u64,
+        @ptr mut out_len: [u64],
+    ) -> i32 = "huiyu_sd_encode_rgb8_jpeg"
     fn async_cancel(handle: u64, expected_seq: u64) -> i32 = "huiyu_sd_async_cancel"
     fn async_poll(
         handle: u64,
