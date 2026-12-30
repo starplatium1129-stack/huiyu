@@ -601,88 +601,155 @@ priv fn PooledSqlite.run_record_historical(mut p: PooledSqlite, kind: str, id: s
     exec_history_rev_stmt(mut stmt, kind, id, revision)?
 }
 
-/// Persistent pooled `SqliteCatalog.Native` layer: keeps a warm RO SQLite connection + 16 MiB
-/// page cache + 15 cached prepared statements across requests, automatically detecting file
-/// deletion/replacement while avoiding per-request `CreateFileW`/`open_ro`/schema reload.
+priv struct RoPoolCursor {
+    pub next: u64
+}
+
+priv fn new_ro_cursor_shared() -> std.sync.Shared<std.sync.Mutex<RoPoolCursor>> {
+    std.sync.Shared.new_mutex<RoPoolCursor>(RoPoolCursor { next: 0u64 })
+}
+
+priv fn release_ro_cursor(move shared: std.sync.Shared<std.sync.Mutex<RoPoolCursor>>) {
+    std.sync.Shared.release_mutex(move shared)
+}
+
+priv fn next_ro_slot(shared: std.sync.Shared<std.sync.Mutex<RoPoolCursor>>) -> u64 {
+    std.sync.Shared.with_mutex(shared) { mut cur =>
+        let slot = cur.next % 4u64
+        cur.next = cur.next + 1u64
+        slot
+    }
+}
+
+/// Persistent pooled `SqliteCatalog.Native` layer: keeps 4 independent warm RO WAL SQLite
+/// connections (each with its own Mutex, page cache, and prepared statement cache) distributed
+/// round-robin so concurrent catalog reads execute in parallel without serializing on one lock.
 pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3Native } {
-    let shared: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared(move db_path)
-    defer release_pooled_sqlite(move shared)
+    let r0: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move r0)
+    let r1: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move r1)
+    let r2: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move r2)
+    let r3: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared(move db_path)
+    defer release_pooled_sqlite(move r3)
+    let cursor: std.sync.Shared<std.sync.Mutex<RoPoolCursor>> = new_ro_cursor_shared()
+    defer release_ro_cursor(move cursor)
 
     fn catalog_version() -> i64 fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_catalog_version()?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_catalog_version()? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_catalog_version()? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_catalog_version()? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_catalog_version()? }
         }
     }
 
     fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_kind_counts()?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_kind_counts()? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_kind_counts()? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_kind_counts()? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_kind_counts()? }
         }
     }
 
     fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_record_by_pk(kind, id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_by_pk(kind, id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_by_pk(kind, id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_by_pk(kind, id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_by_pk(kind, id)? }
         }
     }
 
     fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_character_page(limit, offset)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_page(limit, offset)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_page(limit, offset)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_page(limit, offset)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_page(limit, offset)? }
         }
     }
 
     fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_search_fts(term, limit)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_search_fts(term, limit)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_search_fts(term, limit)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_search_fts(term, limit)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_search_fts(term, limit)? }
         }
     }
 
     fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_record_full(kind, id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_full(kind, id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_full(kind, id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_full(kind, id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_full(kind, id)? }
         }
     }
 
     fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_query_catalog(filter)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_query_catalog(filter)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_query_catalog(filter)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_query_catalog(filter)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_query_catalog(filter)? }
         }
     }
 
     fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_character_relations(id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_relations(id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_relations(id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_relations(id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_relations(id)? }
         }
     }
 
     fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_character_blueprints(id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_blueprints(id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_blueprints(id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_blueprints(id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_blueprints(id)? }
         }
     }
 
     fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_character_bundle(id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_bundle(id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_bundle(id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_bundle(id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_bundle(id)? }
         }
     }
 
     fn projection_json(name: str) -> Option<str> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_projection_json(name)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_projection_json(name)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_projection_json(name)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_projection_json(name)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_projection_json(name)? }
         }
     }
 
     fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_record_history(kind, id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_history(kind, id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_history(kind, id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_history(kind, id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_history(kind, id)? }
         }
     }
 
     fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.run_record_historical(kind, id, revision)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_historical(kind, id, revision)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_historical(kind, id, revision)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_historical(kind, id, revision)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_historical(kind, id, revision)? }
         }
     }
 
@@ -691,110 +758,161 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn pool_stats() -> PoolStats fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            PoolStats {
-                rss_bytes: std.perf.rss_bytes() ?? 0u64,
-                peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
-                opens: state.opens,
-                reopens: state.reopens,
-                queries: state.queries,
-                stmt_cache_hits: state.stmt_cache_hits,
-                stmt_cache_misses: state.stmt_cache_misses,
-            }
+        let (o0, ro0, q0, h0, m0) = std.sync.Shared.with_mutex(r0) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        let (o1, ro1, q1, h1, m1) = std.sync.Shared.with_mutex(r1) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        let (o2, ro2, q2, h2, m2) = std.sync.Shared.with_mutex(r2) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        let (o3, ro3, q3, h3, m3) = std.sync.Shared.with_mutex(r3) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        PoolStats {
+            rss_bytes: std.perf.rss_bytes() ?? 0u64,
+            peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
+            opens: o0 + o1 + o2 + o3,
+            reopens: ro0 + ro1 + ro2 + ro3,
+            queries: q0 + q1 + q2 + q3,
+            stmt_cache_hits: h0 + h1 + h2 + h3,
+            stmt_cache_misses: m0 + m1 + m2 + m3,
         }
     }
 
     fn evict_connection() fails { SqliteError } {
-        std.sync.Shared.with_mutex(shared) { mut state =>
-            state.close_conn()
-        }
+        std.sync.Shared.with_mutex(r0) { mut state => state.close_conn() }
+        std.sync.Shared.with_mutex(r1) { mut state => state.close_conn() }
+        std.sync.Shared.with_mutex(r2) { mut state => state.close_conn() }
+        std.sync.Shared.with_mutex(r3) { mut state => state.close_conn() }
     }
 }
 
-/// Dual-pool RW `SqliteCatalog.NativeRw` layer: keeps the warm RO WAL pool on its own mutex
-/// (reads never block behind write fsync!) and pairs it with a lazy-opened, serialized
-/// `BEGIN IMMEDIATE` RW writer connection + cached write statements.
+/// Dual-pool RW `SqliteCatalog.NativeRw` layer: pairs a 4-slot concurrent RO WAL reader pool
+/// (each slot owns an independent SQLite RO connection and Mutex so concurrent reads never
+/// serialize on a single reader lock or block behind write fsync) with a lazy-opened,
+/// serialized `BEGIN IMMEDIATE` RW writer connection + cached write statements.
 pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlite3Native, std.sys.Clock, std.sys.Random } {
-    let reader: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
-    defer release_pooled_sqlite(move reader)
+    let r0: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move r0)
+    let r1: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move r1)
+    let r2: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move r2)
+    let r3: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move r3)
+    let cursor: std.sync.Shared<std.sync.Mutex<RoPoolCursor>> = new_ro_cursor_shared()
+    defer release_ro_cursor(move cursor)
     let writer: std.sync.Shared<std.sync.Mutex<PooledWriter>> = new_writer_shared(move db_path)
     defer release_pooled_writer(move writer)
 
     fn catalog_version() -> i64 fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_catalog_version()?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_catalog_version()? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_catalog_version()? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_catalog_version()? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_catalog_version()? }
         }
     }
 
     fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_kind_counts()?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_kind_counts()? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_kind_counts()? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_kind_counts()? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_kind_counts()? }
         }
     }
 
     fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_record_by_pk(kind, id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_by_pk(kind, id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_by_pk(kind, id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_by_pk(kind, id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_by_pk(kind, id)? }
         }
     }
 
     fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_character_page(limit, offset)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_page(limit, offset)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_page(limit, offset)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_page(limit, offset)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_page(limit, offset)? }
         }
     }
 
     fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_search_fts(term, limit)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_search_fts(term, limit)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_search_fts(term, limit)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_search_fts(term, limit)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_search_fts(term, limit)? }
         }
     }
 
     fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_record_full(kind, id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_full(kind, id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_full(kind, id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_full(kind, id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_full(kind, id)? }
         }
     }
 
     fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_query_catalog(filter)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_query_catalog(filter)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_query_catalog(filter)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_query_catalog(filter)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_query_catalog(filter)? }
         }
     }
 
     fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_character_relations(id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_relations(id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_relations(id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_relations(id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_relations(id)? }
         }
     }
 
     fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_character_blueprints(id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_blueprints(id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_blueprints(id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_blueprints(id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_blueprints(id)? }
         }
     }
 
     fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_character_bundle(id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_bundle(id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_bundle(id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_bundle(id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_character_bundle(id)? }
         }
     }
 
     fn projection_json(name: str) -> Option<str> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_projection_json(name)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_projection_json(name)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_projection_json(name)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_projection_json(name)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_projection_json(name)? }
         }
     }
 
     fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_record_history(kind, id)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_history(kind, id)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_history(kind, id)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_history(kind, id)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_history(kind, id)? }
         }
     }
 
     fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.run_record_historical(kind, id, revision)?
+        match next_ro_slot(cursor) {
+            0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_historical(kind, id, revision)? }
+            1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_historical(kind, id, revision)? }
+            2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_historical(kind, id, revision)? }
+            _ => std.sync.Shared.with_mutex(r3) { mut state => state.run_record_historical(kind, id, revision)? }
         }
     }
 
@@ -805,23 +923,26 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn pool_stats() -> PoolStats fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            PoolStats {
-                rss_bytes: std.perf.rss_bytes() ?? 0u64,
-                peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
-                opens: state.opens,
-                reopens: state.reopens,
-                queries: state.queries,
-                stmt_cache_hits: state.stmt_cache_hits,
-                stmt_cache_misses: state.stmt_cache_misses,
-            }
+        let (o0, ro0, q0, h0, m0) = std.sync.Shared.with_mutex(r0) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        let (o1, ro1, q1, h1, m1) = std.sync.Shared.with_mutex(r1) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        let (o2, ro2, q2, h2, m2) = std.sync.Shared.with_mutex(r2) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        let (o3, ro3, q3, h3, m3) = std.sync.Shared.with_mutex(r3) { s => (s.opens, s.reopens, s.queries, s.stmt_cache_hits, s.stmt_cache_misses) }
+        PoolStats {
+            rss_bytes: std.perf.rss_bytes() ?? 0u64,
+            peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
+            opens: o0 + o1 + o2 + o3,
+            reopens: ro0 + ro1 + ro2 + ro3,
+            queries: q0 + q1 + q2 + q3,
+            stmt_cache_hits: h0 + h1 + h2 + h3,
+            stmt_cache_misses: m0 + m1 + m2 + m3,
         }
     }
 
     fn evict_connection() fails { SqliteError } {
-        std.sync.Shared.with_mutex(reader) { mut state =>
-            state.close_conn()
-        }
+        std.sync.Shared.with_mutex(r0) { mut state => state.close_conn() }
+        std.sync.Shared.with_mutex(r1) { mut state => state.close_conn() }
+        std.sync.Shared.with_mutex(r2) { mut state => state.close_conn() }
+        std.sync.Shared.with_mutex(r3) { mut state => state.close_conn() }
         std.sync.Shared.with_mutex(writer) { mut wstate =>
             wstate.close_conn()
         }

@@ -38,6 +38,9 @@ export async function drainDevelopmentRuntime(previous:ChildProcess,owned:{secre
 /** Builds write Cargo's normal output; running images are independent copies so
  * Windows never locks the next compilation's EXE. Failed builds preserve service. */
 async function startDevelopment(){
+  if (!fs.existsSync(path.join(defaultRoot, 'runtime-rs', 'Cargo.toml'))) {
+    throw Error('Legacy Rust runtime (runtime-rs/) has been replaced by blood-runtime/. Use `npm run start:blood` instead.');
+  }
   // Supported Node/libuv on Windows can abort when 8.3 watch roots receive long-path events.
   // Keep native canonical paths while those runtime versions remain supported.
   const root=fs.realpathSync.native(defaultRoot);const reportError=(error:unknown)=>console.error(error instanceof Error?error.message:String(error));

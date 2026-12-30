@@ -62,7 +62,7 @@ priv fn resolve_interrogate_assist_upstream(
                     }
                     let url = build_chat_endpoint_url(api_base)
                     let hdrs = "Content-Type: application/json\r\nAuthorization: Bearer ${bearer}\r\n"
-                    let allow_lb = url.starts_with("http://127.0.0.1") || url.starts_with("http://localhost")
+                    let allow_lb = is_loopback_http_url(url)
                     return .Ok(ResolvedAssistUpstream {
                         provider: "chatgpt",
                         target_url: url,
@@ -84,7 +84,7 @@ priv fn resolve_interrogate_assist_upstream(
             } else {
                 "Content-Type: application/json\r\n"
             }
-            let allow_lb = url.starts_with("http://127.0.0.1") || url.starts_with("http://localhost")
+            let allow_lb = is_loopback_http_url(url)
             return .Ok(ResolvedAssistUpstream {
                 provider: "api",
                 target_url: url,

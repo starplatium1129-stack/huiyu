@@ -130,7 +130,28 @@ priv fn format_host_config_json(st: ChatHostState, include_ok: bool) -> str need
     "{${ok_prefix}\"configured\":true,\"baseUrl\":${std.json.encode(st.saved.api_url)},\"apiUrl\":${std.json.encode(st.saved.api_url)},\"model\":${std.json.encode(st.saved.model)},\"hasApiKey\":${has_key},\"apiKeyMasked\":${std.json.encode(masked)},\"providerType\":${std.json.encode(st.saved.provider_type)}}"
 }
 
-priv fn build_chat_models_url(base_url: str) -> str {
+/// Strict loopback HTTP URL check reusing `security_host_allowed`.
+/// Rejects prefix-spoofed hosts such as `http://localhost.attacker.com` or `http://localhost@attacker.com`.
+pub fn is_loopback_http_url(raw_url: str) -> bool {
+    let lower = huiyu_workspace_core.ascii_to_lower(raw_url.trim())
+    if !lower.starts_with("http://") { return false }
+    let rest = lower[7u64..lower.len()].clone()
+    if rest.is_empty() { return false }
+    let bs = std.bytes.of_str(rest)
+    let auth_end = bs.len()
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        if b == '/' || b == '?' || b == '#' {
+            auth_end = i
+            break
+        }
+    }
+    let authority = rest[0u64..auth_end].clone()
+    if authority.is_empty() || authority.contains("@") { return false }
+    security_host_allowed(authority)
+}
+
+pub fn build_chat_models_url(base_url: str) -> str {
     let clean = base_url.trim()
     if clean.ends_with("/chat/completions") {
         let root = clean[0u64..(clean.len() - 17u64)].clone()
@@ -152,7 +173,7 @@ priv fn build_chat_models_url(base_url: str) -> str {
     }
 }
 
-priv fn build_chat_endpoint_url(base_url: str) -> str {
+pub fn build_chat_endpoint_url(base_url: str) -> str {
     let clean = base_url.trim()
     if clean.ends_with("/chat/completions") || clean.ends_with("/responses") {
         return clean
@@ -180,6 +201,9 @@ pub struct ChatUpstreamTarget {
     pub auth_headers: str
     pub model: str
     pub allow_loopback: bool
+    pub models_url: str = ""
+    pub get_headers: str = ""
+    pub source_name: str = "api"
 }
 
 pub service ChatHostService {
@@ -230,7 +254,7 @@ priv fn normalize_card_summary_json(id: str, raw_summary: str, has_avatar: bool)
     }
 }
 
-priv fn extract_openai_model_ids(raw_json: str) -> Vec<str> {
+pub fn extract_openai_model_ids(raw_json: str) -> Vec<str> {
     let out: Vec<str> = []
     let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(raw_json)?) } catch { std.json.Bad { .. } => .None }
     let .Some(doc) = doc_opt else { return out }
@@ -402,7 +426,7 @@ priv fn chat_host_dispatch(
         if api_url.is_empty() {
             return http.Response.error_json(400u16, "INVALID_TEST_CONFIG", "请先填写 baseUrl")
         }
-        let allow_local = api_url.starts_with("http://127.0.0.1") || api_url.starts_with("http://localhost")
+        let allow_local = is_loopback_http_url(api_url)
         let models_url = build_chat_models_url(api_url)
         let get_hdr = if !key.is_empty() {
             "Accept: application/json\r\nAuthorization: Bearer ${key}\r\n"
@@ -472,7 +496,7 @@ priv fn chat_host_dispatch(
         } else {
             "Content-Type: application/json\r\n"
         }
-        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let allow_local = is_loopback_http_url(target_url)
         let (status, upstream_text) = try {
             huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
                 method: "POST",
@@ -541,7 +565,7 @@ priv struct OpenAiChatRespWire {
     pub choices: Vec<OpenAiChoiceWire> = []
 }
 
-priv fn extract_openai_assistant_content(upstream_json: str) -> Option<str> {
+pub fn extract_openai_assistant_content(upstream_json: str) -> Option<str> {
     let dec: Option<OpenAiChatRespWire> = try {
         .Some(std.json.decode<OpenAiChatRespWire>(upstream_json)?)
     } catch {
@@ -597,17 +621,27 @@ pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Cloc
                 return .Err((400u16, "CHAT_NOT_CONFIGURED", "尚未配置对话 API，请先在设置中填写 API 地址与密钥"))
             }
             let target_url = build_chat_endpoint_url(eff_url)
+            let models_url = build_chat_models_url(eff_url)
             let auth_headers = if !eff_key.is_empty() {
                 "Content-Type: application/json\r\nAuthorization: Bearer ${eff_key}\r\n"
             } else {
                 "Content-Type: application/json\r\n"
             }
-            let allow_loopback = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+            let get_headers = if !eff_key.is_empty() {
+                "Accept: application/json\r\nAuthorization: Bearer ${eff_key}\r\n"
+            } else {
+                "Accept: application/json\r\n"
+            }
+            let allow_loopback = is_loopback_http_url(target_url)
+            let source_name = if !st.saved.provider_type.is_empty() { st.saved.provider_type.clone() } else { "api" }
             .Ok(ChatUpstreamTarget {
                 url: target_url,
                 auth_headers,
                 model: eff_model,
                 allow_loopback,
+                models_url,
+                get_headers,
+                source_name,
             })
         }
     }
@@ -641,7 +675,7 @@ pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Cloc
             "Content-Type: application/json\r\n"
         }
         let req_body = "{\"model\":${std.json.encode(model)},\"messages\":${messages_json},\"temperature\":0.3,\"stream\":false}"
-        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let allow_local = is_loopback_http_url(target_url)
         let r_ms = if timeout_ms > 0i32 { timeout_ms } else { 30000i32 }
         let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
             Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
@@ -1484,7 +1518,7 @@ pub fn handle_compat_chat_route(
                 .Ok((api_base, sel_model, bearer)) => {
                     let url = build_chat_endpoint_url(api_base)
                     let hdrs = "Content-Type: application/json\r\nAuthorization: Bearer ${bearer}\r\n"
-                    let allow_lb = url.starts_with("http://127.0.0.1") || url.starts_with("http://localhost")
+                    let allow_lb = is_loopback_http_url(url)
                     let req_m = (extract_json_str_field(body_str, "model") ?? "").trim()
                     let mdl = if !req_m.is_empty() { req_m } else { sel_model }
                     (url, hdrs, allow_lb, mdl)
