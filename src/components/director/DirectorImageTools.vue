@@ -58,7 +58,7 @@
               :content="nativeUltraSharp && id === '4x-UltraSharp' ? panelText('cudaHint') : null">
               <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy"
                 @click="$emit('upscale', id, nativeUltraSharp && id === '4x-UltraSharp' && $event.shiftKey)">
-                <ArchiveIcon name="spark" /><span>{{ method.label }}</span><small>{{ id === 'seedvr2-7b-int8' ? '2×' : '1.5×' }}</small>
+                <ArchiveIcon name="spark" /><span>{{ method.label }}</span><small>{{ id === 'kandinsky-imagesr-2b' ? '2×' : '1.5×' }}</small>
               </button>
             </StudioTooltip>
             <RouterLink v-else class="btn btn-quiet image-tool-action" :to="{ path: '/control', query: { resource: method.resource }, hash: '#control-image-resources' }">

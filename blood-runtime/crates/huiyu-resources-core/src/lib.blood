@@ -91,8 +91,38 @@ pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
             blood_exclusive: false,
         },
         ResourceArtifact {
+            id: "kandinsky-imagesr-2b",
+            label: "Kandinsky ImageSR 2.0 Flash 2B INT8 ConvRot (Fast 1-Step Image SR)",
+            category: "upscaler",
+            family: "kandinsky-sr",
+            relative_path: "upscale_models/Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot.safetensors",
+            url: "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot/resolve/b20680de1a5f756a0fa0c4f25683c656460263e2/Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot.safetensors",
+            mirror_url: "https://hf-mirror.com/kandinskylab/Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot/resolve/b20680de1a5f756a0fa0c4f25683c656460263e2/Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot.safetensors",
+            model_card_url: "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot",
+            license_url: "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot",
+            expected_bytes: 2077009336u64,
+            sha256: "8f40eb1821cf3391f54a688fa955c701d06cd577b27ac5b191636b6bd85f38d9",
+            required: false,
+            blood_exclusive: true,
+        },
+        ResourceArtifact {
+            id: "seedvr2-3b-int8",
+            label: "SeedVR2 3B INT8 ConvRot (Fast Anime Image & Video SR)",
+            category: "upscaler",
+            family: "seedvr2",
+            relative_path: "upscale_models/seedvr2_3b_int8_convrot.safetensors",
+            url: "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+            mirror_url: "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+            model_card_url: "https://huggingface.co/Comfy-Org/SeedVR2",
+            license_url: "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+            expected_bytes: 3458259704u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: true,
+        },
+        ResourceArtifact {
             id: "seedvr2-7b-int8",
-            label: "SeedVR2 7B Sharp INT8 ConvRot (High-Quality Image & Video SR)",
+            label: "SeedVR2 7B Sharp INT8 ConvRot (Heavy Image & Video SR)",
             category: "upscaler",
             family: "seedvr2",
             relative_path: "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors",
@@ -116,21 +146,6 @@ pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
             model_card_url: "https://huggingface.co/Comfy-Org/SeedVR2",
             license_url: "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
             expected_bytes: 501324814u64,
-            sha256: "",
-            required: false,
-            blood_exclusive: true,
-        },
-        ResourceArtifact {
-            id: "kandinsky-imagesr-2b",
-            label: "Kandinsky ImageSR 2.0 Flash 2B (Optional Detail SR)",
-            category: "upscaler",
-            family: "kandinsky-sr",
-            relative_path: "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf",
-            url: "https://huggingface.co/kandinskylab/Kandinsky-5.0-ImageSR-Flash/resolve/main/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf",
-            mirror_url: "https://hf-mirror.com/kandinskylab/Kandinsky-5.0-ImageSR-Flash/resolve/main/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf",
-            model_card_url: "https://huggingface.co/kandinskylab/Kandinsky-5.0-ImageSR-Flash",
-            license_url: "https://huggingface.co/kandinskylab/Kandinsky-5.0-ImageSR-Flash",
-            expected_bytes: 0u64,
             sha256: "",
             required: false,
             blood_exclusive: true,
@@ -216,6 +231,10 @@ pub fn find_resource_by_id(id: str) -> Option<ResourceArtifact> {
         "mosr-anime-2x"
     } else if id == "ultrasharp" || id == "upscaler-ultrasharp" || id == "4x-UltraSharp" {
         "ultrasharp-4x"
+    } else if id == "kandinsky" || id == "kandinsky-sr" || id == "upscaler-kandinsky" || id == "kandinsky-imagesr" {
+        "kandinsky-imagesr-2b"
+    } else if id == "seedvr2-3b" || id == "upscaler-seedvr2-3b" {
+        "seedvr2-3b-int8"
     } else if id == "seedvr2" || id == "upscaler-seedvr2" {
         "seedvr2-7b-int8"
     } else {

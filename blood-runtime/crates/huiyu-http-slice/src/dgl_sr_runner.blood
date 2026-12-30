@@ -1,0 +1,392 @@
+namespace huiyu_http_slice
+
+// Unified DGL diffusion super-resolution planner for:
+// - `kandinsky-imagesr-2b`: Kandinsky ImageSR 2.0 Flash 2B INT8 ConvRot + FLUX.1 VAE (`ae.safetensors`)
+// - `seedvr2-3b-int8`: SeedVR2 3B INT8 ConvRot + SeedVR2 Causal VAE FP16 (preferred anime/video SR)
+// - `seedvr2-7b-int8`: SeedVR2 7B Sharp INT8 ConvRot + SeedVR2 Causal VAE FP16 (heavy detail SR)
+//
+// Always generates Flash-Attention DGL scripts and launches isolated `sd-cli.exe` via
+// `huiyu_net_ffi.NetRuntime.exec_start` (Job Object + BELOW_NORMAL priority + instant cancel).
+
+pub struct DglSrResolvedWeights {
+    pub preset_id: str
+    pub is_kandinsky: bool
+    pub runner_dir: str
+    pub cli_exe: str
+    pub dit_path: str
+    pub vae_path: str
+    pub dit_resource_id: str
+    pub vae_resource_id: str
+    pub dit_installed: bool
+    pub vae_installed: bool
+    pub runner_ok: bool
+    pub use_vae_tiling: bool
+    pub vram_reserve_bytes: u64
+    pub always_evict_sd: bool
+}
+
+pub struct DglSrLaunchRequest {
+    pub tmp_root: str
+    pub tag: str
+    pub input_path: str
+    pub output_path: str
+    pub is_video: bool
+    pub scale_factor: i32
+    pub window_size: i32
+    pub fps: i32
+    pub creativity: i32
+    pub seed: i64
+    pub backend: str
+    pub check_only: bool
+}
+
+pub struct DglSrLaunchPlan {
+    pub preset_id: str
+    pub is_kandinsky: bool
+    pub runner_dir: str
+    pub cmd_line: str
+    pub script_path: str
+    pub vram_reserve_bytes: u64
+    pub always_evict_sd: bool
+}
+
+priv fn dgl_escape_path(raw: str) -> str {
+    raw.replace("\\", "/").replace("\"", "\\\"")
+}
+
+priv fn dgl_quote_arg(s: str) -> str {
+    let escaped = s.replace("\"", "\\\"")
+    "\"${escaped}\""
+}
+
+pub fn resolve_dgl_sr_tmp_root(cfg: WorkspaceConfig) -> str needs { std.sys.Env, std.sys.Fs } {
+    let base_raw = if !cfg.data_dir.is_empty() {
+        cfg.data_dir.clone()
+    } else if !cfg.workspace_dir.is_empty() {
+        cfg.workspace_dir.clone()
+    } else {
+        std.sys.Env.var("TEMP") ?? (std.sys.Env.var("TMP") ?? ".")
+    }
+    let is_abs = base_raw.contains(":") || base_raw.starts_with("/") || base_raw.starts_with("\\")
+    let abs_base = if is_abs {
+        base_raw
+    } else {
+        let env_tmp = std.sys.Env.var("TEMP") ?? (std.sys.Env.var("TMP") ?? "")
+        if !env_tmp.is_empty() { env_tmp } else { base_raw }
+    }
+    let root = std.path.join(abs_base, "seedvr2-tmp")
+    let _ = try { std.sys.Fs.make_dir_all(root)?; true } catch { std.sys.IoError { .. } => false }
+    root
+}
+
+pub fn resolve_dgl_sr_runner_dir(models_root: str) -> str needs { std.sys.Fs } {
+    let next_runner = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp-blood-next")
+    if dc_file_exists(std.path.join(next_runner, "sd-cli.exe")) {
+        return next_runner
+    }
+    let std_runner = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
+    if dc_file_exists(std.path.join(std_runner, "sd-cli.exe")) {
+        return std_runner
+    }
+    next_runner
+}
+
+pub fn resolve_flux_vae_path(models_root: str) -> str needs { std.sys.Fs } {
+    let candidates: Vec<str> = [
+        std.path.join(models_root, "_shared/ae.safetensors"),
+        std.path.join(models_root, "_shared/ae.sft"),
+        std.path.join(models_root, "upscale_models/ae.safetensors"),
+        std.path.join(models_root, "vae/ae.safetensors"),
+        std.path.join(models_root, "vae/ae.sft"),
+    ]
+    for i in 0u64..candidates.len() {
+        if dc_file_exists(candidates[i]) {
+            return candidates[i].clone()
+        }
+    }
+    candidates[0].clone()
+}
+
+pub fn resolve_dgl_sr_weights(models_root: str, raw_preset: str) -> DglSrResolvedWeights needs { std.sys.Fs } {
+    let spec = huiyu_contracts.resolve_upscaler_preset(raw_preset)
+    let runner_dir = resolve_dgl_sr_runner_dir(models_root)
+    let cli_exe = std.path.join(runner_dir, "sd-cli.exe")
+    let runner_ok = dc_file_exists(cli_exe)
+    let up_dir = std.path.join(models_root, "upscale_models")
+
+    if spec.engine == .KandinskyFlashSr {
+        let dit_st = std.path.join(up_dir, "Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot.safetensors")
+        let dit_legacy = std.path.join(up_dir, "kandinsky_imagesr_2.0_flash_2b_q8_0.gguf")
+        let dit_path = if dc_file_exists(dit_st) || !dc_file_exists(dit_legacy) { dit_st } else { dit_legacy }
+        let vae_path = resolve_flux_vae_path(models_root)
+        return DglSrResolvedWeights {
+            preset_id: "kandinsky-imagesr-2b",
+            is_kandinsky: true,
+            runner_dir,
+            cli_exe,
+            dit_path: dit_path.clone(),
+            vae_path: vae_path.clone(),
+            dit_resource_id: "kandinsky-imagesr-2b",
+            vae_resource_id: "flux-ae-vae",
+            dit_installed: dc_file_exists(dit_path),
+            vae_installed: dc_file_exists(vae_path),
+            runner_ok,
+            use_vae_tiling: false,
+            vram_reserve_bytes: 4294967296u64,
+            always_evict_sd: false,
+        }
+    }
+
+    let vae_path = std.path.join(up_dir, "seedvr2_ema_vae_fp16.safetensors")
+    if spec.id == "seedvr2-3b-int8" {
+        let dit_st = std.path.join(up_dir, "seedvr2_3b_int8_convrot.safetensors")
+        let dit_gguf = std.path.join(up_dir, "seedvr2_ema_3b_Q8_0.gguf")
+        let dit_path = if dc_file_exists(dit_st) || !dc_file_exists(dit_gguf) { dit_st } else { dit_gguf }
+        return DglSrResolvedWeights {
+            preset_id: "seedvr2-3b-int8",
+            is_kandinsky: false,
+            runner_dir,
+            cli_exe,
+            dit_path: dit_path.clone(),
+            vae_path: vae_path.clone(),
+            dit_resource_id: "seedvr2-3b-int8",
+            vae_resource_id: "seedvr2-ema-vae",
+            dit_installed: dc_file_exists(dit_path),
+            vae_installed: dc_file_exists(vae_path),
+            runner_ok,
+            use_vae_tiling: true,
+            vram_reserve_bytes: 5368709120u64,
+            always_evict_sd: false,
+        }
+    }
+
+    let dit_st = std.path.join(up_dir, "seedvr2_7b_sharp_int8_convrot.safetensors")
+    let dit_gguf = std.path.join(up_dir, "seedvr2_ema_7b_sharp_Q8_0.gguf")
+    let dit_path = if dc_file_exists(dit_st) || !dc_file_exists(dit_gguf) { dit_st } else { dit_gguf }
+    DglSrResolvedWeights {
+        preset_id: "seedvr2-7b-int8",
+        is_kandinsky: false,
+        runner_dir,
+        cli_exe,
+        dit_path: dit_path.clone(),
+        vae_path: vae_path.clone(),
+        dit_resource_id: "seedvr2-7b-int8",
+        vae_resource_id: "seedvr2-ema-vae",
+        dit_installed: dc_file_exists(dit_path),
+        vae_installed: dc_file_exists(vae_path),
+        runner_ok,
+        use_vae_tiling: true,
+        vram_reserve_bytes: 8589934592u64,
+        always_evict_sd: true,
+    }
+}
+
+/// Prefer lightweight SeedVR2 3B INT8 for video SR when installed; fall back to 7B INT8.
+pub fn preferred_video_seedvr2_preset(models_root: str) -> str needs { std.sys.Fs } {
+    let w3 = resolve_dgl_sr_weights(models_root, "seedvr2-3b-int8")
+    if w3.dit_installed && w3.vae_installed {
+        return "seedvr2-3b-int8"
+    }
+    "seedvr2-7b-int8"
+}
+
+priv fn build_kandinsky_flash_dgl_script(
+    weights: DglSrResolvedWeights,
+    req: DglSrLaunchRequest,
+) -> str {
+    let factor = if req.scale_factor <= 1i32 { 1i32 } else if req.scale_factor >= 4i32 { 4i32 } else { 2i32 }
+    let creat = if req.creativity < 0i32 { 0i32 } else if req.creativity > 8i32 { 8i32 } else { req.creativity }
+    let rng_kind = if req.backend.starts_with("vulkan") { "std_default" } else { "cuda" }
+    let e_dit = dgl_escape_path(weights.dit_path)
+    let e_vae = dgl_escape_path(weights.vae_path)
+    let e_in = dgl_escape_path(req.input_path)
+    let e_out = dgl_escape_path(req.output_path)
+    let b = std.bytes.Bytes.new()
+    b.push_str("# version: 0.0.0\n")
+    b.push_str("var {\n")
+    b.push_str("    dit_path = \"${e_dit}\"\n")
+    b.push_str("    vae_path = \"${e_vae}\"\n")
+    b.push_str("    input_path = \"${e_in}\"\n")
+    b.push_str("    output_path = \"${e_out}\"\n")
+    b.push_str("    upscale_factor = ${factor}\n")
+    b.push_str("    creativity = ${creat}\n")
+    b.push_str("}\n")
+    b.push_str("fn calibrated_timestep(factor, level) {\n")
+    b.push_str("    x1 = tensor::vector([0.005, 0.015, 0.025, 0.035, 0.05, 0.07, 0.086, 0.10, 0.118])\n")
+    b.push_str("    x2 = tensor::vector([0.07, 0.086, 0.118, 0.134, 0.15, 0.18, 0.21, 0.27, 0.30])\n")
+    b.push_str("    x4 = tensor::vector([0.17, 0.1885, 0.207, 0.2255, 0.244, 0.278, 0.312, 0.346, 0.38])\n")
+    b.push_str("    levels = [x1, x2, tensor::vector([]), x4][factor - 1]\n")
+    b.push_str("    return tensor::index_select(levels, axis = 0, indices = [level])[0]\n")
+    b.push_str("}\n")
+    b.push_str("fn edge_indices(start, count, length) {\n")
+    b.push_str("    indices = tensor::cast(tensor::arange(start, start + count), \"f64\")\n")
+    b.push_str("    return tensor::cast(tensor::clamp(indices, 0, length - 1), \"i64\")\n")
+    b.push_str("}\n")
+    b.push_str("fn pad_indices(length) {\n")
+    b.push_str("    aligned = math::ceil_div(length, 16) * 16\n")
+    b.push_str("    return edge_indices(0, aligned + 496 - math::min(aligned, 496), length)\n")
+    b.push_str("}\n")
+    b.push_str("fn blur_axis(pixels, axis, radius) {\n")
+    b.push_str("    length = tensor::shape(pixels)[axis]\n")
+    b.push_str("    left = tensor::index_select(pixels, axis, edge_indices(-radius, length, length))\n")
+    b.push_str("    right = tensor::index_select(pixels, axis, edge_indices(radius, length, length))\n")
+    b.push_str("    return tensor::add(tensor::mul(pixels, 0.5), tensor::mul(tensor::add(left, right), 0.25))\n")
+    b.push_str("}\n")
+    b.push_str("fn lowpass(delta, radius) {\n")
+    b.push_str("    return blur_axis(blur_axis(delta, 0, radius), 1, radius)\n")
+    b.push_str("}\n")
+    b.push_str("fn main() {\n")
+    b.push_str("    timestep = calibrated_timestep(upscale_factor, creativity)\n")
+    b.push_str("    dit = load_dit(dit_path, attn_type = \"flash\")\n")
+    b.push_str("    vae = load_vae(vae_path, family = \"flux\")\n")
+    b.push_str("    input = image::to_f32(image::load(input_path), channels = 3)\n")
+    b.push_str("    shape = tensor::shape(input)\n")
+    b.push_str("    width = shape[0] * upscale_factor\n")
+    b.push_str("    height = shape[1] * upscale_factor\n")
+    b.push_str("    ref = tensor::clamp(tensor::interpolate(input, [width, height], mode = \"bicubic\"), 0, 1)\n")
+    b.push_str("    padded_x = tensor::index_select(ref, axis = 0, indices = pad_indices(width))\n")
+    b.push_str("    padded = tensor::index_select(padded_x, axis = 1, indices = pad_indices(height))\n")
+    b.push_str("    tiles = tiling(tile_size_w = 1024, tile_size_h = 1024, target_overlap = 0.25)\n")
+    b.push_str("    rng = make_rng(\"${rng_kind}\", seed = ${req.seed})\n")
+    b.push_str("    encoded = vae_encode(vae, padded, rng = rng, posterior = \"mode\", tiling = tiles)\n")
+    b.push_str("    latent = tensor::mul(encoded, 0.3611)\n")
+    b.push_str("    restored = sample(latent, tensor::vector([timestep, 0.0]), predict = predictor(dit, {}), method = \"euler\", rng = rng)\n")
+    b.push_str("    decoded = vae_decode(vae, tensor::div(restored, 0.3611), dtype = \"f32\", tiling = tiles)\n")
+    b.push_str("    cropped = tensor::crop(decoded, axes = [0, 1], start = [0, 0], size = [width, height])\n")
+    b.push_str("    delta = tensor::add(ref, tensor::mul(cropped, -1.0))\n")
+    b.push_str("    correction = fold([1, 2, 4, 8, 16], delta, process = lowpass)\n")
+    b.push_str("    output = image::to_u8(tensor::clamp(tensor::add(cropped, correction), 0, 1))\n")
+    b.push_str("    saved_path = image::save(output_path, output)\n")
+    b.push_str("    return {output_path = saved_path}\n")
+    b.push_str("}\n")
+    b.to_str() ?? ""
+}
+
+priv fn build_seedvr2_dgl_script(
+    weights: DglSrResolvedWeights,
+    req: DglSrLaunchRequest,
+) -> str {
+    let factor = if req.scale_factor == 4i32 { 4i32 } else { 2i32 }
+    let win = if req.window_size >= 1i32 && req.window_size <= 33i32 { req.window_size } else { 1i32 }
+    let vid_fps = if req.fps >= 1i32 && req.fps <= 120i32 { req.fps } else { 24i32 }
+    let rng_kind = if req.backend.starts_with("vulkan") { "std_default" } else { "cuda" }
+    let e_dit = dgl_escape_path(weights.dit_path)
+    let e_vae = dgl_escape_path(weights.vae_path)
+    let e_in = dgl_escape_path(req.input_path)
+    let e_out = dgl_escape_path(req.output_path)
+    let b = std.bytes.Bytes.new()
+    b.push_str("# version: 0.0.0\n")
+    b.push_str("var {\n")
+    b.push_str("    dit_path = \"${e_dit}\"\n")
+    b.push_str("    vae_path = \"${e_vae}\"\n")
+    b.push_str("    input_path = \"${e_in}\"\n")
+    b.push_str("    output_path = \"${e_out}\"\n")
+    b.push_str("    seed = ${req.seed}\n")
+    if req.is_video {
+        b.push_str("    fps = ${vid_fps}\n")
+    }
+    b.push_str("    window_size = ${win}\n")
+    b.push_str("    factor = ${factor}\n")
+    b.push_str("}\n")
+    b.push_str("fn prepare_seedvr2_frames(frames, width, height, count) {\n")
+    b.push_str("    aligned_width = math::ceil_div(width, 16) * 16\n")
+    b.push_str("    aligned_height = math::ceil_div(height, 16) * 16\n")
+    b.push_str("    padded_count = math::ceil_div(count - 1, 4) * 4 + 1\n")
+    b.push_str("    planar = tensor::permute(tensor::cast(frames, \"f32\"), axes = [1, 2, 3, 0])\n")
+    b.push_str("    pixels = tensor::div(planar, 255.0)\n")
+    b.push_str("    scaled = tensor::clamp(tensor::interpolate(pixels, [width, height], mode = \"bicubic\"), min = 0, max = 1)\n")
+    b.push_str("    padded = tensor::pad(scaled, [0, aligned_width - width, 0, aligned_height - height])\n")
+    b.push_str("    tail = tensor::full([padded_count - count], count - 1, dtype = \"i64\")\n")
+    b.push_str("    indices = tensor::concat([tensor::arange(0, count), tail], axis = 0)\n")
+    b.push_str("    extended = tensor::index_select(padded, axis = 2, indices = indices)\n")
+    b.push_str("    return tensor::reshape(extended, [aligned_width, aligned_height, padded_count, 3, 1])\n")
+    b.push_str("}\n")
+    b.push_str("fn upscale_window(frames, dit, vae, embedding, factor, rng) {\n")
+    b.push_str("    shape = tensor::shape(frames)\n")
+    b.push_str("    width = shape[1] * factor\n")
+    b.push_str("    height = shape[2] * factor\n")
+    b.push_str("    count = shape[3]\n")
+    b.push_str("    pixels = prepare_seedvr2_frames(frames, width, height, count)\n")
+    b.push_str("    encoded = vae_encode(vae, pixels, rng = rng, posterior = \"mode\")\n")
+    b.push_str("    condition_latent = vae_to_dit_latents(vae, encoded)\n")
+    b.push_str("    encoded_shape = tensor::shape(encoded)\n")
+    b.push_str("    mask_shape = [encoded_shape[0], encoded_shape[1], encoded_shape[2], 1, encoded_shape[4]]\n")
+    b.push_str("    mask = tensor::full(mask_shape, 1)\n")
+    b.push_str("    condition = { crossattn = embedding, concat = tensor::concat([condition_latent, mask], axis = 3) }\n")
+    b.push_str("    noise = tensor::randn_like(condition_latent, rng = rng)\n")
+    b.push_str("    sigmas = tensor::vector([1.0, 0.0])\n")
+    b.push_str("    sampling_predictor = predictor(dit, condition)\n")
+    b.push_str("    latent = sample(noise, sigmas, predict = sampling_predictor, method = \"euler\", rng = rng)\n")
+    b.push_str("    decoded = vae_decode(vae, dit_to_vae_latents(vae, latent), dtype = \"f32\")\n")
+    b.push_str("    cropped = tensor::crop(decoded, axes = [0, 1, 2], start = [0, 0, 0], size = [width, height, count])\n")
+    b.push_str("    planar = tensor::reshape(cropped, [width, height, count, 3])\n")
+    b.push_str("    output = tensor::cast(tensor::mul(tensor::permute(planar, axes = [3, 0, 1, 2]), 255.0), \"u8\")\n")
+    b.push_str("    return output\n")
+    b.push_str("}\n")
+    b.push_str("fn main() {\n")
+    b.push_str("    dit = load_dit(dit_path, attn_type = \"flash\")\n")
+    b.push_str("    vae = load_vae(vae_path)\n")
+    if req.is_video {
+        b.push_str("    clip = video::load(input_path, fps_num = fps)\n")
+        b.push_str("    rng = make_rng(\"${rng_kind}\", seed = seed)\n")
+        b.push_str("    embedding = seedvr2::positive_embedding(dit)\n")
+        b.push_str("    windows = video::split_windows(clip.video.frames, size = window_size)\n")
+        b.push_str("    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n")
+        b.push_str("    output = video::join_windows(upscaled)\n")
+        b.push_str("    video::save(output_path, {frames = output, fps_num = clip.video.fps_num, fps_den = clip.video.fps_den}, audio = clip.audio)\n")
+        b.push_str("    return {output_path = output_path}\n")
+    } else {
+        b.push_str("    image = image::load(input_path, channels = 3)\n")
+        b.push_str("    source_frames = tensor::unsqueeze(image, axis = 3)\n")
+        b.push_str("    rng = make_rng(\"${rng_kind}\", seed = seed)\n")
+        b.push_str("    embedding = seedvr2::positive_embedding(dit)\n")
+        b.push_str("    windows = video::split_windows(source_frames, size = window_size)\n")
+        b.push_str("    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n")
+        b.push_str("    output = video::join_windows(upscaled)\n")
+        b.push_str("    image::save(output_path, output[:, :, :, 0])\n")
+        b.push_str("    return {output_path = output_path}\n")
+    }
+    b.push_str("}\n")
+    b.to_str() ?? ""
+}
+
+pub fn prepare_dgl_sr_launch(
+    weights: DglSrResolvedWeights,
+    req: DglSrLaunchRequest,
+) -> Result<DglSrLaunchPlan, str> needs { std.sys.Fs } {
+    if !weights.runner_ok {
+        return .Err("sd-cli.exe not found in runner directory: ${weights.runner_dir}")
+    }
+    let _ = try { std.sys.Fs.make_dir_all(req.tmp_root)?; true } catch { std.sys.IoError { .. } => false }
+    let script_path = std.path.join(req.tmp_root, "dgl-sr-${req.tag}.dgl")
+    let script = if weights.is_kandinsky {
+        build_kandinsky_flash_dgl_script(weights, req)
+    } else {
+        build_seedvr2_dgl_script(weights, req)
+    }
+    let wrote = try {
+        std.sys.write_text(script_path, script)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+    if !wrote {
+        return .Err("failed to write temporary DGL SR script: ${script_path}")
+    }
+    let cmd_line = if req.check_only {
+        "${dgl_quote_arg(weights.cli_exe)} -M dgl --script ${dgl_quote_arg(script_path)} --check"
+    } else if weights.use_vae_tiling {
+        "${dgl_quote_arg(weights.cli_exe)} -M dgl --script ${dgl_quote_arg(script_path)} --mmap --vae-tiling --vae-tile-size 512 --backend ${req.backend}"
+    } else {
+        "${dgl_quote_arg(weights.cli_exe)} -M dgl --script ${dgl_quote_arg(script_path)} --mmap --backend ${req.backend}"
+    }
+    .Ok(DglSrLaunchPlan {
+        preset_id: weights.preset_id.clone(),
+        is_kandinsky: weights.is_kandinsky,
+        runner_dir: weights.runner_dir.clone(),
+        cmd_line,
+        script_path,
+        vram_reserve_bytes: weights.vram_reserve_bytes,
+        always_evict_sd: weights.always_evict_sd,
+    })
+}

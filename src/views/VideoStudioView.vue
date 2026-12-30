@@ -313,19 +313,6 @@
               :label="t('videoResult')"
             />
             <TaskMediaDownload v-if="job.status === 'succeeded' && job.resultUrl" class="btn btn-ghost btn-block" :src="job.resultUrl">{{ t('downloadMp4') }}</TaskMediaDownload>
-            <template v-if="job.status === 'succeeded' && job.resultUrl && nativeVideo">
-              <button v-if="seedVr2Ready" class="btn btn-quiet btn-block" type="button" :disabled="seedVr2Busy || submitting" :aria-busy="seedVr2Busy" @click="runSeedVr2VideoUpscale">
-                <ArchiveIcon name="spark" />{{ seedVr2Busy ? t('seedVr2Upscaling') : t('seedVr2Upscale') }}
-              </button>
-              <RouterLink v-else-if="seedVr2CapsLoaded" class="btn btn-quiet btn-block" :to="{ path: '/control', query: { resource: 'seedvr2-7b-int8' }, hash: '#control-image-resources' }">
-                <ArchiveIcon name="download" />{{ t('seedVr2Setup') }}
-              </RouterLink>
-              <p v-if="seedVr2Error" class="video-inline-message error" role="alert">{{ seedVr2Error }}</p>
-              <template v-if="seedVr2ResultUrl">
-                <StudioMediaPlayer :key="seedVr2ResultUrl" class="video-player video-player--queue" kind="video" :src="seedVr2ResultUrl" :label="t('seedVr2ResultLabel')" />
-                <TaskMediaDownload class="btn btn-ghost btn-block" :src="seedVr2ResultUrl">{{ t('seedVr2Download') }}</TaskMediaDownload>
-              </template>
-            </template>
             <p v-if="job.needsReview" class="video-inline-message warning" role="status">{{ job.error || t('reviewTask') }}</p>
             <p v-else-if="job.status === 'cancelled'" class="video-install-note">{{ t('stopped') }}</p>
             <p v-else-if="cancelling || job.status === 'cancelling'" class="video-install-note" role="status">{{ cancelling ? t('sendingStop') : t('stopWaiting') }}</p>
@@ -398,7 +385,6 @@ import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import TaskMediaDownload from '@/components/tasks/TaskMediaDownload.vue'
 import { useTaskCenter } from '@/composables/useTaskCenter'
 import { localModelIssue } from '@/application/engines/localModelIssue'
-import { fetchSeedVr2Capabilities, upscaleVideoJobWithSeedVr2 } from '@/api/videoApi'
 import { useVideoWorkspace } from "@/composables/video/useVideoWorkspace"
 function openTaskCenter() { useTaskCenter().opened.value = true }
 const queuePanel = ref<HTMLElement | null>(null)
@@ -715,50 +701,6 @@ function handleJobStopClick(event: MouseEvent) {
   }
   if (jobActiveSince > 0 && suppressAccidentalStop(event.detail, Date.now() - jobActiveSince)) return
   void cancelJob()
-}
-const seedVr2CapsLoaded = ref(false)
-const seedVr2Ready = ref(false)
-const seedVr2Busy = ref(false)
-const seedVr2Error = ref('')
-const seedVr2ResultUrl = ref('')
-let seedVr2Abort: AbortController | null = null
-watch(() => [job.value?.id, job.value?.status, nativeVideo.value] as const, async ([id, st, isNative], prev) => {
-  const prevId = prev?.[0]
-  if (id !== prevId) {
-    seedVr2Abort?.abort()
-    seedVr2Abort = null
-    seedVr2Busy.value = false
-    seedVr2Error.value = ''
-    seedVr2ResultUrl.value = ''
-  }
-  if (isNative && st === 'succeeded' && !seedVr2CapsLoaded.value) {
-    const caps = await fetchSeedVr2Capabilities()
-    seedVr2CapsLoaded.value = true
-    seedVr2Ready.value = Boolean(caps?.installed && caps?.vaeInstalled)
-  }
-}, { immediate: true })
-onDeactivated(() => { seedVr2Abort?.abort(); seedVr2Abort = null })
-async function runSeedVr2VideoUpscale() {
-  const current = job.value
-  if (!current || seedVr2Busy.value || !seedVr2Ready.value) return
-  seedVr2Busy.value = true
-  seedVr2Error.value = ''
-  seedVr2ResultUrl.value = ''
-  const ctrl = new AbortController()
-  seedVr2Abort = ctrl
-  try {
-    const res = await upscaleVideoJobWithSeedVr2(current.id, { scale: 2, windowSize: 1, fps: 24 }, ctrl.signal)
-    if (!ctrl.signal.aborted && job.value?.id === current.id) {
-      seedVr2ResultUrl.value = res.resultUrl
-    }
-  } catch (err) {
-    if (!ctrl.signal.aborted) {
-      seedVr2Error.value = err instanceof Error ? err.message : t('seedVr2Failed')
-    }
-  } finally {
-    if (seedVr2Abort === ctrl) seedVr2Abort = null
-    seedVr2Busy.value = false
-  }
 }
 </script>
 

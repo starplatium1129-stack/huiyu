@@ -268,6 +268,34 @@ priv linear struct ActiveSdJob {
     pub composite_mask: Vec<u8>
 }
 
+priv linear struct ActiveDglJob {
+    pub job_id: str
+    pub model_id: str
+    pub preset_id: str
+    pub lease_id: u64
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub exec_handle: u64
+    pub tmp_in: str
+    pub tmp_out: str
+    pub script_path: str
+    pub target_w: u32
+    pub target_h: u32
+    pub started_ns: u64
+    pub cancel_requested: bool
+    pub cancel_req_ns: u64
+}
+
+priv linear struct ActivePixelUpscaleJob {
+    pub job_id: str
+    pub model_id: str
+    pub lease_id: u64
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub up_handle: u64
+    pub target_w: u32
+    pub target_h: u32
+    pub started_ns: u64
+}
+
 priv linear struct SdRenderStore {
     pub session: Option<huiyu_sd_cpp_ffi.SdAsyncSession>
     pub loaded_model_key: str
@@ -284,6 +312,8 @@ priv linear struct SdRenderStore {
     pub upscaler: Option<huiyu_sd_cpp_ffi.SdUpscaler>
     pub loaded_upscaler_path: str
     pub active: Option<ActiveSdJob>
+    pub active_dgl: Option<ActiveDglJob>
+    pub active_pixel_up: Option<ActivePixelUpscaleJob>
     pub pending_queue: Vec<QueuedSdJob>
     pub queue_paused: bool
     pub sd_cpp_loads: u64
@@ -549,16 +579,32 @@ pub fn resolve_effective_loras_root(models_root: str) -> str needs { WorkspaceEn
     ""
 }
 
-priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime } {
     let SdRenderStore {
         session, loaded_model_key: _, loaded_base_key: _, resident_model_id: _, resident_unpacked_no_wtype_key: _,
         lora_pool: _, lora_pool_bytes: _, lora_pool_hits: _, lora_pool_recycles: _,
         cond_cache: _, cond_cache_hits: _, cond_prewarms: _,
         upscaler, loaded_upscaler_path: _,
-        active, pending_queue: _, queue_paused: _, sd_cpp_loads: _, last_wait_ms: _, last_run_ms: _,
+        active, active_dgl, active_pixel_up, pending_queue: _, queue_paused: _, sd_cpp_loads: _, last_wait_ms: _, last_run_ms: _,
         finished: _, images: _, previews: _, preview_jpegs: _, image_order: _, next_seq: _,
         last_used_ns: _, last_pressure_check_ns: _, resident_reclaimable_bytes: _, resident_idle_ttl_ns: _,
     } = store
+    match active_pixel_up {
+        .Some(p) => {
+            let ActivePixelUpscaleJob { lease, up_handle, .. } = p
+            huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+    match active_dgl {
+        .Some(d) => {
+            let ActiveDglJob { lease, exec_handle, .. } = d
+            huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
     match active {
         .Some(a) => {
             let ActiveSdJob {
@@ -598,6 +644,8 @@ priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>>
         upscaler: .None,
         loaded_upscaler_path: "",
         active: .None,
+        active_dgl: .None,
+        active_pixel_up: .None,
         pending_queue: Vec.new<QueuedSdJob>(),
         queue_paused: false,
         sd_cpp_loads: 0u64,
@@ -931,9 +979,31 @@ priv fn record_initial_loras_in_pool_locked(mut st: SdRenderStore, loras_wire: s
 
 priv fn release_sd_render_shared(
     move shared: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
-) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime } {
     std.sync.Shared.release_mutex_with(move shared) { move store =>
         drop_sd_render_store(move store)
+    }
+}
+
+priv fn put_active_dgl(mut slot: Option<ActiveDglJob>, move d: ActiveDglJob) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime } {
+    match std.mem.replace(mut slot, .Some(move d)) {
+        .Some(old) => {
+            let ActiveDglJob { lease, exec_handle, .. } = old
+            huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+}
+
+priv fn put_active_pixel_up(mut slot: Option<ActivePixelUpscaleJob>, move p: ActivePixelUpscaleJob) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+    match std.mem.replace(mut slot, .Some(move p)) {
+        .Some(old) => {
+            let ActivePixelUpscaleJob { lease, up_handle, .. } = old
+            huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
     }
 }
 
@@ -1693,7 +1763,7 @@ priv fn dispatch_next_queued_locked(
     mut st: SdRenderStore,
     now_ns: u64,
 ) -> Option<SseDispatch> needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
-    if st.active.is_some() || st.queue_paused || st.pending_queue.is_empty() {
+    if st.active.is_some() || st.active_dgl.is_some() || st.active_pixel_up.is_some() || st.queue_paused || st.pending_queue.is_empty() {
         return .None
     }
     let next_job = st.pending_queue[0].clone()
@@ -1708,7 +1778,10 @@ priv fn dispatch_next_queued_locked(
 priv fn build_queue_snapshot_locked(st: view SdRenderStore, now_ns: u64) -> LiveGpuQueueSnapshot {
     let active_model: Option<str> = match st.active {
         .Some(a) => if a.is_prewarm { .None } else { .Some(a.model_id.clone()) }
-        .None => .None
+        .None => match st.active_dgl {
+            .Some(d) => .Some(d.preset_id.clone())
+            .None => .None
+        }
     }
     let prewarming = match st.active {
         .Some(a) => a.is_prewarm
@@ -1716,7 +1789,10 @@ priv fn build_queue_snapshot_locked(st: view SdRenderStore, now_ns: u64) -> Live
     }
     let active_run_ms: Option<u64> = match st.active {
         .Some(a) => if now_ns >= a.started_ns { .Some((now_ns - a.started_ns) / 1_000_000u64) } else { .Some(0u64) }
-        .None => .None
+        .None => match st.active_dgl {
+            .Some(d) => if now_ns >= d.started_ns { .Some((now_ns - d.started_ns) / 1_000_000u64) } else { .Some(0u64) }
+            .None => .None
+        }
     }
     let next_model: Option<str> = if !st.pending_queue.is_empty() { .Some(st.pending_queue[0].model_id.clone()) } else { .None }
     let next_prio: Option<str> = if !st.pending_queue.is_empty() { .Some(st.pending_queue[0].priority.clone()) } else { .None }
@@ -2034,7 +2110,7 @@ pub service SdRenderService {
     fn has_resident_upscaler() -> bool
 }
 
-pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, OrtService, VoiceService } {
     let state: std.sync.Shared<std.sync.Mutex<SdRenderStore>> = new_sd_render_shared()
     defer release_sd_render_shared(move state)
 
@@ -2120,12 +2196,12 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             eff_height = src_h.to_i32()
         }
 
-        let is_seedvr2_standalone = req.hires_only && !init_rgb.is_empty()
-            && huiyu_contracts.is_seedvr2_upscaler(eff_upscaler)
+        let is_diffusion_sr_standalone = req.hires_only && !init_rgb.is_empty()
+            && huiyu_contracts.is_diffusion_sr_upscaler(eff_upscaler)
         let is_pixel_only_standalone = req.hires_only && !init_rgb.is_empty()
             && (huiyu_contracts.is_pixel_only_upscaler(eff_upscaler)
                 || (eff_upscaler == "4x-UltraSharp" && !req.ultra_sharp_classic))
-        if !is_pixel_only_standalone && !is_seedvr2_standalone {
+        if !is_pixel_only_standalone && !is_diffusion_sr_standalone {
             if eff_width < 256i32 || eff_height < 256i32 || eff_width > 2816i32 || eff_height > 2816i32 {
                 fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "width and height must be in [256, 2816]" }
             }
@@ -2210,40 +2286,66 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
 
         let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
 
-        // Standalone SeedVR2 7B INT8 diffusion super-resolution (isolated sd-cli DGL subprocess)
-        if is_seedvr2_standalone {
-            let next_runner = std.path.join(std.path.join(eff_models_root, "_runners"), "sd-cpp-blood-next")
-            let runner_dir = if dc_file_exists(std.path.join(next_runner, "sd-cli.exe")) {
-                next_runner
-            } else {
-                match resolve_sd_runner_dir_strict(eff_models_root) {
-                    .Ok(r) => r
-                    .Err(e) => fail e
+        // Standalone non-blocking, cancellable DGL diffusion super-resolution:
+        // Kandinsky ImageSR 2.0 Flash 2B / SeedVR2 3B INT8 / SeedVR2 7B INT8.
+        // Launches isolated `sd-cli.exe` via `NetRuntime.exec_start` (Job Object + BELOW_NORMAL)
+        // and returns immediately so the WSAPoll HTTP reactor never stalls and cancel kills instantly.
+        if is_diffusion_sr_standalone {
+            let weights = resolve_dgl_sr_weights(eff_models_root, eff_upscaler)
+            if !weights.runner_ok {
+                fail huiyu_sd_cpp_ffi.SdError { code: 424i32, message: "sd-cli.exe 未就绪，请检查 _runners/sd-cpp-blood-next" }
+            }
+            if !weights.dit_installed {
+                let msg = if weights.is_kandinsky {
+                    "Kandinsky ImageSR 2.0 Flash 2B 权重未就绪，请先在控制室准备 Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot.safetensors"
+                } else if weights.preset_id == "seedvr2-3b-int8" {
+                    "SeedVR2 3B INT8 权重未就绪，请先在控制室准备 seedvr2_3b_int8_convrot.safetensors"
+                } else {
+                    "SeedVR2 7B INT8 权重未就绪，请先在控制室准备 seedvr2_7b_sharp_int8_convrot.safetensors"
                 }
+                fail huiyu_sd_cpp_ffi.SdError { code: 424i32, message: msg }
             }
-            let up_dir = std.path.join(eff_models_root, "upscale_models")
-            let dit_st = std.path.join(up_dir, "seedvr2_7b_sharp_int8_convrot.safetensors")
-            let dit_gguf = std.path.join(up_dir, "seedvr2_ema_7b_sharp_Q8_0.gguf")
-            let dit_path = if dc_file_exists(dit_st) { dit_st } else { dit_gguf }
-            let vae_path = std.path.join(up_dir, "seedvr2_ema_vae_fp16.safetensors")
-            if !dc_file_exists(dit_path) {
-                fail huiyu_sd_cpp_ffi.SdError { code: 424i32, message: "SeedVR2 7B INT8 权重未就绪，请先在控制室准备 seedvr2_7b_sharp_int8_convrot.safetensors" }
-            }
-            if !dc_file_exists(vae_path) {
-                fail huiyu_sd_cpp_ffi.SdError { code: 424i32, message: "SeedVR2 因果 VAE 权重未就绪，请先在控制室准备 seedvr2_ema_vae_fp16.safetensors" }
-            }
-            // Evict resident SD session first so SeedVR2 7B INT8 + VAE has maximum free VRAM
-            std.sync.Shared.with_mutex(state) { mut st =>
-                if st.session.is_some() {
-                    reset_resident_session_locked(mut st)
+            if !weights.vae_installed {
+                let msg = if weights.is_kandinsky {
+                    "Kandinsky ImageSR 所需的 FLUX.1 VAE (ae.safetensors) 未就绪，请放置在 _shared/ae.safetensors"
+                } else {
+                    "SeedVR2 因果 VAE 权重未就绪，请先在控制室准备 seedvr2_ema_vae_fp16.safetensors"
                 }
-                match std.mem.replace(mut st.upscaler, .None) {
-                    .Some(old_up) => {
-                        huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_up)
+                fail huiyu_sd_cpp_ffi.SdError { code: 424i32, message: msg }
+            }
+            let free_vram_now = dev.free_vram ?? 0u64
+            let need_evict_sd = weights.always_evict_sd || free_vram_now < (weights.vram_reserve_bytes + 1073741824u64)
+            let pre_check: Result<(), huiyu_sd_cpp_ffi.SdError> = std.sync.Shared.with_mutex(state) { mut st =>
+                if st.active_dgl.is_some() {
+                    return .Err(huiyu_sd_cpp_ffi.SdError { code: 409i32, message: "已有扩散超分任务正在运行，请等待完成或先取消" })
+                }
+                if st.active is .Some(a) {
+                    if a.is_prewarm {
+                        if st.session is .Some(sess) {
+                            let _ = huiyu_sd_cpp_ffi.SdRuntime.cancel_async(sess, a.seq)
+                        }
+                    } else {
+                        return .Err(huiyu_sd_cpp_ffi.SdError { code: 409i32, message: "已有生图任务正在运行，请等待完成或先取消" })
                     }
-                    .None => {}
                 }
-                st.loaded_upscaler_path = ""
+                if need_evict_sd {
+                    if st.session.is_some() {
+                        reset_resident_session_locked(mut st)
+                    }
+                    match std.mem.replace(mut st.upscaler, .None) {
+                        .Some(old_up) => {
+                            huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_up)
+                        }
+                        .None => {}
+                    }
+                    let _ = huiyu_sd_cpp_ffi.SdRuntime.evict_upscaler_async()
+                    st.loaded_upscaler_path = ""
+                }
+                .Ok(())
+            }
+            match pre_check {
+                .Ok(_) => {}
+                .Err(e) => fail e
             }
             let (tw, th) = huiyu_contracts.anima_hires_dimensions_for(
                 2048u32,
@@ -2252,17 +2354,22 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 req.hires_scale,
                 true,
             )
-            let sv2_factor: i32 = if req.hires_scale > 2.5f64 { 4i32 } else { 2i32 }
-            let reserved_sv2 = 8589934592u64
+            let sr_factor: i32 = if req.hires_scale > 2.5f64 {
+                4i32
+            } else if weights.is_kandinsky && req.hires_scale <= 1.05f64 {
+                1i32
+            } else {
+                2i32
+            }
             let planned = try {
                 huiyu_gpu_ffi.plan_and_acquire_lease(
                     0i32,
                     .Upscaler,
-                    reserved_sv2,
+                    weights.vram_reserve_bytes,
                     huiyu_control.VramResidentState {},
                     huiyu_control.VramDemand {
-                        required_free_bytes: reserved_sv2,
-                        allow_voice_coexist: false,
+                        required_free_bytes: weights.vram_reserve_bytes,
+                        allow_voice_coexist: !weights.always_evict_sd,
                         native_only: true,
                         is_foreground: true,
                     },
@@ -2275,11 +2382,10 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             let evict = evict_names(plan.evict.view_of())
 
             let cfg_ws = WorkspaceEnv.config()
-            let tmp_root = std.path.join(if cfg_ws.data_dir.is_empty() { "." } else { cfg_ws.data_dir }, "seedvr2-tmp")
-            let _ = try { std.sys.Fs.make_dir_all(tmp_root)?; true } catch { std.sys.IoError { .. } => false }
+            let tmp_root = resolve_dgl_sr_tmp_root(cfg_ws)
             let now_ns = std.sys.Clock.now()
-            let tmp_in = std.path.join(tmp_root, "sv2-in-${now_ns}.png")
-            let tmp_out = std.path.join(tmp_root, "sv2-out-${now_ns}.png")
+            let tmp_in = std.path.join(tmp_root, "dgl-in-${now_ns}.png")
+            let tmp_out = std.path.join(tmp_root, "dgl-out-${now_ns}.png")
             let in_png = try {
                 huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(eff_width.to_u32(), eff_height.to_u32(), init_rgb.view_of())?
             } catch {
@@ -2293,112 +2399,64 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             } catch {
                 std.sys.IoError { .. } => {
                     huiyu_gpu_ffi.VramLease.release(move lease)
-                    fail huiyu_sd_cpp_ffi.SdError { code: 500i32, message: "failed to write SeedVR2 temp input PNG" }
+                    fail huiyu_sd_cpp_ffi.SdError { code: 500i32, message: "failed to write diffusion SR temp input PNG" }
                 }
             }
-            let sv2_ms = try {
-                huiyu_sd_cpp_ffi.SdRuntime.run_seedvr2_dgl(huiyu_sd_cpp_ffi.SeedVr2DglRequest {
-                    runtime_dir: runner_dir,
-                    backend: "cuda0",
-                    dit_path,
-                    vae_path,
+            let launch_plan = match prepare_dgl_sr_launch(
+                weights,
+                DglSrLaunchRequest {
+                    tmp_root: tmp_root.clone(),
+                    tag: "${now_ns}",
                     input_path: tmp_in.clone(),
                     output_path: tmp_out.clone(),
                     is_video: false,
-                    scale_factor: sv2_factor,
+                    scale_factor: sr_factor,
                     window_size: 1i32,
                     fps: 24i32,
+                    creativity: 4i32,
                     seed: if req.seed >= 0i64 { req.seed } else { 42i64 },
+                    backend: "cuda0",
                     check_only: false,
-                })?
-            } catch {
-                err => {
+                },
+            ) {
+                .Ok(lp) => lp
+                .Err(msg) => {
                     let _ = try { std.sys.Fs.remove(tmp_in)?; true } catch { std.sys.IoError { .. } => false }
-                    let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
                     huiyu_gpu_ffi.VramLease.release(move lease)
-                    fail err
+                    fail huiyu_sd_cpp_ffi.SdError { code: 500i32, message: msg }
                 }
             }
-            let _ = try { std.sys.Fs.remove(tmp_in)?; true } catch { std.sys.IoError { .. } => false }
-            let out_bytes = try {
-                std.sys.Fs.read(tmp_out)?
+            let exec_handle = try {
+                huiyu_net_ffi.NetRuntime.exec_start(launch_plan.cmd_line, launch_plan.runner_dir, 600000u32)?
             } catch {
-                std.sys.IoError { .. } => {
+                huiyu_net_ffi.NetError { message, .. } => {
+                    let _ = try { std.sys.Fs.remove(tmp_in)?; true } catch { std.sys.IoError { .. } => false }
+                    let _ = try { std.sys.Fs.remove(launch_plan.script_path)?; true } catch { std.sys.IoError { .. } => false }
                     huiyu_gpu_ffi.VramLease.release(move lease)
-                    fail huiyu_sd_cpp_ffi.SdError { code: 500i32, message: "SeedVR2 output PNG missing" }
+                    fail huiyu_sd_cpp_ffi.SdError { code: 500i32, message }
                 }
             }
-            let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
-            let out_dec = try {
-                huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
-            } catch {
-                err => {
-                    huiyu_gpu_ffi.VramLease.release(move lease)
-                    fail err
-                }
-            }
-            let t_png0 = std.sys.Clock.now()
-            let final_w = tw
-            let final_h = th
-            let png = if out_dec.width == tw && out_dec.height == th {
-                out_bytes
-            } else {
-                let resized = try {
-                    huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(out_dec.rgb.view_of(), out_dec.width, out_dec.height, tw, th)?
-                } catch {
-                    err => {
-                        huiyu_gpu_ffi.VramLease.release(move lease)
-                        fail err
-                    }
-                }
-                try {
-                    huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(tw, th, resized.view_of())?
-                } catch {
-                    err => {
-                        huiyu_gpu_ffi.VramLease.release(move lease)
-                        fail err
-                    }
-                }
-            }
-            let png_ms = (std.sys.Clock.now() - t_png0) / 1000000u64
-            let png_len = png.len()
-            huiyu_gpu_ffi.VramLease.release(move lease)
-            let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
-            let now_up_ns = std.sys.Clock.now()
+            let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
             let job_id = std.sync.Shared.with_mutex(state) { mut st =>
                 let id_num = st.next_seq
                 st.next_seq = id_num + 1u64
-                st.last_used_ns = now_up_ns
-                let jid = make_hex32_id(now_up_ns, id_num, 0x7365656476723231u64)
-                cache_png_lru(mut st, jid.clone(), move png)
-                st.finished.insert(jid.clone(), SdJobWire {
-                    ok: true,
+                st.last_used_ns = now_ns
+                let jid = make_hex32_id(now_ns, id_num, 0x7365656476723231u64)
+                put_active_dgl(mut st.active_dgl, ActiveDglJob {
                     job_id: jid.clone(),
-                    lease_id,
-                    state: "completed",
-                    mode: "upscale",
                     model_id: req.model_id.clone(),
-                    lora_count: 0u64,
-                    current_step: 1u64,
-                    total_steps: 1u64,
-                    width: final_w,
-                    height: final_h,
-                    load_ms: 0u64,
-                    sampling_ms: sv2_ms,
-                    vae_decode_ms: 0u64,
-                    png_encode_ms: png_ms,
-                    png_bytes: png_len,
-                    rcas_strength: 0.0f32,
-                    preview_seq: 0u64,
-                    preview_width: 0u32,
-                    preview_height: 0u32,
-                    preview_url: "",
+                    preset_id: launch_plan.preset_id,
+                    lease_id,
+                    lease: move lease,
+                    exec_handle,
+                    tmp_in,
+                    tmp_out,
+                    script_path: launch_plan.script_path,
+                    target_w: tw,
+                    target_h: th,
+                    started_ns: now_ns,
                     cancel_requested: false,
-                    cancel_ack_us: 0u64,
-                    lease_released: true,
-                    active_leases: stats_after.active_leases,
-                    image_url: "/api/sd/jobs/${jid}/image.png",
-                    error: "",
+                    cancel_req_ns: 0u64,
                 })
                 jid
             }
@@ -2406,18 +2464,18 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 ok: true,
                 job_id: job_id.clone(),
                 lease_id,
-                state: "completed",
+                state: "running",
                 mode: "upscale",
                 lora_count: 0u64,
                 events_url: "/api/sd/jobs/${job_id}/events",
                 image_url: "/api/sd/jobs/${job_id}/image.png",
                 preview_url: "",
                 evict,
-                active_leases: stats_after.active_leases,
+                active_leases: stats_now.active_leases,
             }
         }
 
-        // Fast path: standalone pixel-only MoSR upscale (3072px aspect-preserving cap + C Lanczos3!)
+        // Non-blocking fast path: standalone pixel-only MoSR upscale (3072px aspect-preserving cap + C Lanczos3 + SIMD PNG!)
         if is_pixel_only_standalone {
             let runner_dir = match resolve_sd_runner_dir_strict(eff_models_root) {
                 .Ok(r) => r
@@ -2433,6 +2491,16 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             let up_name = if eff_upscaler.is_empty() { "Auto" } else { eff_upscaler.clone() }
             let .Some((_, up_path)) = resolve_upscaler_model(eff_models_root, up_name) else {
                 fail huiyu_sd_cpp_ffi.SdError { code: 404i32, message: "upscaler weights not found: ${up_name}" }
+            }
+            let pre_up: Result<(), huiyu_sd_cpp_ffi.SdError> = std.sync.Shared.with_mutex(state) { mut st =>
+                if st.active_pixel_up.is_some() || st.active_dgl.is_some() {
+                    return .Err(huiyu_sd_cpp_ffi.SdError { code: 409i32, message: "已有高清放大任务正在运行，请稍候" })
+                }
+                .Ok(())
+            }
+            match pre_up {
+                .Ok(_) => {}
+                .Err(e) => fail e
             }
             let reserved_up = 1073741824u64
             let planned = try {
@@ -2455,71 +2523,43 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             let lease_id = lease.id()
             let evict = evict_names(plan.evict.view_of())
 
-            let t_up0 = std.sys.Clock.now()
-            let up_result = std.sync.Shared.with_mutex(state) { mut st =>
-                run_resident_upscaler_cached(mut st, runner_dir, up_path, init_rgb.view_of(), eff_width.to_u32(), eff_height.to_u32())
-            }
-            let up_ms = (std.sys.Clock.now() - t_up0) / 1000000u64
-            let .Some(uout) = up_result else {
-                huiyu_gpu_ffi.VramLease.release(move lease)
-                fail huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "resident CUDA upscaler failed" }
-            }
-            let resized = try {
-                huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(uout.rgb.view_of(), uout.width, uout.height, tw, th)?
+            let up_handle = try {
+                huiyu_sd_cpp_ffi.SdRuntime.start_upscale_async(
+                    huiyu_sd_cpp_ffi.AsyncUpscaleRequest {
+                        runtime_dir: runner_dir,
+                        backend: "cuda0",
+                        model_path: up_path,
+                        tile_size: 256i32,
+                        conv_direct: true,
+                        in_width: eff_width.to_u32(),
+                        in_height: eff_height.to_u32(),
+                        target_width: tw,
+                        target_height: th,
+                    },
+                    init_rgb.view_of(),
+                )?
             } catch {
                 err => {
                     huiyu_gpu_ffi.VramLease.release(move lease)
                     fail err
                 }
             }
-            let t_png0 = std.sys.Clock.now()
-            let png = try {
-                huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(tw, th, resized.view_of())?
-            } catch {
-                err => {
-                    huiyu_gpu_ffi.VramLease.release(move lease)
-                    fail err
-                }
-            }
-            let png_ms = (std.sys.Clock.now() - t_png0) / 1000000u64
-            let png_len = png.len()
-            huiyu_gpu_ffi.VramLease.release(move lease)
-            let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
             let now_up_ns = std.sys.Clock.now()
             let job_id = std.sync.Shared.with_mutex(state) { mut st =>
                 let id_num = st.next_seq
                 st.next_seq = id_num + 1u64
                 st.last_used_ns = now_up_ns
                 let jid = make_hex32_id(now_up_ns, id_num, 0x75707363616c6531u64)
-                cache_png_lru(mut st, jid.clone(), move png)
-                st.finished.insert(jid.clone(), SdJobWire {
-                    ok: true,
+                put_active_pixel_up(mut st.active_pixel_up, ActivePixelUpscaleJob {
                     job_id: jid.clone(),
-                    lease_id,
-                    state: "completed",
-                    mode: "upscale",
                     model_id: req.model_id.clone(),
-                    lora_count: 0u64,
-                    current_step: 1u64,
-                    total_steps: 1u64,
-                    width: tw,
-                    height: th,
-                    load_ms: 0u64,
-                    sampling_ms: up_ms,
-                    vae_decode_ms: 0u64,
-                    png_encode_ms: png_ms,
-                    png_bytes: png_len,
-                    rcas_strength: 0.0f32,
-                    preview_seq: 0u64,
-                    preview_width: 0u32,
-                    preview_height: 0u32,
-                    preview_url: "",
-                    cancel_requested: false,
-                    cancel_ack_us: 0u64,
-                    lease_released: true,
-                    active_leases: stats_after.active_leases,
-                    image_url: "/api/sd/jobs/${jid}/image.png",
-                    error: "",
+                    lease_id,
+                    lease: move lease,
+                    up_handle,
+                    target_w: tw,
+                    target_h: th,
+                    started_ns: now_up_ns,
                 })
                 jid
             }
@@ -2527,14 +2567,14 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 ok: true,
                 job_id: job_id.clone(),
                 lease_id,
-                state: "completed",
+                state: "running",
                 mode: "upscale",
                 lora_count: 0u64,
                 events_url: "/api/sd/jobs/${job_id}/events",
                 image_url: "/api/sd/jobs/${job_id}/image.png",
                 preview_url: "",
                 evict,
-                active_leases: stats_after.active_leases,
+                active_leases: stats_now.active_leases,
             }
         }
 
@@ -2838,7 +2878,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 rcas_strength,
                 check_moss: is_moss,
             }
-            if st.active.is_none() && !st.queue_paused && st.pending_queue.is_empty() {
+            if st.active.is_none() && st.active_dgl.is_none() && st.active_pixel_up.is_none() && !st.queue_paused && st.pending_queue.is_empty() {
                 let err_ev = start_queued_job_locked(mut st, move queued, now_ns)
                 if err_ev is .Some(_) {
                     let err_msg = match st.finished.lookup(jid) {
@@ -2890,7 +2930,76 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
 
     fn get_status(job_id: str) -> Option<SdJobWire> {
         let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let now_st_ns = std.sys.Clock.now()
         std.sync.Shared.with_mutex(state) { mut st =>
+            if st.active_pixel_up is .Some(p) {
+                if p.job_id == job_id {
+                    let elapsed_ms = if now_st_ns >= p.started_ns { (now_st_ns - p.started_ns) / 1_000_000u64 } else { 0u64 }
+                    return .Some(SdJobWire {
+                        ok: true,
+                        job_id: p.job_id.clone(),
+                        lease_id: p.lease_id,
+                        state: "running",
+                        mode: "upscale",
+                        model_id: p.model_id.clone(),
+                        lora_count: 0u64,
+                        current_step: 0u64,
+                        total_steps: 1u64,
+                        width: p.target_w,
+                        height: p.target_h,
+                        load_ms: 0u64,
+                        sampling_ms: elapsed_ms,
+                        vae_decode_ms: 0u64,
+                        png_encode_ms: 0u64,
+                        png_bytes: 0u64,
+                        rcas_strength: 0.0f32,
+                        preview_seq: 0u64,
+                        preview_width: 0u32,
+                        preview_height: 0u32,
+                        preview_url: "",
+                        cancel_requested: false,
+                        cancel_ack_us: 0u64,
+                        lease_released: false,
+                        active_leases: stats.active_leases,
+                        image_url: "",
+                        error: "",
+                    })
+                }
+            }
+            if st.active_dgl is .Some(d) {
+                if d.job_id == job_id {
+                    let elapsed_ms = if now_st_ns >= d.started_ns { (now_st_ns - d.started_ns) / 1_000_000u64 } else { 0u64 }
+                    return .Some(SdJobWire {
+                        ok: true,
+                        job_id: d.job_id.clone(),
+                        lease_id: d.lease_id,
+                        state: if d.cancel_requested { "cancelling" } else { "running" },
+                        mode: "upscale",
+                        model_id: d.model_id.clone(),
+                        lora_count: 0u64,
+                        current_step: 0u64,
+                        total_steps: 1u64,
+                        width: d.target_w,
+                        height: d.target_h,
+                        load_ms: 0u64,
+                        sampling_ms: elapsed_ms,
+                        vae_decode_ms: 0u64,
+                        png_encode_ms: 0u64,
+                        png_bytes: 0u64,
+                        rcas_strength: 0.0f32,
+                        preview_seq: 0u64,
+                        preview_width: 0u32,
+                        preview_height: 0u32,
+                        preview_url: "",
+                        cancel_requested: d.cancel_requested,
+                        cancel_ack_us: 0u64,
+                        lease_released: false,
+                        active_leases: stats.active_leases,
+                        image_url: "",
+                        error: "",
+                    })
+                }
+            }
             if st.active is .Some(a) {
                 if a.job_id == job_id {
                     if st.session is .Some(sess) {
@@ -2941,7 +3050,33 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
 
     fn cancel(job_id: str) -> bool {
         let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let cancel_ns = std.sys.Clock.now()
         std.sync.Shared.with_mutex(state) { mut st =>
+            if st.active_dgl is .Some(_) {
+                if std.mem.replace(mut st.active_dgl, .None) is .Some(d_entry) {
+                    let matched = d_entry.job_id == job_id
+                    let ActiveDglJob {
+                        job_id: d_jid, model_id: d_mid, preset_id: d_pid, lease_id: d_lid, lease: d_lease,
+                        exec_handle: d_h, tmp_in: d_in, tmp_out: d_out, script_path: d_sc,
+                        target_w: d_w, target_h: d_th, started_ns: d_st,
+                        cancel_requested: d_cr, cancel_req_ns: d_crns,
+                    } = d_entry
+                    let next_cr = if matched { true } else { d_cr }
+                    let next_crns = if matched && d_crns == 0u64 { cancel_ns } else { d_crns }
+                    if matched {
+                        let _ = huiyu_net_ffi.NetRuntime.exec_cancel(d_h)
+                    }
+                    put_active_dgl(mut st.active_dgl, ActiveDglJob {
+                        job_id: d_jid, model_id: d_mid, preset_id: d_pid, lease_id: d_lid, lease: move d_lease,
+                        exec_handle: d_h, tmp_in: d_in, tmp_out: d_out, script_path: d_sc,
+                        target_w: d_w, target_h: d_th, started_ns: d_st,
+                        cancel_requested: next_cr, cancel_req_ns: next_crns,
+                    })
+                    if matched {
+                        return true
+                    }
+                }
+            }
             if st.active is .Some(a) {
                 if a.job_id == job_id {
                     if st.session is .Some(sess) {
@@ -3018,7 +3153,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
     fn moss_vram_usage() -> (bool, u64, bool) {
         let now_ns = std.sys.Clock.now()
         std.sync.Shared.with_mutex(state) { st =>
-            let busy = st.active.is_some()
+            let busy = st.active.is_some() || st.active_dgl.is_some() || st.active_pixel_up.is_some()
             let is_moss_loaded = st.session.is_some() && match st.resident_model_id {
                 .Some(m) => m.starts_with("moss-")
                 .None => false
@@ -3084,7 +3219,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
 
     fn unload_session() -> bool {
         std.sync.Shared.with_mutex(state) { mut st =>
-            if st.active.is_some() || !st.pending_queue.is_empty() {
+            if st.active.is_some() || st.active_dgl.is_some() || st.active_pixel_up.is_some() || !st.pending_queue.is_empty() {
                 return false
             }
             let unloaded = false
@@ -3099,6 +3234,9 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 }
                 .None => {}
             }
+            if huiyu_sd_cpp_ffi.SdRuntime.evict_upscaler_async() {
+                unloaded = true
+            }
             st.loaded_upscaler_path = ""
             unloaded
         }
@@ -3108,6 +3246,207 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         let now_ns = std.sys.Clock.now()
         std.sync.Shared.with_mutex(state) { mut st =>
             let out: Vec<SseDispatch> = Vec.new<SseDispatch>()
+            if st.active_pixel_up is .Some(_) {
+                let .Some(p_entry) = std.mem.replace(mut st.active_pixel_up, .None) else {
+                    return out
+                }
+                let poll = huiyu_sd_cpp_ffi.SdRuntime.poll_upscale_async(p_entry.up_handle)
+                if !poll.is_terminal() {
+                    put_active_pixel_up(mut st.active_pixel_up, move p_entry)
+                    return out
+                }
+                let ActivePixelUpscaleJob {
+                    job_id, model_id, lease_id, lease, up_handle, target_w, target_h, started_ns,
+                } = p_entry
+                let final_state = "failed"
+                let err_msg = ""
+                let png_len = 0u64
+                if poll.state == 1u64 {
+                    let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                        .Ok(huiyu_sd_cpp_ffi.SdRuntime.take_upscale_png_async(up_handle, poll)?)
+                    } catch {
+                        err => .Err(err)
+                    }
+                    match png_res {
+                        .Ok(png) => {
+                            png_len = png.len()
+                            cache_png_lru(mut st, job_id.clone(), move png)
+                            final_state = "completed"
+                        }
+                        .Err(err) => {
+                            err_msg = err.message
+                        }
+                    }
+                } else {
+                    err_msg = if poll.error.is_empty() { "resident CUDA upscaler failed" } else { poll.error }
+                }
+                huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+                let run_ms = if now_ns >= started_ns { (now_ns - started_ns) / 1_000_000u64 } else { poll.upscale_ms }
+                st.last_run_ms = .Some(run_ms)
+                st.last_used_ns = now_ns
+                let wire_frame = SdJobWire {
+                    ok: final_state == "completed",
+                    job_id: job_id.clone(),
+                    lease_id,
+                    state: final_state.clone(),
+                    mode: "upscale",
+                    model_id,
+                    lora_count: 0u64,
+                    current_step: if final_state == "completed" { 1u64 } else { 0u64 },
+                    total_steps: 1u64,
+                    width: if final_state == "completed" { target_w } else { 0u32 },
+                    height: if final_state == "completed" { target_h } else { 0u32 },
+                    load_ms: 0u64,
+                    sampling_ms: poll.upscale_ms,
+                    vae_decode_ms: 0u64,
+                    png_encode_ms: poll.png_ms,
+                    png_bytes: png_len,
+                    rcas_strength: 0.0f32,
+                    preview_seq: 0u64,
+                    preview_width: 0u32,
+                    preview_height: 0u32,
+                    preview_url: "",
+                    cancel_requested: false,
+                    cancel_ack_us: 0u64,
+                    lease_released: true,
+                    active_leases: stats_after.active_leases,
+                    image_url: if final_state == "completed" { "/api/sd/jobs/${job_id}/image.png" } else { "" },
+                    error: err_msg,
+                }
+                let frame = sd_wire_to_sse(wire_frame)
+                st.finished.insert(job_id.clone(), wire_frame)
+                out.push(SseDispatch { topic: sd_job_topic(job_id), frame })
+                if dispatch_next_queued_locked(mut st, now_ns) is .Some(next_ev) {
+                    out.push(next_ev)
+                }
+                return out
+            }
+            if st.active_dgl is .Some(_) {
+                let .Some(d_entry) = std.mem.replace(mut st.active_dgl, .None) else {
+                    return out
+                }
+                let snap = huiyu_net_ffi.NetRuntime.exec_poll(d_entry.exec_handle)
+                if !snap.is_terminal() {
+                    put_active_dgl(mut st.active_dgl, move d_entry)
+                    return out
+                }
+                let ActiveDglJob {
+                    job_id, model_id, preset_id: _, lease_id, lease, exec_handle,
+                    tmp_in, tmp_out, script_path, target_w, target_h, started_ns,
+                    cancel_requested, cancel_req_ns,
+                } = d_entry
+                huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+                let _ = try { std.sys.Fs.remove(tmp_in)?; true } catch { std.sys.IoError { .. } => false }
+                let _ = try { std.sys.Fs.remove(script_path)?; true } catch { std.sys.IoError { .. } => false }
+
+                let run_ms = if now_ns >= started_ns { (now_ns - started_ns) / 1_000_000u64 } else { snap.elapsed_ms }
+                let cancel_ack_us = if cancel_requested && cancel_req_ns > 0u64 && now_ns >= cancel_req_ns {
+                    (now_ns - cancel_req_ns) / 1_000u64
+                } else {
+                    0u64
+                }
+                let final_state = "failed"
+                let err_msg = ""
+                let png_ms = 0u64
+                let png_len = 0u64
+                let final_w = target_w
+                let final_h = target_h
+
+                if cancel_requested || snap.state == 3u64 {
+                    final_state = "cancelled"
+                    let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+                } else if snap.state == 1u64 {
+                    let out_bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(tmp_out)?) } catch { std.sys.IoError { .. } => .None }
+                    let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+                    match out_bytes_opt {
+                        .Some(out_bytes) => {
+                            let dec_res: Result<huiyu_sd_cpp_ffi.DecodedRgb8, huiyu_sd_cpp_ffi.SdError> = try {
+                                .Ok(huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?)
+                            } catch {
+                                err => .Err(err)
+                            }
+                            match dec_res {
+                                .Ok(out_dec) => {
+                                    let t_png0 = std.sys.Clock.now()
+                                    let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = if out_dec.width == target_w && out_dec.height == target_h {
+                                        .Ok(out_bytes)
+                                    } else {
+                                        try {
+                                            let resized = huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(out_dec.rgb.view_of(), out_dec.width, out_dec.height, target_w, target_h)?
+                                            .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(target_w, target_h, resized.view_of())?)
+                                        } catch {
+                                            err => .Err(err)
+                                        }
+                                    }
+                                    png_ms = (std.sys.Clock.now() - t_png0) / 1_000_000u64
+                                    match png_res {
+                                        .Ok(png) => {
+                                            png_len = png.len()
+                                            cache_png_lru(mut st, job_id.clone(), move png)
+                                            final_state = "completed"
+                                        }
+                                        .Err(err) => {
+                                            err_msg = err.message
+                                        }
+                                    }
+                                }
+                                .Err(err) => {
+                                    err_msg = err.message
+                                }
+                            }
+                        }
+                        .None => {
+                            err_msg = "diffusion SR output PNG missing"
+                        }
+                    }
+                } else {
+                    let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+                    err_msg = if !snap.output.trim().is_empty() { snap.output.trim() } else { "diffusion SR subprocess failed (state=${snap.state}, rc=${snap.exit_code})" }
+                }
+
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+                st.last_run_ms = .Some(run_ms)
+                st.last_used_ns = now_ns
+                let wire_frame = SdJobWire {
+                    ok: final_state == "completed" || final_state == "cancelled",
+                    job_id: job_id.clone(),
+                    lease_id,
+                    state: final_state.clone(),
+                    mode: "upscale",
+                    model_id,
+                    lora_count: 0u64,
+                    current_step: if final_state == "completed" { 1u64 } else { 0u64 },
+                    total_steps: 1u64,
+                    width: if final_state == "completed" { final_w } else { 0u32 },
+                    height: if final_state == "completed" { final_h } else { 0u32 },
+                    load_ms: 0u64,
+                    sampling_ms: run_ms,
+                    vae_decode_ms: 0u64,
+                    png_encode_ms: png_ms,
+                    png_bytes: png_len,
+                    rcas_strength: 0.0f32,
+                    preview_seq: 0u64,
+                    preview_width: 0u32,
+                    preview_height: 0u32,
+                    preview_url: "",
+                    cancel_requested,
+                    cancel_ack_us,
+                    lease_released: true,
+                    active_leases: stats_after.active_leases,
+                    image_url: if final_state == "completed" { "/api/sd/jobs/${job_id}/image.png" } else { "" },
+                    error: err_msg,
+                }
+                let frame = sd_wire_to_sse(wire_frame)
+                st.finished.insert(job_id.clone(), wire_frame)
+                out.push(SseDispatch { topic: sd_job_topic(job_id), frame })
+                if dispatch_next_queued_locked(mut st, now_ns) is .Some(next_ev) {
+                    out.push(next_ev)
+                }
+                return out
+            }
             if st.active is .None {
                 if dispatch_next_queued_locked(mut st, now_ns) is .Some(ev) {
                     out.push(ev)

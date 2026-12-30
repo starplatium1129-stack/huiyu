@@ -1865,6 +1865,7 @@ priv fn mp_dispatch(
             return http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet")
         }
         let raw_b = mp_body_text(req.body.view_of())
+        let req_upscaler = extract_json_str_field(raw_b, "upscaler") ?? preferred_video_seedvr2_preset(resolve_effective_models_root(""))
         let scale_n = extract_json_f64_or(raw_b, "scale", 2.0f64).to_i64()
         let scale_i = if scale_n == 4i64 { 4i64 } else { 2i64 }
         let win_i = extract_json_f64_or(raw_b, "windowSize", 1.0f64).to_i64()
@@ -1876,7 +1877,7 @@ priv fn mp_dispatch(
         let fname = "sv2-${safe_id}-${scale_i}x-${now_ms}.mp4"
         let out_path = std.path.join(out_dir, fname)
         let result_url = "/api/sd/seedvr2/outputs/${fname}"
-        let fwd_json = "{\"mode\":\"video\",\"upscaler\":\"seedvr2-7b-int8\",\"inputPath\":${std.json.encode(rec.output_path)},\"outputPath\":${std.json.encode(out_path)},\"resultUrl\":${std.json.encode(result_url)},\"scale\":${scale_i},\"windowSize\":${win_i},\"fps\":${fps_i}}"
+        let fwd_json = "{\"mode\":\"video\",\"upscaler\":${std.json.encode(req_upscaler)},\"inputPath\":${std.json.encode(rec.output_path)},\"outputPath\":${std.json.encode(out_path)},\"resultUrl\":${std.json.encode(result_url)},\"scale\":${scale_i},\"windowSize\":${win_i},\"fps\":${fps_i}}"
         let fwd_bytes = std.bytes.of_str(fwd_json)
         let fwd_vec: Vec<u8> = Vec.with_capacity(fwd_bytes.len())
         for bi in 0u64..fwd_bytes.len() { fwd_vec.push(fwd_bytes[bi]) }
@@ -2770,6 +2771,7 @@ priv fn mp_dispatch(
 
 pub service MainParityService {
     fn handle(req: ParityReq) -> http.Response
+    fn lookup_video_output_path(job_id: str) -> Option<str>
 }
 
 pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
@@ -2779,6 +2781,15 @@ pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys
     fn handle(req: ParityReq) -> http.Response {
         std.sync.Shared.with_mutex(shared) { mut st =>
             mp_dispatch(mut st, req)
+        }
+    }
+
+    fn lookup_video_output_path(job_id: str) -> Option<str> {
+        std.sync.Shared.with_mutex(shared) { st =>
+            match st.video_jobs.lookup(job_id) {
+                .Some(rec) => if rec.output_path.is_empty() { .None } else { .Some(rec.output_path.clone()) }
+                .None => .None
+            }
         }
     }
 }

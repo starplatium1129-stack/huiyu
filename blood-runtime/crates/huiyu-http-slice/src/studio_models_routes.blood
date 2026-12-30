@@ -90,11 +90,12 @@ priv fn scan_all_models_json(models_root: str, active_id: str) -> str needs { st
         }
     }
     out.push_str("],\"upscalers\":[")
-    let up_presets: [str; 5] = [
+    let up_presets: [str; 6] = [
         "2x-AnimeSharpV2_MoSR_Sharp",
         "4xNomos2_hq_mosr",
-        "seedvr2-7b-int8",
         "kandinsky-imagesr-2b",
+        "seedvr2-3b-int8",
+        "seedvr2-7b-int8",
         "4x-UltraSharp",
     ]
     for i in 0u64..5u64 {
@@ -209,12 +210,11 @@ priv fn multi_model_dispatch(
             || ws_path_exists(std.path.join(models_root, "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
         let mosr_photo = ws_path_exists(std.path.join(models_root, "upscale_models/4xNomos2_hq_mosr.safetensors"))
             || ws_path_exists(std.path.join(models_root, "upscale_models/4xNomos2_hq_mosr.pth"))
-        let seedvr2_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors"))
-            || ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf"))
-        let seedvr2_vae_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_vae_fp16.safetensors"))
-        let kand_ok = ws_path_exists(std.path.join(models_root, "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf"))
+        let sv2_3b = resolve_dgl_sr_weights(models_root, "seedvr2-3b-int8")
+        let sv2_7b = resolve_dgl_sr_weights(models_root, "seedvr2-7b-int8")
+        let kand = resolve_dgl_sr_weights(models_root, "kandinsky-imagesr-2b")
         let snapref_ok = ws_path_exists(std.path.join(models_root, "adapters/snapref_v3.safetensors"))
-        let json = "{\"ok\":true,\"runnerDir\":${std.json.encode(active_runner_dir)},\"upgradedRunner\":${upgraded_runner},\"runtime\":${std.json.encode(caps)},\"artifacts\":{\"mosrAnime2x\":{\"installed\":${mosr_anime},\"resourceId\":\"mosr-anime-2x\"},\"mosrPhoto4x\":{\"installed\":${mosr_photo},\"resourceId\":\"mosr-photo-4x\"},\"seedvr2_7b_int8\":{\"installed\":${seedvr2_ok},\"vaeInstalled\":${seedvr2_vae_ok},\"resourceId\":\"seedvr2-7b-int8\",\"vaeResourceId\":\"seedvr2-ema-vae\"},\"kandinskyImageSr2b\":{\"installed\":${kand_ok},\"resourceId\":\"kandinsky-imagesr-2b\"},\"animaSnapRefV3\":{\"installed\":${snapref_ok},\"resourceId\":\"anima-snapref-v3\",\"allowedFamilies\":[\"anima-v3\"]}}}"
+        let json = "{\"ok\":true,\"runnerDir\":${std.json.encode(active_runner_dir)},\"upgradedRunner\":${upgraded_runner},\"runtime\":${std.json.encode(caps)},\"artifacts\":{\"mosrAnime2x\":{\"installed\":${mosr_anime},\"resourceId\":\"mosr-anime-2x\"},\"mosrPhoto4x\":{\"installed\":${mosr_photo},\"resourceId\":\"mosr-photo-4x\"},\"kandinskyImageSr2b\":{\"installed\":${kand.dit_installed},\"vaeInstalled\":${kand.vae_installed},\"resourceId\":\"kandinsky-imagesr-2b\",\"vaeResourceId\":\"flux-ae-vae\"},\"seedvr2_3b_int8\":{\"installed\":${sv2_3b.dit_installed},\"vaeInstalled\":${sv2_3b.vae_installed},\"resourceId\":\"seedvr2-3b-int8\",\"vaeResourceId\":\"seedvr2-ema-vae\"},\"seedvr2_7b_int8\":{\"installed\":${sv2_7b.dit_installed},\"vaeInstalled\":${sv2_7b.vae_installed},\"resourceId\":\"seedvr2-7b-int8\",\"vaeResourceId\":\"seedvr2-ema-vae\"},\"animaSnapRefV3\":{\"installed\":${snapref_ok},\"resourceId\":\"anima-snapref-v3\",\"allowedFamilies\":[\"anima-v3\"]}}}"
         return ws_json_response(200u16, json)
     }
 
@@ -363,16 +363,9 @@ priv fn multi_model_dispatch(
         }
         let dry_run = body_str.contains("\"dryRun\":true") || body_str.contains("\"dryRun\": true")
         let is_video = media_mode == "video"
-        let dit_safetensors = std.path.join(models_root, "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors")
-        let dit_legacy_gguf = std.path.join(models_root, "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf")
-        let dit_path = if spec.id == "kandinsky-imagesr-2b" {
-            std.path.join(models_root, "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf")
-        } else if ws_path_exists(dit_safetensors) {
-            dit_safetensors.clone()
-        } else {
-            dit_legacy_gguf.clone()
-        }
-        let vae_path = std.path.join(models_root, "upscale_models/seedvr2_ema_vae_fp16.safetensors")
+        let w_sr = resolve_dgl_sr_weights(models_root, spec.id)
+        let dit_path = w_sr.dit_path
+        let vae_path = w_sr.vae_path
         let in_path = extract_json_str_field(body_str, "inputPath") ?? (if is_video { "input.avi" } else { "input.png" })
         let out_path = extract_json_str_field(body_str, "outputPath") ?? (if is_video { "output.avi" } else { "output.png" })
         let scale_f = extract_json_f64_or(body_str, "scale", spec.default_scale.to_f64()).to_i64().to_i32()

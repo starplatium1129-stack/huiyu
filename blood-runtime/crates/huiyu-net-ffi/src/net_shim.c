@@ -1246,7 +1246,7 @@ static DWORD WINAPI exec_worker_proc(LPVOID param) {
         NULL,
         NULL,
         TRUE,
-        CREATE_NO_WINDOW | CREATE_SUSPENDED,
+        CREATE_NO_WINDOW | CREATE_SUSPENDED | BELOW_NORMAL_PRIORITY_CLASS,
         NULL,
         (j->work_dir && j->work_dir[0] != L'\0') ? j->work_dir : NULL,
         &si,

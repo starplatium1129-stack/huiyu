@@ -1,9 +1,11 @@
 import { tConfigCatalog } from '../i18n/configCatalog.ts'
-export type AnimaPixelUpscaler = '2x-AnimeSharpV2_MoSR_Sharp' | '4xNomos2_hq_mosr' | 'seedvr2-7b-int8' | '4x-UltraSharp'
+export type AnimaPixelUpscaler =
+  | '2x-AnimeSharpV2_MoSR_Sharp'
+  | 'kandinsky-imagesr-2b'
+  | '4x-UltraSharp'
 export const ANIMA_PIXEL_UPSCALERS = {
   '2x-AnimeSharpV2_MoSR_Sharp': { get label() { return tConfigCatalog('hiresAnimeSharp') }, resource: 'mosr-anime-2x' },
-  '4xNomos2_hq_mosr': { get label() { return tConfigCatalog('hiresMosr') }, resource: 'mosr-photo-4x' },
-  'seedvr2-7b-int8': { get label() { return tConfigCatalog('hiresSeedVr2') }, resource: 'seedvr2-7b-int8' },
+  'kandinsky-imagesr-2b': { get label() { return tConfigCatalog('hiresKandinsky') }, resource: 'kandinsky-imagesr-2b' },
   '4x-UltraSharp': { get label() { return tConfigCatalog('hiresUltraSharp') }, resource: 'ultrasharp-4x' },
 } as const
 
@@ -14,16 +16,19 @@ export const ANIMA_HIRES_PRESET = {
 } as const
 
 export function animaUpscaleResourceId(query: string): string {
-  if (query === 'animesharp' || query === 'animesharp-2x' || query === 'upscaler-animesharp') return ANIMA_PIXEL_UPSCALERS['2x-AnimeSharpV2_MoSR_Sharp'].resource
-  if (query === 'mosr' || query === 'mosr-4x' || query === 'upscaler-mosr') return ANIMA_PIXEL_UPSCALERS['4xNomos2_hq_mosr'].resource
-  if (query === 'seedvr2' || query === 'upscaler-seedvr2') return ANIMA_PIXEL_UPSCALERS['seedvr2-7b-int8'].resource
+  if (query === 'animesharp' || query === 'animesharp-2x' || query === 'upscaler-animesharp' || query === 'mosr' || query === 'mosr-4x' || query === 'upscaler-mosr') {
+    return ANIMA_PIXEL_UPSCALERS['2x-AnimeSharpV2_MoSR_Sharp'].resource
+  }
+  if (query === 'kandinsky' || query === 'kandinsky-sr' || query === 'upscaler-kandinsky' || query === 'seedvr2' || query === 'seedvr2-3b' || query === 'upscaler-seedvr2' || query === 'upscaler-seedvr2-3b') {
+    return ANIMA_PIXEL_UPSCALERS['kandinsky-imagesr-2b'].resource
+  }
   if (query === 'ultrasharp' || query === 'upscaler-ultrasharp') return ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource
   return query
 }
 
 export function animaResultUpscaleSettings(method: AnimaPixelUpscaler, classic = false) {
-  const base = { hiresFix: true, hiresOnly: true, hiresScale: method === 'seedvr2-7b-int8' ? 2 : ANIMA_HIRES_PRESET.hiresScale, teaCache: false } as const
-  return method === '2x-AnimeSharpV2_MoSR_Sharp' || method === '4xNomos2_hq_mosr' || method === 'seedvr2-7b-int8'
+  const base = { hiresFix: true, hiresOnly: true, hiresScale: method === 'kandinsky-imagesr-2b' ? 2 : ANIMA_HIRES_PRESET.hiresScale, teaCache: false } as const
+  return method === '2x-AnimeSharpV2_MoSR_Sharp' || method === 'kandinsky-imagesr-2b'
     ? { ...base, hiresUpscaler: method }
     : { ...ANIMA_HIRES_PRESET, ...base, ...(classic ? { ultraSharpClassic: true } : {}) }
 }

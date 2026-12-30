@@ -193,6 +193,33 @@ pub struct SnapRefRgbOutput {
 }
 
 /// Safe service boundary isolating `SdCppNative` inside `huiyu_sd_cpp_ffi`.
+pub struct AsyncUpscaleRequest {
+    pub runtime_dir: str
+    pub backend: str = "cuda0"
+    pub model_path: str
+    pub tile_size: i32 = 256i32
+    pub conv_direct: bool = true
+    pub in_width: u32
+    pub in_height: u32
+    pub target_width: u32 = 0u32
+    pub target_height: u32 = 0u32
+}
+
+pub struct AsyncUpscalePoll {
+    pub state: u64
+    pub width: u32
+    pub height: u32
+    pub scale: i32
+    pub upscale_ms: u64
+    pub png_ms: u64
+    pub png_len: u64
+    pub error: str
+}
+
+pub fn AsyncUpscalePoll.is_terminal(p: AsyncUpscalePoll) -> bool {
+    p.state == 1u64 || p.state == 2u64
+}
+
 pub service SdRuntime {
     fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
     fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError }
@@ -219,6 +246,11 @@ pub service SdRuntime {
     fn composite_inpaint_rgb8(generated_rgb: [u8], reference_rgb: [u8], mask_gray: [u8], width: u32, height: u32) -> Vec<u8> fails { SdError }
     fn encode_rgb8_jpeg(rgb: [u8], width: u32, height: u32, quality: i32) -> Vec<u8> fails { SdError }
     fn encode_rgb8_png(width: u32, height: u32, rgb: [u8]) -> Vec<u8> fails { SdError }
+    fn start_upscale_async(req: AsyncUpscaleRequest, rgb_in: [u8]) -> u64 fails { SdError }
+    fn poll_upscale_async(handle: u64) -> AsyncUpscalePoll
+    fn take_upscale_png_async(handle: u64, poll: AsyncUpscalePoll) -> Vec<u8> fails { SdError }
+    fn close_upscale_async(handle: u64)
+    fn evict_upscaler_async() -> bool
 }
 
 priv fn upscaler_cstr_to_str(buf: [u8]) -> str {
@@ -715,5 +747,99 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         }
         // Graceful fallback to pure-Blood lossless PNG encoder
         encode_rgb8_png(width, height, rgb)?
+    }
+
+    fn start_upscale_async(req: AsyncUpscaleRequest, rgb_in: [u8]) -> u64 fails { SdError } {
+        let expected = req.in_width.to_u64() * req.in_height.to_u64() * 3u64
+        if req.in_width == 0u32 || req.in_height == 0u32 || rgb_in.len() != expected {
+            fail SdError { code: 400i32, message: "invalid input RGB buffer for async upscaler" }
+        }
+        let out_h: [u64; 1] = [0u64]
+        let err_buf: [u8; 512] = [0u8; 512]
+        let rc = provide { std.mem.Arena } {
+            let c_rt = try { std.ffi.CStr.from_str(req.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_bk = try { std.ffi.CStr.from_str(req.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+            let c_mp = try { std.ffi.CStr.from_str(req.model_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad model_path" } }
+            SdCppNative.upscaler_async_start(
+                c_rt,
+                c_bk,
+                c_mp,
+                req.tile_size,
+                if req.conv_direct { 1i32 } else { 0i32 },
+                rgb_in,
+                req.in_width,
+                req.in_height,
+                req.target_width,
+                req.target_height,
+                mut out_h,
+                mut err_buf,
+                512i32,
+            )
+        }
+        if rc != 0i32 || out_h[0] == 0u64 {
+            let msg = upscaler_cstr_to_str(err_buf[0u64..512u64])
+            fail SdError { code: rc, message: if msg.is_empty() { "start_upscale_async failed (rc=${rc})" } else { msg } }
+        }
+        out_h[0]
+    }
+
+    fn poll_upscale_async(handle: u64) -> AsyncUpscalePoll {
+        let vals: [u64; 7] = [0u64; 7]
+        let err_buf: [u8; 512] = [0u8; 512]
+        let rc = SdCppNative.upscaler_async_poll(handle, mut vals, mut err_buf, 512i32)
+        if rc != 0i32 {
+            return AsyncUpscalePoll {
+                state: 2u64,
+                width: 0u32,
+                height: 0u32,
+                scale: 0i32,
+                upscale_ms: 0u64,
+                png_ms: 0u64,
+                png_len: 0u64,
+                error: "upscaler_async_poll failed (rc=${rc})",
+            }
+        }
+        AsyncUpscalePoll {
+            state: vals[0],
+            width: vals[1].to_u32(),
+            height: vals[2].to_u32(),
+            scale: vals[3].to_i64().to_i32(),
+            upscale_ms: vals[4],
+            png_ms: vals[5],
+            png_len: vals[6],
+            error: if vals[0] == 2u64 { upscaler_cstr_to_str(err_buf[0u64..512u64]) } else { "" },
+        }
+    }
+
+    fn take_upscale_png_async(handle: u64, poll: AsyncUpscalePoll) -> Vec<u8> fails { SdError } {
+        if poll.png_len > 0u64 {
+            let buf = Vec.filled<u8>(poll.png_len, 0u8)
+            let out_len: [u64; 1] = [0u64]
+            let rc = SdCppNative.upscaler_async_take_png(handle, mut buf.items.slice_mut(0u64, poll.png_len), poll.png_len, mut out_len)
+            if rc != 0i32 || out_len[0] == 0u64 {
+                fail SdError { code: rc, message: "take_upscale_png_async failed (rc=${rc})" }
+            }
+            buf.truncate(out_len[0])
+            return buf
+        }
+        let rgb_len = poll.width.to_u64() * poll.height.to_u64() * 3u64
+        if rgb_len == 0u64 {
+            fail SdError { code: 500i32, message: "async upscaler produced empty output" }
+        }
+        let rgb = Vec.filled<u8>(rgb_len, 0u8)
+        let out_len: [u64; 1] = [0u64]
+        let rc = SdCppNative.upscaler_async_take_rgb(handle, mut rgb.items.slice_mut(0u64, rgb_len), rgb_len, mut out_len)
+        if rc != 0i32 || out_len[0] != rgb_len {
+            fail SdError { code: rc, message: "take_upscale_rgb_async failed (rc=${rc})" }
+        }
+        encode_rgb8_png(poll.width, poll.height, rgb.view_of())?
+    }
+
+    fn close_upscale_async(handle: u64) {
+        SdCppNative.upscaler_async_close(handle)
+    }
+
+    fn evict_upscaler_async() -> bool {
+        SdCppNative.upscaler_async_evict() != 0i32
     }
 }

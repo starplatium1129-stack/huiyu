@@ -254,9 +254,13 @@ export function snapshotResult(ctx: {
           ? 'AnimeSharpV2'
           : metadata?.hiresUpscaler === '4xNomos2_hq_mosr'
             ? 'MoSR'
-            : metadata?.hiresUpscaler === 'seedvr2-7b-int8'
-              ? 'SeedVR2 7B'
-              : 'Remacri')
+            : metadata?.hiresUpscaler === 'kandinsky-imagesr-2b'
+              ? 'Kandinsky 2B'
+              : metadata?.hiresUpscaler === 'seedvr2-3b-int8'
+                ? 'SeedVR2 3B'
+                : metadata?.hiresUpscaler === 'seedvr2-7b-int8'
+                  ? 'SeedVR2 7B'
+                  : 'Remacri')
       : (metadata?.sampler ?? animaState.value.sampler),
     cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : (metadata?.cfg ?? animaState.value.cfg),
     steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : (metadata?.steps ?? animaState.value.steps),

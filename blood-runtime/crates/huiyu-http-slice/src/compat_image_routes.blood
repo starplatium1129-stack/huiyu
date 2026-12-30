@@ -1170,23 +1170,14 @@ priv fn st_scan_hires_upscalers(models_root: str) -> Vec<str> needs { std.sys.Fs
     {
         out.push("2x-AnimeSharpV2_MoSR_Sharp")
     }
-    if dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.safetensors"))
-        || dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.pth"))
-    {
-        out.push("4xNomos2_hq_mosr")
+    let kand = resolve_dgl_sr_weights(models_root, "kandinsky-imagesr-2b")
+    if kand.runner_ok && kand.dit_installed && kand.vae_installed {
+        out.push("kandinsky-imagesr-2b")
     }
     if dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.safetensors"))
         || dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.pth"))
     {
         out.push("4x-UltraSharp")
-    }
-    let seedvr2_runner_ok = dc_file_exists(std.path.join(models_root, "_runners/sd-cpp-blood-next/sd-cli.exe"))
-        || dc_file_exists(std.path.join(models_root, "_runners/sd-cpp-blood-next/stable-diffusion.dll"))
-    let seedvr2_dit_ok = dc_file_exists(std.path.join(up_dir, "seedvr2_7b_sharp_int8_convrot.safetensors"))
-        || dc_file_exists(std.path.join(up_dir, "seedvr2_ema_7b_sharp_Q8_0.gguf"))
-    let seedvr2_vae_ok = dc_file_exists(std.path.join(up_dir, "seedvr2_ema_vae_fp16.safetensors"))
-    if seedvr2_runner_ok && seedvr2_dit_ok && seedvr2_vae_ok {
-        out.push("seedvr2-7b-int8")
     }
     out.push("Latent")
     out.push("Latent (nearest-exact)")
@@ -2439,6 +2430,7 @@ pub service StudioTaskService {
     fn get_task_list_sse_initial(session_hdr: Option<str>) -> Result<http.SseFrame, http.Response>
     fn get_direct_sse_initial(route_family: str, job_id: str) -> Result<str, http.Response>
     fn check_tasks_sse_auth(session_hdr: Option<str>) -> Option<http.Response>
+    fn store_upscale_png(move png: Vec<u8>) -> str
 }
 
 priv fn run_sd_upscale_impl(
@@ -3612,6 +3604,15 @@ pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys
         Option.None
     }
 
+    fn store_upscale_png(move png: Vec<u8>) -> str {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            st.next_local_seq += 1u64
+            let up_id = "up-${st.next_local_seq}"
+            st.upscales.insert(up_id.clone(), move png)
+            up_id
+        }
+    }
+
     fn get_task_list_sse_initial(session_hdr: Option<str>) -> Result<http.SseFrame, http.Response> {
         let cfg = WorkspaceEnv.config()
         if !cfg.workspace_token.is_empty() {
@@ -3695,7 +3696,7 @@ pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys
 }
 
 pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
-    b.add(.Post, "/api/sd/upscale", ROUTE_SD_UPSCALE)?
+    b.add_with_plan(.Post, "/api/sd/upscale", ROUTE_SD_UPSCALE, http.BodyPlan.Worker {})?
     b.add(.Get, "/api/sd/upscales/{id}", ROUTE_SD_UPSCALE_IMG)?
     b.add(.Get, "/api/anima/status", ROUTE_ANIMA_STATUS)?
     b.add(.Get, "/api/creative/status", ROUTE_CREATIVE_STATUS)?

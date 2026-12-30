@@ -152,7 +152,7 @@ async function applyHistoryParts(deps: PromptHistoryApplyDeps, record: ArtworkRe
       for (const key of ['steps', 'cfg', 'sampler', 'scheduler', 'hiresFix', 'hiresScale', 'hiresDenoise', 'hiresSteps', 'hiresCfg'] as const) {
         apply(entry[key], value => { Object.assign(patch, { [key]: value }) })
       }
-      if (['Auto', 'Latent', '2x-AnimeSharpV2_MoSR_Sharp', '4xNomos2_hq_mosr', 'seedvr2-7b-int8', 'Remacri', '4x-UltraSharp'].includes(entry.hiresUpscaler || '')) apply(entry.hiresUpscaler, value => { patch.hiresUpscaler = value as NonNullable<typeof patch.hiresUpscaler> })
+      if (['Auto', 'Latent', '2x-AnimeSharpV2_MoSR_Sharp', '4xNomos2_hq_mosr', 'kandinsky-imagesr-2b', 'seedvr2-3b-int8', 'seedvr2-7b-int8', 'Remacri', '4x-UltraSharp'].includes(entry.hiresUpscaler || '')) apply(entry.hiresUpscaler, value => { patch.hiresUpscaler = value as NonNullable<typeof patch.hiresUpscaler> })
       const targetModelId = entry.model || animaState.value.modelId
       const nativeSeed = animaState.value.provider === 'native' || targetModelId.endsWith('-sdcpp')
       apply(entry.seed, value => { patch.seed = normalizeRestoredAnimaSeed(value, nativeSeed) })
@@ -282,7 +282,7 @@ export function usePromptHistoryApply(deps: PromptHistoryApplyDeps) {
         hiresDenoise: typeof entry.hiresDenoise === 'number' ? entry.hiresDenoise : animaState.value.hiresDenoise,
         hiresSteps: entry.hiresSteps ?? animaState.value.hiresSteps,
         hiresCfg: entry.hiresCfg ?? animaState.value.hiresCfg,
-        ...(['Auto', 'Latent', '2x-AnimeSharpV2_MoSR_Sharp', '4xNomos2_hq_mosr', 'seedvr2-7b-int8', 'Remacri', '4x-UltraSharp'].includes(entry.hiresUpscaler || '')
+        ...(['Auto', 'Latent', '2x-AnimeSharpV2_MoSR_Sharp', '4xNomos2_hq_mosr', 'kandinsky-imagesr-2b', 'seedvr2-3b-int8', 'seedvr2-7b-int8', 'Remacri', '4x-UltraSharp'].includes(entry.hiresUpscaler || '')
           ? { hiresUpscaler: entry.hiresUpscaler as AnimaGenerationState['hiresUpscaler'] } : {}),
       }
     }

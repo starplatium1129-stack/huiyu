@@ -2,8 +2,7 @@ import { createLocaleBook } from './runtime.ts'
 
 export const configCatalogZh = {
   hiresAnimeSharp: "AnimeSharpV2 动漫放大 2×",
-  hiresMosr: "MoSR 通用放大 4×",
-  hiresSeedVr2: "SeedVR2 7B 扩散超分",
+  hiresKandinsky: "Kandinsky 2B 扩散超分",
   hiresUltraSharp: "UltraSharp 放大并重绘",
   hiresRemacri: "Remacri 纯放大",
   comboCinematicPureLabel: "电影通透感",

@@ -5092,6 +5092,316 @@ int32_t huiyu_sd_upscaler_close(uint64_t handle) {
     return 0;
 }
 
+/* =========================================================================
+ * Non-blocking async CUDA pixel upscaler worker (resident cache + optional
+ * C Lanczos3 resize + parallel SIMD PNG encode, off WSAPoll HTTP thread)
+ * ========================================================================= */
+static SRWLOCK g_async_up_lock = SRWLOCK_INIT;
+static uint64_t g_async_up_handle = 0;
+static int32_t g_async_up_scale = 0;
+static char g_async_up_key[MAX_PATH * 3];
+
+int32_t huiyu_sd_upscaler_async_evict(void) {
+    AcquireSRWLockExclusive(&g_async_up_lock);
+    uint64_t old = g_async_up_handle;
+    g_async_up_handle = 0;
+    g_async_up_scale = 0;
+    g_async_up_key[0] = '\0';
+    ReleaseSRWLockExclusive(&g_async_up_lock);
+    if (old != 0) {
+        huiyu_sd_upscaler_close(old);
+        return 1;
+    }
+    return 0;
+}
+
+typedef struct HuiyuAsyncUpscaleJob {
+    volatile LONG state; /* 0=running, 1=completed, 2=failed */
+    char runtime_dir[MAX_PATH];
+    char backend[64];
+    char model_path[MAX_PATH];
+    int32_t tile_size;
+    int32_t conv_direct;
+    uint8_t *in_rgb;
+    uint32_t in_w;
+    uint32_t in_h;
+    uint32_t target_w;
+    uint32_t target_h;
+    uint32_t out_w;
+    uint32_t out_h;
+    int32_t scale;
+    uint64_t upscale_ms;
+    uint64_t png_ms;
+    uint64_t png_handle;
+    uint64_t png_len;
+    uint8_t *fallback_rgb;
+    uint64_t fallback_rgb_len;
+    char err_msg[512];
+    HANDLE thread;
+} HuiyuAsyncUpscaleJob;
+
+static DWORD WINAPI huiyu_async_upscale_thread(LPVOID param) {
+    HuiyuAsyncUpscaleJob *j = (HuiyuAsyncUpscaleJob *)param;
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+
+    char key[MAX_PATH * 3];
+    snprintf(key, sizeof(key), "%s|%s|%s|%d|%d",
+             j->runtime_dir, j->backend, j->model_path, j->tile_size, j->conv_direct);
+
+    uint8_t err_buf[512];
+    memset(err_buf, 0, sizeof(err_buf));
+    uint8_t *raw_out = NULL;
+    uint32_t rw = 0, rh = 0;
+    uint64_t up_ms = 0;
+    int32_t scale = 0;
+
+    AcquireSRWLockExclusive(&g_async_up_lock);
+    if (g_async_up_handle == 0 || strcmp(g_async_up_key, key) != 0) {
+        if (g_async_up_handle != 0) {
+            huiyu_sd_upscaler_close(g_async_up_handle);
+            g_async_up_handle = 0;
+            g_async_up_scale = 0;
+            g_async_up_key[0] = '\0';
+        }
+        uint64_t h_new = 0;
+        int32_t sc_new = 0;
+        int32_t orc = huiyu_sd_upscaler_open(
+            j->runtime_dir, j->backend, j->model_path, j->tile_size, j->conv_direct,
+            &h_new, &sc_new, err_buf, (int32_t)sizeof(err_buf)
+        );
+        if (orc != 0 || h_new == 0) {
+            ReleaseSRWLockExclusive(&g_async_up_lock);
+            snprintf(j->err_msg, sizeof(j->err_msg), "%s",
+                     err_buf[0] ? (const char *)err_buf : "huiyu_sd_upscaler_open failed");
+            InterlockedExchange(&j->state, 2);
+            return 0;
+        }
+        g_async_up_handle = h_new;
+        g_async_up_scale = (sc_new > 0) ? sc_new : 4;
+        snprintf(g_async_up_key, sizeof(g_async_up_key), "%s", key);
+    }
+    scale = g_async_up_scale;
+    uint64_t out_cap = (uint64_t)j->in_w * (uint64_t)scale * (uint64_t)j->in_h * (uint64_t)scale * 3ULL;
+    if (out_cap == 0 || out_cap > 536870912ULL) {
+        ReleaseSRWLockExclusive(&g_async_up_lock);
+        snprintf(j->err_msg, sizeof(j->err_msg), "upscaler output buffer too large");
+        InterlockedExchange(&j->state, 2);
+        return 0;
+    }
+    raw_out = (uint8_t *)malloc((size_t)out_cap);
+    if (!raw_out) {
+        ReleaseSRWLockExclusive(&g_async_up_lock);
+        snprintf(j->err_msg, sizeof(j->err_msg), "oom allocating upscaler output buffer");
+        InterlockedExchange(&j->state, 2);
+        return 0;
+    }
+    int32_t rrc = huiyu_sd_upscaler_run(
+        g_async_up_handle, j->in_rgb, j->in_w, j->in_h,
+        raw_out, out_cap, &rw, &rh, &up_ms, err_buf, (int32_t)sizeof(err_buf)
+    );
+    ReleaseSRWLockExclusive(&g_async_up_lock);
+
+    free(j->in_rgb);
+    j->in_rgb = NULL;
+
+    if (rrc != 0 || rw == 0 || rh == 0) {
+        free(raw_out);
+        snprintf(j->err_msg, sizeof(j->err_msg), "%s",
+                 err_buf[0] ? (const char *)err_buf : "huiyu_sd_upscaler_run failed");
+        InterlockedExchange(&j->state, 2);
+        return 0;
+    }
+
+    uint8_t *final_rgb = raw_out;
+    uint32_t fw = rw, fh = rh;
+    if (j->target_w > 0 && j->target_h > 0 && (rw != j->target_w || rh != j->target_h)) {
+        size_t fbytes = (size_t)j->target_w * (size_t)j->target_h * 3u;
+        uint8_t *resized = (uint8_t *)malloc(fbytes);
+        if (!resized) {
+            free(raw_out);
+            snprintf(j->err_msg, sizeof(j->err_msg), "oom allocating resize buffer");
+            InterlockedExchange(&j->state, 2);
+            return 0;
+        }
+        int32_t zrc = huiyu_sd_resize_lanczos3_rgb8(raw_out, rw, rh, resized, j->target_w, j->target_h);
+        free(raw_out);
+        if (zrc != 0) {
+            free(resized);
+            snprintf(j->err_msg, sizeof(j->err_msg), "lanczos3 resize failed (rc=%d)", zrc);
+            InterlockedExchange(&j->state, 2);
+            return 0;
+        }
+        final_rgb = resized;
+        fw = j->target_w;
+        fh = j->target_h;
+    }
+
+    LARGE_INTEGER freq, tp0, tp1;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&tp0);
+    uint64_t png_h = 0, png_l = 0;
+    int32_t prc = huiyu_sd_encode_png_rgb8_alloc(final_rgb, fw, fh, &png_h, &png_l);
+    QueryPerformanceCounter(&tp1);
+    uint64_t png_ms = (freq.QuadPart > 0) ? (uint64_t)(((tp1.QuadPart - tp0.QuadPart) * 1000LL) / freq.QuadPart) : 0ULL;
+
+    j->out_w = fw;
+    j->out_h = fh;
+    j->scale = scale;
+    j->upscale_ms = up_ms;
+    j->png_ms = png_ms;
+
+    if (prc == 0 && png_h != 0 && png_l > 0) {
+        free(final_rgb);
+        j->png_handle = png_h;
+        j->png_len = png_l;
+    } else {
+        j->fallback_rgb = final_rgb;
+        j->fallback_rgb_len = (uint64_t)fw * (uint64_t)fh * 3ULL;
+        j->png_handle = 0;
+        j->png_len = 0;
+    }
+    InterlockedExchange(&j->state, 1);
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_async_start(
+    const char *runtime_dir,
+    const char *backend,
+    const char *model_path,
+    int32_t tile_size,
+    int32_t conv_direct,
+    const uint8_t *rgb_in,
+    uint32_t in_w,
+    uint32_t in_h,
+    uint32_t target_w,
+    uint32_t target_h,
+    uint64_t *out_handle,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (!runtime_dir || !backend || !model_path || !rgb_in || !out_handle || in_w == 0 || in_h == 0) {
+        copy_err("invalid argument to huiyu_sd_upscaler_async_start", err_buf, err_cap);
+        return -1;
+    }
+    *out_handle = 0;
+    size_t in_bytes = (size_t)in_w * (size_t)in_h * 3u;
+    HuiyuAsyncUpscaleJob *j = (HuiyuAsyncUpscaleJob *)calloc(1, sizeof(HuiyuAsyncUpscaleJob));
+    if (!j) {
+        copy_err("oom allocating HuiyuAsyncUpscaleJob", err_buf, err_cap);
+        return -2;
+    }
+    j->in_rgb = (uint8_t *)malloc(in_bytes);
+    if (!j->in_rgb) {
+        free(j);
+        copy_err("oom copying input RGB for async upscaler", err_buf, err_cap);
+        return -2;
+    }
+    memcpy(j->in_rgb, rgb_in, in_bytes);
+    snprintf(j->runtime_dir, sizeof(j->runtime_dir), "%s", runtime_dir);
+    snprintf(j->backend, sizeof(j->backend), "%s", backend);
+    snprintf(j->model_path, sizeof(j->model_path), "%s", model_path);
+    j->tile_size = (tile_size >= 64) ? tile_size : 256;
+    j->conv_direct = conv_direct;
+    j->in_w = in_w;
+    j->in_h = in_h;
+    j->target_w = target_w;
+    j->target_h = target_h;
+    j->state = 0;
+
+    j->thread = CreateThread(NULL, 0, huiyu_async_upscale_thread, j, 0, NULL);
+    if (!j->thread) {
+        free(j->in_rgb);
+        free(j);
+        copy_err("CreateThread failed for async upscaler", err_buf, err_cap);
+        return -3;
+    }
+    *out_handle = (uint64_t)(uintptr_t)j;
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_async_poll(
+    uint64_t handle,
+    uint64_t *out_u64_7,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (!handle || !out_u64_7) return -1;
+    HuiyuAsyncUpscaleJob *j = (HuiyuAsyncUpscaleJob *)(uintptr_t)handle;
+    LONG st = InterlockedCompareExchange(&j->state, 0, 0);
+    out_u64_7[0] = (uint64_t)st;
+    if (st == 0) {
+        out_u64_7[1] = 0; out_u64_7[2] = 0; out_u64_7[3] = 0;
+        out_u64_7[4] = 0; out_u64_7[5] = 0; out_u64_7[6] = 0;
+        return 0;
+    }
+    out_u64_7[1] = (uint64_t)j->out_w;
+    out_u64_7[2] = (uint64_t)j->out_h;
+    out_u64_7[3] = (uint64_t)(j->scale > 0 ? j->scale : 0);
+    out_u64_7[4] = j->upscale_ms;
+    out_u64_7[5] = j->png_ms;
+    out_u64_7[6] = j->png_len;
+    if (st == 2 && err_buf && err_cap > 0) {
+        copy_err(j->err_msg[0] ? j->err_msg : "async upscaler failed", err_buf, err_cap);
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_async_take_png(
+    uint64_t handle,
+    uint8_t *out_buf,
+    uint64_t out_cap,
+    uint64_t *out_len
+) {
+    if (!handle || !out_buf || !out_len) return -1;
+    *out_len = 0;
+    HuiyuAsyncUpscaleJob *j = (HuiyuAsyncUpscaleJob *)(uintptr_t)handle;
+    if (j->png_handle == 0 || j->png_len == 0 || j->png_len > out_cap) return -2;
+    uint64_t h = j->png_handle;
+    uint64_t n = j->png_len;
+    j->png_handle = 0;
+    j->png_len = 0;
+    int32_t rc = huiyu_sd_buf_copy_free(h, out_buf, n);
+    if (rc != 0) return rc;
+    *out_len = n;
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_async_take_rgb(
+    uint64_t handle,
+    uint8_t *out_buf,
+    uint64_t out_cap,
+    uint64_t *out_len
+) {
+    if (!handle || !out_buf || !out_len) return -1;
+    *out_len = 0;
+    HuiyuAsyncUpscaleJob *j = (HuiyuAsyncUpscaleJob *)(uintptr_t)handle;
+    if (!j->fallback_rgb || j->fallback_rgb_len == 0 || j->fallback_rgb_len > out_cap) return -2;
+    memcpy(out_buf, j->fallback_rgb, (size_t)j->fallback_rgb_len);
+    *out_len = j->fallback_rgb_len;
+    free(j->fallback_rgb);
+    j->fallback_rgb = NULL;
+    j->fallback_rgb_len = 0;
+    return 0;
+}
+
+void huiyu_sd_upscaler_async_close(uint64_t handle) {
+    if (!handle) return;
+    HuiyuAsyncUpscaleJob *j = (HuiyuAsyncUpscaleJob *)(uintptr_t)handle;
+    if (j->thread) {
+        WaitForSingleObject(j->thread, 30000);
+        CloseHandle(j->thread);
+        j->thread = NULL;
+    }
+    if (j->in_rgb) { free(j->in_rgb); j->in_rgb = NULL; }
+    if (j->fallback_rgb) { free(j->fallback_rgb); j->fallback_rgb = NULL; }
+    if (j->png_handle) {
+        uint8_t dummy = 0;
+        huiyu_sd_buf_copy_free(j->png_handle, &dummy, 0);
+        j->png_handle = 0;
+    }
+    free(j);
+}
+
 int32_t huiyu_sd_probe_capabilities(const char *runtime_dir, uint32_t *out_flags) {
     if (runtime_dir == NULL || out_flags == NULL) return -1;
     uint32_t flags = 0u;
@@ -5254,7 +5564,7 @@ int32_t huiyu_sd_seedvr2_dgl(
             "    return output\n"
             "}\n"
             "fn main() {\n"
-            "    dit = load_dit(dit_path)\n"
+            "    dit = load_dit(dit_path, attn_type = \"flash\")\n"
             "    vae = load_vae(vae_path)\n"
             "    clip = video::load(input_path, fps_num = fps)\n"
             "    rng = make_rng(\"%s\", seed = seed)\n"
@@ -5316,7 +5626,7 @@ int32_t huiyu_sd_seedvr2_dgl(
             "    return output\n"
             "}\n"
             "fn main() {\n"
-            "    dit = load_dit(dit_path)\n"
+            "    dit = load_dit(dit_path, attn_type = \"flash\")\n"
             "    vae = load_vae(vae_path)\n"
             "    image = image::load(input_path, channels = 3)\n"
             "    source_frames = tensor::unsqueeze(image, axis = 3)\n"
@@ -5369,7 +5679,7 @@ int32_t huiyu_sd_seedvr2_dgl(
     if (check_only != 0) {
         snprintf(cmdline, sizeof(cmdline), "\"%s\" -M dgl --script \"%s\" --check", cli_exe, script_path);
     } else {
-        snprintf(cmdline, sizeof(cmdline), "\"%s\" -M dgl --script \"%s\" --mmap --vae-tiling --backend %s",
+        snprintf(cmdline, sizeof(cmdline), "\"%s\" -M dgl --script \"%s\" --mmap --vae-tiling --vae-tile-size 512 --backend %s",
                  cli_exe, script_path, backend);
     }
 
@@ -5401,7 +5711,7 @@ int32_t huiyu_sd_seedvr2_dgl(
     normalize_slashes(work_dir);
 
     BOOL ok_proc = CreateProcessA(
-        NULL, cmdline, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, work_dir, &si, &pi
+        NULL, cmdline, NULL, NULL, TRUE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, NULL, work_dir, &si, &pi
     );
     CloseHandle(pipe_w);
     if (!ok_proc) {
@@ -5665,6 +5975,12 @@ int32_t huiyu_sd_snapref_run(const char *a, const char *b, const char *c, const 
 int32_t huiyu_sd_upscaler_open(const char *a, const char *b, const char *c, int32_t d, int32_t e, uint64_t *f, int32_t *g, uint8_t *h, int32_t i) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)h;(void)i; if(f)*f=0; if(g)*g=0; return -1; }
 int32_t huiyu_sd_upscaler_run(uint64_t a, const uint8_t *b, uint32_t c, uint32_t d, uint8_t *e, uint64_t f, uint32_t *g, uint32_t *h, uint64_t *i, uint8_t *j, int32_t k) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)j;(void)k; if(g)*g=0; if(h)*h=0; if(i)*i=0; return -1; }
 int32_t huiyu_sd_upscaler_close(uint64_t a) { (void)a; return 0; }
+int32_t huiyu_sd_upscaler_async_evict(void) { return 0; }
+int32_t huiyu_sd_upscaler_async_start(const char *a, const char *b, const char *c, int32_t d, int32_t e, const uint8_t *f, uint32_t g, uint32_t h, uint32_t i, uint32_t j, uint64_t *k, uint8_t *l, int32_t m) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)l;(void)m; if(k)*k=0; return -1; }
+int32_t huiyu_sd_upscaler_async_poll(uint64_t a, uint64_t *b, uint8_t *c, int32_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
+int32_t huiyu_sd_upscaler_async_take_png(uint64_t a, uint8_t *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
+int32_t huiyu_sd_upscaler_async_take_rgb(uint64_t a, uint8_t *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
+void huiyu_sd_upscaler_async_close(uint64_t a) { (void)a; }
 
 int32_t huiyu_sd_shm_create(const char *a, const char *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
 int32_t huiyu_sd_shm_open(const char *a, const char *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }

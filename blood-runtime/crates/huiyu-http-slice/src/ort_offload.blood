@@ -40,6 +40,7 @@ priv enum OffloadExecKind {
     Extract7z
     VideoExport
     VoiceTts
+    DglUpscale
 }
 
 priv linear struct PendingExecOffload {
@@ -60,12 +61,27 @@ priv linear struct PendingExecOffload {
     pub voice_device: str = ""
     pub want_pcm: bool = false
     pub want_json: bool = false
+    pub dgl_mode: str = ""
+    pub dgl_backend: str = ""
+    pub dgl_result_url: str = ""
+    pub dgl_preset_json: str = ""
+}
+
+priv linear struct PendingUpscaleOffload {
+    pub conn: http.ConnId
+    pub up_handle: u64
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub upscaler: str
+    pub model_file: str
+    pub input_width: u32
+    pub input_height: u32
 }
 
 priv linear struct OrtOffloadStore {
     pub wake: Option<http.OffloadWake>
     pub pending: Vec<PendingOrtOffload>
     pub pending_exec: Vec<PendingExecOffload>
+    pub pending_upscale: Vec<PendingUpscaleOffload>
     pub ready: Vec<http.OffloadResult<http.Outcome>>
 }
 
@@ -74,15 +90,16 @@ priv fn new_ort_offload_shared() -> std.sync.Shared<std.sync.Mutex<OrtOffloadSto
         wake: .None,
         pending: Vec.new_linear<PendingOrtOffload>(),
         pending_exec: Vec.new_linear<PendingExecOffload>(),
+        pending_upscale: Vec.new_linear<PendingUpscaleOffload>(),
         ready: [],
     })
 }
 
 priv fn release_ort_offload_shared(
     move shared: std.sync.Shared<std.sync.Mutex<OrtOffloadStore>>,
-) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime } {
+) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
     std.sync.Shared.release_mutex_with(move shared) { move st =>
-        let OrtOffloadStore { wake, pending, pending_exec, ready: _ } = st
+        let OrtOffloadStore { wake, pending, pending_exec, pending_upscale, ready: _ } = st
         match wake {
             .Some(w) => http.OffloadWake.release(move w)
             .None => {}
@@ -99,6 +116,11 @@ priv fn release_ort_offload_shared(
                 .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
                 .None => {}
             }
+        }
+        Vec.drain_with(move pending_upscale) { move pu =>
+            let PendingUpscaleOffload { up_handle, lease, .. } = pu
+            huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
         }
     }
 }
@@ -711,6 +733,8 @@ priv fn is_offload_exec_route(route_id: u32) -> bool {
         || route_id == ROUTE_VOICE_TTS_GET
         || route_id == ROUTE_VOICE_TTS_STREAM_GET
         || route_id == ROUTE_VOICE_TTS_STREAM_POST
+        || route_id == ROUTE_SD_SEEDVR2_UPSCALE
+        || route_id == ROUTE_MP_VIDEO_JOB_UPSCALE
 }
 
 priv fn quote_win_arg(s: str) -> str {
@@ -724,6 +748,7 @@ priv fn submit_offload_exec_route(
     mut req: http.Request,
 ) -> Result<PendingExecOffload, http.Response> needs {
     WorkspaceEnv,
+    std.sys.Env,
     std.sys.Fs,
     std.sys.Process,
     std.sys.Clock,
@@ -731,6 +756,8 @@ priv fn submit_offload_exec_route(
     huiyu_net_ffi.NetRuntime,
     VideoService,
     VoiceService,
+    SdRenderService,
+    MainParityService,
 } {
     if meta.route_id == ROUTE_VOICE_TTS
         || meta.route_id == ROUTE_VOICE_TTS_GET
@@ -804,6 +831,179 @@ priv fn submit_offload_exec_route(
         std.text.from_utf8_slice(req.body_bytes())?
     } catch {
         std.Malformed { .. } => return .Err(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8"))
+    }
+    if meta.route_id == ROUTE_SD_SEEDVR2_UPSCALE || meta.route_id == ROUTE_MP_VIDEO_JOB_UPSCALE {
+        let models_root = resolve_effective_models_root("")
+        let cfg = WorkspaceEnv.config()
+        let now_ns = std.sys.Clock.now()
+        let now_ms = now_ns / 1_000_000u64
+        let media_mode = if meta.route_id == ROUTE_MP_VIDEO_JOB_UPSCALE {
+            "video"
+        } else {
+            extract_json_str_field(body_str, "mode") ?? "image"
+        }
+        let is_video = media_mode == "video"
+        let preset_name = extract_json_str_field(body_str, "upscaler") ?? (if is_video { preferred_video_seedvr2_preset(models_root) } else { "seedvr2-7b-int8" })
+        let backend = extract_json_str_field(body_str, "backend") ?? "cuda0"
+        let spec = huiyu_contracts.resolve_upscaler_preset(preset_name)
+        if is_video && !spec.supports_video {
+            return .Err(http.Response.error_json(400u16, "VIDEO_SR_UNSUPPORTED", "preset ${spec.id} does not support video super-resolution"))
+        }
+        let dry_run = body_str.contains("\"dryRun\":true") || body_str.contains("\"dryRun\": true")
+        let weights = resolve_dgl_sr_weights(models_root, spec.id)
+        let scale_f = extract_json_f64_or(body_str, "scale", spec.default_scale.to_f64()).to_i64().to_i32()
+        let win_sz = extract_json_f64_or(body_str, "windowSize", 1.0f64).to_i64().to_i32()
+        let vid_fps = extract_json_f64_or(body_str, "fps", 24.0f64).to_i64().to_i32()
+        let creativity = extract_json_f64_or(body_str, "creativity", 4.0f64).to_i64().to_i32()
+        let seed_val = extract_json_f64_or(body_str, "seed", 42.0f64).to_i64()
+
+        let (in_path, out_path, result_url) = if meta.route_id == ROUTE_MP_VIDEO_JOB_UPSCALE {
+            let job_id_param = req.param(0u64) ?? ""
+            let .Some(vid_path) = MainParityService.lookup_video_output_path(job_id_param) else {
+                return .Err(http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found"))
+            }
+            if !dc_file_exists(vid_path) {
+                return .Err(http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet"))
+            }
+            let out_dir = std.path.join(if cfg.data_dir.is_empty() { "." } else { cfg.data_dir }, "seedvr2-outputs")
+            let _ = try { std.sys.Fs.make_dir_all(out_dir)?; true } catch { std.sys.IoError { .. } => false }
+            let scale_i: i64 = if scale_f == 4i32 { 4i64 } else { 2i64 }
+            let safe_id = if mp_safe_segment(job_id_param) { job_id_param.clone() } else { "job" }
+            let fname = "sv2-${safe_id}-${scale_i}x-${now_ms}.mp4"
+            (vid_path, std.path.join(out_dir, fname), "/api/sd/seedvr2/outputs/${fname}")
+        } else {
+            let in_opt = extract_json_str_field(body_str, "inputPath")
+            let has_in = in_opt.is_some()
+            let resolved_in = match in_opt {
+                .Some(p) => p.clone()
+                .None => if is_video { "input.avi" } else { "input.png" }
+            }
+            let resolved_out = extract_json_str_field(body_str, "outputPath") ?? (if is_video { "output.avi" } else { "output.png" })
+            let resolved_url = extract_json_str_field(body_str, "resultUrl") ?? ""
+            if !dry_run && !has_in {
+                if !weights.dit_installed {
+                    return .Err(ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":${std.json.encode(weights.dit_resource_id)},\"message\":\"diffusion SR weights not installed; download via POST /api/resources/tasks\"}"))
+                }
+                if !weights.vae_installed {
+                    return .Err(ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":${std.json.encode(weights.vae_resource_id)},\"message\":\"diffusion SR VAE not installed\"}"))
+                }
+                if !weights.runner_ok {
+                    return .Err(ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":\"sd-cli.exe not found; rebuild via scripts/build-sd-cpp-blood.ps1\"}"))
+                }
+                return .Err(ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"preset\":${std.json.encode(spec)},\"mode\":${std.json.encode(media_mode)},\"runnerDir\":${std.json.encode(weights.runner_dir)},\"weightPath\":${std.json.encode(weights.dit_path)}}"))
+            }
+            (resolved_in, resolved_out, resolved_url)
+        }
+
+        let tmp_root = resolve_dgl_sr_tmp_root(cfg)
+        if dry_run {
+            let chk_plan = match prepare_dgl_sr_launch(
+                weights,
+                DglSrLaunchRequest {
+                    tmp_root,
+                    tag: "chk-${now_ns}",
+                    input_path: in_path,
+                    output_path: out_path,
+                    is_video,
+                    scale_factor: scale_f,
+                    window_size: win_sz,
+                    fps: vid_fps,
+                    creativity,
+                    seed: seed_val,
+                    backend: backend.clone(),
+                    check_only: true,
+                },
+            ) {
+                .Ok(p) => p
+                .Err(msg) => return .Err(ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":${std.json.encode(msg)}}"))
+            }
+            let cmd = std.sys.command(std.path.join(chk_plan.runner_dir, "sd-cli.exe"))
+            cmd.args.push("-M")
+            cmd.args.push("dgl")
+            cmd.args.push("--script")
+            cmd.args.push(chk_plan.script_path.clone())
+            cmd.args.push("--check")
+            let t0 = std.sys.Clock.now()
+            let ok_chk = try {
+                let _ = std.sys.Process.run(cmd)?
+                true
+            } catch {
+                std.sys.IoError { .. } => false
+                std.sys.Nonzero { .. } => false
+            }
+            let chk_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
+            let _ = try { std.sys.Fs.remove(chk_plan.script_path)?; true } catch { std.sys.IoError { .. } => false }
+            let w_ok = resolve_dgl_sr_weights(models_root, spec.id)
+            if ok_chk {
+                return .Err(ws_json_response(200u16, "{\"ok\":true,\"dryRun\":true,\"dglChecked\":true,\"mode\":${std.json.encode(media_mode)},\"backend\":${std.json.encode(backend)},\"runnerDir\":${std.json.encode(chk_plan.runner_dir)},\"checkMs\":${chk_ms},\"preset\":${std.json.encode(spec)},\"weightsInstalled\":${w_ok.dit_installed && w_ok.vae_installed}}"))
+            }
+            return .Err(ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":\"sd-cli DGL --check failed\",\"runnerDir\":${std.json.encode(chk_plan.runner_dir)}}"))
+        }
+
+        if !weights.dit_installed {
+            return .Err(ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":${std.json.encode(weights.dit_resource_id)},\"message\":\"diffusion SR weights not installed; download via POST /api/resources/tasks\"}"))
+        }
+        if !weights.vae_installed {
+            return .Err(ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":${std.json.encode(weights.vae_resource_id)},\"message\":\"diffusion SR VAE not installed\"}"))
+        }
+        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let free_vram = dev.free_vram ?? 0u64
+        if weights.always_evict_sd || free_vram < (weights.vram_reserve_bytes + 1073741824u64) {
+            let _ = SdRenderService.unload_session()
+        }
+        let launch_plan = match prepare_dgl_sr_launch(
+            weights,
+            DglSrLaunchRequest {
+                tmp_root,
+                tag: "run-${now_ns}",
+                input_path: in_path,
+                output_path: out_path.clone(),
+                is_video,
+                scale_factor: scale_f,
+                window_size: win_sz,
+                fps: vid_fps,
+                creativity,
+                seed: seed_val,
+                backend: backend.clone(),
+                check_only: false,
+            },
+        ) {
+            .Ok(p) => p
+            .Err(msg) => return .Err(http.Response.error_json(424u16, "SD_CPP_UPGRADE_REQUIRED", msg))
+        }
+        let lease = try {
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, launch_plan.vram_reserve_bytes)?
+        } catch {
+            huiyu_gpu_ffi.GpuError { message, .. } => {
+                let _ = try { std.sys.Fs.remove(launch_plan.script_path)?; true } catch { std.sys.IoError { .. } => false }
+                return .Err(http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message))
+            }
+        }
+        let h = try {
+            huiyu_net_ffi.NetRuntime.exec_start(launch_plan.cmd_line, launch_plan.runner_dir, 600000u32)?
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                let _ = try { std.sys.Fs.remove(launch_plan.script_path)?; true } catch { std.sys.IoError { .. } => false }
+                return .Err(http.Response.error_json(500u16, "SEEDVR2_RUN_FAILED", message))
+            }
+        }
+        return .Ok(PendingExecOffload {
+            conn,
+            kind: .DglUpscale,
+            exec_handle: h,
+            lease: .Some(move lease),
+            dest_dir: "",
+            entries: [],
+            out_path,
+            tmp_list_path: launch_plan.script_path,
+            encoder_name: launch_plan.preset_id,
+            fast_copy: false,
+            dgl_mode: media_mode,
+            dgl_backend: backend,
+            dgl_result_url: result_url,
+            dgl_preset_json: std.json.encode(spec),
+        })
     }
     if meta.route_id == ROUTE_RES_EXTRACT_7Z {
         let .Some(archive_path) = extract_json_str_field(body_str, "archivePath") else {
@@ -992,6 +1192,10 @@ priv struct CompletedExecMeta {
     pub voice_device: str
     pub want_pcm: bool
     pub want_json: bool
+    pub dgl_mode: str = ""
+    pub dgl_backend: str = ""
+    pub dgl_result_url: str = ""
+    pub dgl_preset_json: str = ""
 }
 
 priv fn build_completed_exec_reply(
@@ -1080,12 +1284,122 @@ priv fn build_completed_exec_reply(
             VoiceService.cache_store(meta.voice_cache_key, out_obj)
             build_voice_http_response(out_obj, meta.want_pcm, meta.want_json, false)
         }
+        .DglUpscale => {
+            if snap.state != 1u64 {
+                let err_detail = if !snap.output.trim().is_empty() { snap.output.trim() } else { "DGL SR subprocess failed (state=${snap.state}, rc=${snap.exit_code})" }
+                return http.Response.error_json(500u16, "SEEDVR2_RUN_FAILED", err_detail)
+            }
+            if !dc_file_exists(meta.out_path) {
+                return http.Response.error_json(500u16, "SEEDVR2_OUTPUT_MISSING", "diffusion SR output file missing: ${meta.out_path}")
+            }
+            ws_json_response(200u16, "{\"ok\":true,\"mode\":${std.json.encode(meta.dgl_mode)},\"backend\":${std.json.encode(meta.dgl_backend)},\"elapsedMs\":${snap.elapsed_ms},\"outputPath\":${std.json.encode(meta.out_path)},\"resultUrl\":${std.json.encode(meta.dgl_result_url)},\"preset\":${meta.dgl_preset_json}}")
+        }
     }
+}
+
+priv fn submit_offload_upscale_route(
+    conn: http.ConnId,
+    mut req: http.Request,
+) -> Result<PendingUpscaleOffload, http.Response> needs {
+    std.sys.Env,
+    std.sys.Fs,
+    WorkspaceEnv,
+    huiyu_gpu_ffi.GpuRuntime,
+    huiyu_sd_cpp_ffi.SdRuntime,
+    SdRenderService,
+} {
+    let body_str = try {
+        std.text.from_utf8_slice(req.body_bytes())?
+    } catch {
+        std.Malformed { .. } => return .Err(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8"))
+    }
+    let parsed = try {
+        std.json.decode<SdUpscaleRequest>(body_str)?
+    } catch {
+        std.json.Bad { .. } => return .Err(http.Response.error_json(400u16, "BAD_JSON", "invalid upscale request json"))
+    }
+    if huiyu_contracts.is_retired_upscaler(parsed.upscaler) {
+        return .Err(http.Response.error_json(400u16, "RETIRED_UPSCALER", "Remacri 已不再支持，请升级使用 4xNomos2_hq_mosr"))
+    }
+    let models_root = st_models_root()
+    let runner_dir = match resolve_sd_runner_dir_strict(models_root) {
+        .Ok(r) => r
+        .Err(e) => return .Err(http.Response.error_json(503u16, "RUNNER_MISSING", e.message))
+    }
+    let .Some((model_file, model_path)) = resolve_upscaler_model(models_root, parsed.upscaler) else {
+        return .Err(http.Response.error_json(404u16, "UPSCALER_MODEL_MISSING", "no upscaler weights found under upscale_models"))
+    }
+    let png_bytes: Vec<u8> = if parsed.init_job_id is .Some(jid) {
+        match SdRenderService.get_image(jid) {
+            .Some(b) => b
+            .None => return .Err(http.Response.error_json(404u16, "JOB_IMAGE_NOT_FOUND", "initJobId not found in sd image cache"))
+        }
+    } else if parsed.init_image_path is .Some(p) {
+        try {
+            std.sys.Fs.read(p)?
+        } catch {
+            std.sys.IoError { .. } => return .Err(http.Response.error_json(404u16, "IMAGE_READ_FAILED", "cannot read initImagePath"))
+        }
+    } else {
+        return .Err(http.Response.error_json(400u16, "MISSING_INPUT", "provide initJobId or initImagePath"))
+    }
+    let decoded = try {
+        huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return .Err(http.Response.error_json(400u16, "BAD_PNG", message))
+    }
+    let planned = try {
+        huiyu_gpu_ffi.plan_and_acquire_lease(
+            0i32,
+            .Upscaler,
+            1073741824u64,
+            huiyu_control.VramResidentState {},
+            huiyu_control.VramDemand {
+                required_free_bytes: 1073741824u64,
+                allow_voice_coexist: true,
+                native_only: true,
+                is_foreground: true,
+            },
+        )?
+    } catch {
+        huiyu_gpu_ffi.GpuError { message, .. } => return .Err(http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message))
+    }
+    let (lease, _snap, _plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+    let up_h = try {
+        huiyu_sd_cpp_ffi.SdRuntime.start_upscale_async(
+            huiyu_sd_cpp_ffi.AsyncUpscaleRequest {
+                runtime_dir: runner_dir,
+                backend: parsed.backend.clone(),
+                model_path,
+                tile_size: if parsed.tile_size >= 64i32 { parsed.tile_size } else { 256i32 },
+                conv_direct: true,
+                in_width: decoded.width,
+                in_height: decoded.height,
+                target_width: 0u32,
+                target_height: 0u32,
+            },
+            decoded.rgb.view_of(),
+        )?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            return .Err(http.Response.error_json(503u16, "UPSCALER_START_FAILED", message))
+        }
+    }
+    .Ok(PendingUpscaleOffload {
+        conn,
+        up_handle: up_h,
+        lease: move lease,
+        upscaler: parsed.upscaler,
+        model_file,
+        input_width: decoded.width,
+        input_height: decoded.height,
+    })
 }
 
 priv fn poll_pending_offloads_locked(
     mut st: OrtOffloadStore,
-) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, OrtService, VoiceService } {
+) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService, StudioTaskService } {
     let completed_any = false
     if st.pending.len() > 0u64 {
         let old = std.mem.replace(mut st.pending, Vec.new_linear<PendingOrtOffload>())
@@ -1125,6 +1439,7 @@ priv fn poll_pending_offloads_locked(
                     conn, kind, exec_handle, lease, dest_dir, entries,
                     out_path, tmp_list_path, encoder_name, fast_copy,
                     voice_cache_key, voice_id, voice_emotion, voice_ref_wav, voice_device, want_pcm, want_json,
+                    dgl_mode, dgl_backend, dgl_result_url, dgl_preset_json,
                 } = item
                 huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
                 match lease {
@@ -1148,6 +1463,10 @@ priv fn poll_pending_offloads_locked(
                         voice_device,
                         want_pcm,
                         want_json,
+                        dgl_mode,
+                        dgl_backend,
+                        dgl_result_url,
+                        dgl_preset_json,
                     },
                 )
                 st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
@@ -1166,6 +1485,61 @@ priv fn poll_pending_offloads_locked(
             }
         }
     }
+    if st.pending_upscale.len() > 0u64 {
+        let old_u = std.mem.replace(mut st.pending_upscale, Vec.new_linear<PendingUpscaleOffload>())
+        let kept_u = Vec.new_linear<PendingUpscaleOffload>()
+        Vec.drain_with(move old_u) { move item =>
+            let poll = huiyu_sd_cpp_ffi.SdRuntime.poll_upscale_async(item.up_handle)
+            if poll.is_terminal() {
+                let PendingUpscaleOffload {
+                    conn, up_handle, lease, upscaler, model_file, input_width, input_height,
+                } = item
+                let resp = if poll.state == 1u64 {
+                    let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                        .Ok(huiyu_sd_cpp_ffi.SdRuntime.take_upscale_png_async(up_handle, poll)?)
+                    } catch {
+                        err => .Err(err)
+                    }
+                    match png_res {
+                        .Ok(out_png) => {
+                            let png_len = out_png.len()
+                            let up_id = StudioTaskService.store_upscale_png(move out_png)
+                            http.Response.json(200u16, SdUpscaleResponse {
+                                ok: true,
+                                upscale_id: up_id.clone(),
+                                upscaler,
+                                model_file,
+                                scale: poll.scale,
+                                input_width,
+                                input_height,
+                                width: poll.width,
+                                height: poll.height,
+                                upscale_ms: poll.upscale_ms,
+                                png_encode_ms: poll.png_ms,
+                                png_bytes: png_len,
+                                image_url: "/api/sd/upscales/${up_id}.png",
+                            })
+                        }
+                        .Err(err) => http.Response.error_json(500u16, "PNG_ENCODE_FAILED", err.message)
+                    }
+                } else {
+                    http.Response.error_json(500u16, "UPSCALER_RUN_FAILED", if poll.error.is_empty() { "async upscaler failed" } else { poll.error })
+                }
+                huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
+                completed_any = true
+            } else {
+                kept_u.push_linear(move item)
+            }
+        }
+        let prev_empty_u = std.mem.replace(mut st.pending_upscale, move kept_u)
+        Vec.drain_with(move prev_empty_u) { move pu =>
+            let PendingUpscaleOffload { up_handle, lease, .. } = pu
+            huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+    }
     completed_any
 }
 
@@ -1180,9 +1554,13 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
     huiyu_gpu_ffi.GpuRuntime,
     huiyu_ort_ffi.OrtRuntime,
     huiyu_net_ffi.NetRuntime,
+    huiyu_sd_cpp_ffi.SdRuntime,
     OrtService,
     VideoService,
     VoiceService,
+    SdRenderService,
+    StudioTaskService,
+    MainParityService,
 } {
     let store: std.sync.Shared<std.sync.Mutex<OrtOffloadStore>> = new_ort_offload_shared()
     defer release_ort_offload_shared(move store)
@@ -1248,6 +1626,23 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
                 }
             }
         }
+        if meta.route_id == ROUTE_SD_UPSCALE {
+            match submit_offload_upscale_route(conn, mut r) {
+                .Ok(pending_job) => {
+                    std.sync.Shared.with_mutex(store) { mut st =>
+                        st.pending_upscale.push_linear(move pending_job)
+                    }
+                    return .Ok(())
+                }
+                .Err(err_resp) => {
+                    std.sync.Shared.with_mutex(store) { mut st =>
+                        st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
+                        signal_wake_locked(st)
+                    }
+                    return .Ok(())
+                }
+            }
+        }
         // Fast-path non-ORT routes run immediately with zero extra thread hop
         let outcome = http.Exchange.handle(meta, mut r, body)
         std.sync.Shared.with_mutex(store) { mut st =>
@@ -1273,7 +1668,7 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
 
     fn in_flight() -> u64 {
         std.sync.Shared.with_mutex(store) { st =>
-            st.pending.len() + st.pending_exec.len() + st.ready.len()
+            st.pending.len() + st.pending_exec.len() + st.pending_upscale.len() + st.ready.len()
         }
     }
 

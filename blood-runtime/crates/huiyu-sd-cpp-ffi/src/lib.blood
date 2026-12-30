@@ -232,6 +232,41 @@ pub extern service SdCppNative {
         err_cap: i32,
     ) -> i32 = "huiyu_sd_upscaler_run"
     fn upscaler_close(handle: u64) -> i32 = "huiyu_sd_upscaler_close"
+    fn upscaler_async_evict() -> i32 = "huiyu_sd_upscaler_async_evict"
+    fn upscaler_async_start(
+        runtime_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        model_path: std.ffi.CStr,
+        tile_size: i32,
+        conv_direct: i32,
+        @ptr rgb_in: [u8],
+        in_w: u32,
+        in_h: u32,
+        target_w: u32,
+        target_h: u32,
+        @ptr mut out_handle: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_upscaler_async_start"
+    fn upscaler_async_poll(
+        handle: u64,
+        @ptr mut out_u64_7: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_upscaler_async_poll"
+    fn upscaler_async_take_png(
+        handle: u64,
+        @ptr mut out_buf: [u8],
+        out_cap: u64,
+        @ptr mut out_len: [u64],
+    ) -> i32 = "huiyu_sd_upscaler_async_take_png"
+    fn upscaler_async_take_rgb(
+        handle: u64,
+        @ptr mut out_buf: [u8],
+        out_cap: u64,
+        @ptr mut out_len: [u64],
+    ) -> i32 = "huiyu_sd_upscaler_async_take_rgb"
+    fn upscaler_async_close(handle: u64) = "huiyu_sd_upscaler_async_close"
     fn probe_capabilities(runtime_dir: std.ffi.CStr, @ptr mut out_flags: [u32]) -> i32 = "huiyu_sd_probe_capabilities"
     fn seedvr2_dgl(
         runtime_dir: std.ffi.CStr,
