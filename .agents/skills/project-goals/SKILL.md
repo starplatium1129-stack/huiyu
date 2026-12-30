@@ -16,7 +16,7 @@ description: >-
 | 指标 | 当前实测 | 目标 | 校验入口 |
 | :--- | :--- | :--- | :--- |
 | 静态门禁与契约测试 | `test:contracts` 全绿、死文件 **0**、死导出 **0**、孤儿脚本 **0**、UI 契约 **0** 违规、i18n **0** 遗漏 | 全绿（全部为 **0** 违规） | `npm run wf -- check --all`、`npm test` |
-| Blood 工作区健康度 | 19 个 crate、**96** 测、**0** lint，全仓零 Rust / 零 Cargo；增量 `blood check` **0.7–2.3 s** | **0** 编译/lint 错误，纯逻辑库坚持 `caps: []` | `npm run check:blood`、`npm run wf -- check` |
+| Blood 工作区健康度 | 22 个 crate、`blood 0.0.27`、**0** 编译/lint 错误，全仓零 Rust / 零 Cargo；`--lto thin` 发布编译 | **0** 编译/lint 错误，纯逻辑库坚持 `caps: []` | `npm run check:blood`、`npm run wf -- check` |
 | Windows 全量安装包体积 | Blood NSIS **121.35 MiB**（较原 Rust/Tauri 181.60 MB 瘦身 **−33.2%**） | 维持 **≤ 130 MiB** | `npm run package:blood` / `docs/benchmarks.md §5.1` |
 | 根指令与文档信噪比 | `AGENTS.md` ~305 B（盲法消融总中位数 **16.00/20** vs 旧版 10.50/20） | **0** 新增零散计划/交接/性能日志文档，实测统一归档 `docs/benchmarks.md` | `npm run wf -- docs:check` |
 
@@ -79,4 +79,4 @@ description: >-
 - **Anima SnapRef v3（CUDA + Vulkan）真机实跑与 SeedVR2 7B INT8 实际图/视频输出画质建档**：当前本机未安装 Vulkan SDK 与 v3 权重（接口诚实返 `424`），SeedVR2 仅通过 `dryRun` 的 `sd_dgl_check`；
 - **CLIPSeg 自动语义遮罩真机端到端耗时与精度**：当前本机未部署 CLIPSeg ONNX 权重（接口诚实返 `503`）；
 - **WebView2 真实硬件渲染切页帧率与桌面冷启首帧曲线**：现有 34.6 FPS 数据来自无头 Chrome 关 GPU，不代表 WebView2 硬件渲染；
-- **原生 GPU UI 复杂交互探针（局部重绘蒙版画布 / 节点图 / 多行中文 IME）帧率与内存**：Phase D 尚未启动。
+- **原生 GPU UI 复杂交互探针（提示词工作台实时预览 / 节点图 / 多行中文 IME；已裁剪局部重绘蒙版画布）帧率与内存**：Phase D 尚未启动。

@@ -81,10 +81,10 @@ flowchart LR
   - 彻底解除 `scripts/build-blood-ui.ps1` 与 `scripts/build-blood-installer.ps1` 对 `runtime/tmp/b0-lab/upstream` 的耦合，固化 `pkg/ui` 及配套包（`abi`/`color`/`gpu`/`motion`）的离线锁定与单命令可复现构建，并纳入统一 `check/lint/test` 门禁。
 - **D2 · 生产级 `huiyu-ui-kit` 组件与图形底座**：
   - 按 `DESIGN.md` 1:1 复刻设计令牌、多主题色板、字阶与动效曲线；
-  - 补齐生产控件：多行中文 IME 富输入、下拉/Popovers/Modal/Tooltip/ContextMenu、文件拖放、虚拟网格/瀑布流、Markdown 富文本、完整三语、原生音视频与 Live2D 纹理帧合成接口、以及自定义 2D GPU 画布与 PSD 读写 C/C++ FFI。
+  - 补齐生产控件：多行中文 IME 富输入、下拉/Popovers/Modal/Tooltip/ContextMenu、文件拖放、虚拟网格/瀑布流、Markdown 富文本、完整三语、原生音视频与 Live2D 纹理帧合成接口，以及 PSD 读写 C/C++ FFI（**已按产品决策裁剪局部重绘蒙版 2D 画布，不再纳入 Phase D/E 范围**）。
 - **D3 · 高难度技术探针（先啃最硬的骨头）**：
   - 选取最复杂的两项核心交互做成 1:1 复刻探针并真机验收：
-    1. **提示词工作台 + 局部重绘蒙版 GPU 画布**（缩放/平移/笔刷/撤销重做/实时预览）；
+    1. **提示词工作台 + 生图实时预览闭环**（蓝图/标签补全/参数面板/实时预览流）；
     2. **关系/节点图 + 复杂中文 IME 表单与弹窗交互**。
   - **进入 Phase E 硬门槛**：探针在视觉保真度、交互手感、中文输入、HiDPI 与帧率内存上全面达到或超越 Vue 3 版本。
 
@@ -92,7 +92,7 @@ flowchart LR
 - **策略**：依托 `native-ui.json` 逐页切为默认并保留切换期回退保险；每页必须通过“1:1 视觉对照 + 全功能回归 + 帧率/内存压测”才算清零：
   1. **批次 1 · 基础与中枢**：`Home`、`Control`（设置/服务/远程中继）、`ResourceAssistant`、`Guide`；
   2. **批次 2 · 资产与图库**：`Character`、`Gallery`、`SceneExplorer`、`PopularSceneExplorer`、`SceneManager`、`Showcase`、`Lora`；
-  3. **批次 3 · 核心创作台**：`PromptBuilder`（含蓝图/标签补全/生图/放大/蒙版与 PSD）、`StudioProjects`、`VideoStudio`；
+  3. **批次 3 · 核心创作台**：`PromptBuilder`（含蓝图/标签补全/生图/放大与 PSD，已裁剪局部重绘蒙版 2D 画布）、`StudioProjects`、`VideoStudio`；
   4. **批次 4 · 对话与陪伴**：`Chat`（云端 API + OAuth Provider + 世界书 + 语音）、`Companion`、`CompanionChat`、`RoomRoute`（含原生 Live2D）。
 - **最终收官**：19 个页面全部验收通过后，移除 `src/`、`WebView2Loader.dll` 与前端构建链，达成全栈 **纯 Blood（GPU UI + 后端 + 桌面壳）+ C++/CUDA** 终局。
 
