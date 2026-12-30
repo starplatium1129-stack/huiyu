@@ -25,9 +25,13 @@ export function readMossModels(rows: readonly unknown[]) {
     if (model.mossTextInt8Ready !== undefined && typeof model.mossTextInt8Ready !== 'boolean') throw new ModelCapabilityError(tAppEngines('mossTextWeightInvalid'))
     if (model.mossTextBf16Ready !== undefined && typeof model.mossTextBf16Ready !== 'boolean') throw new ModelCapabilityError(tAppEngines('mossTextWeightInvalid'))
     const mossTextBf16Ready = model.mossTextBf16Ready !== false
+    const mossUpscalers = Array.isArray(model.mossUpscalers)
+      ? model.mossUpscalers.filter((entry): entry is string => typeof entry === 'string' && entry.length > 0)
+      : []
     return { ...status, mossSpectrum: Array.isArray(acceleration) && acceleration.includes('spectrum'),
       mossAdaptiveSpectrum: model.mossAdaptiveSpectrum === true, mossErSde: model.mossErSde === true,
-      mossFlexWindow: model.mossSpectrumFlexWindow === true, mossRemacri: model.mossRemacri === true,
+      mossFlexWindow: model.mossSpectrumFlexWindow === true, mossRemacri: model.mossRemacri === true || mossUpscalers.length > 0,
+      mossUpscalers,
       mossTextBf16Ready, mossFp8: mossTextBf16Ready && Array.isArray(precision) && precision.includes('fp8'), mossCompile: model.mossCompile === true,
       mossFp16Ready: model.mossFp16Ready === true,
       mossInt8Ready: model.mossInt8Ready === true,

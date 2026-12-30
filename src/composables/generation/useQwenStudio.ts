@@ -250,7 +250,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       : restoredInputMissing.value ? draftText('inputNotRestored')
         : !form.prompt.trim() ? draftText('enterPrompt') : needsResize.value && !resize.value ? draftText('enableResize') : '')
   const canRun = computed(() => !locked.value && !issue.value)
-  const canUpscale = computed(() => moss && !locked.value && selected.value?.mossRemacri === true && !!resultBlob.value && !!result.value && !result.value.input.mossUpscaleScale)
+  const canUpscale = computed(() => moss && !locked.value && (selected.value?.mossRemacri === true || (selected.value?.mossUpscalers?.length ?? 0) > 0) && !!resultBlob.value && !!result.value && !result.value.input.mossUpscaleScale)
   const progress = computed(() => {
     const value = imageTaskProgress(task.value)
     return value === null ? null : Math.round(value * 100)
@@ -548,7 +548,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     } catch (cause) { if (!lifetime.signal.aborted && isCurrent()) error.value = message(cause) }
     finally { saving.value = false }
   }
-  async function upscaleResult(scale: 1.5 | 2) {
+  async function upscaleResult(scale: 1.5 | 2, upscaler: '2x-AnimeSharpV2_MoSR_Sharp' | 'kandinsky-imagesr-2b' = '2x-AnimeSharpV2_MoSR_Sharp') {
     const original = result.value, blob = resultBlob.value
     if (!canUpscale.value || !original || !blob) return
     busy.value = true; cancelled = false; error.value = ''
@@ -556,14 +556,14 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       check()
       const bitmap = await createImageBitmap(blob)
       const width = bitmap.width, height = bitmap.height; bitmap.close()
-      if ([width, height].some(value => value < 512 || value > 1536 || value % 16)) throw new Error(tComposablesGeneration('uqsRemacriSizeInvalid'))
+      if ([width, height].some(value => value < 64 || value > 2048)) throw new Error(tComposablesGeneration('uqsRemacriSizeInvalid'))
       const uploaded = await uploadQwenImage(blob, lifetime.signal); check()
       if (cancelled) { notice.value = tComposablesGeneration('uqsCancelledKeepOrig'); return }
       await releaseRequest(); task.value = null
       const context = original.metadata.context
       await session.submit('moss', { modelId: original.input.modelId, prompt: String(original.input.prompt || ''), negative: '',
-        width: width * scale, height: height * scale, steps: 0, cfg: 0, seed: typeof original.input.seed === 'number' ? original.input.seed : 0,
-        initImage: uploaded, mossUpscaleScale: scale, mossUpscaleSourceTaskId: original.taskId },
+        width: Math.round(width * scale), height: Math.round(height * scale), steps: 0, cfg: 0, seed: typeof original.input.seed === 'number' ? original.input.seed : 0,
+        initImage: uploaded, mossUpscaleScale: scale, mossUpscaler: upscaler, mossUpscaleSourceTaskId: original.taskId },
         { ...(context && typeof context === 'object' ? structuredClone(context as Record<string, unknown>) : {}), parentId: imageTaskArtworkId(original) }, undefined, () => cancelled)
       if (cancelled) await cancel()
       void observe()

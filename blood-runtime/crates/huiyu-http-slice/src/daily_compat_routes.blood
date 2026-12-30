@@ -254,6 +254,7 @@ pub struct MossModelWire {
     pub moss_adaptive_spectrum: bool
     pub moss_er_sde: bool
     pub moss_remacri: bool
+    pub moss_upscalers: Vec<str> = []
     pub moss_spectrum_flex_window: bool
     pub moss_compile: bool
     pub moss_fp16_ready: bool
@@ -885,6 +886,17 @@ priv fn build_moss_runtime(
 
 priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossModelWire needs { std.sys.Fs } {
     let present = dc_dir_has_model_weights(std.path.join(models_root, id))
+    let up_dir = std.path.join(models_root, "upscale_models")
+    let moss_upscalers: Vec<str> = []
+    if dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.pth"))
+    {
+        moss_upscalers.push("2x-AnimeSharpV2_MoSR_Sharp")
+    }
+    let kand = resolve_dgl_sr_weights(models_root, "kandinsky-imagesr-2b")
+    if kand.runner_ok && kand.dit_installed && kand.vae_installed {
+        moss_upscalers.push("kandinsky-imagesr-2b")
+    }
     MossModelWire {
         id: id.clone(),
         family: "moss-image",
@@ -896,8 +908,8 @@ priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossMode
         moss_text_precision: ["bf16", "fp8", "int8"],
         moss_adaptive_spectrum: false,
         moss_er_sde: true,
-        // Remacri retired; never advertise legacy Remacri upscale path
-        moss_remacri: false,
+        moss_remacri: !moss_upscalers.is_empty(),
+        moss_upscalers,
         moss_spectrum_flex_window: present,
         moss_compile: false,
         moss_fp16_ready: present,

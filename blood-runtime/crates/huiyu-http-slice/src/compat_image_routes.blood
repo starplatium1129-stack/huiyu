@@ -663,6 +663,16 @@ pub fn build_sd_request_from_body(
     let moss_acceleration = extract_json_str_field(body_str, "mossAcceleration") ?? "off"
     let moss_memory_mode = extract_json_str_field(body_str, "mossMemoryMode") ?? "auto"
     let moss_spectrum_flex_window = extract_json_f64_or(body_str, "mossSpectrumFlexWindow", 0.0f64)
+    let moss_upscale_scale = extract_json_f64_or(body_str, "mossUpscaleScale", 0.0f64)
+    if moss_upscale_scale > 1.0f64 {
+        let req_moss_up = (extract_json_str_field(body_str, "mossUpscaler") ?? "").trim()
+        hires_fix = true
+        hires_only = true
+        hires_scale = moss_upscale_scale
+        hires_upscaler = if !req_moss_up.is_empty() { req_moss_up } else { "2x-AnimeSharpV2_MoSR_Sharp" }
+        if steps <= 0i32 { steps = -1i32 }
+        if cfg_scale <= 0.0f64 { cfg_scale = -1.0f64 }
+    }
 
     // Explicitly reject retired Remacri upscaler upfront
     if hires_fix || hires_only {

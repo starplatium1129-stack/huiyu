@@ -51,11 +51,17 @@ export function effectiveMossTextPrecision(runtime: unknown) {
 
 export function mossArtworkMetadata(input: Record<string, unknown>, sceneTitle: string): Partial<ArtworkRecord> {
   if (input.mossUpscaleScale === 1.5 || input.mossUpscaleScale === 2) {
+    const rawUpscaler = typeof input.mossUpscaler === 'string' ? input.mossUpscaler : ''
+    const label = rawUpscaler === 'kandinsky-imagesr-2b'
+      ? 'Kandinsky 2B'
+      : rawUpscaler === '2x-AnimeSharpV2_MoSR_Sharp'
+        ? 'AnimeSharpV2'
+        : 'Remacri'
     return {
       mossUpscaleScale: input.mossUpscaleScale,
       ...(typeof input.mossUpscaleSourceTaskId === 'string' ? { mossUpscaleSourceTaskId: input.mossUpscaleSourceTaskId } : {}),
-      upscaler: 'Remacri',
-      sceneTitle: `${sceneTitle} · Remacri ${input.mossUpscaleScale}×`,
+      upscaler: rawUpscaler || 'Remacri',
+      sceneTitle: `${sceneTitle} · ${label} ${input.mossUpscaleScale}×`,
     }
   }
   const effectiveWeight = effectiveMossWeightPrecision(input.nativeRuntime)

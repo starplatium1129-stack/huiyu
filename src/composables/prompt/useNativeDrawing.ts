@@ -414,7 +414,9 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
         styleLoraId: null, size: `${input.width}x${input.height}`,
         sampler: typeof input.sampler === 'string' ? input.sampler : '—',
         cfg: Number(input.cfg), steps: Number(input.steps),
-        hires: input.mossUpscaleScale === 1.5 || input.mossUpscaleScale === 2 ? `Remacri ×${input.mossUpscaleScale}` : tComposablesPrompt('ndSwitchOff'),
+        hires: input.mossUpscaleScale === 1.5 || input.mossUpscaleScale === 2
+          ? `${input.mossUpscaler === 'kandinsky-imagesr-2b' ? 'Kandinsky 2B' : input.mossUpscaler === '2x-AnimeSharpV2_MoSR_Sharp' ? 'AnimeSharpV2' : 'Remacri'} ×${input.mossUpscaleScale}`
+          : tComposablesPrompt('ndSwitchOff'),
         at: new Date(task.createdAt).toLocaleTimeString(),
         archived: Boolean(state.value?.saved.value),
         archive: { kind: 'moss', task: structuredClone(task) },

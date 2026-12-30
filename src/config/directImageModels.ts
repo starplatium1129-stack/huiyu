@@ -85,6 +85,6 @@ export const validMossSpectrumFlexWindow = (value: unknown): value is number => 
 export interface DirectImageModelStatus {
   id: string; available: boolean; unavailableReason: string | null; licenseUrl: string
   zeroPython?: boolean
-  mossSpectrum?: boolean; mossAdaptiveSpectrum?: boolean; mossErSde?: boolean; mossFlexWindow?: boolean; mossRemacri?: boolean; mossFp8?: boolean; mossCompile?: boolean
+  mossSpectrum?: boolean; mossAdaptiveSpectrum?: boolean; mossErSde?: boolean; mossFlexWindow?: boolean; mossRemacri?: boolean; mossUpscalers?: string[]; mossFp8?: boolean; mossCompile?: boolean
   mossFp16Ready?: boolean; mossInt8Ready?: boolean; mossTextInt8Ready?: boolean; mossTextBf16Ready?: boolean
 }
