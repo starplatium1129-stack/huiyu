@@ -278,14 +278,15 @@ priv fn build_moss_runtime(
     // Only true when a voice model is genuinely resident in GPU VRAM (NOT merely installed on disk!)
     let voice_active = VoiceService.is_vram_resident()
     let policy_str = if mp.is_empty() { "offload" } else { mp.clone() }
+    let auto_eff_policy = if !voice_active { "resident" } else { policy_str.clone() }
     let gib = huiyu_control.GIB
     let tiers = MossTierMapWire {
-        auto: fit_moss_tier_wire(is_cuda, policy_str, dev.total_vram, eff_free_bytes, gib),
+        auto: fit_moss_tier_wire(is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, gib),
         max: fit_moss_tier_wire(is_cuda, "resident", dev.total_vram, eff_free_bytes, gib),
         eco: fit_moss_tier_wire(is_cuda, "offload", dev.total_vram, eff_free_bytes, gib),
     }
     let large_tiers = MossTierMapWire {
-        auto: fit_moss_tier_wire(is_cuda, policy_str, dev.total_vram, eff_free_bytes, 2u64 * gib),
+        auto: fit_moss_tier_wire(is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, 2u64 * gib),
         max: fit_moss_tier_wire(is_cuda, "resident", dev.total_vram, eff_free_bytes, 2u64 * gib),
         eco: fit_moss_tier_wire(is_cuda, "offload", dev.total_vram, eff_free_bytes, 2u64 * gib),
     }
@@ -303,7 +304,8 @@ priv fn build_moss_runtime(
 }
 
 priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossModelWire needs { std.sys.Fs } {
-    let present = dc_dir_has_model_weights(std.path.join(models_root, id))
+    let resolved = resolve_local_model_weights(models_root, id)
+    let present = resolved.found
     let up_dir = std.path.join(models_root, "upscale_models")
     let moss_upscalers: Vec<str> = []
     if dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
@@ -338,7 +340,7 @@ priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossMode
 }
 
 priv fn make_qwen_model(models_root: str, id: str, license_url: str) -> QwenModelWire needs { std.sys.Fs } {
-    let present = dc_dir_has_model_weights(std.path.join(models_root, id))
+    let present = resolve_local_model_weights(models_root, id).found
     QwenModelWire {
         id: id.clone(),
         family: "qwen-image",

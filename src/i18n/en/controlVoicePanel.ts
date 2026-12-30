@@ -87,8 +87,6 @@ export default {
   disableVoice: "Voice off",
   textOnly: "Text only",
   textReplies: "Text replies only",
-  gsvLocal: "Character voice (GPT-SoVITS)",
-  gsvExternal: "External (GPT-SoVITS)",
   irodoriJapanese: "Japanese voice (Irodori)",
   recoveryUnknown: "Refresh under Local voice to check setup progress.",
   voxRunner: "VoxCPM2 native runner",
@@ -97,8 +95,4 @@ export default {
   voxBase: "VoxCPM2 base model",
   audioVae: "AudioVAE and manifest",
   tokenizer: "Model configuration and tokenizer",
-  scripts: "Local startup/shutdown scripts",
-  gsvRunner: "GPT-SoVITS native runner",
-  ort: "ONNX Runtime libraries",
-  acoustic: "Base acoustic models (Python-free)",
 } satisfies Readonly<Record<ControlVoicePanelMessageKey, string>>

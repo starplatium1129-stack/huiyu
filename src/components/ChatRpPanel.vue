@@ -237,11 +237,6 @@
               <input type="number" class="input" min="-2" max="2" step="0.05" :placeholder="chatRoomRoleplayText('defaultValue')"
                 :value="rpState.sampling.presencePenalty ?? ''" @change="onSamplingChange('presencePenalty', $event)" />
             </label>
-            <label>
-              <span>{{ chatRoomRoleplayText('dry') }}</span>
-              <input type="number" class="input" min="0" max="4" step="0.05" :placeholder="chatRoomRoleplayText('defaultValue')"
-                :value="rpState.sampling.dryMultiplier ?? ''" @change="onSamplingChange('dryMultiplier', $event)" />
-            </label>
           </div>
           <div class="rp-form-actions">
             <button type="button" class="btn btn-ghost btn-sm" @click="rp.resetSampling()">{{ chatRoomRoleplayText('restoreDefaults') }}</button>

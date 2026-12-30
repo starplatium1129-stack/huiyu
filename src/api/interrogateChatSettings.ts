@@ -33,7 +33,6 @@ async function personalInterrogateRoute(signal: AbortSignal, includeSecret: bool
     || chatApiAddressError(preferences.apiBaseUrl)) return null
   const { apiBaseUrl: baseUrl, apiModel: model, apiSettingsRevision } = preferences
   const vendor = chatApiVendorFor(baseUrl, model)
-  if (vendor === 'strata') return null
   const lookup = AbortSignal.any([signal, AbortSignal.timeout(3000)])
   const apiKey = await abortableTask(() => createChatCredentials().load(baseUrl, ''), lookup)
   const current = readChatPreferences()

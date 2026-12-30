@@ -27,7 +27,6 @@ const messages = {
   off: "已关闭",
   system: "系统朗读",
   cloud: "云端语音接口",
-  gsv: "GPT-SoVITS 本机",
   irodori: "Irodori-TTS 本机",
 } as const
 
@@ -38,10 +37,9 @@ export const controlStatusText = createLocaleBook('controlStatus', messages, {
 })
 
 const engineLabels = {
-  off: 'off', system: 'system', 'openai-tts': 'cloud', 'gpt-sovits-native': 'gsv', 'irodori-tts': 'irodori',
+  off: 'off', system: 'system', 'openai-tts': 'cloud', 'irodori-tts': 'irodori',
 } as const
 export function controlVoiceEngineName(id: TtsEngine): string {
-  if (id === 'gpt-sovits') return 'GPT-SoVITS'
   if (id === 'voxcpm2') return 'VoxCPM2'
   return controlStatusText(engineLabels[id])
 }

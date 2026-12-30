@@ -3,7 +3,6 @@ import type { VoiceAutoSetupCardMessageKey } from '../voiceAutoSetupCard'
 export default {
   title: "Set up local voice",
   vox: "VoxCPM2 native voice",
-  gsv: "GPT-SoVITS Python-free Japanese voice",
   setup: "Quick setup · {value}",
   downloading: "Downloading and configuring native voice automatically…",
   checking: "Checking which voice components can be set up automatically…",

@@ -78,8 +78,6 @@ export function useCharacterRoomSession(
 
   const {
     ollamaOnline, localStatusText, checkingChatStatus,
-    strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
-    strataProfile, strataProfiles, strataStatus, strataVision, strataRunningProfile, strataRunningLabel, strataSwitching, selectStrataProfile,
     museStatus, museStatusText, checkingMuse, refreshMuseStatus,
     chatGpt,
     models,
@@ -126,17 +124,6 @@ export function useCharacterRoomSession(
         origin: 'https://api.openai.com',
         chatgptClientId: chatGpt.activeClientId.value,
         model: chatGpt.selectedModel.value,
-      }
-    }
-    if (chatProvider.value === 'strata' && strataVision.value) {
-      const running = strataRunningProfile.value
-      if (!running) return null
-      const port = strataProfiles.value.find(profile => profile.id === running)?.port
-      if (!port || !Number.isInteger(port) || port <= 0 || port > 65535) return null
-      return {
-        provider: 'strata',
-        origin: new URL(`http://127.0.0.1:${port}`).origin,
-        strataProfile: running,
       }
     }
     if (chatProvider.value !== 'api') return null
@@ -306,8 +293,6 @@ export function useCharacterRoomSession(
     currentModel,
     chatgptModel: chatGpt.selectedModel,
     chatgptClientId: chatGpt.activeClientId,
-    strataProfile,
-    strataVision,
     apiBaseUrl,
     apiModel,
     apiKey,
@@ -354,7 +339,7 @@ export function useCharacterRoomSession(
 
   const { handleSend, stopEverything, switchCharacter, clearAllMemory } = useCharacterRoomLifecycle({
     route, router, storage, voice, characterStageRef, activeChar, currentCharacter,
-    busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, strataVision, currentModel,
+    busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, currentModel,
     useHostConfig, hostApiModel, apiConfigured, apiModel, inputText, voiceStatusText,
     initialStorage,
     isDisposed: () => disposed,
@@ -442,8 +427,6 @@ export function useCharacterRoomSession(
     useHostConfig,
     apiConfigured,
     chatReady,
-    strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
-    strataProfile, strataProfiles, strataStatus, strataVision, strataRunningProfile, strataRunningLabel, strataSwitching, selectStrataProfile,
     isLocalHost,
     currentCharacter: chatCharacter,
     affection,

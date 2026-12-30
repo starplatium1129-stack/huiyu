@@ -57,7 +57,6 @@ export default {
   voiceOff: 'Off',
   voiceSystem: 'System TTS',
   voiceOpenAi: 'Cloud voice API',
-  voiceGptSovitsNative: 'GPT-SoVITS Local',
   voiceIrodoriNative: 'Irodori-TTS Local',
   irodoriUnverified: 'Irodori-TTS has not passed local runtime checks. Check Voice settings.',
   irodoriUnconfigured: 'Irodori voice is not enabled for this character. Select her Japanese reference audio in Voice settings.',

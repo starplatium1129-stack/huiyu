@@ -345,15 +345,21 @@ priv fn sd_poll_and_collect_events_impl(
                 reset_resident_session_locked(mut st)
             }
             // 3) External whole-card VRAM pressure guard (checked every 10s when idle >= 10s):
-            //    if another app drops free VRAM below 1.5 GiB, yield idle session cleanly.
+            //    full-resident MOSS (~14 GiB on a 16 GB card) legitimately leaves ~0.9-1.4 GiB free,
+            //    so only yield full-resident sessions below 768 MiB and staged/compact below 1.5 GiB.
             if st.session.is_some() && st.last_used_ns > 0u64 && now_ns > st.last_used_ns
                 && (now_ns - st.last_used_ns) >= 10_000_000_000u64
                 && (st.last_pressure_check_ns == 0u64 || (now_ns > st.last_pressure_check_ns && (now_ns - st.last_pressure_check_ns) >= 10_000_000_000u64))
             {
                 st.last_pressure_check_ns = now_ns
                 let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                let pressure_floor: u64 = if st.resident_idle_ttl_ns == 0u64 && st.resident_reclaimable_bytes >= 12u64 * huiyu_control.GIB {
+                    768u64 * 1024u64 * 1024u64
+                } else {
+                    1536u64 * 1024u64 * 1024u64
+                }
                 if dev.free_vram is .Some(free_b) {
-                    if free_b < 1536u64 * 1024u64 * 1024u64 {
+                    if free_b < pressure_floor {
                         reset_resident_session_locked(mut st)
                     }
                 }

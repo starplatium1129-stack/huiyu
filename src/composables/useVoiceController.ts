@@ -251,7 +251,7 @@ export function createVoiceController(options: {
   function speculativeVoiceHint(voice: string): SpeculativeVoiceHint | undefined {
     if (!enabled() || !voice) return undefined
     const delivery = preparation.confirmedDelivery(voice)
-    if (!delivery || (delivery.engineId !== 'voxcpm2' && delivery.engineId !== 'gpt-sovits-native' && delivery.engineId !== IRODORI_ENGINE)) return undefined
+    if (!delivery || (delivery.engineId !== 'voxcpm2' && delivery.engineId !== IRODORI_ENGINE)) return undefined
     return {
       voice,
       language: delivery.engineId === IRODORI_ENGINE || delivery.needsTranslation ? 'ja' : 'zh',

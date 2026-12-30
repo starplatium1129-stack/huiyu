@@ -369,7 +369,7 @@ pub service MainParityService {
     fn lookup_video_output_path(job_id: str) -> Option<str>
 }
 
-pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, ControlLogService, ResourceSetupService, ChatHostService, ChatGptOAuthService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
     let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
     defer release_parity_shared(move shared)
 
@@ -489,6 +489,7 @@ pub fn handle_main_parity_route(
     let if_none_match = req.header("if-none-match") ?? ""
     let content_type = req.header("content-type") ?? ""
     let idempotency_key = req.header("x-idempotency-key") ?? req.header("x-request-key") ?? ""
+    let interrogate_api_hdr = req.header("x-aics-interrogate-api")
     let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
     let query = q_opt ?? ""
     let bs = req.body_bytes()
@@ -504,6 +505,7 @@ pub fn handle_main_parity_route(
         if_none_match,
         content_type,
         idempotency_key,
+        interrogate_api_hdr,
         query,
         body,
     })))

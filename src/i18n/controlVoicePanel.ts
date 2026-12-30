@@ -87,8 +87,6 @@ const messages = {
   disableVoice: "关闭语音",
   textOnly: "纯文字",
   textReplies: "仅文字回复",
-  gsvLocal: "专属声线（GPT-SoVITS）",
-  gsvExternal: "外部声线（GPT-SoVITS）",
   irodoriJapanese: "日语配音（Irodori）",
   recoveryUnknown: "请在本机语音包中刷新查看进度。",
   voxRunner: "VoxCPM2 原生执行器",
@@ -97,10 +95,6 @@ const messages = {
   voxBase: "VoxCPM2 基座",
   audioVae: "AudioVAE 与清单",
   tokenizer: "模型配置与分词器",
-  scripts: "本机启停脚本",
-  gsvRunner: "GPT-SoVITS 原生执行器",
-  ort: "ONNX Runtime 运行库",
-  acoustic: "基础声学模型（免 Python）",
 } as const
 
 export type ControlVoicePanelMessageKey = keyof typeof messages

@@ -38,21 +38,6 @@
           {{ saving ? inferenceResourceDrawerText('saving') : inferenceResourceDrawerText('save') }}
         </button>
       </form>
-
-      <details v-if="discovery?.pythonCandidates?.length" class="inference-python-reuse">
-        <StudioDisclosureSummary>{{ inferenceResourceDrawerText('existingPython') }}</StudioDisclosureSummary>
-        <div class="inference-python-list" data-disclosure-content>
-          <p class="inference-missing">{{ inferenceResourceDrawerText('trust') }}</p>
-          <div v-for="candidate in discovery.pythonCandidates" :key="candidate.python" class="inference-python-row">
-            <div class="inference-address">
-              <strong>{{ candidate.anima && candidate.adapters ? inferenceResourceDrawerText('animaAdapters') : candidate.anima ? 'Anima' : candidate.adapters ? inferenceResourceDrawerText('adapters') : inferenceResourceDrawerText('depsMissing') }}</strong>
-              <code>{{ candidate.python }}</code>
-            </div>
-            <button v-if="candidate.anima || candidate.adapters" class="btn btn-quiet btn-sm" type="button"
-              :disabled="busy || dirty || !canAdoptPython(candidate)" @click="emit('adoptPython', candidate)">{{ inferenceResourceDrawerText('usePython') }}</button>
-          </div>
-        </div>
-      </details>
     </div>
   </div>
 </template>
@@ -106,11 +91,6 @@ const pathGroups = computed(() => [
   { title: inferenceResourceDrawerText('modelDir'), fields: [
     path('modelsRoot', 'inference-modelsRoot', inferenceResourceDrawerText('modelRoot')),
     path('lorasRoot', 'inference-lorasRoot', inferenceResourceDrawerText('loraDir')),
-  ] },
-  { title: inferenceResourceDrawerText('environment'), fields: [
-    path('python', 'inference-python', 'Anima Python'),
-    path('adapterPython', 'inference-adapter-python', inferenceResourceDrawerText('adapterPython')),
-    path('worker', 'inference-worker', inferenceResourceDrawerText('worker')),
   ] },
 ])
 </script>

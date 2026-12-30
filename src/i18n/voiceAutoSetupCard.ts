@@ -3,7 +3,6 @@ import { createLocaleBook } from './runtime'
 const messages = {
   title: "一键准备本机语音",
   vox: "VoxCPM2 原生语音",
-  gsv: "GPT-SoVITS 零 Python 日语语音",
   setup: "一键准备 · {value}",
   downloading: "正在自动下载并配置原生语音…",
   checking: "正在检查可自动准备的语音组件…",

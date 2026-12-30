@@ -3,9 +3,6 @@
     <div class="model-controls">
       <div class="provider-switch studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="chatRoomModelsText('source')">
         <AnimatedSelection />
-        <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'strata' }"
-          :aria-pressed="chatProvider === 'strata'" :disabled="busy"
-          :aria-label="chatRoomModelsText('chooseStrata')" @click="emit('set-provider', 'strata')">{{ chatRoomModelsText('qwen') }}</button>
         <button
           type="button"
           :class="{ active: chatProvider === 'local' }"
@@ -25,30 +22,7 @@
         <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'muse' }"
           :aria-pressed="chatProvider === 'muse'" :disabled="busy" @click="emit('set-provider', 'muse')">Muse</button>
       </div>
-      <div v-if="chatProvider === 'strata'" class="provider-model-controls">
-        <AsyncPanel class="model-select" :loader="loadChatModelPicker" :label="chatRoomModelsText('profiles')" v-slot="{ component }"><component :is="component"
-          :model-value="strataPickerValue"
-          :disabled="busy || !!strataAction"
-          :label="chatRoomModelsText('chooseProfile')"
-          :placeholder="chatRoomModelsText('detectProfile')"
-          :options="strataProfileOptions"
-          @update:model-value="onSelectStrataProfile(String($event))"
-        /></AsyncPanel>
-        <button v-if="strataReady === true" class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
-          @click="emit('strata-action', 'stop')">{{ chatRoomModelsText('release') }}</button>
-        <template v-else-if="strataSwitching">
-          <button class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
-            @click="emit('strata-action', 'start')">{{ chatRoomModelsText('switchStart') }}</button>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
-            @click="emit('strata-action', 'stop')">{{ chatRoomModelsText('stop') }}</button>
-        </template>
-        <button v-else-if="strataReady === false" class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
-          @click="emit('strata-action', 'start')">{{ chatRoomModelsText('start') }}</button>
-        <button class="btn btn-quiet btn-sm" type="button" :disabled="busy || !!strataAction" @click="emit('refresh-local')">{{ chatRoomModelsText('redetect') }}</button>
-        <p class="local-model-help" role="status">{{ strataSummaryLine }}</p>
-        <p v-if="strataError" class="local-model-help local-model-error" role="alert">{{ strataError }}</p>
-      </div>
-      <div v-else-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="provider-model-controls">
+      <div v-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="provider-model-controls">
         <AsyncPanel class="model-select" :loader="loadChatModelPicker" :label="chatRoomModelsText('localPicker')" v-slot="{ component }"><component :is="component"
           :model-value="currentModel"
           :disabled="busy || !ollamaOnline || !models.length"
@@ -136,7 +110,6 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import { copyText } from '@/utils/clipboard'
 import type { MuseChatStatus } from '@/types/companion'
-import type { StrataProfileInfo, StrataStatus } from '@/api/chatApi'
 import type { ChatGptAuthController } from '@/composables/chat/useChatGptAuth'
 import type { ChatProvider } from '@/composables/chat/chatStorageState'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
@@ -157,15 +130,6 @@ const reasoningOptions = computed(() => [
 const props = defineProps<{
   chatProvider: ChatProvider
   isLocalHost: boolean
-  strataReady: boolean | null
-  strataAction: 'start' | 'stop' | null
-  strataStatusText: string
-  strataError: string
-  strataProfile: string
-  strataProfiles: StrataProfileInfo[]
-  strataStatus: StrataStatus | null
-  strataRunningLabel: string | null
-  strataSwitching: boolean
   museStatus: MuseChatStatus | null
   museStatusText: string
   checkingMuse: boolean
@@ -191,7 +155,6 @@ const props = defineProps<{
 const museInstructions = computed(() => museInboxInstructions(props.museStatus?.transport === 'tailscale'))
 
 const reasoningHint = computed(() => {
-  if (props.chatProvider === 'strata') return undefined
   if (props.chatProvider === 'chatgpt') return chatRoomModelsText('defaultReasoning')
   const model = props.useHostConfig ? props.hostApiModel : props.apiModel
   const vendor = chatApiVendorFor((props.useHostConfig ? props.hostApiBaseUrl : props.apiBaseUrl) || '', model)
@@ -204,59 +167,8 @@ const reasoningHint = computed(() => {
   return undefined
 })
 
-const STRATA_AUTO_VALUE = '__auto__'
-
-function formatContextK(tokens: number | null | undefined): string {
-  if (!tokens || tokens <= 0) return ''
-  if (tokens >= 1_048_576) return `${Math.round(tokens / 1_048_576)}M`
-  return `${Math.round(tokens / 1024)}K`
-}
-
-const strataPickerValue = computed(() => props.strataProfile || STRATA_AUTO_VALUE)
-
-const strataProfileOptions = computed(() => {
-  const runningId = props.strataStatus?.runningProfile ?? null
-  const autoLabel = props.strataStatus?.running && props.strataRunningLabel
-    ? chatRoomModelsText('detectRunning', { strataRunningLabel: props.strataRunningLabel })
-    : chatRoomModelsText('auto')
-  const items: Array<{ value: string; label: string }> = [{ value: STRATA_AUTO_VALUE, label: autoLabel }]
-  for (const profile of props.strataProfiles) {
-    const tags: string[] = []
-    const ctx = formatContextK(profile.context)
-    if (ctx) tags.push(ctx)
-    if (profile.vision) tags.push(chatRoomModelsText('vision'))
-    if (profile.id === runningId) tags.push(chatRoomModelsText('running'))
-    else if (!profile.available) tags.push(chatRoomModelsText('missingWeights'))
-    items.push({
-      value: profile.id,
-      label: tags.length ? `${profile.label} · ${tags.join(' · ')}` : profile.label,
-    })
-  }
-  return items
-})
-
-const selectedStrataProfileInfo = computed(() => {
-  const activeId = props.strataProfile || props.strataStatus?.profile || ''
-  return props.strataProfiles.find(profile => profile.id === activeId) ?? null
-})
-
-const strataSummaryLine = computed(() => {
-  const parts: string[] = [props.strataStatusText]
-  const info = selectedStrataProfileInfo.value
-  const ctx = formatContextK(props.strataReady ? props.strataStatus?.context : info?.context ?? props.strataStatus?.context)
-  if (ctx) parts.push(ctx)
-  if (props.strataReady ? props.strataStatus?.vision : info?.vision) parts.push(chatRoomModelsText('vision'))
-  return parts.join(' · ')
-})
-
-function onSelectStrataProfile(value: string) {
-  emit('update:strata-profile', value === STRATA_AUTO_VALUE ? '' : value)
-}
-
 const emit = defineEmits<{
   (e: 'set-provider', provider: ChatProvider): void
-  (e: 'strata-action', action: 'start' | 'stop'): void
-  (e: 'update:strata-profile', profile: string): void
   (e: 'update:currentModel', model: string): void
   (e: 'reasoning-change', level: 'off' | 'low' | 'medium' | 'high'): void
   (e: 'toggle-api-settings'): void

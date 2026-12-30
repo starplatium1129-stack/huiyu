@@ -6,7 +6,6 @@ import type { MuseChatStatus, ChatGptAccount, ChatGptAuthFlow, ChatGptStatus, Ch
 import { apiClient, type ApiResponseObject } from './client.ts'
 import type { ChatStatus, ConfiguredHostConfig, HostConfig, ProviderTestResult } from '../types/api.ts'
 import { runtimeFetch } from '@/platform/runtimeUrl'
-import { chatApiVendorFor } from '@/config/chatApi'
 
 const CHAT_API_TIMEOUTS = {
   status: 10_000,
@@ -17,34 +16,6 @@ const CHAT_API_TIMEOUTS = {
 } as const
 
 interface ChatCallOptions { signal?: AbortSignal }
-export type StrataAction = 'start' | 'stop'
-export interface StrataProfileInfo {
-  id: string
-  label: string
-  model: string
-  weights: string
-  context: number
-  kv: string | null
-  port: number
-  vision: boolean
-  available: boolean
-  sharedHarness: boolean
-}
-export interface StrataStatus {
-  ok: true
-  ready: boolean
-  profile: string | null
-  model: string
-  context: number
-  vision: boolean
-  running: boolean
-  runningProfile: string | null
-  runningLabel: string | null
-  runningModel: string | null
-  runningWeights: string | null
-  runningContext: number | null
-  profiles: StrataProfileInfo[]
-}
 interface HostConfigPayload { baseUrl: string; model: string; apiKey: string }
 
 function isChatGptAccount(value: unknown): value is ChatGptAccount {
@@ -118,8 +89,6 @@ function isProviderTest(value: ApiResponseObject): boolean {
 }
 
 interface ChatApi {
-  getStrataStatus(options?: ChatCallOptions & { profile?: string }): Promise<StrataStatus>
-  setStrataRunning(action: StrataAction, options?: ChatCallOptions & { profile?: string }): Promise<StrataStatus>
   getMuseStatus(options?: ChatCallOptions): Promise<MuseChatStatus>
   getChatGptStatus(options?: ChatCallOptions): Promise<ChatGptStatus>
   startChatGptAuth(payload: { mode: 'new' | 'retry' | 'reauth' | 'consent'; clientId?: string }, options?: ChatCallOptions): Promise<ChatGptStatus>
@@ -151,51 +120,7 @@ function signOutAccount(path: string, body: object, options: ChatCallOptions = {
   })
 }
 
-function isStrataProfileInfo(value: unknown): value is StrataProfileInfo {
-  return isObject(value)
-    && typeof value.id === 'string'
-    && typeof value.label === 'string'
-    && typeof value.model === 'string'
-    && typeof value.weights === 'string'
-    && typeof value.context === 'number'
-    && (value.kv === null || typeof value.kv === 'string')
-    && typeof value.port === 'number'
-    && typeof value.vision === 'boolean'
-    && typeof value.available === 'boolean'
-    && typeof value.sharedHarness === 'boolean'
-}
-
-function isStrataStatus(value: unknown): value is StrataStatus {
-  return isObject(value)
-    && value.ok === true
-    && typeof value.ready === 'boolean'
-    && (value.profile === null || typeof value.profile === 'string')
-    && typeof value.model === 'string'
-    && typeof value.context === 'number'
-    && typeof value.vision === 'boolean'
-    && typeof value.running === 'boolean'
-    && (value.runningProfile === null || typeof value.runningProfile === 'string')
-    && (value.runningLabel === null || typeof value.runningLabel === 'string')
-    && Array.isArray(value.profiles) && value.profiles.every(isStrataProfileInfo)
-}
-
 export const chatApi: ChatApi = {
-  getStrataStatus(options = {}) {
-    const query = options.profile ? `?profile=${encodeURIComponent(options.profile)}` : ''
-    return apiClient.request<StrataStatus>(`/api/chat/strata/status${query}`, {
-      cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.status, readOnly: true,
-      validate: isStrataStatus,
-    })
-  },
-  setStrataRunning(action, options = {}) {
-    return apiClient.request<StrataStatus>(`/api/chat/strata/${action}`, {
-      method: 'POST',
-      body: options.profile ? { profile: options.profile } : {},
-      signal: options.signal,
-      timeoutMs: action === 'start' ? 190_000 : 90_000,
-      validate: value => isStrataStatus(value) && value.ready === (action === 'start'),
-    })
-  },
   getMuseStatus(options = {}) {
     return apiClient.request<MuseChatStatus>('/api/chat/muse/status', {
       cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.status,
@@ -263,210 +188,10 @@ export const chatApi: ChatApi = {
   },
 }
 
-export type ChannelCharacter = 'nene' | 'natsume'
-export type QqCharacterId = ChannelCharacter | `card-${string}`
-type ChannelPhase = 'disabled' | 'connecting' | 'online' | 'error'
-const qqChatProviders = ['default', 'chatgpt', 'chatgpt-private'] as const
-export type QqChatProvider = typeof qqChatProviders[number]
-const qqOwnerBonds = ['default', 'close', 'intimate'] as const
-export type QqOwnerBond = typeof qqOwnerBonds[number]
-const qqVoiceModes = ['off', 'on-demand', 'auto'] as const
-export type QqVoiceMode = typeof qqVoiceModes[number]
-export type QqVoiceProfile = string
-export const qqMuseContextLimits = [6, 16, 32, 64] as const
-
-interface QqGroup { id: string; label: string; ownerBound?: boolean }
-interface QqFriend { id: string; label: string }
-
-interface QqChannelPreferences {
-  enabled: boolean
-  character: QqCharacterId
-  chatProvider?: QqChatProvider
-  ownerBond?: QqOwnerBond
-  ownerCallName?: string
-  ownerNote?: string
-  voiceMode?: QqVoiceMode
-  groupVoice?: boolean
-  voiceProfile?: QqVoiceProfile
-  drawing: boolean
-  groupDrawing: boolean
-  groupNaturalReplies?: boolean
-  groupMuse?: boolean
-  privateMuse?: boolean
-  groupMuseAll?: boolean
-  museContextLimit?: number
-  museProactive?: boolean
-}
-
-export interface QqChannelStatus extends QqChannelPreferences {
-  id: string
-  name: string
-  configured: boolean
-  appId: string | null
-  groupMuseStatus?: 'remoteDisabled' | 'waiting' | 'receiving' | 'vmConfigured' | 'vmUnavailable' | 'vmConfigError' | null
-  groups: QqGroup[]
-  friends?: QqFriend[]
-  paired: boolean
-  phase: ChannelPhase
-  detail: string | null
-  pairCode: string | null
-  pairExpiresAt: number | null
-  groupPairCode: string | null
-  groupPairExpiresAt: number | null
-  friendPairCode?: string | null
-  friendPairExpiresAt?: number | null
-}
-
-export interface QqExtensionStatus {
-  state: 'missing' | 'invalid' | 'ready'
-  directory: string
-  version: string
-  downloadUrl: string
-}
-
-export interface QqBotsResponse {
-  bots: QqChannelStatus[]
-  bot?: QqChannelStatus
-  qqExtension?: QqExtensionStatus | null
-}
-
-interface QqChannelSettings extends QqChannelPreferences {
-  name?: string
-  appId: string
-  secret?: string
-}
-
-export interface QqChatCardOption {
-  id: `card-${string}`
-  name: string
-  catalogId?: string
-}
-
-export interface QqVoiceServiceStatus {
-  online: boolean
-  available?: boolean
-  engineId: string
-  engine: string
-  clientSide?: boolean
-  voices?: Record<string, boolean>
-  voiceLabels?: Record<string, string>
-  voiceCatalogMap?: Record<string, string>
-}
-
-function isQqCharacter(value: unknown): value is QqCharacterId {
-  return value === 'nene' || value === 'natsume'
-    || (typeof value === 'string' && /^card-[a-f0-9]{64}$/.test(value))
-}
-
-function validateBot(value: unknown): boolean {
-  if (!isObject(value)) return false
-  return value.ok === true && !('secret' in value) && !('sealedSecret' in value)
-    && typeof value.id === 'string' && value.id.length > 0
-    && typeof value.name === 'string'
-    && typeof value.configured === 'boolean' && typeof value.enabled === 'boolean'
-    && typeof value.drawing === 'boolean' && typeof value.paired === 'boolean' && typeof value.groupDrawing === 'boolean'
-    && [value.groupMuse, value.privateMuse, value.groupMuseAll, value.museProactive, value.groupVoice, value.groupNaturalReplies]
-      .every(flag => flag === undefined || typeof flag === 'boolean')
-    && (value.chatProvider === undefined || qqChatProviders.some(provider => provider === value.chatProvider))
-    && (value.ownerBond === undefined || qqOwnerBonds.some(bond => bond === value.ownerBond))
-    && [value.ownerCallName, value.ownerNote].every(item => item === undefined || typeof item === 'string')
-    && (value.voiceMode === undefined || qqVoiceModes.some(mode => mode === value.voiceMode))
-    && (value.voiceProfile === undefined || (typeof value.voiceProfile === 'string' && (value.voiceProfile === 'auto' || /^[a-z0-9][a-z0-9_-]{0,63}$/.test(value.voiceProfile))))
-    && (value.museContextLimit === undefined || qqMuseContextLimits.some(limit => limit === value.museContextLimit))
-    && (value.groupMuseStatus == null || ['remoteDisabled', 'waiting', 'receiving', 'vmConfigured', 'vmUnavailable', 'vmConfigError'].includes(String(value.groupMuseStatus)))
-    && Array.isArray(value.groups) && value.groups.every(group => isObject(group)
-      && typeof group.id === 'string' && typeof group.label === 'string'
-      && (group.ownerBound === undefined || typeof group.ownerBound === 'boolean'))
-    && (value.friends === undefined || (Array.isArray(value.friends) && value.friends.every(friend => isObject(friend)
-      && typeof friend.id === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(friend.id)
-      && typeof friend.label === 'string')))
-    && isQqCharacter(value.character)
-    && ['disabled', 'connecting', 'online', 'error'].includes(String(value.phase))
-    && [value.appId, value.detail, value.pairCode, value.groupPairCode].every(item => item === null || typeof item === 'string')
-    && [value.pairExpiresAt, value.groupPairExpiresAt].every(item => item === null || typeof item === 'number' && Number.isFinite(item))
-    && (value.friendPairCode == null || typeof value.friendPairCode === 'string' && /^[a-f0-9]{12}$/.test(value.friendPairCode))
-    && (value.friendPairExpiresAt == null || typeof value.friendPairExpiresAt === 'number' && Number.isFinite(value.friendPairExpiresAt))
-}
-
-function validateBots(value: ApiResponseObject): boolean {
-  const ext = value.qqExtension
-  const validExt = ext == null || (isObject(ext)
-    && ['missing', 'invalid', 'ready'].includes(String(ext.state))
-    && typeof ext.directory === 'string' && ext.directory.length > 0
-    && typeof ext.version === 'string' && /^\d+\.\d+\.\d+$/.test(ext.version)
-    && typeof ext.downloadUrl === 'string' && ext.downloadUrl.startsWith('https://'))
-  return value.ok === true
-    && Array.isArray(value.bots) && value.bots.every(validateBot)
-    && (value.bot === undefined || validateBot(value.bot))
-    && validExt
-}
-
-function validateCards(value: ApiResponseObject): boolean {
-  return Array.isArray(value.cards)
-    && value.cards.every(card => isObject(card)
-      && typeof card.id === 'string' && /^card-[a-f0-9]{64}$/.test(card.id)
-      && typeof card.name === 'string'
-      && (card.catalogId === undefined || typeof card.catalogId === 'string'))
-}
-
-function validateVoiceStatus(value: ApiResponseObject): boolean {
-  return typeof value.online === 'boolean'
-    && (value.available === undefined || typeof value.available === 'boolean')
-    && typeof value.engineId === 'string'
-    && typeof value.engine === 'string'
-    && (value.clientSide === undefined || typeof value.clientSide === 'boolean')
-    && (value.voices === undefined || isObject(value.voices))
-}
-
-const qqBotsPath = '/api/workspace/companion-channels/qq/bots'
-
-export const companionQqApi = {
-  list: (signal: AbortSignal) => apiClient.request<QqBotsResponse>(qqBotsPath, { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 8000, validate: validateBots }),
-  create: (body: QqChannelSettings, signal: AbortSignal) => apiClient.request<QqBotsResponse>(qqBotsPath, { method: 'POST', body, signal, timeoutMs: 10_000, validate: validateBots }),
-  update: (botId: string, body: QqChannelSettings, signal: AbortSignal) => apiClient.request<QqBotsResponse>(`${qqBotsPath}/${encodeURIComponent(botId)}`, { method: 'PUT', body, signal, timeoutMs: 10_000, validate: validateBots }),
-  remove: (botId: string, signal: AbortSignal) => apiClient.request<QqBotsResponse>(`${qqBotsPath}/${encodeURIComponent(botId)}`, { method: 'DELETE', signal, timeoutMs: 8000, validate: validateBots }),
-  pair: (botId: string, signal: AbortSignal) => apiClient.request<QqBotsResponse>(`${qqBotsPath}/${encodeURIComponent(botId)}/pair`, { method: 'POST', signal, timeoutMs: 8000, validate: validateBots }),
-  pairGroup: (botId: string, label: string, signal: AbortSignal) => apiClient.request<QqBotsResponse>(`${qqBotsPath}/${encodeURIComponent(botId)}/pair-group`, { method: 'POST', body: { label }, signal, timeoutMs: 8000, validate: validateBots }),
-  removeGroup: (botId: string, groupId: string, signal: AbortSignal) => apiClient.request<QqBotsResponse>(`${qqBotsPath}/${encodeURIComponent(botId)}/groups/${encodeURIComponent(groupId)}`, { method: 'DELETE', signal, timeoutMs: 8000, validate: validateBots }),
-  pairFriend: (botId: string, label: string, signal: AbortSignal) => apiClient.request<QqBotsResponse>(`${qqBotsPath}/${encodeURIComponent(botId)}/pair-friend`, { method: 'POST', body: { label }, signal, timeoutMs: 8000, validate: validateBots }),
-  removeFriend: (botId: string, friendId: string, signal: AbortSignal) => apiClient.request<QqBotsResponse>(`${qqBotsPath}/${encodeURIComponent(botId)}/friends/${encodeURIComponent(friendId)}`, { method: 'DELETE', signal, timeoutMs: 8000, validate: validateBots }),
-  cards: (signal: AbortSignal) => apiClient.request<{ cards: QqChatCardOption[] }>('/api/chat/cards', { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 10_000, validate: validateCards }),
-  voiceStatus: (signal: AbortSignal) => apiClient.request<QqVoiceServiceStatus>('/api/tts-status', { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 8000, validate: validateVoiceStatus }),
-}
-
-interface WeChatChannelSettings {
-  enabled: boolean
-  drawing: boolean
-  character: ChannelCharacter
-}
-
-export interface WeChatChannelStatus extends WeChatChannelSettings {
-  paired: boolean
-  keyCreated: boolean
-  origin: string
-  credentials: { token: string; pairCode: string; pairExpiresAt: number } | null
-}
-
-function validateWeChat(value: ApiResponseObject): boolean {
-  const credentials = value.credentials as WeChatChannelStatus['credentials']
-  return value.ok === true && typeof value.origin === 'string' && (value.character === 'nene' || value.character === 'natsume')
-    && [value.enabled, value.drawing, value.paired, value.keyCreated].every(item => typeof item === 'boolean')
-    && (credentials === null || Boolean(credentials && /^[a-f0-9]{64}$/.test(credentials.token)
-      && /^[a-f0-9]{12}$/.test(credentials.pairCode) && Number.isFinite(credentials.pairExpiresAt)))
-}
-
-const weChatPath = '/api/workspace/companion-channels/wechat'
-export const companionWeChatApi = {
-  status: (signal: AbortSignal) => apiClient.request<WeChatChannelStatus>(weChatPath, { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 8000, validate: validateWeChat }),
-  save: (body: WeChatChannelSettings, signal: AbortSignal) => apiClient.request<WeChatChannelStatus>(weChatPath, { method: 'PUT', body, signal, timeoutMs: 8000, validate: validateWeChat }),
-  key: (signal: AbortSignal) => apiClient.request<WeChatChannelStatus>(`${weChatPath}/key`, { method: 'POST', signal, timeoutMs: 8000, validate: validateWeChat }),
-}
-
 export type ScreenWatchConnection =
   | { provider: 'api'; origin: string; baseUrl: string; model: string; apiKey: string; hostConfig?: false }
   | { provider: 'api'; origin: string; hostConfig: true }
   | { provider: 'chatgpt'; origin: string; chatgptClientId: string; model: string }
-  | { provider: 'strata'; origin: string; strataProfile: string }
 
 export interface ScreenWatchCommentResult {
   text: string
@@ -478,7 +203,7 @@ export function screenWatchConnection(baseUrl: string, model: string, apiKey: st
   try {
     const url = new URL(baseUrl)
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || !model.trim()
-      || model.trim() === 'huiyu-local' || chatApiVendorFor(baseUrl, model) === 'strata') return null
+      || model.trim() === 'huiyu-local') return null
     return { provider: 'api', origin: url.origin, baseUrl, model, apiKey }
   } catch { return null }
 }
@@ -530,11 +255,9 @@ export async function requestScreenWatchComment(options: {
   let emotion: import('@/utils/emotionRuntime').ChatEmotion | null = null
   const providerBody = connection.provider === 'chatgpt'
     ? { provider: 'chatgpt', chatgptClientId: connection.chatgptClientId || undefined, model: connection.model || undefined }
-    : connection.provider === 'strata'
-      ? { provider: 'strata', strataProfile: connection.strataProfile || undefined }
-      : connection.hostConfig
-        ? { provider: 'api', hostConfig: true }
-        : { provider: 'api', model: connection.model, api: { baseUrl: connection.baseUrl, model: connection.model, apiKey: connection.apiKey } }
+    : connection.hostConfig
+      ? { provider: 'api', hostConfig: true }
+      : { provider: 'api', model: connection.model, api: { baseUrl: connection.baseUrl, model: connection.model, apiKey: connection.apiKey } }
   const response = await runtimeFetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -522,6 +522,157 @@ priv fn first_weight_in_dir(dir: str) -> str needs { std.sys.Fs } {
     ""
 }
 
+priv fn path_leaf_name(p: str) -> str {
+    let norm = p.replace("\\", "/")
+    let last_sep = 0u64
+    let found = false
+    for i in 0u64..norm.len() {
+        if norm.byte(i) == 47u8 {
+            last_sep = i
+            found = true
+        }
+    }
+    if found { norm[(last_sep + 1u64)..norm.len()].clone() } else { norm }
+}
+
+pub struct ResolvedModelWeights {
+    pub found: bool
+    pub model_dir: str
+    pub weight_path: str
+    pub checkpoint_filename: str
+    pub is_convrot_cache: bool
+}
+
+/// Unified model directory & weight probe shared by setup plan, `/api/moss/status`,
+/// `/api/muse/options`, and `sd_models_pool` inference loading.
+/// For `*-sdcpp` models, checks `<models_root>/<id>` first and falls back to the legacy Rust
+/// directory `<models_root>/<id_without_sdcpp>` (e.g. `moss-miaomiao-base-v1.1`), probing
+/// both the directory root and `transformer/` subdirectory for official & legacy checkpoints.
+pub fn resolve_local_model_weights(models_root: str, model_id: str) -> ResolvedModelWeights needs { std.sys.Fs } {
+    let empty = ResolvedModelWeights {
+        found: false,
+        model_dir: "",
+        weight_path: "",
+        checkpoint_filename: "",
+        is_convrot_cache: false,
+    }
+    if models_root.is_empty() || model_id.is_empty() {
+        return empty
+    }
+    if model_id.contains("..") || model_id.contains("/") || model_id.contains("\\") {
+        return empty
+    }
+    let spec_opt = huiyu_contracts.lookup_image_model_spec(model_id)
+    let is_anima = match spec_opt {
+        .Some(s) => s.family == "anima"
+        .None => false
+    }
+    let dir_cands = huiyu_contracts.image_model_dir_candidates(model_id)
+    let ckpt_cands = huiyu_contracts.image_model_checkpoint_candidates(model_id)
+
+    // 1. For Anima CUDA, prefer prepacked ConvRot H256 INT8 cache inside candidate dirs
+    if is_anima {
+        for di in 0u64..dir_cands.len() {
+            let cand_dir = std.path.join(models_root, dir_cands[di])
+            if !dc_dir_exists(cand_dir) { continue }
+            let convrot_dir = std.path.join(cand_dir, ".convrot-cache")
+            let conv_entries = dc_list_dir(convrot_dir)
+            for ci in 0u64..conv_entries.len() {
+                let n = conv_entries[ci].name.clone()
+                if n.starts_with("sd-anima-q8-h256-v1-") && n.ends_with(".safetensors") {
+                    let wp = std.path.join(convrot_dir, n)
+                    return ResolvedModelWeights {
+                        found: true,
+                        model_dir: cand_dir,
+                        weight_path: wp,
+                        checkpoint_filename: n,
+                        is_convrot_cache: true,
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. Check official & legacy checkpoint filenames in `<cand_dir>` and `<cand_dir>/transformer/`
+    for di in 0u64..dir_cands.len() {
+        let cand_dir = std.path.join(models_root, dir_cands[di])
+        if !dc_dir_exists(cand_dir) { continue }
+        for ki in 0u64..ckpt_cands.len() {
+            let ckpt = ckpt_cands[ki]
+            let direct = std.path.join(cand_dir, ckpt)
+            if dc_file_exists(direct) {
+                return ResolvedModelWeights {
+                    found: true,
+                    model_dir: cand_dir,
+                    weight_path: direct.clone(),
+                    checkpoint_filename: path_leaf_name(direct),
+                    is_convrot_cache: false,
+                }
+            }
+            if !ckpt.contains("/") && !ckpt.contains("\\") {
+                let tf_p = std.path.join(std.path.join(cand_dir, "transformer"), ckpt)
+                if dc_file_exists(tf_p) {
+                    return ResolvedModelWeights {
+                        found: true,
+                        model_dir: cand_dir,
+                        weight_path: tf_p.clone(),
+                        checkpoint_filename: path_leaf_name(tf_p),
+                        is_convrot_cache: false,
+                    }
+                }
+            }
+        }
+    }
+
+    // 3. Fallback scan for any `.safetensors` / `.gguf` in `<cand_dir>` or `<cand_dir>/transformer/`
+    for di in 0u64..dir_cands.len() {
+        let cand_dir = std.path.join(models_root, dir_cands[di])
+        if !dc_dir_exists(cand_dir) { continue }
+        let root_w = first_weight_in_dir(cand_dir)
+        if !root_w.is_empty() {
+            return ResolvedModelWeights {
+                found: true,
+                model_dir: cand_dir,
+                weight_path: root_w.clone(),
+                checkpoint_filename: path_leaf_name(root_w),
+                is_convrot_cache: false,
+            }
+        }
+        let tf_w = first_weight_in_dir(std.path.join(cand_dir, "transformer"))
+        if !tf_w.is_empty() {
+            return ResolvedModelWeights {
+                found: true,
+                model_dir: cand_dir,
+                weight_path: tf_w.clone(),
+                checkpoint_filename: path_leaf_name(tf_w),
+                is_convrot_cache: false,
+            }
+        }
+    }
+
+    // 4. Fallback for Diffusers / non-single-file models (e.g. video models or BF16 Diffusers dirs)
+    let allow_dir_marker = match spec_opt {
+        .Some(s) => s.checkpoint_filename.is_empty()
+        .None => true
+    }
+    if allow_dir_marker {
+        for di in 0u64..dir_cands.len() {
+            let cand_dir = std.path.join(models_root, dir_cands[di])
+            if dc_dir_has_model_weights(cand_dir) {
+                return ResolvedModelWeights {
+                    found: true,
+                    model_dir: cand_dir,
+                    weight_path: "",
+                    checkpoint_filename: "",
+                    is_convrot_cache: false,
+                }
+            }
+        }
+    }
+
+    empty
+}
+
 priv fn resolve_session_config_strict(
     models_root: str,
     model_id: str,
@@ -587,8 +738,8 @@ priv fn resolve_session_config_strict(
         }
     }
 
-    let model_dir = std.path.join(models_root, model_id)
     let diff_path = ""
+    let resolved_dir = std.path.join(models_root, model_id)
     let linear_type = ""
     let wtype = ""
     let packed = false
@@ -600,41 +751,20 @@ priv fn resolve_session_config_strict(
         }
     }
 
-    // 2. For Anima CUDA, prefer prepacked ConvRot H256 INT8 cache + linear_type="dit=i8"
-    if diff_path.is_empty() && spec.family == "anima" {
-        let convrot_dir = std.path.join(model_dir, ".convrot-cache")
-        let conv_entries = dc_list_dir(convrot_dir)
-        for i in 0u64..conv_entries.len() {
-            let n = conv_entries[i].name
-            if n.starts_with("sd-anima-q8-h256-v1-") && n.ends_with(".safetensors") {
-                diff_path = std.path.join(convrot_dir, n)
+    // 2. Unified model directory & checkpoint probe (handles `-sdcpp`, legacy non-`-sdcpp` dirs,
+    //    `transformer/` subdirs, Anima ConvRot cache, and legacy checkpoint aliases)
+    if diff_path.is_empty() {
+        let probed = resolve_local_model_weights(models_root, model_id)
+        if probed.found && !probed.weight_path.is_empty() {
+            diff_path = probed.weight_path
+            if !probed.model_dir.is_empty() {
+                resolved_dir = probed.model_dir
+            }
+            if probed.is_convrot_cache {
                 linear_type = "dit=i8"
                 packed = true
-                break
             }
         }
-    }
-
-    // 3. Official checkpoint filename inside `<models_root>/<model_id>/`
-    if diff_path.is_empty() && !spec.checkpoint_filename.is_empty() {
-        let p = std.path.join(model_dir, spec.checkpoint_filename)
-        if dc_file_exists(p) {
-            diff_path = p
-        }
-    }
-
-    // 4. MOSS legacy Python layout reuse (`<base>/transformer/<ckpt>` matching adapters.rs:116-135)
-    if diff_path.is_empty() && spec.family == "moss-image" && model_id.ends_with("-sdcpp") && !spec.checkpoint_filename.is_empty() {
-        let base_id = model_id[0u64..(model_id.len() - 6u64)].clone()
-        let legacy_p = std.path.join(std.path.join(std.path.join(models_root, base_id), "transformer"), spec.checkpoint_filename)
-        if dc_file_exists(legacy_p) {
-            diff_path = legacy_p
-        }
-    }
-
-    // 5. Fallback scan inside `<models_root>/<model_id>` ONLY (never another model's directory!)
-    if diff_path.is_empty() && dc_dir_exists(model_dir) {
-        diff_path = first_weight_in_dir(model_dir)
     }
 
     if diff_path.is_empty() || !dc_file_exists(diff_path) {
@@ -656,12 +786,16 @@ priv fn resolve_session_config_strict(
     let clip_l_path = if !spec.clip_l_rel.is_empty() { std.path.join(models_root, spec.clip_l_rel) } else { "" }
     let t5_path = if !spec.t5xxl_rel.is_empty() { std.path.join(models_root, spec.t5xxl_rel) } else { "" }
 
-    // MOSS tokenizer fallback to `<base>/tokenizer/tokenizer.json`
-    if !tok_path.is_empty() && !dc_file_exists(tok_path) && spec.family == "moss-image" && model_id.ends_with("-sdcpp") {
-        let base_id = model_id[0u64..(model_id.len() - 6u64)].clone()
-        let alt_tok = std.path.join(std.path.join(std.path.join(models_root, base_id), "tokenizer"), "tokenizer.json")
-        if dc_file_exists(alt_tok) {
-            tok_path = alt_tok
+    // MOSS tokenizer fallback to `<resolved_dir>/tokenizer/tokenizer.json` or `<base>/tokenizer/tokenizer.json`
+    if !tok_path.is_empty() && !dc_file_exists(tok_path) && spec.family == "moss-image" {
+        let resolved_tok = std.path.join(std.path.join(resolved_dir, "tokenizer"), "tokenizer.json")
+        if dc_file_exists(resolved_tok) {
+            tok_path = resolved_tok
+        } else if huiyu_contracts.strip_sdcpp_suffix(model_id) is .Some(base_id) {
+            let alt_tok = std.path.join(std.path.join(std.path.join(models_root, base_id), "tokenizer"), "tokenizer.json")
+            if dc_file_exists(alt_tok) {
+                tok_path = alt_tok
+            }
         }
     }
 
@@ -682,7 +816,7 @@ priv fn resolve_session_config_strict(
     }
 
     // Placement policy delegated to pure `huiyu_control.plan_sd_memory_placement` (`caps: []`)
-    let diff_bytes = if spec.family == "anima" { sd_file_size_or_zero(diff_path) } else { 0u64 }
+    let diff_bytes = if spec.family == "anima" || spec.family == "moss-image" { sd_file_size_or_zero(diff_path) } else { 0u64 }
     let placement = huiyu_control.plan_sd_memory_placement(huiyu_control.SdPlacementRequest {
         family: spec.family.clone(),
         model_id: spec.id.clone(),

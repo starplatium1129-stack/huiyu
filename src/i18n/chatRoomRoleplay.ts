@@ -60,7 +60,6 @@ const messages = {
   samplingApplies: "API 与 Ollama 生效",
   samplingHint: "留空表示跟随模型默认（当前模式：{value}）。",
   defaultValue: "默认",
-  dry: "DRY Multiplier (0–4，仅本地 llama.cpp)",
   restoreDefaults: "恢复全部默认",
   regexRules: "显示正则替换（{length} 条）",
   regexHelp: "仅用于画面显示过滤（如清理多余标记），原存档保持不变。",

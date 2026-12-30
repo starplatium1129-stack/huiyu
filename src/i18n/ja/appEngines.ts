@@ -57,7 +57,6 @@ export default {
   voiceOff: 'オフ',
   voiceSystem: 'システム読み上げ',
   voiceOpenAi: 'クラウド音声 API',
-  voiceGptSovitsNative: 'GPT-SoVITS ローカル',
   voiceIrodoriNative: 'Irodori-TTS ローカル',
   irodoriUnverified: 'Irodori-TTS のローカル動作確認が未完了です。「音声設定」で確認してください。',
   irodoriUnconfigured: 'このキャラクターは Irodori 音声が未設定です。「音声設定」で日本語参照音声を選んでください。',

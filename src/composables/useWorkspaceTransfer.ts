@@ -6,10 +6,9 @@ import { buildArtworkFileName } from '@/utils/artworkDownload'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { imgCount, imgPage } from '@/platform/web/imageStore'
 import { readWebBackupImage } from '../platform/web/profileBackupSource'
-import { exportArtworkImages, workspaceBackupActive } from '../platform/desktop/backupActions'
+import { workspaceBackupActive } from '../platform/desktop/backupActions'
 import { onDesktopRuntime } from '../platform/desktop/runtime'
 import { imageMediaSession } from '../platform/imageMediaSession'
-import { hostApi } from '@/platform/desktop/hostApi'
 
 /** Each backup operation retains its source until its own completion or cancellation. */
 export function captureBackupSource(controller: AbortController, desktop: boolean) {
@@ -58,7 +57,6 @@ export function useBackupImageExport({ busy, desktopActive, onFlash }: BackupIma
   const imageExportProgress = ref<BackupExportProgress | null>(null)
   let imageExportController: AbortController | null = null
   let disposed = false
-  const nativeImageExport = Boolean(hostApi())
   const imageDownloadUrls = new Map<string, { timer: number; bytes: number }>()
   let downloadBytes = 0
   function releaseImageUrl(url: string) {
@@ -96,12 +94,6 @@ export function useBackupImageExport({ busy, desktopActive, onFlash }: BackupIma
     let completed = 0
     onFlash(t('collectingImages'))
     try {
-      check()
-      if (desktop && nativeImageExport) {
-        const message = await exportArtworkImages(controller.signal, value => { if (!disposed) imageExportProgress.value = value })
-        if (!disposed) onFlash(message)
-        return
-      }
       check()
       for await (const { entries, total } of backupImagePages(desktop,controller.signal)) for (const record of entries) {
         imageExportProgress.value = { completed, total }
@@ -171,5 +163,5 @@ export function useBackupImageExport({ busy, desktopActive, onFlash }: BackupIma
     }
   }
 
-  return { imageExportProgress, exportImages, cancelExport, nativeImageExport }
+  return { imageExportProgress, exportImages, cancelExport }
 }

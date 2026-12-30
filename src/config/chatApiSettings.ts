@@ -38,7 +38,6 @@ const details: Record<ApiVendor, PresetDetails> = {
     docsUrl: 'https://platform.kimi.com/docs/get-api-key' },
   cliproxy: { get note() { return tConfigCatalog('chatApiNoteLocalProxy') }, local: true,
     docsUrl: 'https://help.router-for.me/' },
-  strata: { get note() { return tConfigCatalog('chatApiNoteLocalQwen4') }, local: true },
   lmstudio: { get note() { return tConfigCatalog('chatApiNoteLocalModel') }, local: true,
     docsUrl: 'https://lmstudio.ai/docs/developer/core/server' },
   ollama: { get note() { return tConfigCatalog('chatApiNoteLocalSvc') }, local: true,

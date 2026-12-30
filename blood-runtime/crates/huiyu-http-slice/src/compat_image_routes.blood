@@ -652,9 +652,66 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_compat_image_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { StudioTaskService, http.SseHub } {
+) -> Option<http.Outcome> needs { StudioTaskService, http.SseHub, WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, OrtService, ChatHostService, ChatGptOAuthService, ControlLogService } {
     if meta.route_id < 10701u32 || meta.route_id > 10790u32 {
         return .None
+    }
+    if meta.route_id == ROUTE_INTERROGATE_STATUS {
+        let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let q_s = q_opt ?? ""
+        let api_hdr = req.header("x-aics-interrogate-api")
+        return .Some(.Reply(ws_json_response(200u16, build_interrogate_status_json_with_assist(q_s, api_hdr))))
+    }
+    if meta.route_id == ROUTE_INTERROGATE_RAW {
+        let bs = req.body_bytes()
+        if bs.len() == 0u64 {
+            return .Some(.Reply(http.Response.error_json(400u16, "EMPTY_IMAGE", "empty image body")))
+        }
+        if bs.len() > 20_971_520u64 {
+            return .Some(.Reply(http.Response.error_json(413u16, "IMAGE_TOO_LARGE", "image exceeds 20 MiB limit")))
+        }
+        let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let q_s = q_opt ?? ""
+        let thresh_s = ws_query_param(q_s, "threshold") ?? "0.17"
+        let threshold = try { std.num.parse_f64(thresh_s)? } catch { std.Malformed { .. } => 0.17 }
+        if threshold < 0.01 || threshold > 0.99 {
+            return .Some(.Reply(http.Response.error_json(400u16, "INVALID_THRESHOLD", "threshold 须位于 [0.01, 0.99]")))
+        }
+        let decoded = try {
+            huiyu_sd_cpp_ffi.decode_rgb8_png(bs)?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_PNG", "PNG 解码失败：${message}")))
+        }
+        let cfg_ws = WorkspaceEnv.config().workspace_dir
+        let ws_root = if cfg_ws.trim().is_empty() { "runtime" } else { cfg_ws }
+        let tmp_dir = std.path.join(ws_root, "tmp")
+        let _ = ws_try_mkdir(tmp_dir)
+        let tmp_img = std.path.join(tmp_dir, "interrogate-assist-${meta.conn_id}.png")
+        let img_vec = Vec.with_capacity<u8>(bs.len())
+        for i in 0u64..bs.len() { img_vec.push(bs[i]) }
+        let _ = try { std.sys.Fs.write(tmp_img, img_vec)? } catch { std.sys.IoError { .. } => return .Some(.Reply(http.Response.error_json(500u16, "TMP_WRITE_FAILED", "failed to stage interrogate image"))) }
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+        let tag_res = try {
+            OrtService.run_pixai_tag(OrtPixaiTagRequest {
+                image_path: tmp_img,
+                threshold,
+                runtime_dir: resolve_ort_runtime_dir(""),
+                model_path: pp.model_path,
+                tags_path: pp.tags_path,
+            })?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, message, .. } => return .Some(.Reply(http.Response.error_json(status, "INTERROGATE_FAILED", message)))
+        }
+        let api_hdr = req.header("x-aics-interrogate-api")
+        return .Some(.Reply(ws_json_response(200u16, enrich_pixai_with_ai_assist(
+            tag_res.result,
+            decoded.width,
+            decoded.height,
+            decoded.rgb.view_of(),
+            threshold,
+            q_s,
+            api_hdr,
+        ))))
     }
     // Live SSE: 6-family direct job progress streams (`/api/{anima,creative,moss,qwen,keyframe,manga}/jobs/{id}/events`)
     // Emits unnamed default SSE events (`onmessage`) with `{"ok":true,"job":{...}}` + 15s `event: ping\ndata: 1`

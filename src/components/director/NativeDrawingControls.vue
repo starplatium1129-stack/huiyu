@@ -336,13 +336,13 @@ function editOriginal() {
 
       <slot v-if="isMoss" name="style" />
 
-      <section v-if="isMoss && state.result.value && (state.selected.value?.mossRemacri || (state.selected.value?.mossUpscalers?.length ?? 0) > 0 || state.result.value.input.mossUpscaleScale)" class="native-upscale-card" :aria-label="t('upscaleRegion')">
+      <section v-if="isMoss && state.result.value && ((state.selected.value?.mossUpscalers?.length ?? 0) > 0 || state.result.value.input.mossUpscaleScale)" class="native-upscale-card" :aria-label="t('upscaleRegion')">
         <div class="native-upscale-head">
           <strong>{{ t('upscale') }}</strong>
           <span class="native-micro-badge">{{ state.result.value.input.mossUpscaleScale ? t('scaledCopy', { mossUpscaleScale: String(state.result.value.input.mossUpscaleScale) }) : t('keepOriginal') }}</span>
         </div>
         <div class="native-buttons">
-          <template v-if="(state.selected.value?.mossRemacri || (state.selected.value?.mossUpscalers?.length ?? 0) > 0) && !state.result.value.input.mossUpscaleScale">
+          <template v-if="(state.selected.value?.mossUpscalers?.length ?? 0) > 0 && !state.result.value.input.mossUpscaleScale">
             <template v-if="!state.selected.value?.mossUpscalers?.length || state.selected.value.mossUpscalers.includes('2x-AnimeSharpV2_MoSR_Sharp')">
               <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(1.5, '2x-AnimeSharpV2_MoSR_Sharp')">{{ t('upscaleHalf') }}</button>
               <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(2, '2x-AnimeSharpV2_MoSR_Sharp')">{{ t('upscaleDouble') }}</button>

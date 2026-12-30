@@ -1,14 +1,11 @@
 import type { VoiceRunnerRepairMessageKey } from '../voiceRunnerRepair'
 
 export default {
-  gsv: "GPT-SoVITS native runtime",
   vox: "VoxCPM2 runtime",
-  ortMissing: "Shared ONNX Runtime was not detected",
   runnerMissing: "No usable VoxCPM2 runner detected",
   cudaMissing: "Shared CUDA runtime was not detected",
   preparing: "Preparing native voice components…",
   checking: "Checking local components…",
-  ortOnly: "Only Microsoft ONNX Runtime will be restored. GPT-SoVITS also requires the native runner, base models and voices",
   runnerAndCuda: "Restore the runner and required shared CUDA components",
   cudaOnly: "Restore shared CUDA only. Skip this if VoxCPM2 already speaks normally",
   keep: "{value}. Models, voices and settings will be kept.",
@@ -26,7 +23,6 @@ export default {
   unknown: "Voice status is out of sync. Check again.",
   workspaceChanged: "The workspace changed. Restart HUIYU and check again.",
   manifestMissing: "This version has no voice repair manifest. Update the desktop app.",
-  ortRequirements: "ONNX Runtime needs a supported x64 edition of Windows 10 22H2 or later.",
   requirements: "Automatic repair needs a supported Windows x64 system, NVIDIA GPU and driver.",
   architectureMissing: "This installer has no VoxCPM2 runner for your GPU. Use an installer for your architecture and keep your AI workspace.",
   requiredSpace: "Check that the workspace has at least this much free space: ",

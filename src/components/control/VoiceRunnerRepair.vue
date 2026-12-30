@@ -11,24 +11,22 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 
 const props = defineProps<{
   status: VoiceSetupStatus
-  engine?: 'voxcpm2' | 'gpt-sovits-native'
+  engine?: 'voxcpm2'
   blocked: boolean
 }>()
 const emit = defineEmits<{ started: []; installed: [operation: InferenceSetupOperation]; refresh: [] }>()
 const setup = useVoiceRunnerSetup(computed(() => props.blocked), op => emit('installed', op))
 const { plan, nativeRunners, busy, checking, canCancel, message, error, runnerOperation } = setup
-const isGsv = computed(() => props.engine === 'gpt-sovits-native')
-const target = computed(() => isGsv.value ? 'onnx-runtime' : props.status.checks.voxcpmNativeBin ? 'cuda-runtime' : 'voxcpm2')
+const target = computed(() => props.status.checks.voxcpmNativeBin ? 'cuda-runtime' : 'voxcpm2')
 const cuda = computed(() => nativeRunners.value?.cudaRuntime)
-const ort = computed(() => nativeRunners.value?.onnxRuntime)
 const runner = computed(() => nativeRunners.value?.runners.find(item => item.id === 'voxcpm2'))
-const item = computed(() => target.value === 'onnx-runtime' ? ort.value : target.value === 'cuda-runtime' ? cuda.value : runner.value)
+const item = computed(() => target.value === 'cuda-runtime' ? cuda.value : runner.value)
 const license = computed(() => cuda.value?.sources?.find(source => source.licenseUrl)?.licenseUrl)
 const unavailable = computed(() => {
   const checks = props.status.checks
   if (!isLocalStudioHost()) return voiceRunnerRepairText('localOnly')
-  if (!isGsv.value && checks.voxcpmNativeDisabled) return voiceRunnerRepairText('disabled')
-  if (!isGsv.value && checks.voxcpmNativeOverride && !checks.voxcpmNativeBin) return voiceRunnerRepairText('customRunnerInvalid')
+  if (checks.voxcpmNativeDisabled) return voiceRunnerRepairText('disabled')
+  if (checks.voxcpmNativeOverride && !checks.voxcpmNativeBin) return voiceRunnerRepairText('customRunnerInvalid')
   return ''
 })
 const reason = computed(() => {
@@ -36,9 +34,7 @@ const reason = computed(() => {
   if (!plan.value || checking.value || busy.value) return ''
   if (setup.workspacePending.value || props.status.workspacePath !== plan.value.workspacePath) return voiceRunnerRepairText('workspaceChanged')
   if (!item.value) return voiceRunnerRepairText('manifestMissing')
-  if (!item.value.supported) return target.value === 'onnx-runtime'
-    ? voiceRunnerRepairText('ortRequirements')
-    : voiceRunnerRepairText('requirements')
+  if (!item.value.supported) return voiceRunnerRepairText('requirements')
   if (target.value === 'voxcpm2' && !runner.value?.manifestAvailable) return voiceRunnerRepairText('architectureMissing')
   if (plan.value.freeBytes === null || plan.value.freeBytes < item.value.requiredBytes) return voiceRunnerRepairText('requiredSpace') + formatSetupBytes(item.value.requiredBytes)
   if (item.value.installed && !item.value.outdated) return voiceRunnerRepairText('mismatch')
@@ -84,10 +80,10 @@ watch(() => props.status, inspect)
 </script>
 
 <template>
-  <div class="voice-repair" :data-state="statusState" :aria-label="isGsv ? voiceRunnerRepairText('gsv') : voiceRunnerRepairText('vox')">
+  <div class="voice-repair" :data-state="statusState" :aria-label="voiceRunnerRepairText('vox')">
     <div class="voice-repair-heading">
       <div class="voice-repair-title">
-        <strong>{{ target === 'onnx-runtime' ? voiceRunnerRepairText('ortMissing') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerMissing') : voiceRunnerRepairText('cudaMissing') }}</strong>
+        <strong>{{ target === 'voxcpm2' ? voiceRunnerRepairText('runnerMissing') : voiceRunnerRepairText('cudaMissing') }}</strong>
       </div>
       <span class="voice-repair-status" role="status">
         <span class="voice-repair-status-dot" :data-state="statusState" aria-hidden="true" />
@@ -104,9 +100,9 @@ watch(() => props.status, inspect)
     <details v-if="item && !reason && !busy && !checking" class="voice-repair-details">
       <StudioDisclosureSummary>{{ voiceRunnerRepairText('diagnostics') }}</StudioDisclosureSummary>
       <div data-disclosure-content class="voice-repair-diagnostics">
-        <p>{{ voiceRunnerRepairText('keep', { value: target === 'onnx-runtime' ? voiceRunnerRepairText('ortOnly') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerAndCuda') : voiceRunnerRepairText('cudaOnly') }) }}</p>
+        <p>{{ voiceRunnerRepairText('keep', { value: target === 'voxcpm2' ? voiceRunnerRepairText('runnerAndCuda') : voiceRunnerRepairText('cudaOnly') }) }}</p>
         <p>{{ item.downloadBytes ? voiceRunnerRepairText('maximum') + formatSetupBytes(item.downloadBytes) : voiceRunnerRepairText('localRestore') }}。
-          <template v-if="target !== 'onnx-runtime' && cuda?.downloadBytes">{{ voiceRunnerRepairText('terms') }}<a :href="license || 'https://docs.nvidia.com/cuda/eula/index.html'" target="_blank" rel="noopener noreferrer">{{ voiceRunnerRepairText('cudaLicense') }}</a>。</template>
+          <template v-if="cuda?.downloadBytes">{{ voiceRunnerRepairText('terms') }}<a :href="license || 'https://docs.nvidia.com/cuda/eula/index.html'" target="_blank" rel="noopener noreferrer">{{ voiceRunnerRepairText('cudaLicense') }}</a>。</template>
         </p>
       </div>
     </details>

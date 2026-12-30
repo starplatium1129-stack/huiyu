@@ -95,10 +95,8 @@ export function useControlActions(
       for (const [key, field] of Object.entries(fields)) {
         if (edited(field)) patch[key] = field.value.trim()
       }
-      const imported = engine === 'gpt-sovits-native' || engine === 'voxcpm2' ? importedVoices.value[id] : undefined
-      const required: (keyof typeof fields)[] = engine === 'voxcpm2'
-        ? ['refAudioPath', 'promptText', 'loraWeightsPath']
-        : ['refAudioPath', 'promptText', 'gptWeightsPath', 'sovitsWeightsPath']
+      const imported = engine === 'voxcpm2' ? importedVoices.value[id] : undefined
+      const required: (keyof typeof fields)[] = ['refAudioPath', 'promptText', 'loraWeightsPath']
       if (imported && required.every(key => fields[key].value.trim() === imported[key]?.trim())) {
         changes.push({ id, patch, imported })
       } else if (Object.keys(patch).length) changes.push({ id, patch })

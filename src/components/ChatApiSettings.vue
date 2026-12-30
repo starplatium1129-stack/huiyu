@@ -199,8 +199,7 @@ function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
     : filteringFreeModels.value && !isOpenRouterFreeModel(props.model.trim()) ? chatRoomApiText('selectFree') : ''))
   const canSave = computed(() => !locked.value && !saveHint.value)
   const modelOptions = computed(() => {
-    const listed = preset.value.models.map(item => ({ ...item, label: item.value === 'openrouter/free' ? chatRoomApiText('autoRouter')
-      : props.vendor === 'strata' && item.value === 'qwen4-35b-a3b-compact' ? chatRoomApiText('strataModel') : item.label }))
+    const listed = preset.value.models.map(item => ({ ...item, label: item.value === 'openrouter/free' ? chatRoomApiText('autoRouter') : item.label }))
     const options = discoveredModels.value.length
       ? discoveredModels.value.map(value => ({ value, label: value })) : listed
     if (props.vendor !== 'openrouter') return options
@@ -347,7 +346,6 @@ const providerHelp = {
   'qwen': 'helpQwen',
   'kimi': 'helpKimi',
   'cliproxy': 'helpCliproxy',
-  'strata': 'helpStrata',
   'lmstudio': 'helpLmstudio',
   'ollama': 'helpOllama',
   'opencode': 'helpOpencode',

@@ -221,7 +221,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         await (await getRunTurn())(request, turn)
         return
       }
-      if (textOnlyChatProvider(options.chatProvider.value, options.strataVision?.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
+      if (textOnlyChatProvider(options.chatProvider.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
         options.onError(tComposablesChat('modelTextOnlyDescribeImage'), 'info')
         return
       }

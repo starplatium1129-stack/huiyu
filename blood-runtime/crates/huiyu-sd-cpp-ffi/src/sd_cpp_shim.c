@@ -1058,7 +1058,8 @@ int32_t huiyu_sd_ctx_open(
     }
     *out_ctx = 0;
 
-    if (strncmp(backend, "cuda", 4) == 0 && (linear_type == NULL || linear_type[0] == '\0')) {
+    int is_moss_diff = (strstr(diffusion_path, "moss") != NULL || strstr(diffusion_path, "MOSS") != NULL);
+    if (strncmp(backend, "cuda", 4) == 0 && eager_load != 0 && !is_moss_diff && (linear_type == NULL || linear_type[0] == '\0')) {
         SetEnvironmentVariableA("GGML_CUDA_CUBLAS_COMPUTE_TYPE", "bf16");
     }
 
@@ -5609,6 +5610,15 @@ static DWORD WINAPI huiyu_async_upscale_thread(LPVOID param) {
         g_async_up_handle, j->in_rgb, j->in_w, j->in_h,
         raw_out, out_cap, &rw, &rh, &up_ms, err_buf, (int32_t)sizeof(err_buf)
     );
+    if (rrc != 0 || rw == 0 || rh == 0) {
+        /* Evict failed upscaler context so a transient CUDA OOM never poisons retries */
+        if (g_async_up_handle != 0) {
+            huiyu_sd_upscaler_close(g_async_up_handle);
+            g_async_up_handle = 0;
+            g_async_up_scale = 0;
+            g_async_up_key[0] = '\0';
+        }
+    }
     ReleaseSRWLockExclusive(&g_async_up_lock);
 
     free(j->in_rgb);

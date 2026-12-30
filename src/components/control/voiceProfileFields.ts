@@ -10,19 +10,11 @@ export function voiceProfileFieldSchema(character: 'nene' | 'natsume'): UiFormSc
     { key: 'prompt', id: `${prefix}-prompt`, kind: 'text', label: voiceProfileFieldsText('prompt', { name }), defaultValue: '', placeholder: voiceProfileFieldsText('promptHint') },
     {
       key: 'weights', kind: 'group', label: voiceProfileFieldsText('weights'), collapsible: true,
-      visibleWhen: [{ key: 'engine', oneOf: ['voxcpm2', 'gpt-sovits-native'] }],
+      visibleWhen: [{ key: 'engine', equals: 'voxcpm2' }],
       fields: [
         {
           key: 'lora', id: `${prefix}-lora`, kind: 'text', label: voiceProfileFieldsText('lora', { name }), defaultValue: '',
           placeholder: voiceProfileFieldsText('loraHint'), visibleWhen: [{ key: 'engine', equals: 'voxcpm2' }],
-        },
-        {
-          key: 'gpt', id: `${prefix}-gpt`, kind: 'text', label: voiceProfileFieldsText('gpt', { name }), defaultValue: '',
-          placeholder: voiceProfileFieldsText('gptHint'), visibleWhen: [{ key: 'engine', equals: 'gpt-sovits-native' }],
-        },
-        {
-          key: 'sovits', id: `${prefix}-sovits`, kind: 'text', label: voiceProfileFieldsText('sovits', { name }), defaultValue: '',
-          placeholder: voiceProfileFieldsText('sovitsHint'), visibleWhen: [{ key: 'engine', equals: 'gpt-sovits-native' }],
         },
       ],
     },

@@ -3,7 +3,7 @@ namespace huiyu_http_slice
 priv fn rem_handle_dispatch_impl(
     shared: std.sync.Shared<std.sync.Mutex<RemoteRelayState>>,
     req: RemoteDispatchReq,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_gpu_ffi.GpuRuntime, huiyu_sqlite_ffi.WorkspaceStore, CatalogApi, ControlLogService, SdRenderService, StudioTaskService, VoiceService, VideoService, OrtService, MainParityService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, huiyu_sqlite_ffi.WorkspaceStore, CatalogApi, ControlLogService, SdRenderService, StudioTaskService, VoiceService, VideoService, OrtService, MainParityService } {
     let now_ms = std.time.wall_ns() / 1_000_000i64
     let rid = req.route_id
     let body_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.body.view_of())?) } catch { std.Malformed { .. } => .None }
@@ -493,7 +493,7 @@ priv fn rem_handle_dispatch_impl(
         }
         return ws_json_response(200u16, "{\"ok\":true,\"waiting\":${waiting},\"running\":${running},\"activeVramLeases\":${lstats.active_leases},\"totalRecentTasks\":${tasks.len()}}")
     }
-    if rid == ROUTE_REM_OPTIONS {
+    if rid == ROUTE_REM_OPTIONS || rid == ROUTE_REM_OPTIONS_COMPANION {
         return rem_handle_options()
     }
     if rid == ROUTE_REM_CATALOG_LIST {
@@ -511,20 +511,26 @@ priv fn rem_handle_dispatch_impl(
     if rid == ROUTE_REM_GALLERY_FILE {
         return rem_handle_gallery_item(req.p0, true)
     }
+    if rid == ROUTE_REM_GALLERY_PREVIEW {
+        return rem_handle_preview_gallery(principal, req.p0, req.query)
+    }
+    if rid == ROUTE_REM_PREVIEW_BATCH {
+        return rem_handle_preview_batch(principal, req.p0, req.query)
+    }
     if rid == ROUTE_REM_JOB_PREVIEW {
         return rem_handle_job_preview(body_str)
     }
     if rid == ROUTE_REM_JOBS_CREATE {
-        return rem_handle_jobs_create(principal, body_str, now_ms)
+        return rem_handle_jobs_create(principal, body_str, now_ms, req.is_muse_prefix)
     }
     if rid == ROUTE_REM_JOBS_LIST {
         return rem_handle_jobs_list(principal, req.query)
     }
     if rid == ROUTE_REM_JOB_GET {
-        return rem_handle_job_one(principal, req.p0, false, now_ms)
+        return rem_handle_job_one(principal, req.p0, false, now_ms, req.is_muse_prefix)
     }
     if rid == ROUTE_REM_JOB_DELETE {
-        return rem_handle_job_one(principal, req.p0, true, now_ms)
+        return rem_handle_job_one(principal, req.p0, true, now_ms, req.is_muse_prefix)
     }
     if rid == ROUTE_REM_JOB_RESULT {
         return rem_handle_job_result(principal, req.p0)

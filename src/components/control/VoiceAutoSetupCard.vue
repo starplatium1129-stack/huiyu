@@ -182,7 +182,7 @@ onScopeDispose(() => controller.abort())
 <template>
   <div v-if="visible" class="voice-auto-setup" :aria-label="enginePlan?.label || voiceAutoSetupCardText('title')">
     <div class="voice-auto-head">
-      <strong>{{ voiceAutoSetupCardText('setup', { value: enginePlan?.label || (displayedEngine === 'voxcpm2' ? voiceAutoSetupCardText('vox') : voiceAutoSetupCardText('gsv')) }) }}</strong>
+      <strong>{{ voiceAutoSetupCardText('setup', { value: enginePlan?.label || voiceAutoSetupCardText('vox') }) }}</strong>
       <div class="voice-auto-actions">
         <button
           v-if="!blockReason && enginePlan && !enginePlan.ready"

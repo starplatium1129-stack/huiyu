@@ -20,11 +20,7 @@
             <p class="status-tile-detail" :title="service.detail">{{ service.detail }}</p>
             <div class="service-row-actions">
               <button v-if="startingService === service.key && canCancelOperation" :key="operation?.id" class="btn btn-ghost btn-sm" type="button" :disabled="operationCancelling" @click="cancelOperation">{{ operationCancelling ? controlServicesPanelText('cancelling') : controlServicesPanelText('cancelStart') }}</button>
-              <template v-if="service.key === 'llama'">
-                <RouterLink :to="{ query: route.query, hash: '#setup-chat-options' }" class="btn btn-ghost btn-sm">{{ controlServicesPanelText('prepare') }}</RouterLink>
-                <button v-if="llamaManaged" class="btn btn-danger btn-sm" type="button" :disabled="!canReleaseLlama" @click="releaseLlama">{{ controlServicesPanelText('freeMemory') }}</button>
-              </template>
-              <template v-else-if="service.key === 'voice' && (irodoriMode || virtualVoiceMode || (!['gpt-sovits-native', 'voxcpm2'].includes(ttsEngine) && !scripts.voiceStart))">
+              <template v-if="service.key === 'voice' && (irodoriMode || virtualVoiceMode || (ttsEngine !== 'voxcpm2' && !scripts.voiceStart))">
                 <RouterLink to="/control?section=control-voice" class="btn btn-ghost btn-sm">{{ controlServicesPanelText('voiceSetup') }}</RouterLink>
               </template>
               <template v-else-if="service.key !== 'ollama' && startingService !== service.key">
@@ -61,16 +57,13 @@
           </button>
         </div>
 
-        <template v-if="ttsEngine === 'voxcpm2' || (localScriptVoiceMode && scripts.voiceStart)">
+        <template v-if="ttsEngine === 'voxcpm2'">
           <ToggleSwitch :model-value="autoStartVoice" :disabled="!canSaveAutoStartVoice" :aria-busy="savingAutoStartVoice"
             class="autostart-row" @change="saveAutoStartVoice">
             <span>{{ controlServicesPanelText('voiceAutoStart') }}<span class="autostart-hint">{{ savingAutoStartVoice ? controlServicesPanelText('saving') : controlServicesPanelText('disableIfLow') }}</span></span>
           </ToggleSwitch>
           <p v-if="autoStartVoiceIssue" class="field-help" role="alert">{{ autoStartVoiceIssue }}</p>
         </template>
-        <p v-if="localScriptVoiceMode && !scripts.voiceStart" class="script-hint">{{ controlServicesPanelText('noScripts') }}<span>{{ controlServicesPanelText('startScript') }}</span>
-          <span v-if="!scripts.voiceStop">{{ controlServicesPanelText('stopScript') }}</span>
-        </p>
         <DownloadSourceSelector
           :mode="status.downloadSourceMode.value"
           :saving="status.savingDownloadSource.value"
@@ -79,17 +72,6 @@
           @select="actions.saveDownloadSource"
         />
       </section>
-
-      <details v-if="desktop" class="panel-card service-channels-drawer" :open="route.hash === '#control-companion-channels'">
-        <StudioDisclosureSummary>
-          <span>{{ controlServicesPanelText('channelsTitle') }}</span>
-          <span class="voice-count">{{ controlServicesPanelText('channelsMeta') }}</span>
-        </StudioDisclosureSummary>
-        <div data-disclosure-content class="service-channels-stack">
-          <CompanionQqPanel :active="active" />
-          <CompanionWeChatPanel :active="active" />
-        </div>
-      </details>
 
       <ControlNativeUiCard v-if="desktop" />
 
@@ -103,26 +85,11 @@
           <span class="field-help">{{ controlServicesPanelText('voiceEngine', { activeVoiceEngine }) }}</span>
           <RouterLink class="btn btn-ghost btn-sm" to="/control?section=control-voice"><ArchiveIcon name="sound" />{{ controlServicesPanelText('voiceReading') }}</RouterLink>
         </div>
-        <label class="field-label" for="comfy-host">{{ controlServicesPanelText('comfyAddress') }}</label>
-        <div class="field-row tw:flex tw:gap-s-2">
-          <StudioTooltip :content="comfyHost">
-            <input id="comfy-host" v-model="comfyHost" class="input input-mono" type="text" placeholder="http://127.0.0.1:8188" spellcheck="false" @keydown.enter="saveConfig" />
-          </StudioTooltip>
-        </div>
-
-        <template v-if="localScriptVoiceMode">
-        <label class="field-label" for="tts-host">{{ controlServicesPanelText('ttsAddress') }}</label>
-        <div class="field-row tw:flex tw:gap-s-2">
-          <StudioTooltip :content="ttsHost">
-            <input id="tts-host" v-model="ttsHost" class="input input-mono" type="text" placeholder="http://127.0.0.1:9880" spellcheck="false" @keydown.enter="saveConfig" />
-          </StudioTooltip>
-        </div>
-        </template>
 
         <details v-if="!irodoriMode" class="voice-config">
           <StudioDisclosureSummary><ArchiveIcon name="sound" />{{ controlServicesPanelText('voiceProfiles') }}<span class="voice-count">{{ controlServicesPanelText('configuredCount', { voiceConfiguredCount }) }}</span></StudioDisclosureSummary>
           <div data-disclosure-content>
-          <button v-if="ttsEngine === 'gpt-sovits-native' || ttsEngine === 'voxcpm2'" class="btn btn-quiet btn-sm voice-import" type="button" :disabled="readingVoices || opBusy" @click="readExistingVoices">{{ readingVoices ? controlServicesPanelText('reading') : controlServicesPanelText('readProfiles') }}</button>
+          <button v-if="ttsEngine === 'voxcpm2'" class="btn btn-quiet btn-sm voice-import" type="button" :disabled="readingVoices || opBusy" @click="readExistingVoices">{{ readingVoices ? controlServicesPanelText('reading') : controlServicesPanelText('readProfiles') }}</button>
           <div class="voice-grid">
             <div class="voice-card tw:grid tw:gap-s-2 tw:min-w-0" data-character="nene">
               <div class="voice-card-title"><ArchiveIcon name="nene" /><span>{{ controlServicesPanelText('nene') }}</span><small>{{ controlServicesPanelText('neneNote') }}</small></div>
@@ -157,8 +124,6 @@ import { voiceProfileFieldSchema } from './voiceProfileFields'
 import type { UiFormValues } from '../../../types/uiSchema'
 import GpuQueueStatus from './GpuQueueStatus.vue'
 import DownloadSourceSelector from './DownloadSourceSelector.vue'
-import CompanionQqPanel from './CompanionQqPanel.vue'
-import CompanionWeChatPanel from './CompanionWeChatPanel.vue'
 import ControlNativeUiCard from './ControlNativeUiCard.vue'
 import { isDesktopHost } from '@/platform/initializePlatform'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -179,12 +144,11 @@ import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { confirmAction } from '@/composables/useConfirm'
 import type { ControlService, ControlServiceAction } from '@/api/controlApi'
 const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, canSubmitService,
-  selfHealing, serviceChecking, statusLoaded, statusError, scripts, comfyHost, ttsHost, ttsEngine, activeVoiceEngine,
-  llamaOnline, llamaManaged, llamaLabel, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt,
+  selfHealing, serviceChecking, statusLoaded, statusError, scripts, comfyHost, ttsEngine, activeVoiceEngine,
+  voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt,
   voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice, overviewFeedback, imageProvider,
   autoStartVoiceIssue, canSaveAutoStartVoice,
   opBusy, operation, ollamaMeta, voiceConfiguredCount, canRecheckStatus, recheckStatus } = status
-const canReleaseLlama = computed(() => canSubmitService.value && llamaManaged.value)
 const neneVoiceSchema = computed(() => voiceProfileFieldSchema('nene'))
 const natsumeVoiceSchema = computed(() => voiceProfileFieldSchema('natsume'))
 function voiceFields(fields: Record<'reference' | 'prompt' | 'lora' | 'gpt' | 'sovits', Ref<string>>) {
@@ -205,12 +169,8 @@ const voiceNatsumeFields = voiceFields({ reference: voiceNatsumeRef, prompt: voi
   lora: voiceNatsumeLora, gpt: voiceNatsumeGpt, sovits: voiceNatsumeSovits })
 const irodoriMode = computed(() => ttsEngine.value === IRODORI_ENGINE)
 const virtualVoiceMode = computed(() => ['system', 'openai-tts', 'off'].includes(ttsEngine.value))
-const localScriptVoiceMode = computed(() => ttsEngine.value === 'gpt-sovits')
 const { serviceAction, switchMode, saveAutoStartVoice, saveConfig, savingConfig, configSaved, configIssue, configNotice, canCancelOperation, operationCancelling, cancelOperation, readExistingVoices, readingVoices } = actions
 const startingService = computed(() => operation.value?.status === 'running' && operation.value.kind.endsWith('-start') ? operation.value.kind.slice(0, -6) : '')
-function releaseLlama() {
-  if (canReleaseLlama.value) void serviceAction('llama', 'stop')
-}
 function recovering(key: ControlService) {
   const service = selfHealing.value?.services?.[key === 'voice' ? 'tts' : key]
   return Boolean(service?.managed && service.restarting)
@@ -232,9 +192,7 @@ function serviceState(key: ControlService, online: boolean) {
   }
   if (online) return controlServicesPanelText('connected')
   if (recovering(key)) return controlServicesPanelText('recovering')
-  if (key === 'llama') return llamaManaged.value ? controlServicesPanelText('unavailable') : controlServicesPanelText('onDemand')
   if (key === 'comfy') return controlServicesPanelText('disconnected')
-  if (key === 'voice' && localScriptVoiceMode.value && !scripts.value.voiceStart) return controlServicesPanelText('needsConfig')
   return key === 'ollama' ? controlServicesPanelText('disconnected') : controlServicesPanelText('inactive')
 }
 // The runtime launches ComfyUI directly and can only stop its own process.
@@ -270,8 +228,6 @@ async function confirmServiceAction(service: ControlService, action: ControlServ
 const requestedService = computed(() => route.query.engine === 'video' || imageProvider.value === 'comfy' && ['anima', 'krea2'].includes(String(route.query.engine)) ? 'comfy' : '')
 const requestedEngineLabel = computed(() => ({ anima: controlServicesPanelText('anima'), krea2: controlServicesPanelText('krea'), video: controlServicesPanelText('video') } as Record<string, string>)[String(route.query.engine)] || controlServicesPanelText('current'))
 const serviceCards = computed<Array<{ key: ControlService; name: string; tech?: string; icon: ArchiveIconName; online: boolean; detail: string }>>(() => [
-  { key: 'llama', name: controlServicesPanelText('llama'), tech: 'llama.cpp', icon: 'chat', online: llamaOnline.value, detail: llamaLabel.value || controlServicesPanelText('onDemand') },
-  { key: 'comfy', name: controlServicesPanelText('comfyService'), tech: 'ComfyUI', icon: 'model', online: comfyOnline.value, detail: comfyDetail.value },
   {
     key: 'voice',
     name: controlServicesPanelText('voiceName'),
@@ -287,7 +243,6 @@ const serviceCards = computed<Array<{ key: ControlService; name: string; tech?: 
           : irodoriMode.value ? (ttsOnline.value ? controlServicesPanelText('irodoriConnected') : controlServicesPanelText('irodoriUnknown'))
             : controlServicesPanelText('configuredRatio', { voiceConfiguredCount: voiceConfiguredCount.value }),
   },
-  { key: 'ollama', name: controlServicesPanelText('ollama'), tech: 'Ollama', icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : controlServicesPanelText('onDemand') },
 ])
 </script>
 

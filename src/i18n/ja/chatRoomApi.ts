@@ -94,7 +94,6 @@ export default {
   helpQwen: "Model Studio の従量課金 API キーを使用します。このプリセットは北京リージョン用です。別の地域やワークスペースのドメインでは公式手順に従ってアドレスを変更してください。Coding / Token Plan 専用キーとは併用しないでください。",
   helpKimi: "Kimi Open Platform の API キーを使用します。K2.6 は普段の会話で推論をオフにできます。K3 に必要なターン間の完全な推論文脈にはこのルームは未対応です。既定のモデルにはしないでください。",
   helpCliproxy: "設定済みの CLIProxyAPI / CPA マネージャーで API サービスを起動してください。既定ポートは 8317 です。プロキシで設定したアクセスキーを入力します。モデルはプロキシで認証済みのアカウントを使用し、ローカルのオフライン推論ではありません。",
-  helpStrata: "チャットモデルの接続先に「ローカル Qwen」を選ぶと、端末の Strata プロファイルを自動検出し、手動でモデルを起動、切り替え、停止できます。",
   helpLmstudio: "LM Studio でチャットモデルをダウンロードして読み込み、Developer ページでローカルサービスを起動します。既定ポートは 1234 です。認証が無効ならキーを空欄にし、接続を確認してモデルを選んでください。",
   helpOllama: "Ollama を起動し、チャットモデルをダウンロードします（ollama pull モデル名）。既定ポートは 11434、キーは不要です。チャット設定で既存の Ollama を選ぶと自動検出もできます。ローカルモデルは Ollama のクラウドモデルとは異なります。",
   helpOpencode: "Chat Completions 対応モデルのみを選んでください。無料モデルは期間限定の場合があり、永続的な無料提供は保証されません。Claude や Gemini など独自形式のモデルはこのページから直接呼び出せません。",
@@ -104,5 +103,4 @@ export default {
   qwenProvider: "Qwen",
   siliconflowProvider: "SiliconFlow",
   autoRouter: "無料の自動選択・openrouter/free",
-  strataModel: "Qwen4 Compact・SC117 低拒否版",
 } satisfies Readonly<Record<ChatRoomApiMessageKey, string>>

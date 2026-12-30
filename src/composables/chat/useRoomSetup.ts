@@ -85,7 +85,6 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
 
   const setupTitle = computed(() => {
     if (preparingRoom.value) return tComposablesChat('preparingRoomTitle')
-    if (chatProvider.value === 'strata' && !options.chatReady.value) return tComposablesChat('strataNotReadyTitle')
     if (chatProvider.value === 'muse' && !options.chatReady.value) return tComposablesChat('waitingMuseInboxTitle')
     if (chatProvider.value === 'chatgpt' && !options.chatReady.value) return tComposablesChat('connectChatGptFirstTitle')
     if (chatProvider.value === 'api' && !apiConfigured.value) return tComposablesChat('pickChatModelFirstTitle')
@@ -95,7 +94,6 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
 
   const setupDescription = computed(() => {
     if (preparingRoom.value) return roomSetupText.value
-    if (chatProvider.value === 'strata') return tComposablesChat('strataManualDesc')
     if (chatProvider.value === 'muse') return tComposablesChat('museStatusDesc')
     if (chatProvider.value === 'chatgpt') return options.chatReady.value
       ? tComposablesChat('chatgptReadyDesc')

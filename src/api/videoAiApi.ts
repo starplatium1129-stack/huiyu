@@ -5,7 +5,7 @@ import { tApiVideo } from '../i18n/apiVideo'
 import type { VideoDefaults, VideoShotSize } from './videoApi'
 import { isVideoShotSize, isVideoCamera, isVideoMotion, isVideoDuration } from './videoRequests'
 
-export type VideoAiSource = 'api' | 'ollama' | 'chatgpt' | 'strata'
+export type VideoAiSource = 'api' | 'ollama' | 'chatgpt'
 
 export interface VideoAiStatusResponse {
   ok: true
@@ -138,7 +138,7 @@ function invalid(detail: string): never {
   throw new ApiClientError(tApiVideo('aiInvalidResponse', { detail }), { kind: 'invalid-response' })
 }
 const isVideoAiSource = (value: unknown): value is VideoAiSource =>
-  value === 'api' || value === 'ollama' || value === 'chatgpt' || value === 'strata'
+  value === 'api' || value === 'ollama' || value === 'chatgpt'
 
 function responseHeader(value: Record<string, unknown>): Pick<VideoAiRewriteResponse, 'ok' | 'source' | 'model'> {
   if (value.ok !== true || !isVideoAiSource(value.source) || !text(value.model)) invalid(tApiVideo('aiHeaderIncomplete'))

@@ -60,7 +60,6 @@ export default {
   samplingApplies: "API と Ollama で有効です",
   samplingHint: "空欄ではモデルの既定値を使います。現在のモード：{value}。",
   defaultValue: "既定",
-  dry: "DRY Multiplier（0～4、ローカル llama.cpp のみ）",
   restoreDefaults: "すべて既定に戻す",
   regexRules: "表示用の正規表現（{length} 件）",
   regexHelp: "表示時のみ余分なタグを整形し、元の会話ログはそのまま保ちます。",

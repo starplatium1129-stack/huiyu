@@ -216,7 +216,6 @@ const CONTEXTUAL_SFC_TOKENS: Readonly<Record<string, readonly string[]>> = {
   'src/components/home/HomeChibiStrip.vue': ['--stamp-color'],
   'src/components/library/CharacterRelationTerritory.vue': ['--territory-color'],
   'src/components/popular/PopularCharacterPicker.vue': ['--pb-active'],
-  'src/components/ui/StudioProgressDownload.vue': ['--ux-page', '--ux-accent-ink'],
   'src/components/visual/ArchiveStatePanel.vue': ['--state-accent'],
   'src/components/visual/ToggleSwitch.vue': ['--toggle-active-track'],
   'src/views/LoraView.vue': ['--model-color'],

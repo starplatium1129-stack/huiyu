@@ -62,7 +62,6 @@ const messages = {
   voiceOff: '已关闭',
   voiceSystem: '系统朗读',
   voiceOpenAi: '云端语音接口',
-  voiceGptSovitsNative: 'GPT-SoVITS 本机',
   voiceIrodoriNative: 'Irodori-TTS 本机',
   irodoriUnverified: 'Irodori-TTS 尚未通过本机运行检查，请到「语音配置」查看。',
   irodoriUnconfigured: '这个角色尚未启用 Irodori 声线。可前往「语音配置」选择它的日语参考音频。',

@@ -3,7 +3,7 @@ namespace huiyu_http_slice
 priv fn mp_dispatch(
     mut st: ParityState,
     req: ParityReq,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, ControlLogService, ResourceSetupService, ChatHostService, ChatGptOAuthService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
     mp_ensure_video_state_loaded(mut st)
     let cfg = WorkspaceEnv.config()
     let rid = req.route_id
@@ -271,20 +271,67 @@ priv fn mp_dispatch(
         if !insp.compatible || insp.family == "unknown" {
             return ws_json_response(200u16, "{\"ok\":true,\"matched\":false}")
         }
-        let matched_id = if insp.family == "anima" {
-            "anima-preview2"
-        } else if insp.family == "moss-image" || insp.family == "moss" {
-            "moss-image-base-sdcpp"
-        } else if insp.family == "krea2" || insp.family == "creative" {
-            "krea2-sdcpp"
-        } else if insp.family == "qwen-image" || insp.family == "qwen" {
-            "qwen-image-2.1-turbo"
-        } else if insp.family == "keyframe" || insp.family == "flux" {
-            "flux-kontext-dev"
-        } else {
-            insp.family.clone()
+        let norm_p = path.replace("\\", "/")
+        let p_parts = norm_p.split("/")
+        let leaf_raw = if !p_parts.is_empty() { p_parts[p_parts.len() - 1u64].clone() } else { path.clone() }
+        let leaf_low = huiyu_workspace_core.ascii_to_lower(leaf_raw)
+        let matched_id = ""
+        let official_ids = huiyu_contracts.all_image_model_ids()
+        for oi in 0u64..official_ids.len() {
+            let oid = official_ids[oi].clone()
+            let cands = huiyu_contracts.image_model_checkpoint_candidates(oid)
+            for ci in 0u64..cands.len() {
+                let cn = cands[ci].replace("\\", "/")
+                let c_parts = cn.split("/")
+                let c_leaf = if !c_parts.is_empty() { c_parts[c_parts.len() - 1u64].clone() } else { cn }
+                if huiyu_workspace_core.ascii_to_lower(c_leaf) == leaf_low {
+                    matched_id = oid.clone()
+                    break
+                }
+            }
+            if !matched_id.is_empty() { break }
         }
-        let label = "${matched_id} (${insp.format})"
+        if matched_id.is_empty() {
+            if total_b == 5_843_202_344u64 || (leaf_low.contains("harem") && leaf_low.contains("anime")) {
+                matched_id = "anima-miaomiao-harem-anime-2.9b-sdcpp"
+            } else if insp.family == "anima" {
+                if leaf_low.contains("pvc") {
+                    matched_id = "anima-miaomiao-pvc-2.9b-v1.0-sdcpp"
+                } else if leaf_low.contains("3d") {
+                    matched_id = "anima-miaomiao-3d-2.9b-v1.0-sdcpp"
+                } else if leaf_low.contains("beta11") || leaf_low.contains("beta1.1") {
+                    matched_id = "anima-miaomiao-2.9b-beta1.1-sdcpp"
+                } else if leaf_low.contains("8step") {
+                    matched_id = "anima-miaomiao-8step-v1.0-sdcpp"
+                } else if leaf_low.contains("v16") || leaf_low.contains("v1.6") || leaf_low.contains("16") {
+                    matched_id = "anima-miaomiao-v1.6-sdcpp"
+                } else {
+                    matched_id = "anima-base-v1.0-sdcpp"
+                }
+            } else if insp.family == "moss-image" || insp.family == "moss" {
+                if leaf_low.contains("realskin") {
+                    matched_id = "moss-miaomiao-realskin-v1.0-sdcpp"
+                } else if leaf_low.contains("v11") || leaf_low.contains("v1.1") {
+                    matched_id = "moss-miaomiao-base-v1.1-sdcpp"
+                } else if leaf_low.contains("v10") || leaf_low.contains("v1.0") {
+                    matched_id = "moss-miaomiao-base-v1.0-sdcpp"
+                } else {
+                    matched_id = "moss-image-base-sdcpp"
+                }
+            } else if insp.family == "krea2" || insp.family == "creative" {
+                matched_id = "krea2-turbo-int8-convrot"
+            } else if insp.family == "qwen-image" || insp.family == "qwen" {
+                matched_id = "qwen-image-2.1-manga-int8"
+            } else if insp.family == "keyframe" || insp.family == "flux" {
+                matched_id = "flux-kontext-dev"
+            } else {
+                matched_id = insp.family.clone()
+            }
+        }
+        let label = match huiyu_contracts.lookup_image_model_spec(matched_id) {
+            .Some(sp) => sp.label
+            .None => "${matched_id} (${insp.format})"
+        }
         return ws_json_response(200u16, "{\"ok\":true,\"matched\":true,\"modelId\":${std.json.encode(matched_id)},\"label\":${std.json.encode(label)},\"verifiedBy\":\"size\",\"bytes\":${total_b},\"family\":${std.json.encode(insp.family)},\"format\":${std.json.encode(insp.format)}}")
     }
     if rid == ROUTE_MP_INF_MODEL_IMPORT {
@@ -330,10 +377,13 @@ priv fn mp_dispatch(
             return http.Response.error_json(400u16, "INVALID_FILE_NAME", "非法目标文件名")
         }
         let models_root = st_models_root()
+        let req_model_id = (extract_json_str_field(raw, "modelId") ?? "").trim()
         let subdir = if insp.role == "lora" {
             "../loras"
         } else if insp.role == "upscaler" {
             "upscale_models"
+        } else if !req_model_id.is_empty() && mp_safe_segment(req_model_id) {
+            req_model_id
         } else {
             extract_json_str_field(raw, "targetSubdir") ?? "custom"
         }
@@ -369,10 +419,63 @@ priv fn mp_dispatch(
     }
     if rid == ROUTE_MP_INF_MODEL_DOWNLOAD || rid == ROUTE_MP_INF_RES_DOWNLOAD {
         let raw = mp_body_text(req.body.view_of())
+        let ckpt_src = (extract_json_str_field(raw, "checkpointPath") ?? "").trim()
         let res_id = extract_json_str_field(raw, "resourceId")
             ?? extract_json_str_field(raw, "modelId")
             ?? extract_json_str_field(raw, "id")
             ?? ""
+        if rid == ROUTE_MP_INF_MODEL_DOWNLOAD && !ckpt_src.is_empty() && !res_id.is_empty() && mp_safe_segment(res_id) {
+            if !ws_path_exists(ckpt_src) || dc_dir_exists(ckpt_src) {
+                return http.Response.error_json(404u16, "CHECKPOINT_NOT_FOUND", "指定的本地权重文件不存在：${ckpt_src}")
+            }
+            let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
+                Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(ckpt_src, 262144u64)?)
+            } catch {
+                e => Result.Err(e)
+            }
+            let (head_bs, total_b) = match head_res {
+                .Ok(p) => p
+                .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+            }
+            let insp = huiyu_net_ffi.inspect_model_head_bytes(ckpt_src, head_bs.view_of(), total_b)
+            if !insp.compatible {
+                return http.Response.error_json(400u16, "INCOMPATIBLE_MODEL_FILE", "文件校验失败：${insp.reason}")
+            }
+            let norm_c = ckpt_src.replace("\\", "/")
+            let c_parts = norm_c.split("/")
+            let leaf_name = if !c_parts.is_empty() { c_parts[c_parts.len() - 1u64].clone() } else { "model.${insp.format}" }
+            let target_name = match huiyu_contracts.lookup_image_model_spec(res_id) {
+                .Some(sp) => if !sp.checkpoint_filename.is_empty() && mp_safe_segment(sp.checkpoint_filename) { sp.checkpoint_filename } else { leaf_name }
+                .None => leaf_name
+            }
+            if !mp_safe_segment(target_name) {
+                return http.Response.error_json(400u16, "INVALID_FILE_NAME", "非法目标文件名")
+            }
+            let models_root = st_models_root()
+            let dest_dir = std.path.join(models_root, res_id)
+            let _ = ws_try_mkdir(dest_dir)
+            let dest_path = std.path.join(dest_dir, target_name)
+            let ok_cp = try {
+                std.sys.Fs.copy_file(ckpt_src, dest_path)?
+                true
+            } catch {
+                std.sys.IoError { .. } => false
+            }
+            if !ok_cp {
+                return http.Response.error_json(503u16, "MODEL_IMPORT_COPY_FAILED", "复制权重文件到模型目录失败：${dest_path}")
+            }
+            let op_json = ResourceSetupService.record_operation(
+                "download-native-model",
+                dest_path,
+                "completed",
+                "imported",
+                "已导入本地权重到 ${dest_path}",
+                .None,
+                .None,
+            )
+            ControlLogService.push("info", "models", "Imported local checkpoint ${target_name} -> ${dest_path} (${total_b} bytes)")
+            return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"destPath\":${std.json.encode(dest_path)},\"operation\":${op_json}}")
+        }
         let custom_url = extract_json_str_field(raw, "url")
         let custom_dest = extract_json_str_field(raw, "destPath")
         let sha = extract_json_str_field(raw, "sha256") ?? ""
@@ -389,6 +492,60 @@ priv fn mp_dispatch(
         || rid == ROUTE_MP_INF_RUNNERS_INSTALL
     {
         let raw = mp_body_text(req.body.view_of())
+        let ckpt_src = (extract_json_str_field(raw, "checkpointPath") ?? "").trim()
+        let req_mid = (extract_json_str_field(raw, "modelId") ?? "").trim()
+        if rid == ROUTE_MP_INF_SETUP_PREPARE && !ckpt_src.is_empty() && !req_mid.is_empty() && mp_safe_segment(req_mid) {
+            if !ws_path_exists(ckpt_src) || dc_dir_exists(ckpt_src) {
+                return http.Response.error_json(404u16, "CHECKPOINT_NOT_FOUND", "指定的本地权重文件不存在：${ckpt_src}")
+            }
+            let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
+                Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(ckpt_src, 262144u64)?)
+            } catch {
+                e => Result.Err(e)
+            }
+            let (head_bs, total_b) = match head_res {
+                .Ok(p) => p
+                .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+            }
+            let insp = huiyu_net_ffi.inspect_model_head_bytes(ckpt_src, head_bs.view_of(), total_b)
+            if !insp.compatible {
+                return http.Response.error_json(400u16, "INCOMPATIBLE_MODEL_FILE", "文件校验失败：${insp.reason}")
+            }
+            let norm_c = ckpt_src.replace("\\", "/")
+            let c_parts = norm_c.split("/")
+            let leaf_name = if !c_parts.is_empty() { c_parts[c_parts.len() - 1u64].clone() } else { "model.${insp.format}" }
+            let target_name = match huiyu_contracts.lookup_image_model_spec(req_mid) {
+                .Some(sp) => if !sp.checkpoint_filename.is_empty() && mp_safe_segment(sp.checkpoint_filename) { sp.checkpoint_filename } else { leaf_name }
+                .None => leaf_name
+            }
+            if !mp_safe_segment(target_name) {
+                return http.Response.error_json(400u16, "INVALID_FILE_NAME", "非法目标文件名")
+            }
+            let models_root = st_models_root()
+            let dest_dir = std.path.join(models_root, req_mid)
+            let _ = ws_try_mkdir(dest_dir)
+            let dest_path = std.path.join(dest_dir, target_name)
+            let ok_cp = try {
+                std.sys.Fs.copy_file(ckpt_src, dest_path)?
+                true
+            } catch {
+                std.sys.IoError { .. } => false
+            }
+            if !ok_cp {
+                return http.Response.error_json(503u16, "MODEL_IMPORT_COPY_FAILED", "复制权重文件到模型目录失败：${dest_path}")
+            }
+            let op_json = ResourceSetupService.record_operation(
+                "prepare-native-engine",
+                dest_path,
+                "completed",
+                "imported",
+                "已导入本地权重到 ${dest_path}",
+                .None,
+                .None,
+            )
+            ControlLogService.push("info", "models", "Prepared model ${req_mid} from local checkpoint ${dest_path} (${total_b} bytes)")
+            return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"ready\":true,\"destPath\":${std.json.encode(dest_path)},\"operation\":${op_json}}")
+        }
         let custom_url = extract_json_str_field(raw, "url")
         if custom_url is .Some(u) {
             let target_id = extract_json_str_field(raw, "runner") ?? extract_json_str_field(raw, "resourceId") ?? "runner-sd-cpp"
@@ -482,7 +639,7 @@ priv fn mp_dispatch(
     }
     if rid == ROUTE_MP_INTERROGATE_FUSE {
         let raw = mp_body_text(req.body.view_of())
-        return handle_interrogate_fuse_cast(mut st.fuse_cache, raw)
+        return handle_interrogate_fuse_cast(mut st.fuse_cache, raw, req.interrogate_api_hdr)
     }
     if rid == ROUTE_MP_INTERROGATE_PREPARE {
         let body_str = mp_body_text(req.body.view_of())

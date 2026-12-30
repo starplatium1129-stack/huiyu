@@ -46,7 +46,7 @@ export function useVoiceConfigPanel(options?: {
   const engineUnconfirmed = computed(() => receiptMissing.value || (!engineKnown.value && !(status?.statusLoaded.value && !status.statusError.value)))
   const standaloneEngine = ref<TtsEngine>('system')
 
-  const localEngine = ref<'gpt-sovits-native' | 'gpt-sovits' | 'voxcpm2' | typeof IRODORI_ENGINE>('gpt-sovits-native')
+  const localEngine = ref<'voxcpm2' | typeof IRODORI_ENGINE>('voxcpm2')
   const apiBaseUrl = ref('')
   const apiKey = ref('')
   const showApiKey = ref(false)
@@ -90,7 +90,7 @@ export function useVoiceConfigPanel(options?: {
 
   watch(currentEngine, value => {
     notice.value = ''
-    if (value === 'gpt-sovits-native' || value === 'gpt-sovits' || value === 'voxcpm2' || value === IRODORI_ENGINE) {
+    if (value === 'voxcpm2' || value === IRODORI_ENGINE) {
       localEngine.value = value
     }
   }, { immediate: true, flush: 'sync' })
@@ -154,15 +154,7 @@ export function useVoiceConfigPanel(options?: {
         // A repair only installs runtime files. It must not change the selected
         // engine, overwrite API drafts or claim that voice models are ready.
         const checks = data.checks
-        if (receipt.runnerId === 'onnx-runtime' || receipt.runnerId === 'gsv-native') {
-          if (!checks.gsvOrtRuntime || (receipt.runnerId === 'gsv-native' && !checks.gsvNativeBin)) {
-            setupError.value = tComposablesVoice('vcpGsvMissing')
-          } else {
-            notice.value = checks.gsvNativeReady
-              ? tComposablesVoice('vcpGsvVerified')
-              : tComposablesVoice('vcpOnnxOnlyVerified')
-          }
-        } else if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
+        if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
           setupError.value = tComposablesVoice('vcpNativeRunnerMissing')
         } else {
           notice.value = checks.voxcpmMissingModelFiles?.length || !checks.voxcpmBaseModel || !checks.voxcpmAudioVaeSafetensors
@@ -182,9 +174,8 @@ export function useVoiceConfigPanel(options?: {
       }
       if (receipt?.kind === 'prepare-voice-engine') {
         const checks = data.checks
-        const ready = receipt.voiceEngine === 'gpt-sovits-native' ? checks.gsvNativeReady
-          : checks.voxcpmNativeBin && checks.sharedCudaRuntime && checks.voxcpmBaseModel
-            && checks.voxcpmAudioVaeSafetensors && !checks.voxcpmMissingModelFiles?.length
+        const ready = checks.voxcpmNativeBin && checks.sharedCudaRuntime && checks.voxcpmBaseModel
+          && checks.voxcpmAudioVaeSafetensors && !checks.voxcpmMissingModelFiles?.length
         if (receipt.voiceEngine !== data.engineId) {
           setupError.value = tComposablesVoice('vcpPrepMismatch')
         } else if (!ready || !planVerified) {
@@ -207,11 +198,9 @@ export function useVoiceConfigPanel(options?: {
     const profiles = setupStatus.value?.profiles ?? {}
     return Object.entries(profiles).map(([id, check]) => {
       const ready = check.configured && (
-        localEngine.value === 'gpt-sovits-native'
-          ? (Boolean(check.gsvOnnxPresent) || (check.gptWeights.present && check.sovitsWeights.present)) && check.refAudio.present
-          : localEngine.value === 'voxcpm2'
-            ? check.loraWeights.present && check.loraConfigPresent !== false && check.refAudio.present
-            : check.refAudio.present
+        localEngine.value === 'voxcpm2'
+          ? check.loraWeights.present && check.loraConfigPresent !== false && check.refAudio.present
+          : check.refAudio.present
       )
       const missing = localEngine.value === 'voxcpm2' && !ready && (check.configured || check.loraWeights.path)
         ? [!check.loraWeights.present && tComposablesVoice('vcpLoraWeights'), check.loraConfigPresent === false && 'lora_config.json',

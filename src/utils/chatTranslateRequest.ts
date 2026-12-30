@@ -2,7 +2,6 @@ import type { TranslateRequest } from '../../types/voice.ts'
 import { chatApi } from '../api/chatApi.ts'
 import { profileLocalStorage } from '../platform/web/profileStorage.ts'
 import { readChatPreferences } from '../storage/chatPreferences.ts'
-import { loadSavedStrataProfile } from '../storage/chatWindowState.ts'
 import { createChatCredentials } from './chatApiDrafts.ts'
 
 export type ChatCompletionConfig = Omit<TranslateRequest, 'text'>
@@ -16,10 +15,6 @@ export async function buildChatCompletionContext(signal?: AbortSignal): Promise<
     prefs = null
   }
   if (!prefs) return {}
-  if (prefs.provider === 'strata') {
-    const strataProfile = loadSavedStrataProfile()
-    return { provider: 'strata', ...(strataProfile ? { strataProfile } : {}) }
-  }
   if (prefs.provider === 'chatgpt') {
     try {
       const status = await chatApi.getChatGptStatus({ signal })

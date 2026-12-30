@@ -3,7 +3,6 @@ import type { VoiceAutoSetupCardMessageKey } from '../voiceAutoSetupCard'
 export default {
   title: "ローカル音声をセットアップ",
   vox: "VoxCPM2 ネイティブ音声",
-  gsv: "GPT-SoVITS 日本語音声（Python 不要）",
   setup: "かんたんセットアップ · {value}",
   downloading: "ネイティブ音声を自動でダウンロードして設定中…",
   checking: "自動セットアップ可能な音声コンポーネントを確認中…",

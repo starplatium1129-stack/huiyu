@@ -26,6 +26,5 @@ export default {
   off: "オフ",
   system: "システム読み上げ",
   cloud: "クラウド音声 API",
-  gsv: "GPT-SoVITS（ローカル）",
   irodori: "Irodori-TTS（ローカル）",
 } satisfies Readonly<Record<ControlStatusMessageKey, string>>

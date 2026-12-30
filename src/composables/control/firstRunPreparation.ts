@@ -14,7 +14,7 @@ export async function prepareRequired(plan: FirstRunPlan, kind: 'image' | 'voice
       planId: plan.image.planId,
     })
   } else {
-    if (plan.voice.id !== 'gpt-sovits-native') throw new Error(tComposablesControl('frVoiceManifestChanged'))
+    if (plan.voice.id !== 'voxcpm2') throw new Error(tComposablesControl('frVoiceManifestChanged'))
     await voiceSetupApi.prepare({
       workspacePath: plan.workspace,
       engine: plan.voice.id,

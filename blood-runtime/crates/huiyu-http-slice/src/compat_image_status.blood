@@ -252,6 +252,7 @@ pub fn build_sd_request_from_body(
         let cfg_up = WorkspaceEnv.config()
         if !cfg_up.workspace_dir.is_empty() { cfg_up.workspace_dir.clone() } else { "runtime" }
     }
+    let ws_root_from_uploads = parent_dir_any(paths.uploads_dir) ?? ""
     let init_image_path: Option<str> = match extract_opt_nonempty_str(body_str, "initImage") {
         .Some(name) => {
             if name.contains("..") || name.contains("/") || name.contains("\\") {
@@ -262,6 +263,8 @@ pub fn build_sd_request_from_body(
                 .Some(direct_p)
             } else if resolve_uploaded_image_path(ws_base_for_uploads, name) is .Some(alt_p) {
                 .Some(alt_p)
+            } else if !ws_root_from_uploads.is_empty() && resolve_uploaded_image_path(ws_root_from_uploads, name) is .Some(alt_p2) {
+                .Some(alt_p2)
             } else {
                 return .Err((400u16, "IMAGE_INPUT_NOT_FOUND", "找不到已上传的输入图像: ${name}"))
             }
@@ -280,7 +283,9 @@ pub fn build_sd_request_from_body(
             return .Err((400u16, "INVALID_PARAMETER", "referenceImages 必须是已上传的图像名称"))
         }
         let rp = std.path.join(paths.uploads_dir, rname)
-        if !dc_file_exists(rp) && resolve_uploaded_image_path(ws_base_for_uploads, rname) is .None {
+        let in_ws_base = resolve_uploaded_image_path(ws_base_for_uploads, rname).is_some()
+        let in_ws_root = !ws_root_from_uploads.is_empty() && resolve_uploaded_image_path(ws_root_from_uploads, rname).is_some()
+        if !dc_file_exists(rp) && !in_ws_base && !in_ws_root {
             return .Err((400u16, "IMAGE_INPUT_NOT_FOUND", "找不到已上传的参考图: ${rname}"))
         }
     }
@@ -300,6 +305,8 @@ pub fn build_sd_request_from_body(
                 .Some(mp)
             } else if resolve_uploaded_image_path(ws_base_for_uploads, mname) is .Some(alt_mp) {
                 .Some(alt_mp)
+            } else if !ws_root_from_uploads.is_empty() && resolve_uploaded_image_path(ws_root_from_uploads, mname) is .Some(alt_mp2) {
+                .Some(alt_mp2)
             } else {
                 return .Err((400u16, "INVALID_PARAMETER", "找不到已上传的手绘遮罩图像: ${mname}"))
             }
@@ -458,6 +465,9 @@ priv fn st_anima_model_meta(id: str) -> (str, str, str, bool, bool, u64, str, st
     if id == "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp" {
         return ("NyaNya Harem Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_nyanya_29b_v10")
     }
+    if id == "anima-miaomiao-harem-anime-2.9b-sdcpp" {
+        return ("MiaoMiao Harem Anime 2.9B · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "normal", "[\"928x1536\",\"1536x928\",\"832x1216\",\"1216x832\",\"1024x1024\",\"1152x1536\",\"1536x1152\"]", "anima_miaomiao_harem_anime_29b")
+    }
     if id == "anima-miaomiao-coloring-v1.0-sdcpp" || id == "anima-miaomiao-reality-v1.1-sdcpp" || id == "anima-miaomiao-blocks-v1.0-sdcpp" || id == "anima-miaomiao-25d-v1.0-sdcpp" {
         return (id.clone(), "anima", "anima-2b", true, true, 30u64, "4.0", "euler", "normal", "[\"928x1536\",\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", id.clone())
     }
@@ -597,9 +607,10 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
 priv fn anima_model_rank(name: str) -> u64 {
     if name == "anima-miaomiao-v1.6-sdcpp" { return 1u64 }
     if name == "anima-miaomiao-2.9b-beta1.1-sdcpp" { return 2u64 }
-    if name == "anima-miaomiao-8step-v1.0-sdcpp" { return 3u64 }
-    if name == "anima-miaomiao-3d-2.9b-v1.0-sdcpp" { return 4u64 }
-    if name == "anima-miaomiao-pvc-2.9b-v1.0-sdcpp" { return 5u64 }
+    if name == "anima-miaomiao-harem-anime-2.9b-sdcpp" { return 3u64 }
+    if name == "anima-miaomiao-8step-v1.0-sdcpp" { return 4u64 }
+    if name == "anima-miaomiao-3d-2.9b-v1.0-sdcpp" { return 5u64 }
+    if name == "anima-miaomiao-pvc-2.9b-v1.0-sdcpp" { return 6u64 }
     if name == "anima-miaomiao-v1.2-sdcpp" { return 6u64 }
     if name == "anima-miaomiao-coloring-v1.0-sdcpp" { return 7u64 }
     if name == "anima-miaomiao-reality-v1.1-sdcpp" { return 8u64 }
@@ -703,8 +714,8 @@ priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs 
         let hires_ok = fam == "anima" && zero_py && sd_ready
         let char_id_ok = fam == "anima" && lora_ok
         let lora_str_part = if name.starts_with("anima-miaomiao-v1.6") { ",\"loraStrength\":0.8" } else { "" }
-        let def_w: u64 = if is_krea { 1024u64 } else { 832u64 }
-        let def_h: u64 = if is_krea { 1024u64 } else { 1216u64 }
+        let def_w: u64 = if is_krea { 1024u64 } else if name == "anima-miaomiao-harem-anime-2.9b-sdcpp" { 928u64 } else { 832u64 }
+        let def_h: u64 = if is_krea { 1024u64 } else if name == "anima-miaomiao-harem-anime-2.9b-sdcpp" { 1536u64 } else { 1216u64 }
         let readiness = if avail { "files-ready" } else { "unavailable" }
         if emitted > 0u64 { model_objs.push_byte(',') }
         model_objs.push_str("{\"id\":${std.json.encode(name)},\"label\":${std.json.encode(label)},\"family\":${std.json.encode(fam)},\"architecture\":${std.json.encode(arch)},\"profileId\":${std.json.encode(profile_id)},\"available\":${avail},\"zeroPython\":${zero_py},\"readiness\":${std.json.encode(readiness)},\"unavailableReason\":${reason_json},\"provider\":\"native\",\"sizes\":${sizes_json},\"defaults\":{\"width\":${def_w},\"height\":${def_h},\"steps\":${steps},\"cfg\":${cfg_s},\"sampler\":${std.json.encode(sampler)},\"scheduler\":${std.json.encode(sched)},\"teaCache\":${tea_default},\"teaCacheThresh\":0.10${lora_str_part}}${tea_profile_part},\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"negative\":${!is_krea},\"lora\":${lora_ok},\"noLora\":true,\"characterIdentity\":${char_id_ok},\"mask\":${hires_ok},\"manualMask\":${hires_ok},\"automaticMask\":${hires_ok && clipseg_ok},\"teaCache\":${tea_ok},\"hires\":${hires_ok},\"hiresOnly\":${hires_ok},\"hiresUpscalers\":${if hires_ok { hires_up_json } else { "[]" }},\"rcas\":${hires_ok},\"weightSyntax\":${hires_ok},\"fixedSampling\":${is_krea},\"experimental\":true,\"customSize\":{\"min\":512,\"max\":2048,\"step\":16,\"maxPixels\":2621440}}}")

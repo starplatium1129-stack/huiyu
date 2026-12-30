@@ -34,38 +34,37 @@ priv fn env_nonempty(key: str) -> Option<str> needs { std.sys.Env } {
     }
 }
 
-priv fn resolve_connection() -> Result<TargetConn, str> needs { std.sys.Env, std.sys.Fs } {
-    let env_port = env_nonempty("HUIYU_CLI_PORT")
-    let port_str = match env_port {
+priv fn detect_gateway_port() -> str needs { std.sys.Env, std.sys.Fs } {
+    match env_nonempty("HUIYU_CLI_PORT") {
         .Some(p) => p
-        .None => {
-            // Auto-detect Blood desktop gateway port from `%APPDATA%\com.aics.studio\desktop-gateway.json` (fallback 3124)
-            let detected = match env_nonempty("APPDATA") {
-                .Some(ap) => {
-                    let cfg_p = std.path.join(std.path.join(ap, "com.aics.studio"), "desktop-gateway.json")
-                    let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(cfg_p)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
-                    match raw_opt {
-                        .Some(raw) => {
-                            let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(raw)?) } catch { std.json.Bad { .. } => .None }
-                            match doc_opt {
-                                .Some(doc) => match doc.root().get("port") {
-                                    .Some(v) => match v.as_i64() {
-                                        .Some(n) => if n > 0i64 && n <= 65535i64 { "${n}" } else { "3124" }
-                                        .None => "3124"
-                                    }
+        .None => match env_nonempty("APPDATA") {
+            .Some(ap) => {
+                let cfg_p = std.path.join(std.path.join(ap, "com.aics.studio"), "desktop-gateway.json")
+                let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(cfg_p)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+                match raw_opt {
+                    .Some(raw) => {
+                        let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(raw)?) } catch { std.json.Bad { .. } => .None }
+                        match doc_opt {
+                            .Some(doc) => match doc.root().get("port") {
+                                .Some(v) => match v.as_i64() {
+                                    .Some(n) => if n > 0i64 && n <= 65535i64 { "${n}" } else { "3124" }
                                     .None => "3124"
                                 }
                                 .None => "3124"
                             }
+                            .None => "3124"
                         }
-                        .None => "3124"
                     }
+                    .None => "3124"
                 }
-                .None => "3124"
             }
-            detected
+            .None => "3124"
         }
     }
+}
+
+priv fn resolve_connection() -> Result<TargetConn, str> needs { std.sys.Env, std.sys.Fs } {
+    let port_str = detect_gateway_port()
     let raw_url = match env_nonempty("HUIYU_CLI_URL") {
         .Some(u) => u
         .None => {
@@ -88,8 +87,10 @@ priv fn resolve_connection() -> Result<TargetConn, str> needs { std.sys.Env, std
         return .Err("HUIYU_CLI_URL 只支持本机 HTTP 或 HTTPS 中转根地址")
     }
     let mode = if is_https { "relay" } else if is_local { "local" } else { "tailnet" }
+    // Strict mode-scoped token resolution: HTTPS relay ONLY accepts MUSE_TOKEN;
+    // local/tailnet HTTP ONLY accepts HUIYU_CLI_TOKEN (never silently cross-fallback).
     let tok_env = if is_https { "MUSE_TOKEN" } else { "HUIYU_CLI_TOKEN" }
-    let token = env_nonempty(tok_env) ?? (env_nonempty("MUSE_TOKEN") ?? (env_nonempty("HUIYU_CLI_TOKEN") ?? ""))
+    let token = env_nonempty(tok_env) ?? ""
     .Ok(TargetConn {
         mode,
         endpoint: ep,
@@ -97,6 +98,19 @@ priv fn resolve_connection() -> Result<TargetConn, str> needs { std.sys.Env, std
         token_env_name: tok_env,
         token,
     })
+}
+
+priv fn require_mode_token(c: TargetConn, path: str) -> Result<(), str> {
+    if !c.token.is_empty() {
+        return .Ok(())
+    }
+    if c.mode == "relay" {
+        return .Err("HTTPS 中转模式必须设置环境变量 MUSE_TOKEN（当前未设置）")
+    }
+    if c.mode == "tailnet" || path.starts_with("/api/muse/") || path.starts_with("/api/remote/") {
+        return .Err("访问远程/中转接口（${path}）需要鉴权密钥，请设置环境变量 ${c.token_env_name}")
+    }
+    .Ok(())
 }
 
 priv fn target_json(c: TargetConn) -> str {
@@ -110,9 +124,19 @@ priv fn build_auth_headers(c: TargetConn, has_json_body: bool) -> str {
         buf.push_str("Content-Type: application/json\r\n")
     }
     if !c.token.is_empty() {
-        buf.push_str("X-Token: ${c.token}\r\nAuthorization: Bearer ${c.token}\r\n")
+        if c.mode == "relay" {
+            buf.push_str("X-Token: ${c.token}\r\n")
+        } else {
+            buf.push_str("Authorization: Bearer ${c.token}\r\n")
+        }
     }
     buf.to_str() ?? ""
+}
+
+const MAX_CLI_TEXT_RESPONSE_BYTES: u64 = 16_777_216u64
+
+priv fn is_retryable_http_status(st: u16) -> bool {
+    st == 429u16 || st == 502u16 || st == 503u16 || st == 504u16
 }
 
 priv fn http_json_call(
@@ -121,29 +145,60 @@ priv fn http_json_call(
     path_and_query: str,
     body_json: str,
     timeout_ms: i32,
-) -> Result<(u16, str), str> needs { huiyu_net_ffi.NetRuntime } {
+) -> Result<(u16, str), str> needs { huiyu_net_ffi.NetRuntime, std.sys.Clock } {
+    require_mode_token(c, path_and_query)?
     let url = "${c.endpoint}${path_and_query}"
     let hdrs = build_auth_headers(c, !body_json.is_empty())
-    try {
-        .Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
-            method: method.clone(),
-            url,
-            headers: hdrs,
-            body: body_json.clone(),
-            connect_timeout_ms: 10000i32,
-            recv_timeout_ms: timeout_ms,
-            allow_loopback_http: c.allow_loopback,
-        }, 4_194_304u64)?)
-    } catch {
-        huiyu_net_ffi.NetError { message, .. } => .Err(message)
+    // Only idempotent GET requests auto-retry on transient network errors/5xx;
+    // POST/DELETE write requests NEVER auto-retry (follow receipt-check rule).
+    let max_attempts: u64 = if method == "GET" { 3u64 } else { 1u64 }
+    let attempt: u64 = 0u64
+    let last_err = ""
+    while attempt < max_attempts {
+        if attempt > 0u64 {
+            let delay_ms: i64 = if attempt == 1u64 { 400i64 } else { 1200i64 }
+            std.sys.Clock.sleep(std.time.millis(delay_ms))
+        }
+        let call_res: Result<(u16, str), str> = try {
+            .Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: method.clone(),
+                url: url.clone(),
+                headers: hdrs.clone(),
+                body: body_json.clone(),
+                connect_timeout_ms: 10000i32,
+                recv_timeout_ms: timeout_ms,
+                allow_loopback_http: c.allow_loopback,
+            }, MAX_CLI_TEXT_RESPONSE_BYTES)?)
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => .Err(message)
+        }
+        match call_res {
+            .Ok((st, body)) => {
+                if method == "GET" && is_retryable_http_status(st) && attempt + 1u64 < max_attempts {
+                    attempt += 1u64
+                    continue
+                }
+                return .Ok((st, body))
+            }
+            .Err(msg) => {
+                last_err = msg
+                if attempt + 1u64 < max_attempts {
+                    attempt += 1u64
+                    continue
+                }
+                return .Err(last_err)
+            }
+        }
     }
+    .Err(last_err)
 }
 
-priv fn http_binary_get(
+priv fn http_binary_get_once(
     c: TargetConn,
     path_and_query: str,
     timeout_ms: i32,
 ) -> Result<(u16, Vec<u8>), str> needs { huiyu_net_ffi.NetRuntime, std.sys.Clock } {
+    require_mode_token(c, path_and_query)?
     let url = "${c.endpoint}${path_and_query}"
     let hdrs = build_auth_headers(c, false)
     let h = try {
@@ -183,6 +238,39 @@ priv fn http_binary_get(
         }
         std.sys.Clock.sleep(std.time.millis(15i64))
     }
+}
+
+priv fn http_binary_get(
+    c: TargetConn,
+    path_and_query: str,
+    timeout_ms: i32,
+) -> Result<(u16, Vec<u8>), str> needs { huiyu_net_ffi.NetRuntime, std.sys.Clock } {
+    let attempt: u64 = 0u64
+    let last_err = ""
+    while attempt < 3u64 {
+        if attempt > 0u64 {
+            let delay_ms: i64 = if attempt == 1u64 { 500i64 } else { 1500i64 }
+            std.sys.Clock.sleep(std.time.millis(delay_ms))
+        }
+        match http_binary_get_once(c, path_and_query, timeout_ms) {
+            .Ok((st, bs)) => {
+                if is_retryable_http_status(st) && attempt + 1u64 < 3u64 {
+                    attempt += 1u64
+                    continue
+                }
+                return .Ok((st, bs))
+            }
+            .Err(m) => {
+                last_err = m
+                if attempt + 1u64 < 3u64 {
+                    attempt += 1u64
+                    continue
+                }
+                return .Err(last_err)
+            }
+        }
+    }
+    .Err(last_err)
 }
 
 priv fn bytes_to_hex_lower(bs: [u8]) -> str {
@@ -242,7 +330,7 @@ priv fn receipt_err(action: str, code: str, message: str, c_opt: Option<TargetCo
 }
 
 priv fn build_help_json(topic: str) -> str {
-    let cmds = "{\"key\":{\"usage\":\"[--agent 名称]\",\"about\":\"生成共享任务/批次编号（batchKey）。\"},\"help\":{\"usage\":\"[命令]\",\"about\":\"输出命令清单与用法说明。\"},\"mcp-config\":{\"usage\":\"[--url 地址]\",\"about\":\"生成即插即用的 MCP 客户端配置 JSON。\"},\"mcp\":{\"usage\":\"\",\"about\":\"以 MCP JSON-RPC 2.0 Stdio 模式运行（同 huiyu-mcp.exe）。\"},\"status\":{\"usage\":\"\",\"about\":\"查询主机在线状态、显存租约与模块能力。\"},\"health\":{\"usage\":\"\",\"about\":\"只读查询主机各模块健康状态。\"},\"guide\":{\"usage\":\"\",\"about\":\"读取出图机的 Muse/Remote 接口说明。\"},\"models\":{\"usage\":\"\",\"about\":\"查询可用绘图模型与选项。\"},\"catalog\":{\"usage\":\"[--kind character|outfit|scene|blueprint] [--search 词] [--page 1] [--page-size 24]\",\"about\":\"搜索角色、服装、场景和蓝图目录。\"},\"detail\":{\"usage\":\"<kind> <id>\",\"about\":\"读取目录项完整配方详情。\"},\"queue\":{\"usage\":\"\",\"about\":\"查看当前 GPU 队列等待与运行计数。\"},\"recent\":{\"usage\":\"[--limit 20]\",\"about\":\"查看近期远程任务列表。\"},\"draw\":{\"usage\":\"[--key 编号] [--model ID] [--prompt 词] [--cast 角色] [--width 832] [--height 1216] [--steps 20] [--dry-run] [--wait] [--out 文件.png]\",\"about\":\"提交单图出图或 --dry-run 预览，--out 等待并保存 PNG。\"},\"batch\":{\"usage\":\"<batchKey> --items JSON\",\"about\":\"提交批量绘图任务。\"},\"job\":{\"usage\":\"<batchKey>\",\"about\":\"查询远程任务状态与进度。\"},\"cancel\":{\"usage\":\"<batchKey> [--item 序号]\",\"about\":\"取消远程任务或批次项。\"},\"save\":{\"usage\":\"<batchKey> <输出路径.png>\",\"about\":\"下载已完成任务的原图 PNG。\"},\"gallery\":{\"usage\":\"<list|show> [选项]\",\"about\":\"只读查询作品册列表或单幅详情。\"},\"studio\":{\"usage\":\"<projects|project> [ID]\",\"about\":\"查询工作室项目与分镜。\"},\"voice\":{\"usage\":\"<status|say> [选项]\",\"about\":\"查询语音状态或合成配音 WAV。\"},\"video\":{\"usage\":\"<status|create|job|cancel> [选项]\",\"about\":\"查询视频状态或提交/查询/取消视频任务。\"},\"interrogate\":{\"usage\":\"<status|run> [选项]\",\"about\":\"查询反推状态或执行图像反推。\"},\"invoke\":{\"usage\":\"<JSON>\",\"about\":\"执行标准化的 huiyu_* 工具 JSON 调用。\"},\"stdio\":{\"usage\":\"\",\"about\":\"逐行读取工具 JSON 并输出回执。\"}}"
+    let cmds = "{\"key\":{\"usage\":\"[--agent 名称]\",\"about\":\"生成共享任务/批次编号（batchKey）。\"},\"help\":{\"usage\":\"[命令]\",\"about\":\"输出命令清单与用法说明。\"},\"doctor\":{\"usage\":\"\",\"about\":\"体检目标地址、鉴权环境变量、主机 /health、/options 与关键能力开关。\"},\"mcp-config\":{\"usage\":\"[--url 地址]\",\"about\":\"生成即插即用的 MCP 客户端配置 JSON。\"},\"mcp\":{\"usage\":\"\",\"about\":\"以 MCP JSON-RPC 2.0 Stdio 模式运行（同 huiyu-mcp.exe）。\"},\"status\":{\"usage\":\"\",\"about\":\"查询主机在线状态、显存租约与模块能力。\"},\"health\":{\"usage\":\"\",\"about\":\"只读查询主机各模块健康状态。\"},\"guide\":{\"usage\":\"\",\"about\":\"读取出图机的 Muse/Remote 接口说明。\"},\"models\":{\"usage\":\"\",\"about\":\"查询可用绘图模型、默认模型 ID 与 zeroPython 标记。\"},\"catalog\":{\"usage\":\"[--kind character|outfit|scene|blueprint] [--search 词] [--page 1] [--page-size 24]\",\"about\":\"搜索角色、服装、场景和蓝图目录。\"},\"detail\":{\"usage\":\"<kind> <id>\",\"about\":\"读取目录项完整配方详情。\"},\"queue\":{\"usage\":\"\",\"about\":\"查看当前 GPU 队列等待与运行计数。\"},\"recent\":{\"usage\":\"[--limit 20]\",\"about\":\"查看近期远程任务列表。\"},\"errors\":{\"usage\":\"[--limit 20]\",\"about\":\"查看近期失败或异常的远程任务回执。\"},\"draw\":{\"usage\":\"[--key 编号] [--model ID] [--prompt 词] [--cast 角色] [--width 832] [--height 1216] [--steps 20] [--dry-run] [--wait] [--out 文件.png]\",\"about\":\"提交单图出图或 --dry-run 预览，--out 等待并保存 PNG。\"},\"batch\":{\"usage\":\"<batchKey> --items JSON\",\"about\":\"提交批量绘图任务。\"},\"job\":{\"usage\":\"<batchKey>\",\"about\":\"查询远程任务状态与进度。\"},\"wait\":{\"usage\":\"<batchKey> [--timeout 300] [--interval 2]\",\"about\":\"轮询等待远程任务到达终态并返回最终回执。\"},\"preview\":{\"usage\":\"[--batch <batchKey> | --id <作品ID>] [--item 1] [--max-edge 512] [--format jpeg|webp] [--quality 78]\",\"about\":\"仅机主权限读取批次或作品册的 Base64 缩略图预览。\"},\"cancel\":{\"usage\":\"<batchKey> [--item 序号]\",\"about\":\"取消远程任务或批次项。\"},\"save\":{\"usage\":\"<batchKey> <输出路径.png>\",\"about\":\"下载已完成任务的原图 PNG。\"},\"gallery\":{\"usage\":\"<list|show> [选项]\",\"about\":\"只读查询作品册列表或单幅详情。\"},\"studio\":{\"usage\":\"<projects|project> [ID]\",\"about\":\"查询工作室项目与分镜。\"},\"voice\":{\"usage\":\"<status|say> [选项]\",\"about\":\"查询语音状态或合成配音 WAV。\"},\"video\":{\"usage\":\"<status|create|job|cancel> [选项]\",\"about\":\"查询视频状态或提交/查询/取消视频任务。\"},\"interrogate\":{\"usage\":\"<status|run> [选项]\",\"about\":\"查询反推状态或执行图像反推。\"},\"invoke\":{\"usage\":\"<JSON>\",\"about\":\"执行标准化的 huiyu_* 工具 JSON 调用。\"},\"stdio\":{\"usage\":\"\",\"about\":\"逐行读取工具 JSON 并输出回执。\"}}"
     if !topic.is_empty() {
         let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(cmds)?) } catch { std.json.Bad { .. } => .None }
         if doc_opt is .Some(doc) {
@@ -255,19 +343,112 @@ priv fn build_help_json(topic: str) -> str {
     "{\"ok\":true,\"name\":${std.json.encode(CLI_NAME)},\"version\":${std.json.encode(CLI_VERSION)},\"skill\":null,\"commands\":${cmds}}"
 }
 
-priv fn build_mcp_config_json(url_override: str) -> str needs { std.sys.Env } {
+priv fn derive_sibling_mcp_exe(current_exe: Option<str>) -> str {
+    let .Some(raw) = current_exe else { return "huiyu-mcp.exe" }
+    let trimmed = raw.trim()
+    if trimmed.is_empty() { return "huiyu-mcp.exe" }
+    let last_sep: u64 = 0u64
+    let found = false
+    for i in 0u64..trimmed.len() {
+        let b = trimmed.byte(i)
+        if b == 92u8 || b == 47u8 {
+            last_sep = i
+            found = true
+        }
+    }
+    if !found { return "huiyu-mcp.exe" }
+    let sep_s = if trimmed.byte(last_sep) == 92u8 { "\\" } else { "/" }
+    "${trimmed[0u64..last_sep]}${sep_s}huiyu-mcp.exe"
+}
+
+priv fn build_mcp_config_json(url_override: str) -> str needs { std.sys.Env, std.sys.Fs, huiyu_net_ffi.NetRuntime } {
     let url = if !url_override.trim().is_empty() {
         url_override.trim()
     } else {
-        env_nonempty("HUIYU_CLI_URL") ?? "http://127.0.0.1:${env_nonempty("HUIYU_CLI_PORT") ?? "3211"}"
+        env_nonempty("HUIYU_CLI_URL") ?? "http://127.0.0.1:${detect_gateway_port()}"
     }
-    let mcp_cmd = env_nonempty("HUIYU_MCP_EXE") ?? "E:\\HUIYU-Blood\\Bin\\huiyu-mcp.exe"
+    let mcp_cmd = env_nonempty("HUIYU_MCP_EXE") ?? derive_sibling_mcp_exe(huiyu_net_ffi.NetRuntime.current_exe_path())
     let token_key = if url.starts_with("https://") { "MUSE_TOKEN" } else { "HUIYU_CLI_TOKEN" }
     "{\"ok\":true,\"mcpServers\":{\"huiyu\":{\"command\":${std.json.encode(mcp_cmd)},\"args\":[],\"env\":{\"HUIYU_CLI_URL\":${std.json.encode(url)},${std.json.encode(token_key)}:\"${env_nonempty(token_key) ?? "<YOUR_TOKEN>"}\"}}}}"
 }
 
 priv fn mcp_tools_schema_json() -> str {
-    "[{\"name\":\"huiyu_query\",\"description\":\"查询主机状态、模型选项、目录配方、队列、任务回执、作品册与工作室项目，并生成共享 batchKey。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"status\",\"health\",\"key\",\"models\",\"catalog\",\"detail\",\"queue\",\"recent\",\"job\",\"wait\",\"errors\",\"gallery_list\",\"gallery_show\",\"studio_projects\",\"studio_project\"]},\"batchKey\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"search\":{\"type\":\"string\"},\"character\":{\"type\":\"string\"},\"page\":{\"type\":\"integer\"},\"pageSize\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"},\"agent\":{\"type\":\"string\"},\"timeout\":{\"type\":\"integer\"},\"interval\":{\"type\":\"integer\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_draw\",\"description\":\"提交单图出图、cast 角色编排预览、批次创建、取消与保存原图。提交前先调用 key 获取 batchKey。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"draw\",\"draw_preview\",\"batch\",\"cancel\",\"save\"]},\"batchKey\":{\"type\":\"string\"},\"item\":{\"type\":\"integer\"},\"modelId\":{\"type\":\"string\"},\"prompt\":{\"type\":\"string\"},\"negativePrompt\":{\"type\":\"string\"},\"cast\":{\"type\":\"array\"},\"characterId\":{\"type\":\"string\"},\"outfitId\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"width\":{\"type\":\"integer\"},\"height\":{\"type\":\"integer\"},\"steps\":{\"type\":\"integer\"},\"seed\":{\"type\":\"integer\"},\"items\":{\"type\":\"array\"},\"outPath\":{\"type\":\"string\"},\"queueOnly\":{\"type\":\"boolean\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_vision\",\"description\":\"执行高清放大与 PixAI 图像反推。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"upscale\",\"interrogate_status\",\"interrogate\"]},\"batchKey\":{\"type\":\"string\"},\"imageBase64\":{\"type\":\"string\"},\"initImage\":{\"type\":\"string\"},\"upscaler\":{\"type\":\"string\"},\"scale\":{\"type\":\"number\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_media\",\"description\":\"语音状态查询与配音合成，以及视频状态查询、提交、查询、取消与批次拼接。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"voice_status\",\"voice_say\",\"video_status\",\"video_create\",\"video_job\",\"video_cancel\",\"video_batch\",\"video_concat\",\"video_retry\"]},\"batchKey\":{\"type\":\"string\"},\"text\":{\"type\":\"string\"},\"voice\":{\"type\":\"string\"},\"prompt\":{\"type\":\"string\"},\"modelId\":{\"type\":\"string\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_setup\",\"description\":\"查询本机推理状态与原生配置清单（仅本机 127.0.0.1 可用）。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"setup_status\",\"setup_voice_plan\"]}},\"required\":[\"action\"]}}]"
+    "[{\"name\":\"huiyu_query\",\"description\":\"查询主机状态、体检诊断、模型选项、目录配方、队列、任务回执、视觉预览、作品册与工作室项目，并生成共享 batchKey。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"doctor\",\"status\",\"health\",\"key\",\"models\",\"catalog\",\"detail\",\"queue\",\"recent\",\"job\",\"wait\",\"errors\",\"preview\",\"gallery_list\",\"gallery_show\",\"studio_projects\",\"studio_project\"]},\"batchKey\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"idType\":{\"type\":\"string\",\"enum\":[\"string\",\"number\"]},\"item\":{\"type\":\"integer\"},\"maxEdge\":{\"type\":\"integer\"},\"format\":{\"type\":\"string\",\"enum\":[\"jpeg\",\"webp\"]},\"quality\":{\"type\":\"integer\"},\"search\":{\"type\":\"string\"},\"character\":{\"type\":\"string\"},\"page\":{\"type\":\"integer\"},\"pageSize\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"},\"agent\":{\"type\":\"string\"},\"timeout\":{\"type\":\"integer\"},\"interval\":{\"type\":\"integer\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_draw\",\"description\":\"提交单图出图、cast 角色编排预览、批次创建、取消与保存原图。提交前先调用 key 获取 batchKey。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"draw\",\"draw_preview\",\"batch\",\"cancel\",\"save\"]},\"batchKey\":{\"type\":\"string\"},\"item\":{\"type\":\"integer\"},\"modelId\":{\"type\":\"string\"},\"prompt\":{\"type\":\"string\"},\"negativePrompt\":{\"type\":\"string\"},\"cast\":{\"type\":\"array\"},\"characterId\":{\"type\":\"string\"},\"outfitId\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"width\":{\"type\":\"integer\"},\"height\":{\"type\":\"integer\"},\"steps\":{\"type\":\"integer\"},\"seed\":{\"type\":\"integer\"},\"items\":{\"type\":\"array\"},\"outPath\":{\"type\":\"string\"},\"queueOnly\":{\"type\":\"boolean\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_vision\",\"description\":\"执行高清放大与 PixAI 图像反推。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"upscale\",\"interrogate_status\",\"interrogate\"]},\"batchKey\":{\"type\":\"string\"},\"imageBase64\":{\"type\":\"string\"},\"initImage\":{\"type\":\"string\"},\"upscaler\":{\"type\":\"string\"},\"scale\":{\"type\":\"number\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_media\",\"description\":\"语音状态查询与配音合成，以及视频状态查询、提交、查询、取消与批次拼接。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"voice_status\",\"voice_say\",\"video_status\",\"video_create\",\"video_job\",\"video_cancel\",\"video_batch\",\"video_concat\",\"video_retry\"]},\"batchKey\":{\"type\":\"string\"},\"text\":{\"type\":\"string\"},\"voice\":{\"type\":\"string\"},\"prompt\":{\"type\":\"string\"},\"modelId\":{\"type\":\"string\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_setup\",\"description\":\"查询本机推理状态与原生配置清单（仅本机 127.0.0.1 可用）。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"setup_status\",\"setup_voice_plan\"]}},\"required\":[\"action\"]}}]"
+}
+
+priv fn run_doctor() -> str needs { std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_net_ffi.NetRuntime } {
+    let conn = match resolve_connection() {
+        .Ok(c) => c
+        .Err(m) => {
+            return "{\"ok\":false,\"action\":\"doctor\",\"code\":\"CLI_URL_INVALID\",\"error\":${std.json.encode(m)},\"checks\":{\"url\":{\"ok\":false,\"error\":${std.json.encode(m)}},\"token\":{\"ok\":false,\"skipped\":true},\"health\":{\"ok\":false,\"skipped\":true},\"options\":{\"ok\":false,\"skipped\":true},\"capabilities\":{\"ok\":false,\"skipped\":true}}}"
+        }
+    }
+    let token_required = conn.mode == "relay" || conn.mode == "tailnet"
+    let token_set = !conn.token.is_empty()
+    let token_ok = token_set || !token_required
+    if !token_ok {
+        let code = if conn.mode == "relay" { "MISSING_MUSE_TOKEN" } else { "MISSING_CLI_TOKEN" }
+        let msg = "当前模式（${conn.mode}）缺少必需的鉴权密钥，请设置环境变量 ${conn.token_env_name}"
+        return "{\"ok\":false,\"action\":\"doctor\",\"code\":${std.json.encode(code)},\"error\":${std.json.encode(msg)},\"target\":${target_json(conn)},\"checks\":{\"url\":{\"ok\":true,\"mode\":${std.json.encode(conn.mode)},\"endpoint\":${std.json.encode(conn.endpoint)}},\"token\":{\"ok\":false,\"required\":true,\"configured\":false,\"envVar\":${std.json.encode(conn.token_env_name)},\"error\":${std.json.encode(msg)}},\"health\":{\"ok\":false,\"skipped\":true},\"options\":{\"ok\":false,\"skipped\":true},\"capabilities\":{\"ok\":false,\"skipped\":true}}}"
+    }
+
+    let health_ep = if conn.token.is_empty() && conn.mode == "local" { "/api/health" } else { "/api/muse/health" }
+    let (health_ok, health_json, voice_from_health) = match http_json_call(conn, "GET", health_ep, "", 10000i32) {
+        .Ok((st, body)) => {
+            let ok_st = st >= 200u16 && st < 300u16
+            let v_on = body.contains("\"voiceOnline\":true")
+            if ok_st {
+                (true, "{\"ok\":true,\"endpoint\":${std.json.encode(health_ep)},\"httpStatus\":${st}}", v_on)
+            } else {
+                (false, "{\"ok\":false,\"endpoint\":${std.json.encode(health_ep)},\"httpStatus\":${st},\"error\":${std.json.encode(body)}}", false)
+            }
+        }
+        .Err(m) => (false, "{\"ok\":false,\"endpoint\":${std.json.encode(health_ep)},\"error\":${std.json.encode(m)}}", false)
+    }
+
+    let opts_ep = if conn.token.is_empty() && conn.mode == "local" { "/api/inference/status" } else { "/api/muse/options" }
+    let (opts_ok, opts_json, zero_py_found) = match http_json_call(conn, "GET", opts_ep, "", 10000i32) {
+        .Ok((st, body)) => {
+            let ok_st = st >= 200u16 && st < 300u16
+            if ok_st {
+                let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(body)?) } catch { std.json.Bad { .. } => .None }
+                let (def_m, def_moss, zp) = match doc_opt {
+                    .Some(doc) => {
+                        let r = doc.root()
+                        (json_node_str(r, "defaultModelId"), json_node_str(r, "defaultMossModelId"), body.contains("\"zeroPython\":true"))
+                    }
+                    .None => ("", "", false)
+                }
+                (true, "{\"ok\":true,\"endpoint\":${std.json.encode(opts_ep)},\"httpStatus\":${st},\"defaultModelId\":${std.json.encode(def_m)},\"defaultMossModelId\":${std.json.encode(def_moss)},\"zeroPython\":${zp}}", zp)
+            } else {
+                (false, "{\"ok\":false,\"endpoint\":${std.json.encode(opts_ep)},\"httpStatus\":${st},\"error\":${std.json.encode(body)}}", false)
+            }
+        }
+        .Err(m) => (false, "{\"ok\":false,\"endpoint\":${std.json.encode(opts_ep)},\"error\":${std.json.encode(m)}}", false)
+    }
+
+    let cap_voice = voice_from_health
+    let cap_video = false
+    let cap_interrogate = false
+    if token_set && health_ok {
+        if http_json_call(conn, "GET", "/api/muse/voice/status", "", 6000i32) is .Ok((st, b)) {
+            if st >= 200u16 && st < 300u16 && b.contains("\"online\":true") { cap_voice = true }
+        }
+        if http_json_call(conn, "GET", "/api/muse/video/status", "", 6000i32) is .Ok((st, b)) {
+            if st >= 200u16 && st < 300u16 && (b.contains("\"available\":true") || b.contains("\"online\":true")) { cap_video = true }
+        }
+        if http_json_call(conn, "GET", "/api/muse/interrogate/status", "", 6000i32) is .Ok((st, b)) {
+            if st >= 200u16 && st < 300u16 && b.contains("\"ready\":true") { cap_interrogate = true }
+        }
+    }
+
+    let all_ok = health_ok && opts_ok
+    let token_hint = if !token_set && conn.mode == "local" {
+        "本机直连未设置 HUIYU_CLI_TOKEN，仅可访问本机免鉴权状态端点；远程出图接口需设置 HUIYU_CLI_TOKEN"
+    } else {
+        ""
+    }
+    "{\"ok\":${all_ok},\"action\":\"doctor\",\"target\":${target_json(conn)},\"checks\":{\"url\":{\"ok\":true,\"mode\":${std.json.encode(conn.mode)},\"endpoint\":${std.json.encode(conn.endpoint)}},\"token\":{\"ok\":true,\"required\":${token_required},\"configured\":${token_set},\"envVar\":${std.json.encode(conn.token_env_name)},\"hint\":${std.json.encode(token_hint)}},\"health\":${health_json},\"options\":${opts_json},\"capabilities\":{\"zeroPython\":${zero_py_found},\"voice\":${cap_voice},\"video\":${cap_video},\"interrogate\":${cap_interrogate},\"preview\":${token_set && health_ok}}}}"
 }
 
 priv fn extract_batch_first_item_fields(body: str) -> (str, bool, str, str, str) {
@@ -443,6 +624,9 @@ pub fn execute_tool_json(tool: str, args_json: str) -> str needs { std.sys.Clock
         if !alt_k.is_empty() { batch_key = alt_k }
     }
 
+    if action == "doctor" {
+        return run_doctor()
+    }
     if action == "status" || action == "health" {
         let ep = if conn.token.is_empty() && conn.mode == "local" { "/api/health" } else { "/api/muse/health" }
         match http_json_call(conn, "GET", ep, "", 15000i32) {
@@ -472,7 +656,7 @@ pub fn execute_tool_json(tool: str, args_json: str) -> str needs { std.sys.Clock
         }
     }
     if action == "models" {
-        let ep = if conn.token.is_empty() && conn.mode == "local" { "/api/inference/status" } else { "/api/muse/companion/options" }
+        let ep = if conn.token.is_empty() && conn.mode == "local" { "/api/inference/status" } else { "/api/muse/options" }
         match http_json_call(conn, "GET", ep, "", 15000i32) {
             .Ok((st, body)) => if st >= 200u16 && st < 300u16 { return receipt_ok_raw(action, conn, body) } else { return receipt_err(action, "HTTP_${st}", body, .Some(conn)) }
             .Err(m) => return receipt_err(action, "NET_ERROR", m, .Some(conn))
@@ -486,12 +670,23 @@ pub fn execute_tool_json(tool: str, args_json: str) -> str needs { std.sys.Clock
         }
     }
     if action == "catalog" {
-        let kind = json_node_str(proot, "kind")
+        let raw_kind = json_node_str(proot, "kind").trim()
+        let low_k = std.text.lower(raw_kind)
+        let eff_kind = if low_k.is_empty() || low_k == "characters" || low_k == "char" || raw_kind == "角色" {
+            "character"
+        } else if low_k == "scenes" {
+            "scene"
+        } else if low_k == "outfits" || low_k == "wardrobe" || raw_kind == "服装" {
+            "outfit"
+        } else if low_k == "blueprints" || raw_kind == "蓝图" {
+            "blueprint"
+        } else {
+            raw_kind
+        }
         let search = json_node_str(proot, "search")
         let ch = json_node_str(proot, "character")
         let page = match proot.get("page") { .Some(v) => v.as_u64() ?? 1u64, .None => 1u64 }
         let ps = match proot.get("pageSize") { .Some(v) => v.as_u64() ?? 24u64, .None => match proot.get("limit") { .Some(v) => v.as_u64() ?? 24u64, .None => 24u64 } }
-        let eff_kind = if kind.is_empty() { "character" } else { kind }
         let base_ep = if conn.token.is_empty() && conn.mode == "local" { "/api/catalog" } else { "/api/muse/catalog" }
         let qs = "${base_ep}?kind=${huiyu_cli.encode_url_segment(eff_kind)}&page=${page}&limit=${ps}"
         if !search.is_empty() { qs = "${qs}&q=${huiyu_cli.encode_url_segment(search)}" }
@@ -502,7 +697,19 @@ pub fn execute_tool_json(tool: str, args_json: str) -> str needs { std.sys.Clock
         }
     }
     if action == "detail" {
-        let kind = json_node_str(proot, "kind")
+        let raw_kind = json_node_str(proot, "kind").trim()
+        let low_k = std.text.lower(raw_kind)
+        let kind = if low_k == "characters" || low_k == "char" || raw_kind == "角色" {
+            "character"
+        } else if low_k == "scenes" {
+            "scene"
+        } else if low_k == "outfits" || low_k == "wardrobe" || raw_kind == "服装" {
+            "outfit"
+        } else if low_k == "blueprints" || raw_kind == "蓝图" {
+            "blueprint"
+        } else {
+            raw_kind
+        }
         let id = json_node_str(proot, "id")
         if kind.is_empty() || id.is_empty() {
             return receipt_err(action, "INVALID_INPUT", "detail 需要 kind 和 id", .Some(conn))
@@ -532,6 +739,38 @@ pub fn execute_tool_json(tool: str, args_json: str) -> str needs { std.sys.Clock
         let to = match proot.get("timeout") { .Some(v) => v.as_u64() ?? 300u64, .None => 300u64 }
         let iv = match proot.get("interval") { .Some(v) => v.as_u64() ?? 2u64, .None => 2u64 }
         match wait_remote_job(conn, batch_key, to, iv) {
+            .Ok((st, body)) => if st >= 200u16 && st < 300u16 { return receipt_ok_raw(action, conn, body) } else { return receipt_err(action, "HTTP_${st}", body, .Some(conn)) }
+            .Err(m) => return receipt_err(action, "NET_ERROR", m, .Some(conn))
+        }
+    }
+    if action == "preview" {
+        let gid = json_node_str(proot, "id")
+        let base_ep = if !batch_key.is_empty() {
+            "/api/muse/preview/batch/${huiyu_cli.encode_url_segment(batch_key)}"
+        } else if !gid.is_empty() {
+            "/api/muse/gallery/${huiyu_cli.encode_url_segment(gid)}/preview"
+        } else {
+            return receipt_err(action, "INVALID_INPUT", "preview 需要 batchKey 或作品 id", .Some(conn))
+        }
+        let qparts: Vec<str> = []
+        if !batch_key.is_empty() {
+            if proot.get("item") is .Some(v) {
+                if v.as_u64() is .Some(it) { qparts.push("item=${it}") }
+            }
+        } else {
+            let idt = json_node_str(proot, "idType")
+            if !idt.is_empty() { qparts.push("idType=${huiyu_cli.encode_url_segment(idt)}") }
+        }
+        if proot.get("maxEdge") is .Some(v) {
+            if v.as_u64() is .Some(me) { qparts.push("maxEdge=${me}") }
+        }
+        let fmt = json_node_str(proot, "format")
+        if !fmt.is_empty() { qparts.push("format=${huiyu_cli.encode_url_segment(fmt)}") }
+        if proot.get("quality") is .Some(v) {
+            if v.as_u64() is .Some(qv) { qparts.push("quality=${qv}") }
+        }
+        let ep = if qparts.is_empty() { base_ep } else { "${base_ep}?${std.text.join(qparts, "&")}" }
+        match http_json_call(conn, "GET", ep, "", 20000i32) {
             .Ok((st, body)) => if st >= 200u16 && st < 300u16 { return receipt_ok_raw(action, conn, body) } else { return receipt_err(action, "HTTP_${st}", body, .Some(conn)) }
             .Err(m) => return receipt_err(action, "NET_ERROR", m, .Some(conn))
         }
@@ -759,7 +998,7 @@ priv fn handle_mcp_message(raw_json: str, use_frame: bool) needs { std.sys.Clock
             .None => ("", "{}")
         }
         let receipt = execute_tool_json(tool_name, args_json)
-        let is_err = receipt.contains("\"ok\":false")
+        let is_err = receipt.starts_with("{\"ok\":false")
         let resp = "{\"jsonrpc\":\"2.0\",\"id\":${id_json},\"result\":{\"content\":[{\"type\":\"text\",\"text\":${std.json.encode(receipt)}}],\"structuredContent\":${receipt},\"isError\":${is_err}}}"
         send_mcp_frame(resp, use_frame)
         return
@@ -1005,19 +1244,50 @@ pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std
         let raw = if args.len() >= 2u64 { args[1u64].clone() } else { "{}" }
         let res = execute_tool_json("huiyu_drawing", raw)
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
-    if cmd == "status" || cmd == "doctor" || cmd == "health" || cmd == "guide" || cmd == "models" || cmd == "queue" {
-        let act = if cmd == "doctor" { "status" } else { cmd.clone() }
-        let res = execute_tool_json("huiyu_query", "{\"action\":${std.json.encode(act)}}")
+    if cmd == "doctor" {
+        let res = run_doctor()
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
+    }
+    if cmd == "status" || cmd == "health" || cmd == "guide" || cmd == "models" || cmd == "queue" {
+        let res = execute_tool_json("huiyu_query", "{\"action\":${std.json.encode(cmd)}}")
+        write_stdout("${res}\n")
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
+    }
+    if cmd == "wait" {
+        let key = first_positional_after(args, 1u64)
+        let to = flag_value(args, "--timeout") ?? "300"
+        let iv = flag_value(args, "--interval") ?? "2"
+        let res = execute_tool_json("huiyu_query", "{\"action\":\"wait\",\"batchKey\":${std.json.encode(key)},\"timeout\":${to},\"interval\":${iv}}")
+        write_stdout("${res}\n")
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
+    }
+    if cmd == "preview" {
+        let pos = first_positional_after(args, 1u64)
+        let bkey = flag_value(args, "--batch") ?? (flag_value(args, "--key") ?? (flag_value(args, "--batch-key") ?? ""))
+        let gid = flag_value(args, "--id") ?? ""
+        if bkey.is_empty() && gid.is_empty() && !pos.is_empty() {
+            bkey = pos
+        }
+        let parts: Vec<str> = ["\"action\":\"preview\""]
+        if !bkey.is_empty() { parts.push("\"batchKey\":${std.json.encode(bkey)}") }
+        if !gid.is_empty() { parts.push("\"id\":${std.json.encode(gid)}") }
+        if flag_value(args, "--item") is .Some(it) { parts.push("\"item\":${it}") }
+        if flag_value(args, "--id-type") is .Some(idt) { parts.push("\"idType\":${std.json.encode(idt)}") }
+        if flag_value(args, "--max-edge") is .Some(me) { parts.push("\"maxEdge\":${me}") }
+        if flag_value(args, "--format") is .Some(fm) { parts.push("\"format\":${std.json.encode(fm)}") }
+        if flag_value(args, "--quality") is .Some(qv) { parts.push("\"quality\":${qv}") }
+        let res = execute_tool_json("huiyu_query", "{${std.text.join(parts, ",")}}")
+        write_stdout("${res}\n")
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "recent" || cmd == "errors" {
         let lim = flag_value(args, "--limit") ?? "20"
         let res = execute_tool_json("huiyu_query", "{\"action\":${std.json.encode(cmd)},\"limit\":${lim}}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "catalog" {
         let kind = flag_value(args, "--kind") ?? "character"
@@ -1027,20 +1297,20 @@ pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std
         let ps = flag_value(args, "--page-size") ?? (flag_value(args, "--limit") ?? "24")
         let res = execute_tool_json("huiyu_query", "{\"action\":\"catalog\",\"kind\":${std.json.encode(kind)},\"search\":${std.json.encode(search)},\"character\":${std.json.encode(ch)},\"page\":${page},\"pageSize\":${ps}}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "detail" {
         let kind = if args.len() >= 2u64 { args[1u64].clone() } else { "" }
         let id = if args.len() >= 3u64 { args[2u64].clone() } else { "" }
         let res = execute_tool_json("huiyu_query", "{\"action\":\"detail\",\"kind\":${std.json.encode(kind)},\"id\":${std.json.encode(id)}}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "job" {
         let key = first_positional_after(args, 1u64)
         let res = execute_tool_json("huiyu_query", "{\"action\":\"job\",\"batchKey\":${std.json.encode(key)}}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "cancel" {
         let key = first_positional_after(args, 1u64)
@@ -1050,14 +1320,14 @@ pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std
         }
         let res = execute_tool_json("huiyu_draw", "{\"action\":\"cancel\",\"batchKey\":${std.json.encode(key)}${item_part}}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "save" {
         let key = if args.len() >= 2u64 { args[1u64].clone() } else { "" }
         let out_p = if args.len() >= 3u64 { args[2u64].clone() } else { "" }
         let res = execute_tool_json("huiyu_draw", "{\"action\":\"save\",\"batchKey\":${std.json.encode(key)},\"outPath\":${std.json.encode(out_p)}}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "draw" {
         let dry = has_flag(args, "--dry-run")
@@ -1094,18 +1364,18 @@ pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std
         let act = if dry { "draw_preview" } else { "draw" }
         let body = "{\"action\":${std.json.encode(act)},\"batchKey\":${std.json.encode(key)},\"requestKey\":${std.json.encode(key)},\"modelId\":${std.json.encode(model)},\"prompt\":${std.json.encode(prompt)},\"negativePrompt\":${std.json.encode(neg)},\"width\":${w},\"height\":${h},\"steps\":${steps},\"seed\":${seed},\"characterId\":${std.json.encode(char_id)},\"outfitId\":${std.json.encode(outfit_id)},\"id\":${std.json.encode(ref_id)},\"kind\":${std.json.encode(ref_kind)},\"queueOnly\":${queue_only}${cast_part}}"
         let res = execute_tool_json("huiyu_draw", body)
-        if dry || (!wait_flag && out_p.is_empty()) || !res.contains("\"ok\":true") {
+        if dry || (!wait_flag && out_p.is_empty()) || !res.starts_with("{\"ok\":true") {
             write_stdout("${res}\n")
-            return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+            return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
         }
         let wait_res = execute_tool_json("huiyu_query", "{\"action\":\"wait\",\"batchKey\":${std.json.encode(key)},\"timeout\":300,\"interval\":1}")
         if !out_p.is_empty() && wait_res.contains("\"succeeded\"") {
             let save_res = execute_tool_json("huiyu_draw", "{\"action\":\"save\",\"batchKey\":${std.json.encode(key)},\"outPath\":${std.json.encode(out_p)}}")
             write_stdout("${save_res}\n")
-            return if save_res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+            return if save_res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
         }
         write_stdout("${wait_res}\n")
-        return if wait_res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if wait_res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "gallery" {
         let sub = if args.len() >= 2u64 { args[1u64].clone() } else { "list" }
@@ -1117,7 +1387,7 @@ pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std
             execute_tool_json("huiyu_query", "{\"action\":\"gallery_list\",\"search\":${std.json.encode(q)}}")
         }
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "studio" {
         let sub = if args.len() >= 2u64 { args[1u64].clone() } else { "projects" }
@@ -1128,12 +1398,12 @@ pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std
             execute_tool_json("huiyu_query", "{\"action\":\"studio_projects\"}")
         }
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "voice" {
         let res = execute_tool_json("huiyu_media", "{\"action\":\"voice_status\"}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "video" {
         let sub = if args.len() >= 2u64 { args[1u64].clone() } else { "status" }
@@ -1147,14 +1417,48 @@ pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std
             execute_tool_json("huiyu_media", "{\"action\":\"video_status\"}")
         }
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
     if cmd == "interrogate" {
         let res = execute_tool_json("huiyu_vision", "{\"action\":\"interrogate_status\"}")
         write_stdout("${res}\n")
-        return if res.contains("\"ok\":true") { 0i32 } else { 1i32 }
+        return if res.starts_with("{\"ok\":true") { 0i32 } else { 1i32 }
     }
 
     write_stdout("${receipt_err(cmd, "UNKNOWN_COMMAND", "未知命令：${cmd}，运行 help 查看可用命令", .None)}\n")
     1i32
+}
+
+test "p1_cli_mcp_config_help_and_auth_rules" {
+    assert derive_sibling_mcp_exe(.Some("C:\\Apps\\Huiyu\\Bin\\huiyu-cli.exe")) == "C:\\Apps\\Huiyu\\Bin\\huiyu-mcp.exe"
+    assert derive_sibling_mcp_exe(.None) == "huiyu-mcp.exe"
+    let help = build_help_json("")
+    assert help.contains("\"wait\"")
+    assert help.contains("\"errors\"")
+    assert help.contains("\"doctor\"")
+    assert help.contains("\"preview\"")
+    assert !help.contains("\"qq\"")
+    assert !help.contains("\"desktop\"")
+    let schema = mcp_tools_schema_json()
+    assert schema.contains("\"doctor\"")
+    assert schema.contains("\"preview\"")
+    assert schema.contains("\"wait\"")
+    assert schema.contains("\"errors\"")
+    assert !schema.contains("\"qq\"")
+    assert !schema.contains("\"desktop\"")
+
+    let relay_no_tok = TargetConn { mode: "relay", endpoint: "https://relay.example.com", allow_loopback: false, token_env_name: "MUSE_TOKEN", token: "" }
+    match require_mode_token(relay_no_tok, "/api/muse/health") {
+        .Ok(_) => assert false
+        .Err(m) => assert m.contains("MUSE_TOKEN")
+    }
+    let relay_tok = TargetConn { mode: "relay", endpoint: "https://relay.example.com", allow_loopback: false, token_env_name: "MUSE_TOKEN", token: "tok123" }
+    let relay_hdrs = build_auth_headers(relay_tok, false)
+    assert relay_hdrs.contains("X-Token: tok123")
+    assert !relay_hdrs.contains("Authorization:")
+
+    let local_tok = TargetConn { mode: "local", endpoint: "http://127.0.0.1:3124", allow_loopback: true, token_env_name: "HUIYU_CLI_TOKEN", token: "cli456" }
+    let local_hdrs = build_auth_headers(local_tok, false)
+    assert local_hdrs.contains("Authorization: Bearer cli456")
+    assert !local_hdrs.contains("X-Token:")
 }

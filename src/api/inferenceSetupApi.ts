@@ -84,7 +84,7 @@ interface SdCppCoreStatus {
   downloadBytes: number; requiredBytes: number; reason?: string; sources?: SetupSource[]
   acceleration?: { architecture: string; installed: boolean; downloadBytes: number }
 }
-const runnerIds = ['sd-cpp', 'huiyu-h3', 'voxcpm2', 'gsv-native'] as const
+const runnerIds = ['sd-cpp', 'huiyu-h3', 'voxcpm2'] as const
 type RunnerId = typeof runnerIds[number]
 export type NativeRunnerId = 'cuda-runtime' | 'onnx-runtime' | RunnerId
 const isNativeRunnerId = (id: unknown): id is NativeRunnerId => id === 'cuda-runtime' || id === 'onnx-runtime' || runnerIds.some(value => value === id)
@@ -215,7 +215,7 @@ export function isInferenceSetupOperation(value: unknown): value is InferenceSet
 }
 
 function localOnly() { if (!isLocalStudioHost()) throw new Error(tApiRuntime('engineSetupLocalOnly')) }
-function knownModel(modelId: string) { if (!modelIds.has(modelId)) throw new Error(tApiRuntime('selectAnimaModel')) }
+function knownModel(modelId: string) { if (!nonempty(modelId) && !modelIds.has(modelId)) throw new Error(tApiRuntime('selectAnimaModel')) }
 function reviewedPlan(body: ManagedInferenceInput) {
   localOnly()
   if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)) throw new Error(tApiRuntime('reviewWorkspaceManifest'))
@@ -365,7 +365,7 @@ export const interrogateSetupApi = {
   },
 }
 
-export type VoiceSetupEngineId = 'voxcpm2' | 'gpt-sovits-native'
+export type VoiceSetupEngineId = 'voxcpm2'
 export interface VoiceSetupEnginePlan {
   engine: VoiceSetupEngineId
   label: string
@@ -409,7 +409,7 @@ export interface VoiceSetupOperation extends ControlOperationView {
   totalBytes: number
   cancelAllowed?: boolean
 }
-const isVoiceEngine = (value: unknown): value is VoiceSetupEngineId => value === 'voxcpm2' || value === 'gpt-sovits-native'
+const isVoiceEngine = (value: unknown): value is VoiceSetupEngineId => value === 'voxcpm2'
 
 export function isVoiceSetupOperation(value: unknown): value is VoiceSetupOperation {
   return isControlOperationView(value) && object(value) && nonempty(value.id)

@@ -1,5 +1,5 @@
 import { computed, ref, type Ref } from 'vue'
-import { chatApiPreset, supportsRoomTools } from '@/config/chatApi'
+import { supportsRoomTools } from '@/config/chatApi'
 import { isAbortError } from '../../utils/stream.ts'
 import { isLocalStudioHost } from '../../platform/desktop/hostApi.ts'
 import type { CompanionChatSendOptions } from '@/types/companion'
@@ -125,8 +125,6 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
       toolContext.screenDestination = undefined
       if (target.provider === 'chatgpt') {
         toolOrigin = toolContext.screenDestination = 'https://api.openai.com'
-      } else if (target.provider === 'strata') {
-        toolOrigin = new URL(chatApiPreset('strata').baseUrl).origin
       } else {
         try { toolOrigin = toolContext.screenDestination = new URL(target.hostConfig ? target.hostBaseUrl : target.baseUrl).origin } catch { /* Unknown recipients cannot receive screenshots. */ }
       }

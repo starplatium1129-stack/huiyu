@@ -29,7 +29,7 @@ export type HostConfig =
   | { ok?: true; configured: true; model: string; baseUrl: string }
 export type ConfiguredHostConfig = Extract<HostConfig, { configured: true }>
 export interface ProviderTestResult { ok: true; models: string[] }
-export type TtsEngine = 'off' | 'system' | 'openai-tts' | 'gpt-sovits' | 'gpt-sovits-native' | 'voxcpm2' | 'irodori-tts'
+export type TtsEngine = 'off' | 'system' | 'openai-tts' | 'voxcpm2' | 'irodori-tts'
 
 export interface IrodoriRuntimeStatus {
   device?: string

@@ -100,25 +100,18 @@ const route = useRoute()
 const { status } = useControlContext()
 const {
   overviewFeedback, serviceChecking, statusLoaded, statusError, canRecheckStatus, recheckStatus,
-  nativeRuntimeFilesReady, comfyOnline, imageProvider, ttsOnline, activeVoiceEngine, llamaOnline, ollamaOnline,
+  nativeRuntimeFilesReady, imageProvider, ttsOnline, activeVoiceEngine,
 } = status
 const modelArt = useThemeIllustration(modelOriginal, 'model')
 
 const checking = computed(() => serviceChecking.value || (!statusLoaded.value && !statusError.value))
 const pending = computed(() => checking.value ? t('checking') : statusError.value ? t('unconfirmed') : '')
-const chatReady = computed(() => !pending.value && (llamaOnline.value || ollamaOnline.value))
 const voiceReady = computed(() => !pending.value && ttsOnline.value)
 
 const drawing = computed(() => {
   if (pending.value || !imageProvider.value) return {
     ready: false, badge: pending.value || t('unconfirmed'), destination: 'control-setup', action: t('openDrawingSettings'),
     description: t('drawingRequirements'),
-  }
-  if (imageProvider.value === 'comfy') return {
-    ready: comfyOnline.value, badge: comfyOnline.value ? t('connected') : t('disconnected'),
-    destination: comfyOnline.value ? 'control-comfy' : 'control-service-comfy',
-    action: comfyOnline.value ? t('manageDrawingModels') : t('checkComfy'),
-    description: t('comfyLocal'),
   }
   const ready = nativeRuntimeFilesReady.value
   if (imageProvider.value === 'remote') return {
@@ -137,7 +130,6 @@ const heroTone = computed(() => statusError.value ? 'warn' : drawing.value.ready
 const vitals = computed(() => [
   { id: 'draw', label: t('drawingEngine'), value: drawing.value.badge, ready: drawing.value.ready, destination: drawing.value.destination },
   { id: 'voice', label: t('voiceAndChat'), value: pending.value || activeVoiceEngine.value, ready: voiceReady.value, destination: 'control-voice' },
-  { id: 'chat', label: t('localChat'), value: pending.value || (chatReady.value ? t('chatConnected') : t('configureIfNeeded')), ready: chatReady.value, destination: 'setup-chat-options' },
 ])
 
 const features = computed<Array<{ id: string; destination?: string; icon: ArchiveIconName; title: string; badge: string; ready?: boolean; description: string; action: string }>>(() => [
@@ -159,15 +151,6 @@ const features = computed<Array<{ id: string; destination?: string; icon: Archiv
     ready: voiceReady.value,
     description: t('voiceFeatures'),
     action: t('configureVoice'),
-  },
-  {
-    id: 'setup-chat-options',
-    icon: 'chat',
-    title: t('localChat'),
-    badge: pending.value || (chatReady.value ? t('connected') : t('optional')),
-    ready: chatReady.value,
-    description: t('chatModels'),
-    action: t('configureChat'),
   },
   {
     id: 'control-share',

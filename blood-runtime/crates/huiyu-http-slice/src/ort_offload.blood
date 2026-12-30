@@ -131,10 +131,14 @@ priv fn signal_wake_locked(st: OrtOffloadStore) {
     }
 }
 
-priv fn is_offload_ort_route(route_id: u32, body_bytes: [u8]) -> bool {
+priv fn is_offload_ort_route(route_id: u32, query: str, body_bytes: [u8]) -> bool {
+    if route_id == ROUTE_INTERROGATE_RAW {
+        // AI-assisted interrogation runs via handle_compat_image_route so vision LLM
+        // calls never block the reactor drain loop.
+        return !interrogate_query_wants_assist(query)
+    }
     if route_id == ROUTE_ORT_MANGA_LINE
         || route_id == ROUTE_ORT_PIXAI_TAG
-        || route_id == ROUTE_INTERROGATE_RAW
         || route_id == ROUTE_INTERROGATE_WARMUP
         || route_id == ROUTE_WS_INTERROGATE
     {
@@ -1592,7 +1596,9 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
         move body: http.CompletedBody,
     ) -> Result<(), (http.Overloaded, http.Request)> {
         let r = move req
-        if is_offload_ort_route(meta.route_id, r.body_bytes()) {
+        let req_q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(r.query())?) } catch { std.Malformed { .. } => .None }
+        let req_q = req_q_opt ?? ""
+        if is_offload_ort_route(meta.route_id, req_q, r.body_bytes()) {
             match submit_offload_ort_route(conn, meta, mut r) {
                 .Ok(pending_job) => {
                     std.sync.Shared.with_mutex(store) { mut st =>

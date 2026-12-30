@@ -10,8 +10,4 @@ export default {
   weights: "Model weight paths (.ckpt / .pth / .safetensors)",
   lora: "LoRA weight path for {name}",
   loraHint: "Path to lora_weights.safetensors",
-  gpt: "GPT weight path for {name}",
-  gptHint: "Path to .ckpt file",
-  sovits: "SoVITS weight path for {name}",
-  sovitsHint: "Path to .pth file",
 } satisfies Readonly<Record<VoiceProfileFieldsMessageKey, string>>

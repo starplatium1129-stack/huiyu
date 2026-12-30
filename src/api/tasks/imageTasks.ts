@@ -19,7 +19,11 @@ export function imageTaskProgress(task: ImageTask | null): number | null {
   const value = task?.runtimeTask?.liveProgress?.value ?? task?.metadata.progress
   return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : null
 }
-export const imageTaskMessage = (task: ImageTask) => task.runtimeTask ? task.runtimeTask.liveProgress?.message || taskMessage(task.runtimeTask)
+export const imageTaskMessage = (task: ImageTask) => task.runtimeTask
+  ? task.runtimeTask.liveProgress?.message
+    || (task.runtimeTask.status === 'failed' && typeof task.runtimeTask.metadata?.error === 'string' && task.runtimeTask.metadata.error.trim()
+      ? task.runtimeTask.metadata.error.trim()
+      : taskMessage(task.runtimeTask))
   : String(task.metadata.progressText || task.metadata.error || ({ succeeded: tApiTasks('statusSucceeded'), failed: tApiTasks('statusFailed'), cancelled: tApiTasks('statusCancelled'), queued: tApiTasks('statusQueued') }[task.status] || tApiTasks('statusProcessing')))
 
 export async function fetchImageTaskResult(task: ImageTask, signal: AbortSignal, index = 0): Promise<Blob> {

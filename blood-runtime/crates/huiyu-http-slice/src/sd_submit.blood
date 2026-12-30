@@ -386,14 +386,30 @@ priv fn sd_submit_impl(
         let .Some((_, up_path)) = resolve_upscaler_model(eff_models_root, up_name) else {
             fail huiyu_sd_cpp_ffi.SdError { code: 404i32, message: "upscaler weights not found: ${up_name}" }
         }
-        let pre_up: Result<(), huiyu_sd_cpp_ffi.SdError> = std.sync.Shared.with_mutex(state) { mut st =>
+        let free_vram_up = dev.free_vram ?? 0u64
+        let need_evict_for_up = free_vram_up < (3u64 * huiyu_control.GIB)
+        let pre_up: Result<huiyu_control.VramResidentState, huiyu_sd_cpp_ffi.SdError> = std.sync.Shared.with_mutex(state) { mut st =>
             if st.active_pixel_up.is_some() || st.active_dgl.is_some() {
                 return .Err(huiyu_sd_cpp_ffi.SdError { code: 409i32, message: "已有高清放大任务正在运行，请稍候" })
             }
-            .Ok(())
+            if st.active is .Some(a) {
+                if a.is_prewarm {
+                    if st.session is .Some(sess) {
+                        let _ = huiyu_sd_cpp_ffi.SdRuntime.cancel_async(sess, a.seq)
+                    }
+                } else {
+                    return .Err(huiyu_sd_cpp_ffi.SdError { code: 409i32, message: "已有生图任务正在运行，请等待完成或先取消" })
+                }
+            }
+            // Right after MOSS (12-14 GiB) finishes, free VRAM is typically < 1-2 GiB;
+            // evict the resident diffusion session so CUDA MoSR upscaler does not OOM.
+            if need_evict_for_up && st.session.is_some() {
+                reset_resident_session_locked(mut st)
+            }
+            .Ok(collect_vram_residents_locked(st))
         }
-        match pre_up {
-            .Ok(_) => {}
+        let up_residents = match pre_up {
+            .Ok(r) => r
             .Err(e) => fail e
         }
         let reserved_up = 1073741824u64
@@ -402,7 +418,7 @@ priv fn sd_submit_impl(
                 0i32,
                 .Upscaler,
                 reserved_up,
-                huiyu_control.VramResidentState {},
+                up_residents,
                 huiyu_control.VramDemand {
                     required_free_bytes: reserved_up,
                     allow_voice_coexist: true,
@@ -416,6 +432,9 @@ priv fn sd_submit_impl(
         let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
         let lease_id = lease.id()
         let evict = evict_names(plan.evict.view_of())
+        std.sync.Shared.with_mutex(state) { mut st =>
+            execute_reclamation_plan_locked(mut st, plan)
+        }
 
         let up_handle = try {
             huiyu_sd_cpp_ffi.SdRuntime.start_upscale_async(
@@ -473,9 +492,11 @@ priv fn sd_submit_impl(
     }
 
     // Strict ModelSpec & weight resolution (ZERO silent fallback to default_anima_8step!)
+    // Always include currently resident reclaimable VRAM (even when `rid == req.model_id`) so
+    // an already-resident MOSS session does not misread its own footprint as low free VRAM!
     let reclaimable_now = std.sync.Shared.with_mutex(state) { st =>
         match st.resident_model_id {
-            .Some(rid) => if rid != req.model_id { st.resident_reclaimable_bytes } else { 0u64 }
+            .Some(_) => st.resident_reclaimable_bytes
             .None => 0u64
         }
     }
@@ -490,7 +511,12 @@ priv fn sd_submit_impl(
         }
         .None => dev.total_vram
     }
-    let anima_reserve = huiyu_control.anima_activation_reserve_bytes(eff_width.to_u32(), eff_height.to_u32(), req.hires_fix, req.hires_scale)
+    let is_moss_req = req.model_id.starts_with("moss-")
+    let activation_reserve = if is_moss_req {
+        huiyu_control.moss_activation_reserve_bytes(eff_width.to_u32(), eff_height.to_u32())
+    } else {
+        huiyu_control.anima_activation_reserve_bytes(eff_width.to_u32(), eff_height.to_u32(), req.hires_fix, req.hires_scale)
+    }
     let (sess_cfg, spec) = match resolve_session_config_strict(
         eff_models_root,
         req.model_id,
@@ -498,7 +524,7 @@ priv fn sd_submit_impl(
         req.moss_memory_mode,
         dev.total_vram,
         avail_vram_opt,
-        anima_reserve,
+        activation_reserve,
     ) {
         .Ok(pair) => pair
         .Err(e) => fail e
@@ -653,13 +679,19 @@ priv fn sd_submit_impl(
         moss_ov,
     )
 
-    // Exact cache mode: EasyCache (Anima pure txt2img) or Spectrum (MOSS)
-    let cache_mode = if is_moss && req.moss_acceleration == "spectrum" {
+    // Exact cache mode: EasyCache (Anima pure txt2img) or Spectrum (MOSS: spectrum & spectrum-adaptive)
+    let is_moss_spectrum = is_moss && (req.moss_acceleration == "spectrum" || req.moss_acceleration == "spectrum-adaptive")
+    let cache_mode = if is_moss_spectrum {
         "spectrum"
     } else if spec.family == "anima" && req.tea_cache && stage_init_rgb.is_empty() {
         "easycache"
     } else {
         ""
+    }
+    let eff_spectrum_flex = if req.moss_acceleration == "spectrum-adaptive" && req.moss_spectrum_flex_window <= 0.0f64 {
+        0.25f64
+    } else {
+        req.moss_spectrum_flex_window
     }
 
     let is_easycache = cache_mode == "easycache"
@@ -691,7 +723,7 @@ priv fn sd_submit_impl(
         tea_cache_thresh: req.tea_cache_thresh,
         spectrum_warmup: huiyu_contracts.moss_spectrum_warmup(stage_steps.to_u64()).to_i32(),
         spectrum_window: 2i32,
-        spectrum_flex: req.moss_spectrum_flex_window,
+        spectrum_flex: eff_spectrum_flex,
         spectrum_stop: 0.80f64,
         loras_spec: loras_wire.clone(),
     }

@@ -161,7 +161,6 @@ export interface ScreenWatchSharedRefs {
 function connectionKey(connection: ScreenWatchConnection | null): string {
   if (!connection) return ''
   if (connection.provider === 'chatgpt') return `chatgpt:${connection.chatgptClientId}:${connection.model}`
-  if (connection.provider === 'strata') return `strata:${connection.origin}:${connection.strataProfile}`
   if (connection.hostConfig) return `api-host:${connection.origin}`
   return `api:${connection.origin}:${connection.baseUrl}:${connection.model}`
 }

@@ -10,14 +10,17 @@ priv fn start_queued_job_locked(
     st.last_used_ns = now_ns
 
     // Check if the resident Anima session can hot-switch LoRAs via the bounded 8-LoRA / 2 GiB LRU pool.
-    // For Anima, compare the VRAM-placement-independent base model key so already-resident VRAM occupancy
-    // never triggers false worker reloads on subsequent requests for the same checkpoint!
+    // For Anima & MOSS, compare the VRAM-placement-independent base model key so already-resident
+    // VRAM occupancy never triggers false worker reloads on subsequent requests for the same checkpoint!
     let job_base_key = session_base_model_key(job.sess_cfg)
     let job_no_wtype_key = session_model_key_without_wtype(job.sess_cfg)
     let can_reuse_same_model = st.session.is_some() && (
         if job.family == "anima" {
             st.loaded_base_key == job_base_key
             || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
+        } else if job.family == "moss-image" {
+            st.loaded_model_key == job.model_key
+            || (st.loaded_base_key == job_base_key && st.loaded_model_key.contains("|true|"))
         } else {
             st.loaded_model_key == job.model_key
         }
@@ -98,6 +101,9 @@ priv fn start_queued_job_locked(
         if job.family == "anima" {
             st.loaded_base_key == job_base_key
             || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
+        } else if job.family == "moss-image" {
+            st.loaded_model_key == job.model_key
+            || (st.loaded_base_key == job_base_key && st.loaded_model_key.contains("|true|"))
         } else {
             st.loaded_model_key == job.model_key
         }
@@ -176,6 +182,38 @@ priv fn start_queued_job_locked(
                 eff_cmd.vae_tile_h = 512i32
                 eff_cmd.vae_tile_overlap = 0.25f64
             }
+        }
+    }
+    if st.session.is_none() && job.family == "moss-image" {
+        // Post-eviction live VRAM re-check for MOSS so switching from Anima/Voice/Upscaler
+        // immediately upgrades to resident/staged VRAM instead of keeping a stale pre-eviction plan.
+        let live_dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        if live_dev.free_vram is .Some(free_now) {
+            let moss_res = huiyu_control.moss_activation_reserve_bytes(eff_cmd.width.to_u32(), eff_cmd.height.to_u32())
+            let mode_hint = if eff_sess_cfg.eager_load {
+                "max"
+            } else if eff_sess_cfg.max_vram == "cuda0=8" && eff_sess_cfg.params_backend.is_empty() {
+                "eco"
+            } else {
+                "auto"
+            }
+            let replan = huiyu_control.plan_sd_memory_placement(huiyu_control.SdPlacementRequest {
+                family: "moss-image",
+                model_id: job.model_id.clone(),
+                architecture: "moss-image",
+                diff_bytes: sd_file_size_or_zero(eff_sess_cfg.diffusion_path),
+                int8_fused: false,
+                spec_vram_budget_gib: 12u64,
+                moss_memory_mode: mode_hint,
+                total_vram_bytes: live_dev.total_vram,
+                available_vram_bytes: .Some(free_now),
+                reserve_bytes: moss_res,
+            })
+            eff_sess_cfg.eager_load = replan.eager_load
+            eff_sess_cfg.max_vram = replan.max_vram
+            eff_sess_cfg.params_backend = replan.params_backend
+            eff_sess_cfg.disable_prefetch = replan.disable_prefetch
+            eff_model_key = session_model_key(eff_sess_cfg)
         }
     }
     let sess_opt = std.mem.replace(mut st.session, .None)

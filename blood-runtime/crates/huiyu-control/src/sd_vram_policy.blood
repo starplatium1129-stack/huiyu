@@ -44,6 +44,14 @@ pub fn anima_minimum_vram_bytes(model_id: str, arch: str, diff_bytes: u64, int8_
     min_gib * GIB
 }
 
+pub fn moss_activation_reserve_bytes(w: u32, h: u32) -> u64 {
+    if w.to_u64() * h.to_u64() > (1536u64 * 1024u64) {
+        2u64 * GIB
+    } else {
+        GIB
+    }
+}
+
 pub fn anima_activation_reserve_bytes(w: u32, h: u32, hires_fix: bool, hires_scale: f64) -> u64 {
     let px = w.to_u64() * h.to_u64()
     let max_side = if w >= h { w.to_f64() } else { h.to_f64() }
@@ -137,7 +145,6 @@ pub struct SdPlacementPlan {
 pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
     let total_vram = req.total_vram_bytes ?? 0u64
     let avail_vram = req.available_vram_bytes ?? total_vram
-    let vram_gib = total_vram / GIB
 
     if req.family == "anima" {
         let min_bytes = anima_minimum_vram_bytes(req.model_id, req.architecture, req.diff_bytes, req.int8_fused)
@@ -167,7 +174,38 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
     }
 
     if req.family == "moss-image" {
-        if req.moss_memory_mode == "max" && vram_gib >= 16u64 {
+        // Match Rust `moss_memory.rs::WeightPlacement::moss` + `MossMemory::fit`:
+        // 16 GB GPUs report ~15.9 GiB (`total_vram / GIB == 15`), so use `>= 15 * GIB`.
+        // Never blindly force `cuda0=12` on 12 GB or tight GPUs (which spills into WDDM
+        // shared system RAM and slows MOSS 5-10x), and keep CUDA graphs enabled for
+        // resident / staged / compact placements instead of dropping straight to disk.
+        let has_total = total_vram > 0u64
+        let is_16g_class = total_vram >= 15u64 * GIB
+        let is_12g_class = total_vram >= 11u64 * GIB
+        let is_8g_class = total_vram >= 7u64 * GIB
+        let default_staged_gib: u64 = 8u64
+        let staged_ceiling_gib: u64 = if is_16g_class && req.moss_memory_mode != "eco" { 12u64 } else { default_staged_gib }
+
+        if !has_total {
+            if req.moss_memory_mode == "eco" {
+                return SdPlacementPlan {
+                    eager_load: false,
+                    max_vram: "cuda0=8",
+                    params_backend: "",
+                    disable_prefetch: false,
+                }
+            }
+            return SdPlacementPlan {
+                eager_load: false,
+                max_vram: "cuda0=12",
+                params_backend: "",
+                disable_prefetch: false,
+            }
+        }
+
+        let free_gib = if avail_vram > req.reserve_bytes { (avail_vram - req.reserve_bytes) / GIB } else { 0u64 }
+        let allow_resident = is_16g_class && req.moss_memory_mode != "eco"
+        if allow_resident && free_gib >= 14u64 {
             return SdPlacementPlan {
                 eager_load: true,
                 max_vram: "",
@@ -175,19 +213,35 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
                 disable_prefetch: false,
             }
         }
-        if req.moss_memory_mode == "eco" {
+        if is_12g_class && free_gib >= default_staged_gib {
+            let budget = if staged_ceiling_gib < free_gib { staged_ceiling_gib } else { free_gib }
             return SdPlacementPlan {
                 eager_load: false,
-                max_vram: "cuda0=8",
-                params_backend: "disk",
-                disable_prefetch: true,
+                max_vram: "cuda0=${budget}",
+                params_backend: "",
+                disable_prefetch: false,
             }
+        }
+        if is_8g_class && free_gib >= 6u64 {
+            return SdPlacementPlan {
+                eager_load: false,
+                max_vram: "cuda0=6",
+                params_backend: "",
+                disable_prefetch: false,
+            }
+        }
+        let clamped_disk = if free_gib < 1u64 {
+            1u64
+        } else if free_gib < default_staged_gib {
+            free_gib
+        } else {
+            default_staged_gib
         }
         return SdPlacementPlan {
             eager_load: false,
-            max_vram: "cuda0=12",
-            params_backend: "",
-            disable_prefetch: false,
+            max_vram: "cuda0=${clamped_disk}",
+            params_backend: "disk",
+            disable_prefetch: true,
         }
     }
 
@@ -336,4 +390,80 @@ test "sd_memory_placement_covers_8gb_and_16gb_cards" {
     assert is_oom_error("CUDA failed: cudaErrorMemoryAllocation")
     assert is_recoverable_worker_crash("worker pipe disconnected mid-render")
     assert !is_recoverable_worker_crash("invalid sampler name")
+
+    // MOSS activation reserve matches Rust moss_memory.rs
+    assert moss_activation_reserve_bytes(768u32, 1280u32) == GIB
+    assert moss_activation_reserve_bytes(1280u32, 1280u32) == 2u64 * GIB
+
+    // Nominal 16 GB GPU (reports ~15.9 GiB, integer vram_gib == 15) with 15.2 GiB free -> full resident eager_load!
+    let gib159 = 15u64 * GIB + 900u64 * 1024u64 * 1024u64
+    let m16_max = plan_sd_memory_placement(SdPlacementRequest {
+        family: "moss-image",
+        model_id: "moss-miaomiao-base-v1.1-sdcpp",
+        architecture: "moss-image",
+        diff_bytes: 5_000_000_000u64,
+        int8_fused: false,
+        spec_vram_budget_gib: 12u64,
+        moss_memory_mode: "max",
+        total_vram_bytes: .Some(gib159),
+        available_vram_bytes: .Some(15u64 * GIB + 200u64 * 1024u64 * 1024u64),
+        reserve_bytes: GIB,
+    })
+    assert m16_max.eager_load
+    assert m16_max.max_vram == ""
+    assert m16_max.params_backend == ""
+
+    // 16 GB GPU in auto mode with 11.5 GiB free (voice coexisting) -> staged 10G, no disk offload
+    let m16_voice = plan_sd_memory_placement(SdPlacementRequest {
+        family: "moss-image",
+        model_id: "moss-miaomiao-base-v1.1-sdcpp",
+        architecture: "moss-image",
+        diff_bytes: 5_000_000_000u64,
+        int8_fused: false,
+        spec_vram_budget_gib: 12u64,
+        moss_memory_mode: "auto",
+        total_vram_bytes: .Some(gib159),
+        available_vram_bytes: .Some(11u64 * GIB + 512u64 * 1024u64 * 1024u64),
+        reserve_bytes: GIB,
+    })
+    assert !m16_voice.eager_load
+    assert m16_voice.max_vram == "cuda0=10"
+    assert m16_voice.params_backend == ""
+    assert !m16_voice.disable_prefetch
+
+    // 12 GB GPU in auto mode -> staged 8G (never oversubscribes 12G into WDDM RAM!)
+    let m12 = plan_sd_memory_placement(SdPlacementRequest {
+        family: "moss-image",
+        model_id: "moss-miaomiao-base-v1.1-sdcpp",
+        architecture: "moss-image",
+        diff_bytes: 5_000_000_000u64,
+        int8_fused: false,
+        spec_vram_budget_gib: 12u64,
+        moss_memory_mode: "auto",
+        total_vram_bytes: .Some(12u64 * GIB),
+        available_vram_bytes: .Some(10u64 * GIB + 512u64 * 1024u64 * 1024u64),
+        reserve_bytes: GIB,
+    })
+    assert !m12.eager_load
+    assert m12.max_vram == "cuda0=8"
+    assert m12.params_backend == ""
+    assert !m12.disable_prefetch
+
+    // 16 GB GPU in eco mode -> staged 8G (fast staged, not slow disk streaming!)
+    let m16_eco = plan_sd_memory_placement(SdPlacementRequest {
+        family: "moss-image",
+        model_id: "moss-miaomiao-base-v1.1-sdcpp",
+        architecture: "moss-image",
+        diff_bytes: 5_000_000_000u64,
+        int8_fused: false,
+        spec_vram_budget_gib: 12u64,
+        moss_memory_mode: "eco",
+        total_vram_bytes: .Some(gib159),
+        available_vram_bytes: .Some(14u64 * GIB),
+        reserve_bytes: GIB,
+    })
+    assert !m16_eco.eager_load
+    assert m16_eco.max_vram == "cuda0=8"
+    assert m16_eco.params_backend == ""
+    assert !m16_eco.disable_prefetch
 }

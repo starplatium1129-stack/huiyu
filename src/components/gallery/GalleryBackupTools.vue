@@ -31,7 +31,6 @@ const panelOpen = computed({
 const { backupStale, backupReminder } = backup
 
 const activeProgressText = computed(() => {
-  if (backup.portable.progress.value) return backup.portable.progress.value
   if (backup.exportProgress.value) {
     return backup.workspaceProgress.value || t('backingUp', { completed: backup.exportProgress.value.completed, total: backup.exportProgress.value.total })
   }
@@ -98,17 +97,6 @@ function discard() {
         <DropdownMenuLabel class="studio-dropdown-label">
           {{ t('backup') }}<template v-if="backupStale"> · {{ backupReminder }}</template>
         </DropdownMenuLabel>
-        <template v-if="backup.desktopActive.value && backup.portable.available">
-          <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.portable.run('export'))">
-            <ArchiveIcon name="download" /><span>{{ t('saveFullBackup') }}</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.portable.run('import'))">
-            <ArchiveIcon name="upload" /><span>{{ t('restoreFullBackup') }}</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem v-if="backup.portable.candidate.value" class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.portable.activate())">
-            <ArchiveIcon name="spark" /><span>{{ t('switchRestoredWorkspace') }}</span>
-          </DropdownMenuItem>
-        </template>
         <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.exportBackup())">
           <ArchiveIcon name="download" /><span>{{ backup.desktopActive.value ? t('createWorkspaceBackup') : t('exportJson') }}</span>
         </DropdownMenuItem>
@@ -151,13 +139,6 @@ function discard() {
         <div v-if="backupStale" class="gallery-backup-note is-warn" role="status">
           <ArchiveIcon name="health" /><span>{{ backupReminder }}</span>
         </div>
-        <div v-if="backup.desktopActive.value && backup.portable.available" class="gallery-backup-group">
-          <button type="button" class="btn btn-ghost" :disabled="backup.busy.value" @click="backup.portable.run('export')"><ArchiveIcon name="download" />{{ t('saveFullBackup') }}</button>
-          <button type="button" class="btn btn-ghost" :disabled="backup.busy.value" @click="backup.portable.run('import')"><ArchiveIcon name="upload" />{{ t('restoreFullBackup') }}</button>
-          <p v-if="backup.portable.detail.value" class="gallery-backup-note" role="status">{{ backup.portable.detail.value }}</p>
-          <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost" :disabled="backup.portable.cancelling.value" @click="backup.portable.cancel">{{ t('cancelFull') }}</button>
-          <button v-if="backup.portable.candidate.value" type="button" class="btn btn-primary" :disabled="backup.busy.value" @click="backup.portable.activate">{{ t('switchRestoredWorkspace') }}</button>
-        </div>
         <div class="gallery-backup-group">
           <button class="btn btn-primary" type="button" :disabled="backup.busy.value" @click="backup.exportBackup()">
             <ArchiveIcon name="download" />{{ backup.desktopActive.value ? t('createWorkspaceBackup') : t('exportJson') }}
@@ -170,7 +151,7 @@ function discard() {
             <ArchiveIcon name="image" />{{ t('exportArtwork') }}
           </button>
           <div v-if="backup.imageExportProgress.value" class="gallery-backup-note" role="status" aria-live="polite">
-            {{ t('exportWithNote', { completed: backup.imageExportProgress.value.completed, total: backup.imageExportProgress.value.total, value3: backup.desktopActive.value && backup.nativeImageExport ? t('keepFiles') : t('keepDownloads') }) }}
+            {{ t('exportWithNote', { completed: backup.imageExportProgress.value.completed, total: backup.imageExportProgress.value.total, value3: t('keepDownloads') }) }}
           </div>
           <button v-if="backup.imageExportProgress.value" class="btn btn-ghost" type="button" @click="backup.cancelExport()">{{ t('stopExport') }}</button>
           <button class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="pickBackupFile">

@@ -1,5 +1,5 @@
 import { galleryBackupsText as t, type GalleryBackupsMessageKey } from '@/i18n/galleryBackups'
-import { flushProfileWrites, profileLocalStorage as localStorage, profileDraftStorage as sessionStorage } from '../platform/web/profileStorage.ts'
+import { profileLocalStorage as localStorage, profileDraftStorage as sessionStorage } from '../platform/web/profileStorage.ts'
 import { readChatArchive, withChatArchiveMutation } from '@/storage/chatArchiveRepository'
 import { CHAT_ARCHIVE_KEY, serializeChatArchive } from '@/utils/chatArchive'
 import { withArtworkMutation, collectImageReferences, readBrowserImageReferences } from '@/storage/artworkMutation'
@@ -7,29 +7,21 @@ import { withArtworkCleanup, assertArtworkCleanupCurrent, readArtworkCleanupImag
 import type { BackupExportProgress } from '@/utils/backupExport'
 import { downloadBlob } from '@/utils/artworkDownload'
 import { version as appVersion } from '../../package.json'
-import { computed, ref, getCurrentInstance, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
+import { computed, ref, getCurrentInstance, onActivated, onDeactivated, onScopeDispose } from 'vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { readWebBackupLibrary, readWebBackupCleanup, readWebBackupImages, deleteWebBackupImages } from '../platform/web/profileBackupSource'
 import { createWorkspaceBackup, parseWorkspaceBackupReceipt, createWorkspaceRestoreCandidate, workspaceBackupActive, workspaceStorageHealth, collectWorkspaceGarbage, type WorkspaceBackupReceipt } from '../platform/desktop/backupActions'
-import { hostApi, invokeHost } from '../platform/desktop/hostApi'
-import { getDesktopRuntime, getDesktopWindowRole, onDesktopRuntime } from '../platform/desktop/runtime'
+import { getDesktopWindowRole, onDesktopRuntime } from '../platform/desktop/runtime'
 import { registerMaintenanceParticipant } from '../platform/maintenanceParticipants'
 import { captureBackupSource, useBackupImageExport } from './useWorkspaceTransfer'
 import type { BackupFile, BackupSummary } from '@/utils/backupCore'
 import {
   BACKUP_AT_KEY,
   MAX_BACKUP_BYTES,
-  WORKSPACE_BACKUP_PENDING_PREFIX,
   cleanDeadLocalKeys,
   collectLiveLocalSettings,
 } from '@/utils/storageKeys'
 export type { BackupSummary } from '@/utils/backupCore'
-
-interface PortableResult { workspaceId?: string; mediaCount?: number; path?: string }
-interface PortableHostReply { cancelled?: boolean; activated?: boolean; job?: { operationId: string; kind: string; state: string; result?: PortableResult; error?: string; progress?: { phase: string; completed: number; total: number } } }
-const portableCandidateKey = WORKSPACE_BACKUP_PENDING_PREFIX + 'portable-restore'
-const portableId = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
-let activeFileOperation = false
 
 const progressLabels: Readonly<Partial<Record<string, GalleryBackupsMessageKey>>> = {
   'snapshot': 'savingSnapshot',
@@ -40,123 +32,6 @@ const progressLabels: Readonly<Partial<Record<string, GalleryBackupsMessageKey>>
   'verifying-backup': 'verifyingCopy',
   'verifying-media': 'verifyingMedia',
   'cancelling': 'waitingForFile',
-}
-
-function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void) {
-  const available = Boolean(hostApi())
-  const phase = ref(''), notice = ref(''), cancelling = ref(false), candidate = ref<PortableResult | null>(null)
-  const progress = computed(() => cancelling.value ? t('cancellingSafely') : phase.value)
-  const detail = computed(() => progress.value || notice.value)
-  let wakePoll: (() => void) | undefined
-  let operation: string | null = null, controller: AbortController | null = null, disposed = false, activating = false
-  try { const value = JSON.parse(globalThis.localStorage.getItem(portableCandidateKey) || 'null'); if (typeof value?.workspaceId === 'string') candidate.value = value } catch { /* Picker remains available if the remembered preview cannot be read. */ }
-  const call = (action: string, extra = {}) => invokeHost<PortableHostReply>('workspace_portable_backup', { action, operationId: operation, ...extra })
-  function cancel() {
-    if (!controller || cancelling.value) return
-    cancelling.value = true
-    controller.abort()
-    wakePoll?.()
-  }
-  function notify(message: string) {
-    if (disposed) return
-    // A native modal covers the global toast: keep its outcome in the panel too.
-    notice.value = message
-    flash(message)
-  }
-  const preparingActivation = (reason?: 'migration') => activating && reason === 'migration'
-  const release = registerMaintenanceParticipant(async reason => { if (operation && !preparingActivation(reason)) throw new Error(t('fullBackupBusy')) })
-  onScopeDispose(() => { disposed = true; cancel(); release() })
-  async function run(action: 'export' | 'import') {
-    if (busy.value || disposed || !available) return
-    if (activeFileOperation) { flash(t('anotherFullBackup')); return }
-    activeFileOperation = true; busy.value = true; operation = crypto.randomUUID(); controller = new AbortController()
-    const signal = controller.signal
-    const lookup = async (command: 'status' | 'cancel') => {
-      try { return await call(command) }
-      catch (error) {
-        if (/^WORKSPACE_JOB_NOT_FOUND(?::|$)/.test(errorMessage(error, ''))) {
-          throw new Error(t('previousFileEnded'))
-        }
-        throw new Error(t(cancelling.value ? 'unknownCancel' : 'unknownBackup'))
-      }
-    }
-    let started = false
-    try {
-      notice.value = ''
-      phase.value = t('preparingFull')
-      await flushProfileWrites()
-      signal.throwIfAborted()
-      phase.value = action === 'export' ? t('creatingSnapshot') : t('chooseFull')
-      const receipt = action === 'export'
-        ? await createWorkspaceBackup(signal, () => {}, value => { phase.value = t('preparingCount', { completed: value.completed, total: value.total }) })
-        : null
-      signal.throwIfAborted()
-      const reply = await call(action, { backupId: receipt?.backupId })
-      if (reply?.cancelled === true && !reply.job) return
-      started = true
-      let job = reply?.job, cancellationSent = false
-      for (;;) {
-        if (!job || job.operationId !== operation || job.kind !== `portable-${action}`)
-          throw new Error(t('receiptMismatch'))
-        if (job.state !== 'running' && job.state !== 'cancelling') break
-        if (job.state === 'cancelling') { cancellationSent = true; cancelling.value = true }
-        const current = job.progress
-        phase.value = current?.phase === 'preparing-workspace' ? t('preparingCopy') : current?.total
-          ? t(action === 'export' ? 'writingFull' : 'readingFull', { completed: current.completed, total: current.total }) : t('processingFull')
-        if (!signal.aborted || cancellationSent) {
-          await new Promise<void>(resolve => {
-            const timer = setTimeout(resolve, 700)
-            wakePoll = () => { clearTimeout(timer); resolve() }
-          })
-          wakePoll = undefined
-        }
-        const stop = signal.aborted && !cancellationSent
-        if (stop) cancellationSent = true
-        job = (await lookup(stop ? 'cancel' : 'status'))?.job
-      }
-      if (job.state === 'cancelled') { notify(t('cancelledFull')); return }
-      const result = job.result
-      if (job.state !== 'succeeded' || !result) throw new Error(job.error || t('resultUnknown'))
-      if (action === 'import') {
-        if (typeof result.workspaceId !== 'string' || !portableId.test(result.workspaceId)
-          || typeof result.mediaCount !== 'number' || !Number.isSafeInteger(result.mediaCount) || result.mediaCount < 0)
-          throw new Error(t('copyReceiptIncomplete'))
-        try { globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(result)) }
-        catch { throw new Error(t('previewUnsaved')) }
-        candidate.value = result
-        notify(t('verifiedFull', { count: result.mediaCount }))
-      } else {
-        if (typeof result.path !== 'string' || !result.path.trim()) throw new Error(t('pathUnknown'))
-        notify(t('savedFull', { path: result.path }))
-      }
-    } catch (error) {
-      if (signal.aborted && !started && error === signal.reason) notify(t('stoppedFull'))
-      else notify(error instanceof Error ? error.message : t('unknownFull'))
-    } finally {
-      activeFileOperation = false; operation = null; controller = null; busy.value = false; phase.value = ''; cancelling.value = false
-    }
-  }
-  async function activate() {
-    if (!candidate.value?.workspaceId || busy.value || disposed || activeFileOperation) return
-    const selected = candidate.value
-    if (!await confirmAction({ title: t('switchTitle'), message: t('switchDetail'), confirmLabel: t('switchAction') })) return
-    if (disposed || busy.value || activeFileOperation || candidate.value !== selected) return
-    activeFileOperation = true; busy.value = true; activating = true; operation = crypto.randomUUID()
-    try {
-      const bootstrap = getDesktopRuntime().bootstrap
-      const workspace = bootstrap?.runtime?.workspace
-      if (!bootstrap || !workspace) throw new Error(t('reconnectFirst'))
-      await flushProfileWrites()
-      const current = getDesktopRuntime()
-      if (disposed || current.connection !== 'ready' || current.bootstrap?.runtime?.workspace?.runtimeEpoch !== workspace.runtimeEpoch) throw new Error(t('connectionChanged'))
-      const reply = await call('activate', { workspaceId: selected.workspaceId })
-      if (!reply.activated) throw new Error(t('switchUnknown'))
-      globalThis.localStorage.removeItem(portableCandidateKey)
-      window.location.reload()
-    } catch (error) { flash(error instanceof Error ? error.message : t('notSwitched')) }
-    finally { activeFileOperation = false; operation = null; activating = false; busy.value = false }
-  }
-  return { available, progress, detail, cancelling, candidate, run, cancel, activate, preparingActivation }
 }
 
 // Restores do not import the last-backup reminder timestamp.
@@ -184,13 +59,12 @@ function errorMessage(error: unknown, fallback: string) {
 
 export function useBackup(onFlash: (msg: string) => void = () => {}) {
   const busy = ref(false)
-  const portable = usePortableBackup(busy, onFlash)
   const pending = ref<BackupFile | null>(null)
   const pendingWorkspace = ref<WorkspaceBackupReceipt | null>(null)
   let cleanupController: AbortController | null = null
-  onScopeDispose(registerMaintenanceParticipant(reason => {
+  onScopeDispose(registerMaintenanceParticipant(() => {
     // The initiating atelier cleanup itself is not an unrelated backup writer.
-    if ((busy.value && !portable.preparingActivation(reason) && !(cleanupController && getDesktopWindowRole() === 'atelier')) || pending.value || pendingWorkspace.value) throw new Error('BACKUP_BUSY')
+    if ((busy.value && !(cleanupController && getDesktopWindowRole() === 'atelier')) || pending.value || pendingWorkspace.value) throw new Error('BACKUP_BUSY')
   }))
   const desktopActive = ref(workspaceBackupActive())
   const removeRuntimeListener = onDesktopRuntime(() => { desktopActive.value = workspaceBackupActive() })
@@ -237,7 +111,7 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     cleanupController?.abort()
     exportController?.abort()
   })
-  const { imageExportProgress, exportImages, nativeImageExport, cancelExport: cancelImageExport } = useBackupImageExport({ busy, desktopActive, onFlash })
+  const { imageExportProgress, exportImages, cancelExport: cancelImageExport } = useBackupImageExport({ busy, desktopActive, onFlash })
 
   async function exportBackup(): Promise<void> {
     if (busy.value || disposed || !viewActive) return
@@ -548,5 +422,5 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     return t('backupAge', { days: Math.max(0, Math.floor((Date.now() - last) / (24 * 60 * 60 * 1000))) })
   })
 
-  return { portable, busy, desktopActive, exportProgress, workspaceProgress, imageExportProgress, nativeImageExport, cancelExport, pending, pendingWorkspace, pendingName, lastBackupAt, backupStale, backupReminder, exportBackup, exportImages, loadFile, discard, restore, healthCheck, cleanOrphanImages }
+  return { busy, desktopActive, exportProgress, workspaceProgress, imageExportProgress, cancelExport, pending, pendingWorkspace, pendingName, lastBackupAt, backupStale, backupReminder, exportBackup, exportImages, loadFile, discard, restore, healthCheck, cleanOrphanImages }
 }

@@ -1,42 +1,9 @@
-import type { LocalSetupModel, LocalSetupResponse } from '../../types/local-setup.ts'
 import type { InferenceSetupOperation, InterrogateSetupOperation, VoiceSetupOperation } from '@/api/inferenceSetupApi'
 import type { LocationQuery } from 'vue-router'
-import { everyNonEmpty } from './concurrencyContract.ts'
 import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
-
-/** Length checks intentionally do not claim SHA-256 or inference verification. */
-export function modelPreparationState(model: LocalSetupModel): 'missing' | 'unknown' | 'size-mismatch' | 'bytes-match' {
-  if (model.state === 'missing') return 'missing'
-  if (model.bytes === null || !model.preparation) return 'unknown'
-  if (model.bytes !== model.preparation.expectedBytes) return 'size-mismatch'
-  return model.state === 'present' ? 'bytes-match' : 'unknown'
-}
 
 export function formatSetupBytes(value: number): string {
   return value >= 1024 ** 3 ? `${(value / 1024 ** 3).toFixed(2)} GiB` : value >= 1024 ** 2 ? `${(value / 1024 ** 2).toFixed(1)} MiB` : `${value.toLocaleString('zh-CN')} B`
-}
-
-/** Shared by the read-only guide and the final check after preparing drawing. */
-export function drawingSetupReadiness(snapshot: LocalSetupResponse, modelId?: string) {
-  const models = snapshot.models.filter(model => model.required)
-  const modelsReady = models.length >= 3 && models.every(model => modelPreparationState(model) === 'bytes-match')
-    && (!modelId || models.some(model => model.id === modelId))
-  const nodesChecked = snapshot.nodes.state === 'checked' && snapshot.nodes.required.length > 0
-  const steps = [
-    { id: 'workspace', label: tUtilsDrawing('setupStep1Label'), ready: snapshot.workspace.state === 'present' && snapshot.comfy.installation === 'present', detail: snapshot.comfy.installation === 'present' ? tUtilsDrawing('setupStep1Ready') : tUtilsDrawing('setupStep1Pending') },
-    { id: 'files', label: tUtilsDrawing('setupStep2Label'), ready: modelsReady, detail: modelsReady ? tUtilsDrawing('setupStep2Ready') : tUtilsDrawing('setupStep2Pending') },
-    { id: 'connection', label: tUtilsDrawing('setupStep3Label'), ready: snapshot.comfy.connection === 'online', detail: snapshot.comfy.connection === 'online' ? tUtilsDrawing('setupStep3Ready') : tUtilsDrawing('setupStep3Pending') },
-    { id: 'nodes', label: tUtilsDrawing('setupStep4Label'), ready: snapshot.workspace.state === 'present' && snapshot.comfy.installation === 'present' && modelsReady && snapshot.comfy.connection === 'online' && nodesChecked && snapshot.nodes.missing.length === 0, detail: nodesChecked && snapshot.nodes.missing.length === 0 ? tUtilsDrawing('setupStep4Ready') : tUtilsDrawing('setupStep4Pending') },
-  ]
-  const complete = everyNonEmpty(steps, step => step.ready)
-  const nextStep = !steps[0].ready || snapshot.comfy.installation !== 'present'
-    ? tUtilsDrawing('setupNextWorkspace')
-    : !modelsReady ? tUtilsDrawing('setupNextModels')
-    : !steps[2].ready ? tUtilsDrawing('setupNextService')
-    : !nodesChecked ? tUtilsDrawing('setupNextNodesUnchecked')
-    : !steps[3].ready ? tUtilsDrawing('setupNextNodesMissing', { nodes: snapshot.nodes.missing.join(', ') })
-    : tUtilsDrawing('setupNextDone')
-  return { complete, steps, nextStep }
 }
 
 type SetupOperation = InferenceSetupOperation | InterrogateSetupOperation | VoiceSetupOperation

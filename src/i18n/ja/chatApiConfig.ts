@@ -4,7 +4,6 @@ export default {
   chatApiOpenRouterFree: "無料自動選択 · openrouter/free",
   chatApiSiliconFlow: "SiliconFlow",
   chatApiQwen: "Qwen（通義千問）",
-  chatApiStrataModel: "Qwen4 Compact · SC117 低拒否版",
   chatApiCustom: "カスタム",
   chatApiErrMissing: "完全な API URL を入力してください（例：https://api.example.com/v1）。",
   chatApiErrHttps: "リモート URL は https:// で始める必要があります（http:// は localhost / 127.0.0.1 のみ許可）。",

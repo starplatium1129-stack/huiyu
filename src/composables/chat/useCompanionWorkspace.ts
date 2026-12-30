@@ -61,7 +61,7 @@ export function useCompanionWorkspace() {
     }
     const room = useCharacterRoomSession(undefined, presentation);
     const screenTarget = useCompanionScreenTarget(room);
-    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, strataVision, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, screenWatchTarget } = room;
+    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, screenWatchTarget } = room;
     const presentationSuspended = useRoomPresentation('companion');
     const { getScore, getLevelInfo } = useCompanionAffection();
     const affectionScore = computed(() => getScore(activeChar.value));
@@ -138,7 +138,7 @@ export function useCompanionWorkspace() {
         scrollChatToBottom: () => chatListRef.value?.scrollTo({ top: chatListRef.value.scrollHeight, behavior: scrollBehavior() }),
         handleSend,
         busy,
-        chatReady: computed(() => chatReady.value && !textOnlyChatProvider(chatProvider.value, strataVision.value)),
+        chatReady: computed(() => chatReady.value && !textOnlyChatProvider(chatProvider.value)),
     });
     let screenVoiceMid = '';
     let screenEmotionTimer = 0;

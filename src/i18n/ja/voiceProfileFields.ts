@@ -10,8 +10,4 @@ export default {
   weights: "モデルの重みのパス（.ckpt / .pth / .safetensors）",
   lora: "{name}の LoRA 重みのパス",
   loraHint: "lora_weights.safetensors のパス",
-  gpt: "{name}の GPT 重みのパス",
-  gptHint: ".ckpt のパス",
-  sovits: "{name}の SoVITS 重みのパス",
-  sovitsHint: ".pth のパス",
 } satisfies Readonly<Record<VoiceProfileFieldsMessageKey, string>>

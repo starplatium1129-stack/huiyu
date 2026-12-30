@@ -140,6 +140,7 @@ priv struct ParityReq {
     pub if_none_match: str = ""
     pub content_type: str = ""
     pub idempotency_key: str = ""
+    pub interrogate_api_hdr: Option<str> = .None
     pub query: str = ""
     pub body: Vec<u8>
 }

@@ -97,26 +97,6 @@ async function downloadLocalSetupModel(modelId: string, options: DownloadOptions
   })
 }
 
-export async function downloadLocalSetupBatch(
-  modelIds: readonly string[],
-  options: DownloadOptions & { onResult: (event: LocalSetupDownloadResult) => void },
-): Promise<void> {
-  const response = await downloadRequest(modelIds, options, true)
-  const pending = new Set(modelIds)
-  await readLocalSetupStream(response, options.signal, value => {
-    if (object(value) && value.type === 'complete') {
-      if (pending.size) throw new Error(tApiRuntime('modelBatchIncomplete'))
-      return true
-    }
-    const event = downloadEvent(value, pending)
-    if (event.type === 'progress') options.onProgress(event)
-    else {
-      pending.delete(event.modelId)
-      options.onResult(event)
-    }
-  })
-}
-
 interface VerificationOptions {
   signal: AbortSignal
   onProgress: (event: LocalSetupVerificationProgress) => void

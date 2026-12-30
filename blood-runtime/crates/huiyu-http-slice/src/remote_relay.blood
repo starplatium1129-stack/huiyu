@@ -19,6 +19,7 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
     WorkspaceEnv,
     huiyu_net_ffi.NetRuntime,
     huiyu_gpu_ffi.GpuRuntime,
+    huiyu_sd_cpp_ffi.SdRuntime,
     huiyu_sqlite_ffi.WorkspaceStore,
     CatalogApi,
     ControlLogService,
@@ -165,6 +166,8 @@ pub fn register_remote_relay_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Get, "/api/remote/v1/gallery", ROUTE_REM_GALLERY_LIST)?
     b.add(.Get, "/api/remote/v1/gallery/{id}", ROUTE_REM_GALLERY_ITEM)?
     b.add(.Get, "/api/remote/v1/gallery/{id}/file", ROUTE_REM_GALLERY_FILE)?
+    b.add(.Get, "/api/remote/v1/gallery/{id}/preview", ROUTE_REM_GALLERY_PREVIEW)?
+    b.add(.Get, "/api/remote/v1/preview/batch/{key}", ROUTE_REM_PREVIEW_BATCH)?
     b.add(.Post, "/api/remote/v1/jobs/preview", ROUTE_REM_JOB_PREVIEW)?
     b.add(.Post, "/api/remote/v1/jobs", ROUTE_REM_JOBS_CREATE)?
     b.add(.Get, "/api/remote/v1/jobs", ROUTE_REM_JOBS_LIST)?
@@ -202,12 +205,15 @@ pub fn register_remote_relay_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Get, "/api/muse/guide", ROUTE_REM_GUIDE + 100u32)?
     b.add(.Get, "/api/muse/health", ROUTE_REM_HEALTH + 100u32)?
     b.add(.Get, "/api/muse/queue", ROUTE_REM_QUEUE + 100u32)?
-    b.add(.Get, "/api/muse/companion/options", ROUTE_REM_OPTIONS + 100u32)?
+    b.add(.Get, "/api/muse/options", ROUTE_REM_OPTIONS + 100u32)?
+    b.add(.Get, "/api/muse/companion/options", ROUTE_REM_OPTIONS_COMPANION + 100u32)?
     b.add(.Get, "/api/muse/catalog", ROUTE_REM_CATALOG_LIST + 100u32)?
     b.add(.Get, "/api/muse/catalog/{kind}/{id}", ROUTE_REM_CATALOG_ITEM + 100u32)?
     b.add(.Get, "/api/muse/gallery", ROUTE_REM_GALLERY_LIST + 100u32)?
     b.add(.Get, "/api/muse/gallery/{id}", ROUTE_REM_GALLERY_ITEM + 100u32)?
     b.add(.Get, "/api/muse/gallery/{id}/file", ROUTE_REM_GALLERY_FILE + 100u32)?
+    b.add(.Get, "/api/muse/gallery/{id}/preview", ROUTE_REM_GALLERY_PREVIEW + 100u32)?
+    b.add(.Get, "/api/muse/preview/batch/{key}", ROUTE_REM_PREVIEW_BATCH + 100u32)?
     b.add(.Post, "/api/muse/jobs/preview", ROUTE_REM_JOB_PREVIEW + 100u32)?
     b.add(.Post, "/api/muse/jobs", ROUTE_REM_JOBS_CREATE + 100u32)?
     b.add(.Get, "/api/muse/jobs", ROUTE_REM_JOBS_LIST + 100u32)?
@@ -247,8 +253,8 @@ pub fn handle_remote_relay_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { RemoteRelayService } {
-    let in_v1 = meta.route_id >= 11701u32 && meta.route_id <= 11765u32
-    let in_muse = meta.route_id >= 11820u32 && meta.route_id <= 11865u32
+    let in_v1 = meta.route_id >= 11701u32 && meta.route_id <= 11775u32
+    let in_muse = meta.route_id >= 11820u32 && meta.route_id <= 11875u32
     if !in_v1 && !in_muse {
         return .None
     }
@@ -275,6 +281,7 @@ pub fn handle_remote_relay_route(
     for i in 0u64..bs.len() { body.push(bs[i]) }
     .Some(.Reply(RemoteRelayService.handle(RemoteDispatchReq {
         route_id: canonical_rid,
+        is_muse_prefix: in_muse,
         p0,
         p1,
         query,

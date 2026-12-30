@@ -60,7 +60,6 @@ export default {
   samplingApplies: "Applies to API and Ollama",
   samplingHint: "Leave blank to use the model defaults. Current mode: {value}.",
   defaultValue: "Default",
-  dry: "DRY Multiplier (0–4, local llama.cpp only)",
   restoreDefaults: "Restore all defaults",
   regexRules: "Display regex rules ({length})",
   regexHelp: "Filters display output only (e.g. stray tags); original logs stay intact.",

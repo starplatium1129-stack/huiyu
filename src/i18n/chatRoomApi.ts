@@ -94,7 +94,6 @@ const messages = {
   helpQwen: "使用百炼按量 API Key。本预设为北京地域；其他地域或工作空间专属域名请按官方说明修改地址，勿混用 Coding / Token Plan 专用密钥。",
   helpKimi: "使用 Kimi 开放平台 API Key。K2.6 可关闭思考用于日常对话。K3 要求跨轮完整思考上下文，当前房间尚未接入；不要将其作为本页面的默认模型。",
   helpCliproxy: "先启动你已配置的 CLIProxyAPI / CPA 管理器并启用 API 服务。默认端口 8317；Key 填代理自己设置的访问密钥。模型来自代理已授权的账号，并非本机离线推理。",
-  helpStrata: "在聊天模型来源中选「本地千问」后，可自动识别本机 Strata 引擎中的所有 Profile，并手动启动、切换或停止模型。",
   helpLmstudio: "先在 LM Studio 下载并加载聊天模型，在 Developer 页面启动本地服务。默认端口 1234；未开启认证时 Key 可留空，然后测试连接选择模型。",
   helpOllama: "先启动 Ollama 并下载聊天模型（ollama pull 模型名）。默认端口 11434，无需 Key；也可在对话设置切换“已有 Ollama”自动发现。本地模型与 Ollama 云模型不同。",
   helpOpencode: "只选择支持 Chat Completions 的模型。免费模型可能限时下架，不保证永久免费；Claude / Gemini 等原生协议模型不能直接用本页面调用。",
@@ -104,7 +103,6 @@ const messages = {
   qwenProvider: "通义千问",
   siliconflowProvider: "硅基流动",
   autoRouter: "免费自动选择 · openrouter/free",
-  strataModel: "Qwen4 Compact · SC117 低拒答版",
 } as const
 
 export type ChatRoomApiMessageKey = keyof typeof messages

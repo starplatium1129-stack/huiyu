@@ -13,7 +13,7 @@ import {
 } from '@/api/directImageApi'
 import { apiClient } from '@/api/client'
 import { mossArtworkMetadata, mossArtworkRecipe } from '@/application/artwork/mossArtworkMetadata'
-import { taskArtworkId } from '@/application/artwork/taskResultIdentity'
+import { taskArtworkId, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import { blobArtworkResult, archiveTaskResult } from './taskArtwork'
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import { imageMediaSession } from '@/platform/imageMediaSession'
@@ -159,7 +159,16 @@ function useAcceptedTaskSession(options: {
     owned.submitted = true; request.value = owned; task.value = null
     await persistBeforeSubmit(options.slot, owned, request, check)
     if (cancelled()) return
-    const value = await submitRuntimeTask(kind, owned.input, owned.key, owned.context, { signal: options.readSignal?.() ?? options.signal, onSubmitting: check })
+    let value: TaskRecord
+    try {
+      value = await submitRuntimeTask(kind, owned.input, owned.key, owned.context, { signal: options.readSignal?.() ?? options.signal, onSubmitting: check })
+    } catch (error) {
+      if (error instanceof TaskSubmissionRejected && request.value?.key === owned.key) {
+        await clearRequestDraft(options.slot, owned).catch(() => {})
+        if (request.value?.key === owned.key) request.value = null
+      }
+      throw error
+    }
     await remember(owned, value)
   }
   async function cancel() {

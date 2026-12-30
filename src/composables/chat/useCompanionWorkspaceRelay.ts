@@ -26,7 +26,7 @@ export function useCompanionWorkspaceRelay(
 ) {
   const {
     busy, storyBusy, thinkingActivity, toolActivity, isSpeaking, voiceActive, activeChar, chatReady,
-    chatProvider, strataVision, chatError, branchId, handleSend, handleStoryAction, switchCharacter, stopEverything,
+    chatProvider, chatError, branchId, handleSend, handleStoryAction, switchCharacter, stopEverything,
   } = room
 
   function publishLiveState() {
@@ -40,7 +40,7 @@ export function useCompanionWorkspaceRelay(
         voiceActive: voiceActive.value,
         activeChar: activeChar.value,
         chatReady: chatReady.value,
-        textOnly: textOnlyChatProvider(chatProvider.value, strataVision.value),
+        textOnly: textOnlyChatProvider(chatProvider.value),
         screenTarget: screenTarget.value,
         chatError: chatError.value,
         ts: Date.now(),
@@ -48,7 +48,7 @@ export function useCompanionWorkspaceRelay(
     } catch { /* 隐私模式忽略 */ }
   }
   watch([busy, storyBusy, thinkingActivity, toolActivity, isSpeaking, voiceActive, activeChar, chatReady,
-    chatProvider, strataVision, screenTarget, chatError], publishLiveState, { flush: 'sync' })
+    chatProvider, screenTarget, chatError], publishLiveState, { flush: 'sync' })
 
   let switchRevision = 0
   function onChatCommand(payload: CompanionChatCommand) {

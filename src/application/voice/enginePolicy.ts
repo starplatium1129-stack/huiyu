@@ -13,8 +13,6 @@ export const voiceEngineLabels: Readonly<Record<TtsEngine, string>> = {
   get off() { return tAppEngines('voiceOff') },
   get system() { return tAppEngines('voiceSystem') },
   get 'openai-tts'() { return tAppEngines('voiceOpenAi') },
-  get 'gpt-sovits-native'() { return tAppEngines('voiceGptSovitsNative') },
-  'gpt-sovits': 'GPT-SoVITS',
   voxcpm2: 'VoxCPM2',
   get [IRODORI_ENGINE]() { return tAppEngines('voiceIrodoriNative') },
 }

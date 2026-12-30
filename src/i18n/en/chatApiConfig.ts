@@ -4,7 +4,6 @@ export default {
   chatApiOpenRouterFree: "Free auto-select · openrouter/free",
   chatApiSiliconFlow: "SiliconFlow",
   chatApiQwen: "Qwen (DashScope)",
-  chatApiStrataModel: "Qwen4 Compact · SC117 low-refusal",
   chatApiCustom: "Custom",
   chatApiErrMissing: "Enter a complete API URL, e.g. https://api.example.com/v1.",
   chatApiErrHttps: "Remote endpoints must start with https://; http:// is only allowed for loopback addresses (localhost / 127.0.0.1).",

@@ -180,7 +180,7 @@
         <template v-else>
         <VoiceAutoSetupCard
           ref="autoSetupCard"
-          v-if="setupStatus && (localEngine === 'voxcpm2' || localEngine === 'gpt-sovits-native')"
+          v-if="setupStatus && localEngine === 'voxcpm2'"
           :key="setupStatus.workspacePath"
           class="voice-field-span"
           :engine="localEngine"
@@ -193,9 +193,9 @@
 
         <VoiceRunnerRepair
           ref="repairPanel"
-          v-if="!autoSetupCard?.locked && setupStatus && ((localEngine === 'voxcpm2' && (!setupStatus.checks.voxcpmNativeBin || setupStatus.checks.sharedCudaRuntime === false)) || (localEngine === 'gpt-sovits-native' && setupStatus.checks.gsvOrtRuntime === false))"
+          v-if="!autoSetupCard?.locked && setupStatus && localEngine === 'voxcpm2' && (!setupStatus.checks.voxcpmNativeBin || setupStatus.checks.sharedCudaRuntime === false)"
           class="voice-field-span"
-          :engine="localEngine === 'gpt-sovits-native' ? 'gpt-sovits-native' : 'voxcpm2'"
+          engine="voxcpm2"
           :status="setupStatus"
           :blocked="setupLoading || saving || packBusy || !!removingProfileId"
           @refresh="!setupLoading && refreshSetup()"
@@ -384,7 +384,7 @@ type VoiceModeId = 'system' | 'openai-tts' | 'local' | 'off'
 const voiceModes = computed<readonly { id: VoiceModeId; icon: ArchiveIconName; title: string; tag: string; meta: string }[]>(() => [
   { id: 'system', icon: 'sound', title: controlVoicePanelText('system'), tag: controlVoicePanelText('default'), meta: controlVoicePanelText('localNoVram') },
   { id: 'openai-tts', icon: 'spark', title: controlVoicePanelText('cloud'), tag: controlVoicePanelText('compatible'), meta: controlVoicePanelText('cloudNoVram') },
-  { id: 'local', icon: 'folder', title: controlVoicePanelText('localPack'), tag: controlVoicePanelText('dedicated'), meta: 'Irodori · GPT-SoVITS · VoxCPM2' },
+  { id: 'local', icon: 'folder', title: controlVoicePanelText('localPack'), tag: controlVoicePanelText('dedicated'), meta: 'Irodori · VoxCPM2' },
   { id: 'off', icon: 'mute', title: controlVoicePanelText('disableVoice'), tag: controlVoicePanelText('textOnly'), meta: controlVoicePanelText('textReplies') },
 ])
 
@@ -396,8 +396,6 @@ const audioFormatOptions = [
 ] as const
 
 const localEngineOptions = computed<readonly { value: typeof localEngine.value; label: string }[]>(() => [
-  { value: 'gpt-sovits-native', label: controlVoicePanelText('gsvLocal') },
-  { value: 'gpt-sovits', label: controlVoicePanelText('gsvExternal') },
   { value: 'voxcpm2', label: 'VoxCPM2' },
   ...(irodoriSupported.value || currentEngine.value === IRODORI_ENGINE ? [{ value: IRODORI_ENGINE, label: controlVoicePanelText('irodoriJapanese') }] as const : []),
 ])
@@ -424,15 +422,7 @@ async function selectVoiceMode(id: VoiceModeId) {
 }
 
 const readyProfileCount = computed(() => profileEntries.value.filter(entry => entry.ready).length)
-const missingAppFiles = computed(() => {
-  const checks = setupStatus.value?.checks
-  if (!checks) return []
-  const missing: string[] = []
-  if (localEngine.value === 'gpt-sovits-native' && !checks.gsvNativeReady && !checks.gsvNativeBin && checks.nativeScript === false) {
-    missing.push('huiyu-gsv.exe')
-  }
-  return missing
-})
+const missingAppFiles = computed<string[]>(() => [])
 const missingRuntimeItems = computed(() => {
   const checks = setupStatus.value?.checks
   if (!checks) return []
@@ -441,28 +431,18 @@ const missingRuntimeItems = computed(() => {
     if (checks.voxcpmMissingModelFiles) return checks.voxcpmMissingModelFiles.map(file => 'Voice/models/pretrained/VoxCPM2/' + file)
     if (checks.voxcpmBaseModel === false) missing.push('Voice/models/pretrained/VoxCPM2/model.safetensors')
     if (checks.voxcpmAudioVaeSafetensors === false) missing.push('Voice/models/pretrained/VoxCPM2/audiovae.safetensors')
-  } else if (localEngine.value === 'gpt-sovits-native' && !checks.gsvNativeReady) {
-    if (!checks.gsvNativeBin) missing.push('Tools/voice/native/huiyu-gsv.exe')
-    if (!checks.gsvOrtRuntime) missing.push('inference/models/_runners/onnxruntime/onnxruntime.dll')
-    if (!checks.gsvBaseModels) missing.push('Voice/models/pretrained/gsv-native/base.manifest.json')
   }
   return missing
 })
 const envChecks = computed(() => {
   const checks = setupStatus.value?.checks
-  if (!checks) return []
-  if (localEngine.value === 'voxcpm2') return [
+  if (!checks || localEngine.value !== 'voxcpm2') return []
+  return [
     { label: controlVoicePanelText('voxRunner'), ok: checks.voxcpmNativeBin, optional: false },
     { label: controlVoicePanelText('sharedCuda'), ok: checks.sharedCudaRuntime, optional: true },
     { label: checks.voxcpmNativeQuantModel ? controlVoicePanelText('voxBaseQ4') : controlVoicePanelText('voxBase'), ok: checks.voxcpmBaseModel, optional: false },
     { label: controlVoicePanelText('audioVae'), ok: checks.voxcpmAudioVaeSafetensors, optional: false },
     ...(checks.voxcpmMissingModelFiles ? [{ label: controlVoicePanelText('tokenizer'), ok: !checks.voxcpmMissingModelFiles.some(file => file === 'config.json' || file === 'tokenizer.json'), optional: false }] : []),
-  ]
-  if (localEngine.value === 'gpt-sovits') return [{ label: controlVoicePanelText('scripts'), ok: checks.voiceScript, optional: true }]
-  return [
-    { label: controlVoicePanelText('gsvRunner'), ok: checks.gsvNativeBin, optional: false },
-    { label: controlVoicePanelText('ort'), ok: checks.gsvOrtRuntime, optional: false },
-    { label: controlVoicePanelText('acoustic'), ok: checks.gsvBaseModels, optional: false },
   ]
 })
 

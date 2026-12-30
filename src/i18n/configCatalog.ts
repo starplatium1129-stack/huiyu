@@ -51,7 +51,6 @@ export const configCatalogZh = {
   chatApiNoteDomestic: "国内多模型",
   chatApiNoteBailian: "百炼 · 北京",
   chatApiNoteLocalProxy: "已有本机代理",
-  chatApiNoteLocalQwen4: "本机 Qwen4",
   chatApiNoteLocalModel: "已有本地模型",
   chatApiNoteLocalSvc: "已有本地服务",
   chatApiNoteOpenCode: "按量 / 限时模型",

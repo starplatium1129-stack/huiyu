@@ -94,7 +94,6 @@ export default {
   helpQwen: "Use a Model Studio pay-as-you-go API key. This preset is for Beijing. For other regions or workspace domains, follow the official instructions to change the address. Do not use a Coding / Token Plan key.",
   helpKimi: "Use a Kimi Open Platform API key. K2.6 can disable reasoning for everyday chat. K3 requires full reasoning context across turns, which this room does not yet support; do not set it as the default here.",
   helpCliproxy: "Start your configured CLIProxyAPI / CPA manager and enable its API service. The default port is 8317. Enter the access key set in the proxy. Models come from accounts authorized with the proxy, not offline inference.",
-  helpStrata: "Choose Local Qwen as the chat model source to detect all profiles in your local Strata engine and start, switch, or stop them manually.",
   helpLmstudio: "Download and load a chat model in LM Studio, then start the local service on the Developer page. The default port is 1234. Leave the key blank if authentication is off, then test the connection and select a model.",
   helpOllama: "Start Ollama and download a chat model (ollama pull MODEL_NAME). The default port is 11434; no key is required. You can also select the existing Ollama service in chat settings for auto-detection. Local models differ from Ollama cloud models.",
   helpOpencode: "Choose models that support Chat Completions. Free models may be time-limited and are not guaranteed to stay free. Models requiring native Claude or Gemini protocols cannot be called directly from this page.",
@@ -104,5 +103,4 @@ export default {
   qwenProvider: "Qwen",
   siliconflowProvider: "SiliconFlow",
   autoRouter: "Free auto-selection · openrouter/free",
-  strataModel: "Qwen4 Compact · SC117 low-refusal variant",
 } satisfies Readonly<Record<ChatRoomApiMessageKey, string>>

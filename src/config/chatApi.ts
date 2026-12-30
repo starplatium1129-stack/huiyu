@@ -41,8 +41,6 @@ const routes = {
     models: models('kimi-k2.6'), keyRequired: true },
   cliproxy: { label: 'CLIProxyAPI', baseUrl: CLIPROXY_BASE_URL,
     models: [], keyRequired: false },
-  strata: { label: 'Strata', baseUrl: 'http://127.0.0.1:8080/v1',
-    models: [{ value: 'qwen4-35b-a3b-compact', get label() { return tChatApiConfig('chatApiStrataModel') } }], keyRequired: false },
   lmstudio: { label: 'LM Studio', baseUrl: 'http://127.0.0.1:1234/v1',
     models: [], keyRequired: false },
   ollama: { label: 'Ollama API', baseUrl: 'http://127.0.0.1:11434/v1',
@@ -71,13 +69,9 @@ export function chatApiEndpoint(baseUrl: string): string {
     return `${url.origin}${path}`
   } catch { return '' }
 }
-export function chatApiVendorFor(baseUrl: string, model: string): ApiVendor {
+export function chatApiVendorFor(baseUrl: string, _model?: string): ApiVendor {
   const endpoint = chatApiEndpoint(baseUrl)
-  // Port 8080 is also used by other local OpenAI-compatible servers.
-  const loopbackEndpoint = endpoint.replace(/\/\/(localhost|\[::1\]):/, '//127.0.0.1:')
-  const preset = presets.find(preset => preset.value === 'strata'
-    ? preset.baseUrl === loopbackEndpoint && preset.models.some(item => item.value === model.trim())
-    : preset.baseUrl && preset.baseUrl === endpoint)
+  const preset = presets.find(preset => preset.baseUrl && preset.baseUrl === endpoint)
   if (preset) return preset.value
   if (endpoint === `${DEEPSEEK_BASE_URL}/v1`) return 'deepseek'
   if (endpoint === 'https://api.moonshot.ai/v1') return 'kimi'

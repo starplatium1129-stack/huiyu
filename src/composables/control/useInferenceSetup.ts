@@ -237,7 +237,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
   function belongsToWorkspace(value: InferenceSetupOperation): boolean {
     if (!plan.value) return false
     if (!configured) return value.kind === 'install-native-runner'
-      && (value.runnerId === 'voxcpm2' || value.runnerId === 'cuda-runtime' || value.runnerId === 'onnx-runtime' || value.runnerId === 'gsv-native')
+      && (value.runnerId === 'voxcpm2' || value.runnerId === 'cuda-runtime' || value.runnerId === 'onnx-runtime')
       && value.workspacePath === plan.value.workspacePath
     if (value.workspacePath) return value.workspacePath === plan.value.workspacePath
     return value.kind === 'import-inference-model' && value.modelsRoot === configured.value.modelsRoot

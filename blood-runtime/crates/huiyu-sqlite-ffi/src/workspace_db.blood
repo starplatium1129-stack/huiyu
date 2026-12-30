@@ -356,7 +356,9 @@ priv fn read_v9_task_row(stmt: SqliteStmt) -> WsTaskRow needs { Sqlite3Native } 
     let provider = stmt.col_text(3i32) catch { e => fail map_sql_err(e) }
     let upstream_settled = stmt.col_i64(4i32) != 0i64
     let record_json = stmt.col_text(5i32) catch { e => fail map_sql_err(e) }
-    let kind = huiyu_workspace_core.extract_str_field(record_json, "kind") ?? "image"
+    let kind = huiyu_workspace_core.extract_str_field(record_json, "kind")
+        ?? huiyu_workspace_core.extract_str_field(record_json, "family")
+        ?? "image"
     let status = huiyu_workspace_core.extract_str_field(record_json, "status") ?? (if upstream_settled { "completed" } else { "queued" })
     let recovery_state = huiyu_workspace_core.extract_str_field(record_json, "recoveryState") ?? "normal"
     let runtime_epoch = huiyu_workspace_core.extract_str_field(record_json, "runtimeEpoch") ?? ""

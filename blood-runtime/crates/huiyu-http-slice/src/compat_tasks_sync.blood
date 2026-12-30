@@ -652,7 +652,14 @@ priv fn sync_active_tasks_and_batches(
                 } else if timed_out {
                     "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"TASK_TIMED_OUT\",\"liveProgress\":null}"
                 } else if next_status == "failed" {
-                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"GENERATION_FAILED\",\"liveProgress\":null}"
+                    let fail_msg = match wire_opt { .Some(w) => w.error.trim(), .None => "" }
+                    let fail_code = if huiyu_control.is_oom_error(fail_msg) { "OUT_OF_MEMORY" } else { "GENERATION_FAILED" }
+                    let err_meta = if !fail_msg.is_empty() {
+                        ",\"metadata\":{\"error\":${std.json.encode(fail_msg)}}"
+                    } else {
+                        ""
+                    }
+                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":${std.json.encode(fail_code)},\"liveProgress\":null${err_meta}}"
                 } else if next_status == "cancelled" {
                     "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":null}"
                 } else {

@@ -57,9 +57,6 @@
           <div class="room-tool-body">
             <AsyncPanel :loader="loadChatModelControls" :label="c('modelSettings')" v-slot="{ component }"><component :is="component" :chat-provider="chatProvider" :busy="busy"
               :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText"
-              :strata-ready="strataReady" :strata-action="strataAction" :strata-status-text="strataStatusText" :strata-error="strataError"
-              :strata-profile="strataProfile" :strata-profiles="strataProfiles" :strata-status="strataStatus" :strata-running-label="strataRunningLabel" :strata-switching="strataSwitching"
-              @strata-action="setStrataRunning" @update:strata-profile="selectStrataProfile"
               :checking-muse="checkingMuse" @refresh-muse="refreshMuseStatus" :chat-gpt="chatGpt"
               :ollama-online="ollamaOnline" :local-status-text="localStatusText" :checking-local="checkingChatStatus"
               :models="models" :current-model="currentModel" :reasoning="reasoning" :companion-tools="companionTools" :web-search-enabled="webSearchEnabled"
@@ -242,11 +239,10 @@
         <ChatStoryPicker v-if="storyBranches.length > 1" :label="c('story')" :back-label="c('backToStory')" :branch-id="branchId" :branches="storyBranches" :disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
           @select="handleStoryAction({ kind: 'switch-branch', branchId: $event })" />
         <div v-if="(!chatReady && !chatGptUsagePaused) || preparingRoom" class="room-setup">
-          <strong><span class="room-setup-icon" aria-hidden="true"><ArchiveIcon name="model" /></span>{{ cs(chatProvider === 'strata' ? strataStatusText : chatProvider === 'chatgpt' && !preparingRoom ? chatGpt.statusText.value : setupTitle) }}</strong>
+          <strong><span class="room-setup-icon" aria-hidden="true"><ArchiveIcon name="model" /></span>{{ cs(chatProvider === 'chatgpt' && !preparingRoom ? chatGpt.statusText.value : setupTitle) }}</strong>
           <button v-if="chatProvider === 'local'" class="btn btn-primary btn-sm" type="button" :disabled="preparingRoom" @click="prepareRoom">{{ preparingRoom ? c('preparing') : c('connectModel') }}</button>
           <button v-else-if="chatProvider === 'chatgpt'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('chatGptSettings') }}</button>
           <button v-else-if="chatProvider === 'muse'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('viewMuse') }}</button>
-          <button v-else-if="chatProvider === 'strata'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('manageQwen') }}</button>
           <button v-else class="btn btn-primary btn-sm" type="button" @click="apiSettingsOpen = true; openRoomPanel('settings')">{{ c('chooseModel') }}</button>
         </div>
         <div v-if="!immersive" class="chat-list" :class="{ 'is-following': !showLatest }" ref="chatListRef" role="log"
@@ -428,8 +424,6 @@ const {
   playingMid, isSpeaking, autoVoice, volume, preparingRoom, storage,
   branchId, storyBranches, storyBusy, handleStoryAction, canRegenerateMessage,
   ollamaOnline, localStatusText, checkingChatStatus, refreshChatStatus,
-  strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
-  strataProfile, strataProfiles, strataStatus, strataRunningLabel, strataSwitching, selectStrataProfile,
   museStatus, museStatusText, checkingMuse, refreshMuseStatus, chatGpt,
   models, currentModel, chatProvider, apiBaseUrl, hostApiBaseUrl, apiModel, apiKey, apiVendor,
   apiSettingsOpen, apiConfigHint, chatStatusText, statusKind, hostApiConfigured, hostApiModel,
@@ -468,7 +462,7 @@ const {
 } = useChatAutoSummary({
   activeChar, branchId, chatProvider, busy, storyBusy, isLocalHost, storage, rpSettings,
   currentCharacter, currentMessages, currentSceneState, useHostConfig, currentModel,
-  apiBaseUrl, apiModel, apiKey, strataProfile,
+  apiBaseUrl, apiModel, apiKey,
   chatGptSelectedModel: chatGpt.selectedModel,
   chatGptClientId: chatGpt.activeClientId,
   userProfile,
@@ -523,7 +517,6 @@ const voiceEngineSummary = computed(() => {
   if (id === 'off') return c('voiceOff')
   if (id === 'system') return c('systemVoice')
   if (id === 'openai-tts') return c('cloudVoice')
-  if (id === 'gpt-sovits-native') return c('localGptSovits')
   if (id === 'irodori-tts') return c('localIrodori')
   return id ? voiceEngineLabels[id] : voice.availability.value.engine || c('notDetected')
 })

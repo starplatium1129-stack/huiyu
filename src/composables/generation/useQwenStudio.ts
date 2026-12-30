@@ -560,6 +560,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       const uploaded = await uploadQwenImage(blob, lifetime.signal); check()
       if (cancelled) { notice.value = tComposablesGeneration('uqsCancelledKeepOrig'); return }
       await releaseRequest(); task.value = null
+      previousMossResult = original.taskId
       const context = original.metadata.context
       await session.submit('moss', { modelId: original.input.modelId, prompt: String(original.input.prompt || ''), negative: '',
         width: Math.round(width * scale), height: Math.round(height * scale), steps: 0, cfg: 0, seed: typeof original.input.seed === 'number' ? original.input.seed : 0,
@@ -567,7 +568,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         { ...(context && typeof context === 'object' ? structuredClone(context as Record<string, unknown>) : {}), parentId: imageTaskArtworkId(original) }, undefined, () => cancelled)
       if (cancelled) await cancel()
       void observe()
-    } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
+    } catch (cause) {
+      if (previousMossResult === original.taskId && !request.value && !task.value) previousMossResult = null
+      if (!lifetime.signal.aborted) error.value = message(cause)
+    }
     finally { busy.value = false }
   }
   async function clearResult() {

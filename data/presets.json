@@ -513,6 +513,44 @@
       "size": "928×1536"
     },
     {
+      "id": "anima_miaomiao_harem_anime_29b",
+      "engine": "anima",
+      "model_id": "anima-miaomiao-harem-anime-2.9b-sdcpp",
+      "name": "MiaoMiao Harem Anime 2.9B",
+      "match": [
+        "anima-miaomiao-harem-anime-2.9b",
+        "anima-miaomiao-harem-anime-2.9b-sdcpp",
+        "miaomiao20harem20Anime",
+        "miaomiao20harem20Anime.5e0096d490df48e2560a2d9983c22e01",
+        "miaomiaoHarem_anime29B"
+      ],
+      "tag_style": "space",
+      "lora_in_prompt": false,
+      "exact_tokens": [],
+      "quality_prefix": "best quality, score_7, score_9, sensitive, very aesthetic, ultra detailed, fair skin, high contrast",
+      "negative_prefix": "worst quality, low quality, score_1, score_2, score_3, artist name, shiny skin, simple background, lowres, (bad), text, extra toes, error, fewer, extra, missing, jpeg artifacts, watermark, unfinished, displeasing, oldest, early, signature, artistic error, username, scan, [abstract], english text, shiny hair",
+      "rating_mode": "prompt",
+      "negative_mode": "replace",
+      "negative_replace_scope": "boilerplate",
+      "capabilities": {
+        "negative": true,
+        "lora": false,
+        "noLora": true,
+        "characterIdentity": true,
+        "dualCharacter": false,
+        "hires": true,
+        "teaCache": true,
+        "weightSyntax": true,
+        "promptFormat": "anima-tags",
+        "experimental": false
+      },
+      "sampler": "euler",
+      "scheduler": "normal",
+      "steps": 30,
+      "cfg": 4,
+      "size": "928×1536"
+    },
+    {
       "id": "anima_miaomiao_blocks_v10",
       "engine": "anima",
       "model_id": "anima-miaomiao-blocks-v1.0-sdcpp",

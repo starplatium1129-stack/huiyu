@@ -1,6 +1,5 @@
 import { deferredChatText, useChatUiFeedback, type ChatUiFeedback } from './chatUiFeedback'
 import { chatRoomConnectionText } from '@/i18n/chatRoomConnection'
-import { loadSavedStrataProfile, observeStrataProfile, saveStrataProfile } from '@/storage/chatWindowState'
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { computed, getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useChatStorage, type ChatState } from './useChatStorage.ts'
@@ -21,7 +20,7 @@ function parseChatStatus(value: unknown): ChatStatus {
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressIssue, type ApiVendor } from '../../config/chatApi.ts'
 import { CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
 import { STORAGE_KEY } from '../../config/characters.ts'
-import { chatApi, type StrataAction, type StrataProfileInfo, type StrataStatus } from '../../api/chatApi.ts'
+import { chatApi } from '../../api/chatApi.ts'
 import type { MuseChatStatus } from '../../types/companion.ts'
 import type { ChatProvider } from './chatStorageState'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
@@ -45,31 +44,6 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const models = ref<ChatModel[]>([])
   const currentModel = ref('')
   const chatProvider = ref<ChatProvider>('local')
-  const strataReady = ref<boolean | null>(null)
-  const strataAction = ref<StrataAction | null>(null)
-  const strataError = useChatUiFeedback()
-  const strataProfile = ref<string>(loadSavedStrataProfile())
-  const strataProfiles = ref<StrataProfileInfo[]>([])
-  const strataStatus = ref<StrataStatus | null>(null)
-  const strataVision = computed(() => Boolean(strataStatus.value?.vision))
-  const strataRunningProfile = computed(() => strataStatus.value?.runningProfile ?? null)
-  const strataRunningLabel = computed(() => strataStatus.value?.runningLabel ?? null)
-  const strataSwitching = computed(() => Boolean(strataStatus.value?.running && strataReady.value === false))
-  let strataRevision = 0
-  const strataStatusText = computed(() => {
-    if (strataAction.value === 'start') return strataSwitching.value ? chatRoomConnectionText('switchQwen') : chatRoomConnectionText('startQwen')
-    if (strataAction.value === 'stop') return chatRoomConnectionText('stopQwen')
-    if (strataReady.value === null) return strataError.value ? chatRoomConnectionText('unknownQwen') : chatRoomConnectionText('checkingQwen')
-    if (strataReady.value) {
-      const label = strataRunningLabel.value || strataProfiles.value.find(p => p.id === strataStatus.value?.profile)?.label
-      return label ? chatRoomConnectionText('modelReady', { label }) : chatRoomConnectionText('qwenReady')
-    }
-    if (strataStatus.value?.running) {
-      const runningName = strataRunningLabel.value || strataRunningProfile.value || chatRoomConnectionText('otherModel')
-      return chatRoomConnectionText('running', { runningName })
-    }
-    return chatRoomConnectionText('qwenInactive')
-  })
   const museStatus = ref<MuseChatStatus | null>(null)
   const checkingMuse = ref(false)
   const museStatusText = computed(() => {
@@ -93,7 +67,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
 
   function restoreSettings(state: ChatState, resetEditor = true) {
     currentModel.value = state.settings.model || ''
-    chatProvider.value = state.settings.provider
+    chatProvider.value = state.settings.provider === 'strata' ? 'api' : state.settings.provider
     apiBaseUrl.value = state.settings.apiBaseUrl
     apiModel.value = state.settings.apiModel
     apiKey.value = state.settings.apiKey
@@ -206,7 +180,6 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     }
   })
   const chatReady = computed(() => {
-    if (chatProvider.value === 'strata') return isLocalStudioHost() && strataReady.value === true && !strataAction.value
     if (chatProvider.value === 'muse') return isLocalStudioHost() && museStatus.value?.available === true
     if (chatProvider.value === 'chatgpt') {
       return chatGpt.ready.value || (isLocalStudioHost() && (apiConfigured.value || hostApiConfigured.value))
@@ -245,9 +218,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }
 
   watch(chatProvider, provider => {
-    if (provider === 'strata') {
-      void refreshStrataStatus()
-    } else if (provider === 'muse') {
+    if (provider === 'muse') {
       if (!isBusy.value) setChatStatus(() => museStatusText.value)
       void refreshMuseStatus()
     } else if (provider === 'chatgpt') {
@@ -258,7 +229,6 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
 
   async function refreshChatStatus() {
     if (disposed) return
-    if (chatProvider.value === 'strata') return refreshStrataStatus()
     if (chatProvider.value === 'muse') return refreshMuseStatus()
     if (chatProvider.value === 'chatgpt') return chatGpt.refreshStatus(true)
     if (chatProvider.value === 'api') return
@@ -309,85 +279,11 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     return apiConfigured.value ? chatRoomConnectionText('customApi', { apiModel: apiModel.value }) : chatRoomConnectionText('awaitingApi')
   }
 
-  function showStrataStatus() {
-    if (!isBusy.value && chatProvider.value === 'strata') {
-      setChatStatus(() => strataStatusText.value, strataReady.value && !strataAction.value ? 'online' : '')
-    }
-  }
-
-  function applyStrataStatus(result: StrataStatus) {
-    strataStatus.value = result
-    strataProfiles.value = result.profiles
-    if (strataProfile.value && result.profiles.length > 0 && !result.profiles.some(p => p.id === strataProfile.value)) {
-      try { saveStrataProfile(''); strataProfile.value = '' } catch (cause) {
-        strataError.value = cause instanceof Error ? cause.message : feedbackText('profileSaveError')
-      }
-    }
-    strataReady.value = result.ready
-  }
-
-  function selectStrataProfile(profileId: string) {
-    if (isBusy.value || strataAction.value) return
-    const next = profileId.trim()
-    if (strataProfile.value === next) return
-    try { saveStrataProfile(next) } catch (cause) {
-      strataError.value = cause instanceof Error ? cause.message : feedbackText('profileSaveError')
-      return
-    }
-    strataProfile.value = next
-    strataError.value = ''
-    void refreshStrataStatus()
-  }
-
-  async function refreshStrataStatus() {
-    if (disposed || strataAction.value || !isLocalStudioHost()) return
-    const revision = ++strataRevision
-    try {
-      const result = await chatApi.getStrataStatus({
-        signal: readController.signal,
-        profile: strataProfile.value || undefined,
-      })
-      if (disposed || revision !== strataRevision) return
-      if (strataReady.value === null) strataError.value = ''
-      applyStrataStatus(result)
-    } catch (error) {
-      if (disposed || revision !== strataRevision) return
-      strataReady.value = null
-      strataError.value = error instanceof Error ? error.message : feedbackText('qwenReadError')
-    }
-    showStrataStatus()
-  }
-
-  async function setStrataRunning(action: StrataAction) {
-    if (disposed || strataAction.value || isBusy.value || chatProvider.value !== 'strata' || !isLocalStudioHost()) return
-    ++strataRevision
-    strataAction.value = action
-    strataError.value = ''
-    showStrataStatus()
-    try {
-      const targetProfile = action === 'start'
-        ? (strataProfile.value || strataStatus.value?.profile || undefined)
-        : (strataRunningProfile.value || strataProfile.value || undefined)
-      const status = await chatApi.setStrataRunning(action, {
-        signal: readController.signal,
-        profile: targetProfile,
-      })
-      if (!disposed) applyStrataStatus(status)
-    } catch (error) {
-      if (!disposed) strataError.value = error instanceof Error ? error.message : feedbackText('qwenActionError')
-    } finally {
-      if (!disposed) {
-        strataAction.value = null
-        showStrataStatus()
-        if (strataError.value) void refreshStrataStatus()
-      }
-    }
-  }
-
   function setChatProvider(provider: ChatProvider) {
     if (isBusy.value) return
+    if (provider === 'strata') return
     if (chatProvider.value === provider) return
-    if ((provider === 'muse' || provider === 'chatgpt' || provider === 'strata') && !isLocalStudioHost()) return
+    if ((provider === 'muse' || provider === 'chatgpt') && !isLocalStudioHost()) return
     chatProvider.value = provider
     storage.setProvider(provider)
     apiConfigHint.value = ''
@@ -452,10 +348,6 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   function setBusyStatus(value: boolean) {
     isBusy.value = value
     if (value) setChatStatus(chatProvider.value === 'muse' ? feedbackText('museReply') : feedbackText('generating'), 'busy')
-    else if (chatProvider.value === 'strata') {
-      showStrataStatus()
-      void refreshStrataStatus()
-    }
     else if (chatProvider.value === 'muse') setChatStatus(() => museStatusText.value, museStatus.value?.receiving ? 'online' : '')
     else if (chatProvider.value === 'chatgpt') setChatStatus(() => chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
     else if (chatProvider.value === 'api') {
@@ -479,12 +371,6 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       if (chatProvider.value === 'chatgpt') void chatGpt.refreshStatus(true)
     } catch { if (!disposed && cleanConnection()) apiConfigHint.value = feedbackText('syncFailed') }
   }
-  const stopStrata = observeStrataProfile(() => {
-    const next = loadSavedStrataProfile()
-    if (next === strataProfile.value) return
-    strataProfile.value = next
-    if (chatProvider.value === 'strata') void refreshStrataStatus()
-  })
   window.addEventListener('storage', syncApiSettingsFromStorage)
   if (getCurrentScope()) {
     onScopeDispose(() => {
@@ -493,14 +379,11 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       chatStatusRequest?.abort()
       museStatusRequest?.abort()
       chatStatusRequest = museStatusRequest = null
-      stopStrata()
       window.removeEventListener('storage', syncApiSettingsFromStorage)
     })
   }
 
   return {
-    strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
-    strataProfile, strataProfiles, strataStatus, strataVision, strataRunningProfile, strataRunningLabel, strataSwitching, selectStrataProfile,
     museStatus, museStatusText, checkingMuse, refreshMuseStatus,
     chatGpt,
     ollamaOnline, localStatusText, checkingChatStatus, models, currentModel, chatProvider, apiBaseUrl, apiModel, apiKey,

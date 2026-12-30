@@ -4,13 +4,6 @@
       <ArchiveIcon name="health" /> {{ backupReminder }}
     </div>
     <div class="utility-label tw:text-muted">{{ t('localData') }}</div>
-    <div v-if="backup.desktopActive.value && backup.portable.available" class="utility-actions tw:grid tw:gap-s-1">
-      <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('export')"><ArchiveIcon name="download" />{{ t('saveFullBackupPackage') }}</button>
-      <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('import')"><ArchiveIcon name="upload" />{{ t('restoreFromFullBackupPackage') }}</button>
-      <p v-if="backup.portable.detail.value" class="portable-backup-note" role="status">{{ backup.portable.detail.value }}</p>
-      <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost wide" :disabled="backup.portable.cancelling.value" @click="backup.portable.cancel">{{ t('cancelFullBackup') }}</button>
-      <button v-if="backup.portable.candidate.value" type="button" class="btn btn-primary wide" :disabled="backup.busy.value" @click="backup.portable.activate">{{ t('switchToRestoredWorkspace') }}</button>
-    </div>
     <div class="utility-actions tw:grid tw:gap-s-1">
       <StudioTooltip anchor :content="backup.desktopActive.value ? t('exportWorkspaceBackupTooltip') : t('exportJsonBackupTooltip')">
         <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="backup.exportBackup()">
@@ -21,13 +14,13 @@
         {{ backup.workspaceProgress.value || t('backingUpImagesProgress', { completed: backup.exportProgress.value.completed, total: backup.exportProgress.value.total }) }}
       </div>
       <button v-if="backup.exportProgress.value" class="btn btn-ghost wide" type="button" @click="backup.cancelExport()">{{ t('cancelCurrentBackup') }}</button>
-      <StudioTooltip anchor :content="backup.desktopActive.value ? backup.nativeImageExport ? t('exportImagesDesktopNativeTooltip') : t('exportImagesDesktopFallbackTooltip') : t('exportImagesWebTooltip')">
+      <StudioTooltip anchor :content="backup.desktopActive.value ? t('exportImagesDesktopFallbackTooltip') : t('exportImagesWebTooltip')">
         <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="backup.exportImages()">
           <ArchiveIcon name="image" /> {{ t('exportArtworkImages') }}
         </button>
       </StudioTooltip>
       <div v-if="backup.imageExportProgress.value" class="utility-note wide" role="status" aria-live="polite">
-        {{ t('exportingOriginalsProgress', { completed: backup.imageExportProgress.value.completed, total: backup.imageExportProgress.value.total, note: backup.desktopActive.value && backup.nativeImageExport ? t('exportingOriginalsDesktopNote') : t('exportingOriginalsWebNote') }) }}
+        {{ t('exportingOriginalsProgress', { completed: backup.imageExportProgress.value.completed, total: backup.imageExportProgress.value.total, note: t('exportingOriginalsWebNote') }) }}
       </div>
       <button v-if="backup.imageExportProgress.value" class="btn btn-ghost wide" type="button" @click="backup.cancelExport()">{{ t('stopRemainingImageExport') }}</button>
       <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="pickBackupFile">
@@ -295,7 +288,6 @@ async function onBackupFilePicked(event: Event) {
 <style scoped>
 @reference "../assets/css/tailwind.css";
 .utility-trigger { @apply tw:relative; }
-.portable-backup-note { @apply tw:m-0 tw:text-secondary tw:text-label; overflow-wrap:anywhere; }
 .backup-scope { margin:var(--s-2) 0; color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:var(--lh-body); }
 .backup-scope a { color:var(--accent); text-decoration:underline; }
 .utility-label { margin:var(--s-3) 0 var(--s-2); font:600 var(--fs-label-sm)/var(--lh-body) var(--font-sans); }

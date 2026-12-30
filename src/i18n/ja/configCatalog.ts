@@ -51,7 +51,6 @@ export default {
   chatApiNoteDomestic: "マルチモデルクラウド",
   chatApiNoteBailian: "Model Studio · 北京",
   chatApiNoteLocalProxy: "ローカルプロキシ",
-  chatApiNoteLocalQwen4: "ローカル Qwen4",
   chatApiNoteLocalModel: "ローカルモデル",
   chatApiNoteLocalSvc: "ローカルサービス",
   chatApiNoteOpenCode: "従量 / 期間限定モデル",

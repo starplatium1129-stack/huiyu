@@ -1,7 +1,5 @@
 import { workspaceRequest, type WorkspaceJobProgress } from '../../api/workspace.ts'
 import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
-import type { BackupExportProgress } from '../../utils/backupExport.ts'
-import { invokeHost } from './hostApi.ts'
 import { getDesktopRuntime } from './runtime.ts'
 import { flushProfileWrites } from '../web/profileStorage.ts'
 
@@ -90,55 +88,4 @@ export async function workspaceStorageHealth(): Promise<string> {
 export async function collectWorkspaceGarbage(): Promise<number> {
   const result = await workspaceRequest<{ removed: number }>({ kind: 'collectGarbage', operationId: crypto.randomUUID() })
   return result.removed
-}
-
-interface ImageExportReply {
-  cancelled?: boolean
-  job?: {
-    operationId: string
-    state: string
-    progress?: BackupExportProgress
-    result?: { path: string; mediaCount: number }
-    error?: string
-  }
-}
-
-let imageExportActive = false
-
-/** Native grants come from the folder picker; renderer paths are never accepted. */
-export async function exportArtworkImages(signal: AbortSignal, progress: (value: BackupExportProgress) => void): Promise<string> {
-  if (imageExportActive) throw new Error(tPlatformRuntime('bkExportBusy'))
-  imageExportActive = true
-  const workspaceId = getDesktopRuntime().bootstrap?.runtime?.workspace?.workspaceId
-  const operationId = crypto.randomUUID()
-  const call = (action: string) => invokeHost<ImageExportReply>('workspace_portable_backup', { action, operationId, workspaceId })
-  let started = false
-  let cancellation: Promise<unknown> | undefined
-  const cancel = () => { if (started && !cancellation) cancellation = call('cancel').catch(() => {}) }
-  signal.addEventListener('abort', cancel)
-  try {
-    signal.throwIfAborted()
-    let reply = await call('export-images')
-    if (reply.cancelled) return tPlatformRuntime('bkExportCancelledDir')
-    started = true
-    if (signal.aborted) cancel()
-    while (reply.job && ['running', 'cancelling'].includes(reply.job.state)) {
-      if (reply.job.progress) progress(reply.job.progress)
-      await new Promise(resolve => setTimeout(resolve, 500))
-      reply = await call('status')
-    }
-    if (!reply.job) throw new Error(tPlatformRuntime('bkExportReceiptInvalid'))
-    if (reply.job.progress) progress(reply.job.progress)
-    if (reply.job.state === 'cancelled') return tPlatformRuntime('bkExportStopped', { count: reply.job.progress?.completed ?? 0 })
-    if (reply.job.state !== 'succeeded' || !reply.job.result) throw new Error(reply.job.error || tPlatformRuntime('bkExportUnconfirmed'))
-    return tPlatformRuntime('bkExportDone', { count: reply.job.result.mediaCount, path: reply.job.result.path })
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error ?? '')
-    if (message.includes('WORKSPACE_JOB_NOT_FOUND')) throw new Error(tPlatformRuntime('bkExportGone'))
-    throw error instanceof Error ? error : new Error(message || tPlatformRuntime('bkExportUnconfirmed'))
-  } finally {
-    signal.removeEventListener('abort', cancel)
-    await cancellation
-    imageExportActive = false
-  }
 }

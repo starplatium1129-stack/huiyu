@@ -68,6 +68,9 @@ const ROUTE_REM_VIDEO_BATCH_RETRY: u32 = 11758u32
 const ROUTE_REM_STUDIO_PROJECTS: u32 = 11759u32
 const ROUTE_REM_STUDIO_PROJECT_ONE: u32 = 11760u32
 const ROUTE_REM_VOICE_SYNTH: u32 = 11761u32
+const ROUTE_REM_OPTIONS_COMPANION: u32 = 11762u32
+const ROUTE_REM_PREVIEW_BATCH: u32 = 11763u32
+const ROUTE_REM_GALLERY_PREVIEW: u32 = 11764u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -142,6 +145,7 @@ priv struct RemoteAuthPrincipal {
 
 pub struct RemoteDispatchReq {
     pub route_id: u32
+    pub is_muse_prefix: bool = false
     pub p0: str
     pub p1: str
     pub query: str
@@ -514,6 +518,23 @@ priv fn rem_discover_cloudflared() -> str needs { std.sys.Env, std.sys.Fs } {
     if dc_file_exists(def1) { return def1 }
     let def2 = "C:\\Program Files\\cloudflared\\cloudflared.exe"
     if dc_file_exists(def2) { return def2 }
+    let path_env = std.sys.Env.var("PATH") ?? (std.sys.Env.var("Path") ?? "")
+    if !path_env.is_empty() {
+        let segs = path_env.split(";")
+        for i in 0u64..segs.len() {
+            let raw_dir = segs[i].trim()
+            let clean_dir = if raw_dir.len() >= 2u64 && raw_dir.starts_with("\"") && raw_dir.ends_with("\"") {
+                raw_dir[1u64..(raw_dir.len() - 1u64)].trim()
+            } else {
+                raw_dir
+            }
+            if clean_dir.is_empty() { continue }
+            let cand = std.path.join(clean_dir, "cloudflared.exe")
+            if dc_file_exists(cand) {
+                return cand
+            }
+        }
+    }
     ""
 }
 
@@ -638,7 +659,7 @@ priv fn rem_format_status_json(mut st: RemoteRelayState, now_ms: i64, voice_onli
         "null"
     }
     let seen_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
-    "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"laptopOnline\":true,\"lastSeenAt\":${seen_u},\"storage\":{\"usedBytes\":0,\"maxBytes\":1073741824,\"readyFiles\":0,\"transferringFiles\":0,\"oldestExpiresAt\":null},\"capabilities\":{\"voice\":${voice_online},\"modelRead\":true},\"protocolVersion\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"enabled\":${enabled_cnt > 0u64},\"connected\":${connected},\"status\":${std.json.encode(status_lbl)},\"clientCount\":${st.disk.clients.len()},\"enabledClients\":${enabled_cnt},\"activeReceivers\":${active_receiving},\"pendingInboxTurns\":${pending_turns},\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"shareUrl\":${share_url_json},\"peers\":${peers_json}}"
+    "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"laptopOnline\":true,\"lastSeenAt\":${seen_u},\"storage\":null,\"capabilities\":{\"voice\":${voice_online},\"modelRead\":true},\"protocolVersion\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"enabled\":${enabled_cnt > 0u64},\"connected\":${connected},\"status\":${std.json.encode(status_lbl)},\"clientCount\":${st.disk.clients.len()},\"enabledClients\":${enabled_cnt},\"activeReceivers\":${active_receiving},\"pendingInboxTurns\":${pending_turns},\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"shareUrl\":${share_url_json},\"peers\":${peers_json}}"
 }
 
 priv fn rem_format_chat_bridge_status_json(mut st: RemoteRelayState, now_ms: i64) -> str {
@@ -667,6 +688,6 @@ priv fn rem_format_chat_bridge_status_json(mut st: RemoteRelayState, now_ms: i64
 // --- Remote Data-Plane Handlers ---
 
 priv fn rem_build_guide_json() -> str {
-    "{\"ok\":true,\"protocol\":\"huiyu-remote-relay\",\"version\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"compatibleClients\":[\"muse\",\"grok-bot\",\"cli\",\"custom\"],\"auth\":{\"scheme\":\"Bearer\",\"header\":\"Authorization\",\"scopes\":[\"read\",\"draw\",\"video\",\"voice\",\"interrogate\",\"chat\",\"admin\"]},\"idempotency\":{\"headerOrField\":\"requestKey\",\"conflictStatus\":409,\"autoResubmitOnTimeout\":false},\"endpoints\":{\"health\":\"GET /api/remote/v1/health\",\"queue\":\"GET /api/remote/v1/queue\",\"options\":\"GET /api/remote/v1/options\",\"catalog\":\"GET /api/remote/v1/catalog\",\"catalogItem\":\"GET /api/remote/v1/catalog/{kind}/{id}\",\"gallery\":\"GET /api/remote/v1/gallery\",\"galleryItem\":\"GET /api/remote/v1/gallery/{id}\",\"galleryFile\":\"GET /api/remote/v1/gallery/{id}/file\",\"jobPreview\":\"POST /api/remote/v1/jobs/preview\",\"jobs\":\"GET|POST /api/remote/v1/jobs\",\"job\":\"GET|DELETE /api/remote/v1/jobs/{key}\",\"batches\":\"POST /api/remote/v1/batches\",\"batch\":\"GET|DELETE /api/remote/v1/batches/{key}\",\"upscale\":\"POST /api/remote/v1/upscale\",\"videoStatus\":\"GET /api/remote/v1/video/status\",\"videoJobs\":\"POST /api/remote/v1/video/jobs\",\"voiceStatus\":\"GET /api/remote/v1/voice/status\",\"interrogateStatus\":\"GET /api/remote/v1/interrogate/status\",\"inbox\":\"GET /api/remote/v1/inbox\",\"reply\":\"POST /api/remote/v1/reply\"},\"museCompatPrefix\":\"/api/muse/*\"}"
+    "{\"ok\":true,\"protocol\":\"huiyu-remote-relay\",\"version\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"compatibleClients\":[\"muse\",\"grok-bot\",\"cli\",\"custom\"],\"auth\":{\"scheme\":\"Bearer\",\"header\":\"Authorization\",\"scopes\":[\"read\",\"draw\",\"video\",\"voice\",\"interrogate\",\"chat\",\"admin\"]},\"idempotency\":{\"headerOrField\":\"requestKey\",\"conflictStatus\":409,\"autoResubmitOnTimeout\":false},\"endpoints\":{\"health\":\"GET /api/remote/v1/health\",\"queue\":\"GET /api/remote/v1/queue\",\"options\":\"GET /api/remote/v1/options\",\"catalog\":\"GET /api/remote/v1/catalog\",\"catalogItem\":\"GET /api/remote/v1/catalog/{kind}/{id}\",\"gallery\":\"GET /api/remote/v1/gallery\",\"galleryItem\":\"GET /api/remote/v1/gallery/{id}\",\"galleryFile\":\"GET /api/remote/v1/gallery/{id}/file\",\"galleryPreview\":\"GET /api/remote/v1/gallery/{id}/preview\",\"previewBatch\":\"GET /api/remote/v1/preview/batch/{batchKey}\",\"jobPreview\":\"POST /api/remote/v1/jobs/preview\",\"jobs\":\"GET|POST /api/remote/v1/jobs\",\"job\":\"GET|DELETE /api/remote/v1/jobs/{key}\",\"batches\":\"POST /api/remote/v1/batches\",\"batch\":\"GET|DELETE /api/remote/v1/batches/{key}\",\"upscale\":\"POST /api/remote/v1/upscale\",\"videoStatus\":\"GET /api/remote/v1/video/status\",\"videoJobs\":\"POST /api/remote/v1/video/jobs\",\"voiceStatus\":\"GET /api/remote/v1/voice/status\",\"interrogateStatus\":\"GET /api/remote/v1/interrogate/status\",\"inbox\":\"GET /api/remote/v1/inbox\",\"reply\":\"POST /api/remote/v1/reply\"},\"museCompatPrefix\":\"/api/muse/*\"}"
 }
 

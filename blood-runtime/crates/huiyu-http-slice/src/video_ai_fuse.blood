@@ -412,7 +412,8 @@ priv fn fuse_valid_direction(text: str, max_len: u64) -> bool {
 pub fn handle_interrogate_fuse_cast(
     mut cache: Map<str, str>,
     body_str: str,
-) -> http.Response needs { ChatHostService, huiyu_net_ffi.NetRuntime, ControlLogService } {
+    api_hdr: Option<str>,
+) -> http.Response needs { ChatHostService, ChatGptOAuthService, huiyu_net_ffi.NetRuntime, ControlLogService } {
     let input = try {
         std.json.decode<FuseCastInputWire>(body_str)?
     } catch {
@@ -475,7 +476,25 @@ pub fn handle_interrogate_fuse_cast(
     comp_chars.push_byte(']')
     let comp_chars_str = comp_chars.to_str() catch { std.Malformed { .. } => "[]" }
 
-    let (ov_url, ov_model, ov_key) = extract_chat_config_overrides(body_str)
+    let (ov_url_body, ov_model_body, ov_key_body) = extract_chat_config_overrides(body_str)
+    let ov_url = ov_url_body.clone()
+    let ov_model = ov_model_body.clone()
+    let ov_key = ov_key_body.clone()
+    if ov_url.is_empty() && ov_model.is_empty() {
+        if parse_interrogate_api_header(api_hdr) is .Some(hdr_route) {
+            if hdr_route.route == "chatgpt" {
+                if ChatGptOAuthService.resolve_active_bearer(.None) is .Ok((api_base, sel_model, bearer)) {
+                    ov_url = api_base
+                    ov_model = sel_model
+                    ov_key = bearer
+                }
+            } else if !hdr_route.base_url.is_empty() && !hdr_route.model.is_empty() {
+                ov_url = hdr_route.base_url
+                ov_model = hdr_route.model
+                ov_key = hdr_route.api_key
+            }
+        }
+    }
     let host_sum = ChatHostService.status_summary()
     let eff_url = if !ov_url.is_empty() { ov_url.clone() } else { host_sum.api_url.clone() }
     let eff_model = if !ov_model.is_empty() { ov_model.clone() } else { host_sum.model.clone() }

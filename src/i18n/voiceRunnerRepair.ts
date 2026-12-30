@@ -1,14 +1,11 @@
 import { createLocaleBook } from './runtime'
 
 const messages = {
-  gsv: "GPT-SoVITS 原生运行环境",
   vox: "VoxCPM2 运行环境",
-  ortMissing: "未检测到共享 ONNX Runtime 运行库",
   runnerMissing: "未检测到可用的 VoxCPM2 执行器",
   cudaMissing: "未检测到共享 CUDA 运行库",
   preparing: "正在准备原生语音组件…",
   checking: "正在检查本机组件…",
-  ortOnly: "仅补齐 Microsoft ONNX Runtime。GPT-SoVITS 还需原生执行器、基础模型和声线",
   runnerAndCuda: "补齐执行器与所需的共享 CUDA",
   cudaOnly: "只补齐共享 CUDA，若 VoxCPM2 已能正常朗读可跳过",
   keep: "{value}。保留模型、声线和设置。",
@@ -26,7 +23,6 @@ const messages = {
   unknown: "语音状态未同步，请重新检查。",
   workspaceChanged: "工作区已变更，请重启绘遇后重新检查。",
   manifestMissing: "此版本没有语音修复清单，请更新桌面端。",
-  ortRequirements: "ONNX Runtime 需要受支持的 Windows 10 22H2 或更新版本（x64）。",
   requirements: "自动修复需要受支持的 Windows x64、NVIDIA 显卡和驱动。",
   architectureMissing: "安装包未提供适配本机显卡的 VoxCPM2 执行器。请使用含对应架构的安装包，保留现有 AI 工作区。",
   requiredSpace: "请确认工作区可用空间至少为 ",

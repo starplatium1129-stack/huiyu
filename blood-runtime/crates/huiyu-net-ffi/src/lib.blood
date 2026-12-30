@@ -60,6 +60,7 @@ pub extern service NetNative {
     ) -> i32 = "huiyu_net_muse_relay_start"
     fn muse_relay_notify_finished(handle: u64) = "huiyu_net_muse_relay_notify_finished"
     fn muse_relay_stop(handle: u64) = "huiyu_net_muse_relay_stop"
+    fn current_exe_path(@ptr mut out_utf8: [u8], out_cap: i32) -> i32 = "huiyu_net_current_exe_path"
     fn blake2b512(@ptr data: [u8], len: u64, @ptr mut out64: [u8]) -> i32 = "huiyu_net_blake2b512"
     fn ed25519_verify(@ptr sig64: [u8], @ptr msg: [u8], msg_len: u64, @ptr pk32: [u8]) -> i32 = "huiyu_net_ed25519_verify"
     fn ed25519_sign_seed(@ptr seed32: [u8], @ptr msg: [u8], msg_len: u64, @ptr mut out_pk32: [u8], @ptr mut out_sig64: [u8]) -> i32 = "huiyu_net_ed25519_sign_seed"
@@ -667,6 +668,7 @@ pub service NetRuntime {
     fn muse_relay_start(cfg: MuseRelayBridgeConfig) -> u64 fails { NetError }
     fn muse_relay_notify_finished(handle: u64)
     fn muse_relay_stop(handle: u64)
+    fn current_exe_path() -> Option<str>
 }
 
 priv fn process_sse_line(
@@ -1193,6 +1195,19 @@ pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
     fn muse_relay_stop(handle: u64) {
         if handle != 0u64 {
             NetNative.muse_relay_stop(handle)
+        }
+    }
+
+    fn current_exe_path() -> Option<str> {
+        let out: [u8; 2048] = [0u8; 2048]
+        let n = NetNative.current_exe_path(mut out, 2048i32)
+        if n <= 0i32 || n >= 2048i32 {
+            return .None
+        }
+        try {
+            .Some(std.text.from_utf8_slice(out[0u64..n.to_u64()])?)
+        } catch {
+            std.Malformed { .. } => .None
         }
     }
 }

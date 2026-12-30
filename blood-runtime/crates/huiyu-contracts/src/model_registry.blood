@@ -284,6 +284,13 @@ pub fn lookup_image_model_spec(id: str) -> Option<ImageModelSpec> {
             sizes: ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
         }))
     }
+    if id == "anima-miaomiao-harem-anime-2.9b-sdcpp" {
+        return .Some(anima_29b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Harem Anime 2.9B · 免 Python 原生", profile_id: "anima_miaomiao_harem_anime_29b",
+            ckpt: "miaomiao20harem20Anime.5e0096d490df48e2560a2d9983c22e01.safetensors", steps: 30u64, cfg: 4.0f64, sampler: "euler", scheduler: "normal",
+            sizes: ["928x1536", "1536x928", "832x1216", "1216x832", "1024x1024", "1152x1536", "1536x1152"],
+        }))
+    }
     if id == "moss-image-base-sdcpp" {
         return .Some(moss_sdcpp_spec(
             id, "MOSS Image Base · 免 Python 原生",
@@ -585,6 +592,97 @@ pub fn lookup_image_model_spec(id: str) -> Option<ImageModelSpec> {
         })
     }
     .None
+}
+
+/// Ordered list of all official image model IDs in `model_registry.blood`.
+pub fn all_image_model_ids() -> Vec<str> {
+    [
+        "anima-miaomiao-v1.6-sdcpp",
+        "anima-base-v1.0-sdcpp",
+        "anima-aesthetic-v1.1-sdcpp",
+        "anima-miaomiao-v1.2-sdcpp",
+        "anima-yume-v1.0-sdcpp",
+        "anima-miaomiao-coloring-v1.0-sdcpp",
+        "anima-miaomiao-8step-v1.0-sdcpp",
+        "anima-miaomiao-reality-v1.1-sdcpp",
+        "anima-miaomiao-blocks-v1.0-sdcpp",
+        "anima-miaomiao-25d-v1.0-sdcpp",
+        "anima-miaomiao-2.9b-beta1.1-sdcpp",
+        "anima-miaomiao-realskin-2.9b-v1.0-sdcpp",
+        "anima-miaomiao-3d-2.9b-v1.0-sdcpp",
+        "anima-miaomiao-mature-2.9b-v1.0-sdcpp",
+        "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp",
+        "anima-miaomiao-pvc-2.9b-v1.0-sdcpp",
+        "anima-miaomiao-harem-anime-2.9b-sdcpp",
+        "moss-miaomiao-base-v1.1-sdcpp",
+        "moss-miaomiao-realskin-v1.0-sdcpp",
+        "moss-image-base-sdcpp",
+        "moss-miaomiao-base-v1.0-sdcpp",
+        "krea2-turbo-int8-convrot",
+        "krea2-turbo",
+        "krea2-raw",
+        "qwen-image-2.1-manga-int8",
+        "qwen-image-2.1-turbo",
+        "qwen-image-2.1",
+        "flux-kontext-dev",
+        "minimax-h3-image-q4",
+    ]
+}
+
+/// Strips trailing `-sdcpp` suffix to derive the legacy Rust directory name
+/// (e.g. `moss-miaomiao-base-v1.1-sdcpp` -> `moss-miaomiao-base-v1.1`).
+pub fn strip_sdcpp_suffix(model_id: str) -> Option<str> {
+    if model_id.ends_with("-sdcpp") && model_id.len() > 6u64 {
+        return .Some(model_id[0u64..(model_id.len() - 6u64)].clone())
+    }
+    .None
+}
+
+/// Candidate directory names under `models_root` for a given model ID,
+/// prioritizing exact `<id>` and then legacy `<id_without_sdcpp>`.
+pub fn image_model_dir_candidates(model_id: str) -> Vec<str> {
+    let out: Vec<str> = []
+    if model_id.is_empty() {
+        return out
+    }
+    out.push(model_id.clone())
+    if strip_sdcpp_suffix(model_id) is .Some(legacy_id) {
+        out.push(legacy_id)
+    }
+    out
+}
+
+/// Candidate checkpoint filenames (official + legacy aliases) for a given model ID.
+pub fn image_model_checkpoint_candidates(model_id: str) -> Vec<str> {
+    let out: Vec<str> = []
+    if lookup_image_model_spec(model_id) is .Some(spec) {
+        if !spec.checkpoint_filename.is_empty() {
+            out.push(spec.checkpoint_filename.clone())
+        }
+        if model_id == "anima-miaomiao-harem-anime-2.9b-sdcpp" {
+            out.push("miaomiaoHarem_anime29B.safetensors")
+            out.push("miaomiaoHarem_anime29B10.safetensors")
+            out.push("miaomiao harem Anime.safetensors")
+            out.push("miaomiaoHaremAnime.safetensors")
+        }
+        if spec.family == "moss-image" {
+            if model_id == "moss-miaomiao-base-v1.1-sdcpp" {
+                out.push("miaomiaoHaremMOSS_baseV11_fp16.safetensors")
+                out.push("miaomiaoHaremMOSS_baseV11.safetensors")
+            } else if model_id == "moss-miaomiao-base-v1.0-sdcpp" {
+                out.push("miaomiaoHaremMOSS_baseV10_fp16.safetensors")
+                out.push("miaomiaoHaremMOSS_baseV10.safetensors")
+            } else if model_id == "moss-miaomiao-realskin-v1.0-sdcpp" {
+                out.push("miaomiaoRealSkinMOSS_sft10_fp16.safetensors")
+                out.push("miaomiaoRealSkinMOSS_sft10.safetensors")
+            } else if model_id == "moss-image-base-sdcpp" {
+                out.push("moss_image_base_int8.safetensors")
+            }
+            out.push("diffusion_pytorch_model.safetensors")
+            out.push("model.safetensors")
+        }
+    }
+    out
 }
 
 /// Maps UI/Comfy scheduler name `"normal"` to sd.cpp's `"discrete"` (matching Rust `payload.rs:208`).

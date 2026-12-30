@@ -65,7 +65,6 @@ export const AUTO_SAVE_TO_GALLERY_KEY = 'aics_auto_save_to_gallery'
 export const GALLERY_FILTER_PRESETS_KEY = 'aics_gallery_filter_presets_v1'
 export const FEATURED_ARTISTS_KEY = 'aics_featured_artists_v1'
 /** Workspace-bound first-use choices; operation IDs are rechecked, never resumed as commands. */
-export const LOCAL_SETUP_DRAFT_KEY = 'aics-model-draft-local-setup'
 
 /**
  * 上次成功备份的时间戳（localStorage）——活键但刻意不参与备份导出：

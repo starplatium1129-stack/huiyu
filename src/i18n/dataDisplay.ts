@@ -377,12 +377,6 @@ export function localizeVideoPreset(id: string): { title?: string; summary?: str
   return pack?.videoPrompts.presets[id]
 }
 
-/** Reactive localized setup model & LoRA display fields. */
-export function localizeSetupModel(id: string): { label?: string; purpose?: string } | undefined {
-  const pack = currentDomainPack(studioStore)
-  return pack?.setupModels[id]
-}
-
 export function localizeLoraEntry(id: string): { name?: string; description?: string; notes?: string } | undefined {
   const pack = currentDomainPack(studioStore)
   return pack?.loras[id]
