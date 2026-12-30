@@ -112,7 +112,8 @@ pub fn encode_rgb8_png(width: u32, height: u32, rgb: [u8]) -> Vec<u8> fails { Sd
 
 /// Decodes a non-interlaced 8-bit RGB or RGBA PNG into tightly packed RGB8 pixels.
 /// Supports all 5 standard PNG scanline filters (None, Sub, Up, Average, Paeth).
-pub fn decode_rgb8_png(png: [u8]) -> DecodedRgb8 fails { SdError } {
+/// Parses PNG chunks and inflates the concatenated IDAT stream into raw filtered scanlines.
+pub fn inflate_png_scanlines(png: [u8]) -> (u32, u32, u64, Vec<u8>) fails { SdError } {
     if png.len() < 33u64 {
         fail SdError { code: -10i32, message: "png buffer too short" }
     }
@@ -126,7 +127,7 @@ pub fn decode_rgb8_png(png: [u8]) -> DecodedRgb8 fails { SdError } {
     let height = 0u32
     let bpp = 0u64
     let saw_ihdr = false
-    let idat = Vec.new<u8>()
+    let idat = std.bytes.Bytes.with_capacity(png.len())
     let pos = 8u64
 
     while pos + 12u64 <= png.len() {
@@ -166,10 +167,8 @@ pub fn decode_rgb8_png(png: [u8]) -> DecodedRgb8 fails { SdError } {
             }
             saw_ihdr = true
         } else if tag0 == 73u8 && tag1 == 68u8 && tag2 == 65u8 && tag3 == 84u8 {
-            // IDAT
-            for i in data_start..data_end {
-                idat.push(png[i])
-            }
+            // IDAT (single slice copy instead of per-byte loop)
+            idat.push_bytes(png[data_start..data_end])
         } else if tag0 == 73u8 && tag1 == 69u8 && tag2 == 78u8 && tag3 == 68u8 {
             // IEND
             break
@@ -177,7 +176,7 @@ pub fn decode_rgb8_png(png: [u8]) -> DecodedRgb8 fails { SdError } {
         pos = data_end + 4u64
     }
 
-    if !saw_ihdr || idat.is_empty() {
+    if !saw_ihdr || idat.len() == 0u64 {
         fail SdError { code: -17i32, message: "missing IHDR or IDAT chunk" }
     }
 
@@ -194,6 +193,16 @@ pub fn decode_rgb8_png(png: [u8]) -> DecodedRgb8 fails { SdError } {
     if inflated.len() != expected_inflated {
         fail SdError { code: -19i32, message: "png inflated length mismatch" }
     }
+    (width, height, bpp, inflated)
+}
+
+/// Decodes a non-interlaced 8-bit RGB or RGBA PNG into tightly packed RGB8 pixels.
+/// Supports all 5 standard PNG scanline filters (None, Sub, Up, Average, Paeth).
+pub fn decode_rgb8_png(png: [u8]) -> DecodedRgb8 fails { SdError } {
+    let (width, height, bpp, inflated) = inflate_png_scanlines(png)?
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let stride = w * bpp
 
     let recon = Vec.filled<u8>(stride * h, 0u8)
     for y in 0u64..h {

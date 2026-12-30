@@ -479,7 +479,7 @@ async function onDrop(event: DragEvent) {
 .character-art-card {
   display: flex; flex-direction: column; gap: var(--s-3); min-width: 0;
   padding: var(--s-4); background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--r-lg);
-  transition: border-color var(--motion-hover) var(--ease-out), box-shadow var(--motion-hover) var(--ease-out);
+  transition: border-color var(--motion-hover) var(--ease-out);
 }
 .character-art-card.is-drop-active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .character-art-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 32px; }

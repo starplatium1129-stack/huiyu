@@ -316,7 +316,7 @@ priv fn release_ort_store_shared(
     }
 }
 
-pub fn read_png_rgb_from_file(path: str) -> huiyu_sd_cpp_ffi.DecodedRgb8 needs { std.sys.Fs } fails { huiyu_ort_ffi.OrtError } {
+pub fn read_png_rgb_from_file(path: str) -> huiyu_sd_cpp_ffi.DecodedRgb8 needs { std.sys.Fs, huiyu_sd_cpp_ffi.SdRuntime } fails { huiyu_ort_ffi.OrtError } {
     if path.trim().is_empty() {
         fail huiyu_ort_ffi.OrtError.invalid("imagePath 不能为空")
     }
@@ -326,7 +326,7 @@ pub fn read_png_rgb_from_file(path: str) -> huiyu_sd_cpp_ffi.DecodedRgb8 needs {
         std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.invalid("无法读取图片文件：${path}")
     }
     try {
-        huiyu_sd_cpp_ffi.decode_rgb8_png(bytes.view_of())?
+        huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(bytes.view_of())?
     } catch {
         huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.invalid("PNG 解码失败：${message}")
     }
@@ -432,7 +432,7 @@ priv fn run_clipseg_mask_rgb_with_store(
     }
 }
 
-pub layer OrtService.Live: OrtService needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } {
+pub layer OrtService.Live: OrtService needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
     let store: std.sync.Shared<std.sync.Mutex<OrtStore>> = new_ort_store_shared()
     defer release_ort_store_shared(move store)
 
@@ -566,7 +566,7 @@ pub layer OrtService.Live: OrtService needs { std.sys.Fs, huiyu_gpu_ffi.GpuRunti
         if !req.out_png_path.trim().is_empty() {
             let rgb = gray_to_rgb_vec(gray.view_of())
             let png = try {
-                huiyu_sd_cpp_ffi.encode_rgb8_png(img.width, img.height, rgb.view_of())?
+                huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(img.width, img.height, rgb.view_of())?
             } catch {
                 huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.bad_output("线稿 PNG 编码失败：${message}")
             }
@@ -680,7 +680,7 @@ pub layer OrtService.Live: OrtService needs { std.sys.Fs, huiyu_gpu_ffi.GpuRunti
         if !req.out_png_path.trim().is_empty() {
             let rgb_m = gray_to_rgb_vec(out.mask_gray.view_of())
             let png = try {
-                huiyu_sd_cpp_ffi.encode_rgb8_png(img.width, img.height, rgb_m.view_of())?
+                huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(img.width, img.height, rgb_m.view_of())?
             } catch {
                 huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.bad_output("遮罩 PNG 编码失败：${message}")
             }
@@ -820,7 +820,7 @@ pub fn handle_ort_route(
 pub fn run_ort_bench(
     image_path: str,
     out_line_png: str,
-) -> str needs { std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } fails { huiyu_ort_ffi.OrtError } {
+) -> str needs { std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_sd_cpp_ffi.SdRuntime } fails { huiyu_ort_ffi.OrtError } {
     let models_root = std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models"
     let rt_dir = std.path.join(std.path.join(models_root, "_runners"), "onnxruntime")
     let ml_model = std.path.join(std.path.join(models_root, "manga-line-extraction"), "line-fp32.onnx")
@@ -875,7 +875,7 @@ pub fn run_ort_bench(
     if !out_line_png.is_empty() {
         let rgb = gray_to_rgb_vec(ml_dml_out.view_of())
         let png = try {
-            huiyu_sd_cpp_ffi.encode_rgb8_png(img.width, img.height, rgb.view_of())?
+            huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(img.width, img.height, rgb.view_of())?
         } catch {
             huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.bad_output(message)
         }

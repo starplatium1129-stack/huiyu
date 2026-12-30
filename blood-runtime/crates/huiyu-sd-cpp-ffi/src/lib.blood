@@ -134,6 +134,13 @@ pub extern service SdCppNative {
         dst_w: u32,
         dst_h: u32,
     ) -> i32 = "huiyu_sd_kandinsky_color_fix_rgb8"
+    fn png_unfilter_rgb8(
+        @ptr inflated: [u8],
+        width: u32,
+        height: u32,
+        bpp: u32,
+        @ptr mut out_rgb: [u8],
+    ) -> i32 = "huiyu_sd_png_unfilter_rgb8"
     fn resize_lanczos3_gray8(
         @ptr src: [u8],
         src_w: u32,

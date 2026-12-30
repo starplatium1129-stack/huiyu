@@ -569,7 +569,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -637,7 +637,7 @@ priv fn dispatch_catalog_exchange_inner(
     meta: http.RequestMeta,
     mut req: http.Request,
     _body: http.CompletedBody,
-) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
+) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
         if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
             return sd_outcome
         }

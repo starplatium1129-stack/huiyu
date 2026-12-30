@@ -3,7 +3,7 @@ namespace huiyu_http_slice
 priv fn mp_dispatch(
     mut st: ParityState,
     req: ParityReq,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
     mp_ensure_video_state_loaded(mut st)
     let cfg = WorkspaceEnv.config()
     let rid = req.route_id

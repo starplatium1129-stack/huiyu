@@ -37,7 +37,6 @@ import { clearCharacterArtManifest } from '@/platform/characterArtState'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { hasPendingProfileWrites } from '@/platform/web/profileStorage'
 import { settingWriteState } from '@/storage/settingWrites'
-import '@/assets/css/control-feedback.css'
 import { getDesktopCapabilities, onDesktopNavigate } from '@/platform/desktop/capabilities'
 import { getDesktopWindowRole, onDesktopRuntime } from '@/platform/desktop/runtime'
 
@@ -203,6 +202,10 @@ const onOpenReleaseNotes = (event: Event) => {
   showReleaseNotes(detail)
 }
 onMounted(() => {
+  void import('@/assets/css/control-feedback.css')
+  void import('@/assets/css/studio-scrollbars.css')
+  void import('@/assets/css/studio-fields.css')
+  void import('@/assets/css/interaction-motion.css')
   if (getDesktopCapabilities()) detachDesktopNavigation = onDesktopNavigate(path => { void router.push(path) })
   if (diagnostics) detachDiagnostics = onDesktopShellMenuAction('export-diagnostics', () => { void diagnostics.exportDiagnostics() })
   if (!isCompanion.value) {

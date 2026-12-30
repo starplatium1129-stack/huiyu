@@ -36,7 +36,7 @@ priv fn run_sd_upscale_impl(
     }
 
     let decoded = try {
-        huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
+        huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(png_bytes.view_of())?
     } catch {
         huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(400u16, "BAD_PNG", message)
     }

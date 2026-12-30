@@ -585,6 +585,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
     huiyu_gpu_ffi.GpuRuntime,
     huiyu_ort_ffi.OrtRuntime,
     huiyu_net_ffi.NetRuntime,
+    huiyu_sd_cpp_ffi.SdRuntime,
 } {
     let store: std.sync.Shared<std.sync.Mutex<MangaJobStore>> = new_manga_job_shared()
     defer release_manga_job_shared(move store)
@@ -877,7 +878,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
                 pen_map = .Some(pvec)
                 let lrgb = gray_to_rgb_vec(gray.view_of())
                 let lpng_opt: Option<Vec<u8>> = try {
-                    .Some(huiyu_sd_cpp_ffi.encode_rgb8_png(src_w, src_h, lrgb.view_of())?)
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(src_w, src_h, lrgb.view_of())?)
                 } catch {
                     huiyu_sd_cpp_ffi.SdError { .. } => .None
                 }
@@ -889,7 +890,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
                     lrgb.push(v); lrgb.push(v); lrgb.push(v)
                 }
                 let lpng_opt: Option<Vec<u8>> = try {
-                    .Some(huiyu_sd_cpp_ffi.encode_rgb8_png(src_w, src_h, lrgb.view_of())?)
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(src_w, src_h, lrgb.view_of())?)
                 } catch {
                     huiyu_sd_cpp_ffi.SdError { .. } => .None
                 }
@@ -964,7 +965,7 @@ pub layer MangaJobService.Live: MangaJobService needs {
         let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
         let fin_ms = std.time.wall_ns() / 1_000_000i64
         let enc: Result<Vec<u8>, str> = try {
-            .Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(width, height, rgb_out.view_of())?)
+            .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(width, height, rgb_out.view_of())?)
         } catch {
             huiyu_sd_cpp_ffi.SdError { message, .. } => .Err("PNG_ENCODE_FAILED: ${message}")
         }

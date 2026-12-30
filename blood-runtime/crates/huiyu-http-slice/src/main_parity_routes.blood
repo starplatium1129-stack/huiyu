@@ -6,7 +6,7 @@ priv fn mp_dispatch_desktop_guest(
     cfg: WorkspaceConfig,
     rid: u32,
     now_ms: i64,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, SdRenderService, MangaJobService, CatalogApi } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, MangaJobService, CatalogApi } {
     if rid == ROUTE_MP_SCREEN_SOURCES {
         let sources_json = huiyu_gpu_ffi.GpuRuntime.screen_list_sources_json()
         return ws_json_response(200u16, "{\"ok\":true,\"sources\":${sources_json}}")
@@ -33,7 +33,7 @@ priv fn mp_dispatch_desktop_guest(
         let changed = mp_luma_changed(baseline, cap.luma.view_of())
         let img_part = if changed || force_img {
             let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
-                Result.Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(cap.width, cap.height, cap.rgb.view_of())?)
+                Result.Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(cap.width, cap.height, cap.rgb.view_of())?)
             } catch {
                 e => Result.Err(e)
             }
@@ -167,7 +167,7 @@ priv fn mp_dispatch_desktop_guest(
                 .Err(err) => return ws_json_response(500u16, "{\"ok\":false,\"code\":\"SCREEN_CAPTURE_FAILED\",\"output\":${std.json.encode(err.message)}}")
             }
             let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
-                Result.Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(cap.width, cap.height, cap.rgb.view_of())?)
+                Result.Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(cap.width, cap.height, cap.rgb.view_of())?)
             } catch {
                 e => Result.Err(e)
             }
@@ -369,7 +369,7 @@ pub service MainParityService {
     fn lookup_video_output_path(job_id: str) -> Option<str>
 }
 
-pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
     let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
     defer release_parity_shared(move shared)
 

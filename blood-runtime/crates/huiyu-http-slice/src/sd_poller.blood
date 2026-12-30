@@ -118,7 +118,7 @@ priv fn sd_poll_and_collect_events_impl(
                     let t_png0 = std.sys.Clock.now()
                     let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = if apply_kandinsky_color_fix && !src_rgb.is_empty() {
                         try {
-                            let out_dec = huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
+                            let out_dec = huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(out_bytes.view_of())?
                             let fixed = huiyu_sd_cpp_ffi.SdRuntime.kandinsky_color_fix_rgb8(
                                 out_dec.rgb.view_of(),
                                 src_rgb.view_of(),
@@ -143,7 +143,7 @@ priv fn sd_poll_and_collect_events_impl(
                                     .Ok(out_bytes)
                                 } else {
                                     try {
-                                        let out_dec = huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
+                                        let out_dec = huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(out_bytes.view_of())?
                                         let resized = huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(out_dec.rgb.view_of(), out_dec.width, out_dec.height, target_w, target_h)?
                                         .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(target_w, target_h, resized.view_of())?)
                                     } catch {
@@ -153,7 +153,7 @@ priv fn sd_poll_and_collect_events_impl(
                             }
                             .None => {
                                 try {
-                                    let out_dec = huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
+                                    let out_dec = huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(out_bytes.view_of())?
                                     if out_dec.width == target_w && out_dec.height == target_h {
                                         .Ok(out_bytes)
                                     } else {

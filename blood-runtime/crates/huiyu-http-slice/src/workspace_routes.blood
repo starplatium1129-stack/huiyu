@@ -339,7 +339,7 @@ priv fn ws_read_media_disk(alias: str) -> Option<(str, str, Vec<u8>)> needs { hu
 }
 
 /// Loads or generates a width-bounded PNG thumbnail derivative cached under `<workspace_dir>/thumbs/`.
-priv fn ws_get_or_build_thumbnail(alias: str, target_width: u32) -> Option<(str, Vec<u8>)> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
+priv fn ws_get_or_build_thumbnail(alias: str, target_width: u32) -> Option<(str, Vec<u8>)> needs { huiyu_sqlite_ffi.WorkspaceStore, huiyu_sd_cpp_ffi.SdRuntime, std.sys.Fs } {
     let .Some((hash, mime, raw)) = ws_read_media_disk(alias) else { return .None }
     let w = if target_width < 64u32 { 64u32 } else if target_width > 1280u32 { 1280u32 } else { target_width }
     let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
@@ -355,7 +355,7 @@ priv fn ws_get_or_build_thumbnail(alias: str, target_width: u32) -> Option<(str,
     // Attempt pure-Blood PNG decode -> bilinear resize -> PNG encode; fall back to original bytes for non-PNG/tiny inputs.
     if mime == "image/png" && raw.len() >= 33u64 {
         let dec_opt: Option<huiyu_sd_cpp_ffi.DecodedRgb8> = try {
-            .Some(huiyu_sd_cpp_ffi.decode_rgb8_png(raw.view_of())?)
+            .Some(huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(raw.view_of())?)
         } catch {
             huiyu_sd_cpp_ffi.SdError { .. } => .None
         }
@@ -363,7 +363,7 @@ priv fn ws_get_or_build_thumbnail(alias: str, target_width: u32) -> Option<(str,
             if img.width > w {
                 let (tw, th, resized) = huiyu_workspace_core.resize_rgb8_bilinear(img.rgb.view_of(), img.width, img.height, w)
                 let enc_opt: Option<Vec<u8>> = try {
-                    .Some(huiyu_sd_cpp_ffi.encode_rgb8_png(tw, th, resized.view_of())?)
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(tw, th, resized.view_of())?)
                 } catch {
                     huiyu_sd_cpp_ffi.SdError { .. } => .None
                 }
@@ -553,7 +553,7 @@ priv fn ws_dispatch(
     query: str,
     session_hdr: Option<str>,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
     if !st.loaded {
         st.loaded = true
         st.cfg = WorkspaceEnv.config()
@@ -1640,7 +1640,7 @@ priv fn ws_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown workspace route")
 }
 
-pub layer WorkspaceService.Live: WorkspaceService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime } {
+pub layer WorkspaceService.Live: WorkspaceService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
     let store: std.sync.Shared<std.sync.Mutex<WorkspaceRuntimeState>> = new_workspace_shared()
     defer release_workspace_shared(move store)
 

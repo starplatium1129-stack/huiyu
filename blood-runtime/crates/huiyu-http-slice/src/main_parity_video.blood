@@ -6,7 +6,7 @@ priv fn mp_dispatch_video(
     cfg: WorkspaceConfig,
     rid: u32,
     now_ms: i64,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ChatHostService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, ControlLogService, ChatHostService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
     if rid == ROUTE_MP_VIDEO_JOBS_LIST {
         let out = std.bytes.Bytes.with_capacity(256u64)
         out.push_str("{\"ok\":true,\"jobs\":[")

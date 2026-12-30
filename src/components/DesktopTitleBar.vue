@@ -40,7 +40,6 @@
 
 <script setup lang="ts">
 import { desktopShellText as t } from '@/i18n/desktopShell'
-import { getRuntimeTaskSummary } from '@/api/runtimeTasks'
 import { pendingTaskRequests, runtimeTasks } from '@/stores/runtimeTaskState'
 import { routeTitle } from '@/router/routeTitle'
 import { computed, onMounted, onUnmounted, ref, onScopeDispose, watch } from 'vue'
@@ -74,6 +73,8 @@ function useDesktopTaskFeedback() {
     cleanup(() => { controller.abort(); window.clearTimeout(timer) })
     const read = async () => {
       try {
+        const { getRuntimeTaskSummary } = await import('@/api/runtimeTasks')
+        if (controller.signal.aborted) return
         const task = await getRuntimeTaskSummary(taskId, controller.signal)
         if (controller.signal.aborted) return
         const value = task.liveProgress?.value

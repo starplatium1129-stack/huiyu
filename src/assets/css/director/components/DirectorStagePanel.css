@@ -165,9 +165,15 @@
   aspect-ratio:var(--preview-aspect, 1);
   border-radius:var(--r-sm);
   overflow:hidden;
-  box-shadow:var(--shadow-lg);
   background:var(--preview-paper);
-  transition:box-shadow 320ms var(--ease-out);
+}
+.pb .stage-preview-frame::before {
+  content:"";
+  position:absolute; inset:0; z-index:0;
+  border-radius:inherit;
+  box-shadow:var(--shadow-lg);
+  pointer-events:none;
+  transition:opacity 320ms var(--ease-out);
 }
 .pb .stage-preview-frame::after {
   content:"";
@@ -177,8 +183,8 @@
   pointer-events:none;
   transition:opacity 280ms var(--ease-out), border-color 240ms var(--ease-out);
 }
-.pb .stage-live-preview.is-handover .stage-preview-frame {
-  box-shadow:none;
+.pb .stage-live-preview.is-handover .stage-preview-frame::before {
+  opacity:0;
 }
 .pb .stage-live-preview.is-handover .stage-preview-frame::after {
   opacity:0;

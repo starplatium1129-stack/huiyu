@@ -18,11 +18,12 @@ import './assets/css/design-system.css'
 import './assets/css/tailwind.css'
 import './assets/css/light-theme.css'
 import './assets/css/native-controls.css'
-import './assets/css/studio-fields.css'
-import './assets/css/interaction-motion.css'
 
 if (getDesktopWindowRole() !== 'companion') location.replace('/companion')
-else void start().catch(error => {
+else void start().then(() => {
+  void import('./assets/css/studio-fields.css')
+  void import('./assets/css/interaction-motion.css')
+}).catch(error => {
   console.error('桌宠启动失败', error)
   const root = document.getElementById('app')
   if (!root || root.childElementCount) return

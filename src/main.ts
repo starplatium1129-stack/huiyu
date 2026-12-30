@@ -28,11 +28,8 @@ import './assets/css/light-theme.css'
 import './assets/css/fluid-surfaces.css'
 import './assets/css/fluid-glass.css'
 import './assets/css/native-controls.css'
-import './assets/css/studio-scrollbars.css'
 import './utils/scrollbarVisibility'
-import './assets/css/studio-fields.css'
 import './assets/css/desktop-layout.css'
-import './assets/css/interaction-motion.css'
 
 // Join before mounting: a new document must not start writing while another
 // document holds exclusive cleanup access. Browsing still works without locks;

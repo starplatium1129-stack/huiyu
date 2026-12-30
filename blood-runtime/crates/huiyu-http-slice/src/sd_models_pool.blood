@@ -398,6 +398,64 @@ priv fn run_resident_upscaler_cached(
     out
 }
 
+/// Runs the cached CUDA upscaler COMPLETELY OUTSIDE `SdRenderStore` mutex so concurrent
+/// `/api/sd/jobs/{id}` status queries and cancel checks never stall for 2-3 seconds.
+priv fn run_resident_upscaler_unlocked(
+    state: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
+    runtime_dir: str,
+    model_path: str,
+    rgb_in: [u8],
+    width: u32,
+    height: u32,
+) -> Option<huiyu_sd_cpp_ffi.UpscaleRgbOutput> needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    let borrowed: Option<huiyu_sd_cpp_ffi.SdUpscaler> = std.sync.Shared.with_mutex(state) { mut st =>
+        if st.loaded_upscaler_path != model_path {
+            match std.mem.replace(mut st.upscaler, .None) {
+                .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                .None => {}
+            }
+            st.loaded_upscaler_path = ""
+            return .None
+        }
+        std.mem.replace(mut st.upscaler, .None)
+    }
+    let up_res: Option<huiyu_sd_cpp_ffi.SdUpscaler> = match borrowed {
+        .Some(existing) => .Some(move existing)
+        .None => {
+            try {
+                let opened = huiyu_sd_cpp_ffi.SdRuntime.open_upscaler(huiyu_sd_cpp_ffi.UpscaleConfig {
+                    runtime_dir: runtime_dir.clone(),
+                    backend: "cuda0",
+                    model_path: model_path.clone(),
+                    tile_size: 256i32,
+                    conv_direct: true,
+                })?
+                .Some(move opened)
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { .. } => .None
+            }
+        }
+    }
+    match up_res {
+        .Some(up) => {
+            let out: Option<huiyu_sd_cpp_ffi.UpscaleRgbOutput> = try {
+                .Some(huiyu_sd_cpp_ffi.SdRuntime.run_upscaler(up, rgb_in, width, height)?)
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { .. } => .None
+            }
+            std.sync.Shared.with_mutex(state) { mut st =>
+                st.loaded_upscaler_path = model_path.clone()
+                match std.mem.replace(mut st.upscaler, .Some(move up)) {
+                    .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                    .None => {}
+                }
+            }
+            out
+        }
+        .None => .None
+    }
+}
+
 priv fn resolve_sm89_sd_dll_dir(models_root: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
     // Priority 1: Verified split-kernel `cache/sd-cpp-cuda-ext-v1` matching Rust `ada.rs::verified_runner`
     if std.sys.Env.var("AICS_CACHE_ROOT") is .Some(env_cache) {
