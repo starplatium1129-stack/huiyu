@@ -7,6 +7,8 @@ namespace huiyu_gpu_ffi
 pub const FLAG_CUDA_OK: u64 = 1u64
 pub const FLAG_NVML_OK: u64 = 2u64
 pub const FLAG_COMPRESSED_DRIVER: u64 = 4u64
+pub const FLAG_VULKAN_OK: u64 = 8u64
+pub const FLAG_IGPU_UNIFIED: u64 = 16u64
 
 pub extern service GpuNative {
     fn host_memory(@ptr mut out3: [u64]) -> i32 = "huiyu_gpu_host_memory"
@@ -20,6 +22,16 @@ pub extern service GpuNative {
         pci_cap: i32,
     ) -> i32 = "huiyu_gpu_cuda_probe"
     fn cuda_free_vram(ordinal: i32, @ptr mut out2: [u64]) -> i32 = "huiyu_gpu_cuda_free_vram"
+    fn vulkan_probe(
+        ordinal: i32,
+        @ptr mut out_u64_4: [u64],
+        @ptr mut out_i32_5: [i32],
+        @ptr mut name_buf: [u8],
+        name_cap: i32,
+        @ptr mut pci_buf: [u8],
+        pci_cap: i32,
+    ) -> i32 = "huiyu_gpu_vulkan_probe"
+    fn vulkan_free_vram(ordinal: i32, @ptr mut out2: [u64]) -> i32 = "huiyu_gpu_vulkan_free_vram"
     fn lease_acquire(reserved_bytes: u64, consumer_tag: u32, @ptr mut out_id: [u64]) -> i32 = "huiyu_gpu_lease_acquire"
     fn lease_release(lease_id: u64, reserved_bytes: u64) -> i32 = "huiyu_gpu_lease_release"
     fn lease_stats(@ptr mut out4: [u64]) -> i32 = "huiyu_gpu_lease_stats"
@@ -89,6 +101,9 @@ pub struct GpuDeviceSnapshot {
     pub compute_minor: i32
     pub device_name: str
     pub pci_bus_id: str
+    pub vulkan_ok: bool = false
+    pub is_igpu: bool = false
+    pub backend: str = "cuda0"
 }
 
 @derive(Copy, Eq, Show)
@@ -172,6 +187,8 @@ pub service GpuRuntime {
     fn host_memory() -> Option<huiyu_control.HostMemorySnapshot>
     fn cuda_probe(ordinal: i32) -> GpuDeviceSnapshot
     fn cuda_free_vram(ordinal: i32) -> Option<(u64, u64)>
+    fn vulkan_probe(ordinal: i32) -> GpuDeviceSnapshot
+    fn vulkan_free_vram(ordinal: i32) -> Option<(u64, u64)>
     fn acquire_lease(consumer: huiyu_control.VramConsumer, reserved_bytes: u64) -> VramLease fails { GpuError }
     fn release_lease(move lease: VramLease)
     fn lease_stats() -> VramLeaseStats
@@ -309,6 +326,71 @@ pub layer GpuRuntime.Native: GpuRuntime needs { GpuNative } {
     fn cuda_free_vram(ordinal: i32) -> Option<(u64, u64)> {
         let out: [u64; 2] = [0u64; 2]
         let rc = GpuNative.cuda_free_vram(ordinal, mut out)
+        if rc != 0i32 || out[0] == 0u64 {
+            return .None
+        }
+        .Some((out[0], out[1]))
+    }
+
+    fn vulkan_probe(ordinal: i32) -> GpuDeviceSnapshot {
+        let out_u64: [u64; 4] = [0u64; 4]
+        let out_i32: [i32; 5] = [0i32; 5]
+        let name_buf: [u8; 96] = [0u8; 96]
+        let pci_buf: [u8; 32] = [0u8; 32]
+        let rc = GpuNative.vulkan_probe(
+            ordinal,
+            mut out_u64,
+            mut out_i32,
+            mut name_buf,
+            96i32,
+            mut pci_buf,
+            32i32,
+        )
+        if rc != 0i32 {
+            return GpuDeviceSnapshot {
+                ordinal,
+                cuda_ok: false,
+                nvml_ok: false,
+                compressed_driver_supported: false,
+                total_vram: .None,
+                free_vram: .None,
+                used_vram: .None,
+                driver_version: 0i32,
+                compute_major: 0i32,
+                compute_minor: 0i32,
+                device_name: "",
+                pci_bus_id: "",
+                vulkan_ok: false,
+                is_igpu: false,
+                backend: "vulkan${ordinal}",
+            }
+        }
+        let flags = out_u64[3]
+        let vulkan_ok = (flags & FLAG_VULKAN_OK) != 0u64
+        let budget_ok = (flags & FLAG_NVML_OK) != 0u64
+        let is_igpu = (flags & FLAG_IGPU_UNIFIED) != 0u64
+        GpuDeviceSnapshot {
+            ordinal,
+            cuda_ok: false,
+            nvml_ok: budget_ok,
+            compressed_driver_supported: false,
+            total_vram: if vulkan_ok && out_u64[0] > 0u64 { .Some(out_u64[0]) } else { .None },
+            free_vram: if budget_ok { .Some(out_u64[1]) } else { .None },
+            used_vram: if budget_ok { .Some(out_u64[2]) } else { .None },
+            driver_version: out_i32[0],
+            compute_major: 0i32,
+            compute_minor: 0i32,
+            device_name: decode_utf8_lossy(name_buf, out_i32[3]),
+            pci_bus_id: decode_utf8_lossy(pci_buf, out_i32[4]),
+            vulkan_ok,
+            is_igpu,
+            backend: "vulkan${ordinal}",
+        }
+    }
+
+    fn vulkan_free_vram(ordinal: i32) -> Option<(u64, u64)> {
+        let out: [u64; 2] = [0u64; 2]
+        let rc = GpuNative.vulkan_free_vram(ordinal, mut out)
         if rc != 0i32 || out[0] == 0u64 {
             return .None
         }
@@ -483,16 +565,38 @@ pub layer GpuRuntime.Native: GpuRuntime needs { GpuNative } {
 
 /// Samples live CUDA/NVML VRAM + Win32 host memory and returns `huiyu_control.InferenceMemorySnapshot`
 /// ready for `huiyu_control.plan_reclamation` and `voice_coexist_*` admission checks.
+/// Auto-probes GPU: prefers CUDA (`cuda0`), falls back to DXGI/Vulkan (`vulkan0`) on non-CUDA
+/// hardware (such as AMD Radeon unified-memory iGPU / APU).
+pub fn gpu_probe_auto(ordinal: i32 = 0i32) -> (str, GpuDeviceSnapshot) needs { GpuRuntime } {
+    let cuda = GpuRuntime.cuda_probe(ordinal)
+    if cuda.cuda_ok {
+        return ("cuda${ordinal}", cuda)
+    }
+    let vk = GpuRuntime.vulkan_probe(ordinal)
+    if vk.vulkan_ok {
+        return ("vulkan${ordinal}", vk)
+    }
+    ("cuda${ordinal}", cuda)
+}
+
+/// Auto-samples live `(total_vram, free_vram)`, preferring CUDA/NVML and falling back to DXGI/Vulkan.
+pub fn gpu_free_vram_auto(ordinal: i32 = 0i32) -> Option<(u64, u64)> needs { GpuRuntime } {
+    if GpuRuntime.cuda_free_vram(ordinal) is .Some(pair) {
+        return .Some(pair)
+    }
+    GpuRuntime.vulkan_free_vram(ordinal)
+}
+
 pub fn sample_inference_memory(ordinal: i32 = 0i32) -> huiyu_control.InferenceMemorySnapshot needs { GpuRuntime } {
     let host = GpuRuntime.host_memory()
-    if GpuRuntime.cuda_free_vram(ordinal) is .Some((total, free)) {
+    if gpu_free_vram_auto(ordinal) is .Some((total, free)) {
         return huiyu_control.InferenceMemorySnapshot {
             total_vram: .Some(total),
             free_vram: .Some(free),
             host,
         }
     }
-    let dev = GpuRuntime.cuda_probe(ordinal)
+    let (_be, dev) = gpu_probe_auto(ordinal)
     huiyu_control.InferenceMemorySnapshot {
         total_vram: dev.total_vram,
         free_vram: dev.free_vram,

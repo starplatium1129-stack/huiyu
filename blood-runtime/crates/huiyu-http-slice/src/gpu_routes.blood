@@ -480,7 +480,7 @@ priv fn parse_query_bool(query: str, key: str) -> bool {
 }
 
 pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs { huiyu_gpu_ffi.GpuRuntime, SdRenderService, OrtService, VoiceService } {
-    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let (_gpu_backend, dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
     let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
     let snapshot = huiyu_control.InferenceMemorySnapshot {
         total_vram: dev.total_vram,

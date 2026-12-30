@@ -120,7 +120,8 @@ priv fn start_queued_job_locked(
     if st.session.is_some() && job.family == "anima" && st.loaded_model_key.contains("|true|") {
         // Reusing an already-resident eager Anima worker: delegate large-canvas tiling/eviction check to pure `huiyu_control`.
         let warm_free: Option<u64> = if eff_px > (1536u64 * 1536u64) || eff_cmd.width > 1536i32 || eff_cmd.height > 1536i32 {
-            huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32).free_vram
+            let (_be, warm_dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
+            warm_dev.free_vram
         } else {
             .None
         }
@@ -143,10 +144,11 @@ priv fn start_queued_job_locked(
         }
     }
     if st.session.is_none() && job.family == "anima" {
-        let live_dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let (_be_a, live_dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
         if live_dev.free_vram is .Some(free_now) {
+            let eff_be = huiyu_control.normalize_vram_backend(eff_sess_cfg.backend)
             let diff_b = sd_file_size_or_zero(eff_sess_cfg.diffusion_path)
-            let is_int8 = eff_sess_cfg.linear_type == "dit=i8"
+            let is_int8 = eff_be.starts_with("cuda") && eff_sess_cfg.linear_type == "dit=i8"
             let min_b = huiyu_control.anima_minimum_vram_bytes(job.model_id, "", diff_b, is_int8)
             let has_hf = job.hires_plan.is_some()
             let hf_sc = match job.hires_plan { .Some(hp) => hp.scale, .None => 1.0f64 }
@@ -166,7 +168,7 @@ priv fn start_queued_job_locked(
                 eff_sess_cfg.eager_load = false
                 eff_sess_cfg.params_backend = "disk"
                 eff_sess_cfg.disable_prefetch = true
-                eff_sess_cfg.max_vram = "cuda0=${clamped_g}"
+                eff_sess_cfg.max_vram = "${eff_be}=${clamped_g}"
                 eff_cmd.vae_tiling_enabled = true
                 eff_cmd.vae_tile_w = 512i32
                 eff_cmd.vae_tile_h = 512i32
@@ -187,12 +189,13 @@ priv fn start_queued_job_locked(
     if st.session.is_none() && job.family == "moss-image" {
         // Post-eviction live VRAM re-check for MOSS so switching from Anima/Voice/Upscaler
         // immediately upgrades to resident/staged VRAM instead of keeping a stale pre-eviction plan.
-        let live_dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let (_be_m, live_dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
         if live_dev.free_vram is .Some(free_now) {
+            let eff_be = huiyu_control.normalize_vram_backend(eff_sess_cfg.backend)
             let moss_res = huiyu_control.moss_activation_reserve_bytes(eff_cmd.width.to_u32(), eff_cmd.height.to_u32())
             let mode_hint = if eff_sess_cfg.eager_load {
                 "max"
-            } else if eff_sess_cfg.max_vram == "cuda0=8" && eff_sess_cfg.params_backend.is_empty() {
+            } else if eff_sess_cfg.max_vram == "${eff_be}=8" && eff_sess_cfg.params_backend.is_empty() {
                 "eco"
             } else {
                 "auto"
@@ -208,6 +211,7 @@ priv fn start_queued_job_locked(
                 total_vram_bytes: live_dev.total_vram,
                 available_vram_bytes: .Some(free_now),
                 reserve_bytes: moss_res,
+                backend: eff_be,
             })
             eff_sess_cfg.eager_load = replan.eager_load
             eff_sess_cfg.max_vram = replan.max_vram
@@ -437,7 +441,7 @@ priv fn prewarm_recipe_impl(
     state: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
     req: PrewarmRecipeRequest,
 ) -> PrewarmOutcome needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
-    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let (gpu_backend, dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
     let loras_wire_res: Result<str, huiyu_sd_cpp_ffi.SdError> = try {
         .Ok(huiyu_sd_cpp_ffi.encode_loras_wire(req.loras.view_of())?)
     } catch {
@@ -447,7 +451,7 @@ priv fn prewarm_recipe_impl(
         return PrewarmOutcome { state: "unsupported" }
     }
     let has_loras = !loras_wire.is_empty()
-    let (sess_cfg, spec) = match resolve_session_config_strict(req.models_root, req.model_id, has_loras, "auto", dev.total_vram, dev.free_vram, huiyu_control.GIB) {
+    let (sess_cfg, spec) = match resolve_session_config_strict(req.models_root, req.model_id, gpu_backend, has_loras, "auto", dev.total_vram, dev.free_vram, huiyu_control.GIB) {
         .Ok(pair) => pair
         .Err(_) => return PrewarmOutcome { state: "unsupported" }
     }

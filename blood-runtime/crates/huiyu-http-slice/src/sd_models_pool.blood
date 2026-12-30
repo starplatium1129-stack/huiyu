@@ -290,7 +290,7 @@ priv fn try_admit_anima_loras_locked(
     // reclaiming lower-priority residents (upscaler / ORT / voice) first.
     let headroom = if pending.is_empty() { huiyu_control.GIB } else { 2u64 * huiyu_control.GIB }
     let needed = reserve_vram_bytes + headroom
-    let dev0 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let (_be0, dev0) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
     let free0 = dev0.free_vram ?? 0u64
     if free0 < needed {
         if st.upscaler.is_some() {
@@ -300,12 +300,12 @@ priv fn try_admit_anima_loras_locked(
             }
             st.loaded_upscaler_path = ""
         }
-        let dev1 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let (_be1, dev1) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
         if (dev1.free_vram ?? 0u64) < needed {
             let _ = OrtService.unload_all()
             let _ = VoiceService.unload()
         }
-        let dev2 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let (_be2, dev2) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
         if (dev2.free_vram ?? 0u64) < needed {
             return false
         }
@@ -354,11 +354,13 @@ priv fn record_initial_loras_in_pool_locked(mut st: SdRenderStore, loras_wire: s
 priv fn run_resident_upscaler_cached(
     mut st: SdRenderStore,
     runtime_dir: str,
+    backend: str,
     model_path: str,
     rgb_in: [u8],
     width: u32,
     height: u32,
 ) -> Option<huiyu_sd_cpp_ffi.UpscaleRgbOutput> needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    let eff_be = huiyu_control.normalize_vram_backend(backend)
     if st.loaded_upscaler_path != model_path {
         match std.mem.replace(mut st.upscaler, .None) {
             .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
@@ -373,7 +375,7 @@ priv fn run_resident_upscaler_cached(
             try {
                 let opened = huiyu_sd_cpp_ffi.SdRuntime.open_upscaler(huiyu_sd_cpp_ffi.UpscaleConfig {
                     runtime_dir: runtime_dir.clone(),
-                    backend: "cuda0",
+                    backend: eff_be.clone(),
                     model_path: model_path.clone(),
                     tile_size: 256i32,
                     conv_direct: true,
@@ -403,11 +405,13 @@ priv fn run_resident_upscaler_cached(
 priv fn run_resident_upscaler_unlocked(
     state: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
     runtime_dir: str,
+    backend: str,
     model_path: str,
     rgb_in: [u8],
     width: u32,
     height: u32,
 ) -> Option<huiyu_sd_cpp_ffi.UpscaleRgbOutput> needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    let eff_be = huiyu_control.normalize_vram_backend(backend)
     let borrowed: Option<huiyu_sd_cpp_ffi.SdUpscaler> = std.sync.Shared.with_mutex(state) { mut st =>
         if st.loaded_upscaler_path != model_path {
             match std.mem.replace(mut st.upscaler, .None) {
@@ -425,7 +429,7 @@ priv fn run_resident_upscaler_unlocked(
             try {
                 let opened = huiyu_sd_cpp_ffi.SdRuntime.open_upscaler(huiyu_sd_cpp_ffi.UpscaleConfig {
                     runtime_dir: runtime_dir.clone(),
-                    backend: "cuda0",
+                    backend: eff_be.clone(),
                     model_path: model_path.clone(),
                     tile_size: 256i32,
                     conv_direct: true,
@@ -676,6 +680,7 @@ pub fn resolve_local_model_weights(models_root: str, model_id: str) -> ResolvedM
 priv fn resolve_session_config_strict(
     models_root: str,
     model_id: str,
+    backend: str,
     has_loras: bool,
     moss_memory_mode: str,
     total_vram_bytes: Option<u64>,
@@ -688,11 +693,13 @@ priv fn resolve_session_config_strict(
     if model_id.contains("..") || model_id.contains("/") || model_id.contains("\\") {
         return .Err(huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "非法的模型 ID: ${model_id}" })
     }
+    let eff_backend = huiyu_control.normalize_vram_backend(backend)
+    let is_cuda = eff_backend.starts_with("cuda")
     let runtime_dir = match resolve_sd_runner_dir_strict(models_root) {
         .Ok(r) => r
         .Err(e) => return .Err(e)
     }
-    let sd_dll_dir = resolve_sm89_sd_dll_dir(models_root)
+    let sd_dll_dir = if is_cuda { resolve_sm89_sd_dll_dir(models_root) } else { "" }
 
     // Lookup official spec OR registered custom Anima model; never silently fall back to 8-step!
     let custom_opt = lookup_custom_anima_model(model_id)
@@ -771,8 +778,9 @@ priv fn resolve_session_config_strict(
         return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少模型主权重文件（${model_id}），请先下载或导入完整权重" })
     }
 
-    // Anima unpacked INT8 linear_type parity (`worker.rs:64-67`): never set global wtype=q8_0 when LoRAs attached!
-    if spec.family == "anima" && !packed {
+    // Anima unpacked INT8 linear_type parity (`worker.rs:64-67`): CUDA-only fused INT8 DiT;
+    // never set global wtype=q8_0 when LoRAs attached, and keep Vulkan on safe default precision.
+    if is_cuda && spec.family == "anima" && !packed {
         linear_type = "dit=i8"
         if !has_loras {
             wtype = "q8_0"
@@ -822,12 +830,13 @@ priv fn resolve_session_config_strict(
         model_id: spec.id.clone(),
         architecture: spec.architecture.clone(),
         diff_bytes,
-        int8_fused: linear_type == "dit=i8",
+        int8_fused: is_cuda && linear_type == "dit=i8",
         spec_vram_budget_gib: spec.vram_budget_gib,
         moss_memory_mode: moss_memory_mode.clone(),
         total_vram_bytes,
         available_vram_bytes,
         reserve_bytes,
+        backend: eff_backend.clone(),
     })
     let eager_load = placement.eager_load
     let max_vram = placement.max_vram
@@ -837,7 +846,7 @@ priv fn resolve_session_config_strict(
     let cfg = huiyu_sd_cpp_ffi.AsyncSessionConfig {
         runtime_dir,
         sd_dll_dir,
-        backend: "cuda0",
+        backend: eff_backend,
         rng_type: "cpu",
         diffusion_path: diff_path,
         llm_path,
@@ -853,7 +862,7 @@ priv fn resolve_session_config_strict(
         disable_prefetch,
         eager_load,
         cond_cache_size: 32i32,
-        sage_attn: huiyu_contracts.should_use_sage_attn(model_id),
+        sage_attn: is_cuda && huiyu_contracts.should_use_sage_attn(model_id),
         model_args: spec.model_args.clone(),
         shm_bytes: 3072u64 * 3072u64 * 3u64,
     }

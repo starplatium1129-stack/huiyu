@@ -195,6 +195,7 @@ priv fn build_inference_settings(
 }
 
 priv fn fit_moss_tier_wire(
+    supports_gpu_mem: bool,
     is_cuda: bool,
     effective_policy: str,
     total_bytes: Option<u64>,
@@ -204,7 +205,7 @@ priv fn fit_moss_tier_wire(
     let gib = huiyu_control.GIB
     let total_val = total_bytes ?? 0u64
     // Match Rust `moss_memory.rs::WeightPlacement::moss` + `MossMemory::fit`
-    let pref = if !is_cuda {
+    let pref = if !supports_gpu_mem {
         "disk"
     } else if effective_policy == "resident" && total_val >= 15u64 * gib {
         "resident"
@@ -249,8 +250,9 @@ priv fn build_moss_runtime(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
 ) -> MossRuntimeWire needs { WorkspaceEnv, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, SdRenderService, VoiceService } {
     dc_ensure_config_loaded(state)
-    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
-    let is_cuda = dev.total_vram.is_some()
+    let (gpu_backend, dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
+    let supports_gpu_mem = dev.total_vram.is_some()
+    let is_cuda = dev.cuda_ok && gpu_backend.starts_with("cuda")
     let total_mib: Option<u64> = match dev.total_vram {
         .Some(b) => .Some(b / (1024u64 * 1024u64))
         .None => .None
@@ -281,14 +283,14 @@ priv fn build_moss_runtime(
     let auto_eff_policy = if !voice_active { "resident" } else { policy_str.clone() }
     let gib = huiyu_control.GIB
     let tiers = MossTierMapWire {
-        auto: fit_moss_tier_wire(is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, gib),
-        max: fit_moss_tier_wire(is_cuda, "resident", dev.total_vram, eff_free_bytes, gib),
-        eco: fit_moss_tier_wire(is_cuda, "offload", dev.total_vram, eff_free_bytes, gib),
+        auto: fit_moss_tier_wire(supports_gpu_mem, is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, gib),
+        max: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "resident", dev.total_vram, eff_free_bytes, gib),
+        eco: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "offload", dev.total_vram, eff_free_bytes, gib),
     }
     let large_tiers = MossTierMapWire {
-        auto: fit_moss_tier_wire(is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, 2u64 * gib),
-        max: fit_moss_tier_wire(is_cuda, "resident", dev.total_vram, eff_free_bytes, 2u64 * gib),
-        eco: fit_moss_tier_wire(is_cuda, "offload", dev.total_vram, eff_free_bytes, 2u64 * gib),
+        auto: fit_moss_tier_wire(supports_gpu_mem, is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, 2u64 * gib),
+        max: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "resident", dev.total_vram, eff_free_bytes, 2u64 * gib),
+        eco: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "offload", dev.total_vram, eff_free_bytes, 2u64 * gib),
     }
     MossRuntimeWire {
         total_vram_mib: total_mib,

@@ -11,8 +11,12 @@
 #include <string.h>
 
 #ifdef _WIN32
+#ifndef COBJMACROS
+#define COBJMACROS
+#endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <dxgi1_6.h>
 
 #ifndef LOAD_LIBRARY_SEARCH_SYSTEM32
 #define LOAD_LIBRARY_SEARCH_SYSTEM32 0x00000800
@@ -36,6 +40,24 @@ typedef int32_t (*nvmlInit_v2_fn)(void);
 typedef int32_t (*nvmlDeviceGetHandleByPciBusId_v2_fn)(const char *, void **);
 typedef int32_t (*nvmlDeviceGetMemoryInfo_fn)(void *, NvmlMemory *);
 typedef int32_t (*nvmlDeviceGetName_fn)(void *, char *, uint32_t);
+typedef HRESULT (WINAPI *CreateDXGIFactory1_fn)(REFIID, void **);
+
+static const GUID HUIYU_IID_IDXGIFactory1 = {
+    0x770aae78u, 0xf26fu, 0x4dbau, { 0xa8u, 0x29u, 0x25u, 0x3cu, 0x83u, 0xd1u, 0xb3u, 0x87u }
+};
+static const GUID HUIYU_IID_IDXGIFactory6 = {
+    0xc1b6694fu, 0xff09u, 0x44a9u, { 0xb0u, 0x3cu, 0x77u, 0x90u, 0x0au, 0x0au, 0x1du, 0x17u }
+};
+static const GUID HUIYU_IID_IDXGIAdapter1 = {
+    0x29038f61u, 0x3839u, 0x4626u, { 0x91u, 0xfdu, 0x08u, 0x68u, 0x79u, 0x01u, 0x1au, 0x05u }
+};
+static const GUID HUIYU_IID_IDXGIAdapter3 = {
+    0x645967a4u, 0x1392u, 0x4310u, { 0xa7u, 0x98u, 0x80u, 0x53u, 0xceu, 0x3eu, 0x93u, 0xfdu }
+};
+
+#define HUIYU_GIB_BYTES (1024ULL * 1024ULL * 1024ULL)
+#define HUIYU_IGPU_DEDICATED_THRESHOLD (6ULL * HUIYU_GIB_BYTES)
+#define HUIYU_IGPU_HOST_HEADROOM (2ULL * HUIYU_GIB_BYTES)
 
 #define MAX_CACHED_DEVICES 8
 #define DEVICE_NAME_CAP 96
@@ -56,8 +78,10 @@ typedef struct {
 typedef struct {
     HMODULE cuda_lib;
     HMODULE nvml_lib;
+    HMODULE dxgi_lib;
     int32_t cuda_ready;
     int32_t nvml_ready;
+    int32_t dxgi_ready;
     int32_t driver_version;
     cuInit_fn cuInit;
     cuDriverGetVersion_fn cuDriverGetVersion;
@@ -70,6 +94,7 @@ typedef struct {
     nvmlDeviceGetHandleByPciBusId_v2_fn nvmlDeviceGetHandleByPciBusId_v2;
     nvmlDeviceGetMemoryInfo_fn nvmlDeviceGetMemoryInfo;
     nvmlDeviceGetName_fn nvmlDeviceGetName;
+    CreateDXGIFactory1_fn CreateDXGIFactory1;
     SRWLOCK slot_lock;
     CachedDeviceSlot slots[MAX_CACHED_DEVICES];
 } GpuDriverState;
@@ -115,6 +140,16 @@ static BOOL CALLBACK init_gpu_drivers(PINIT_ONCE once, PVOID param, PVOID *ctx) 
             (nvmlDeviceGetName_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetName");
         if (g_driver.nvmlInit_v2 != NULL && g_driver.nvmlInit_v2() == 0) {
             g_driver.nvml_ready = 1;
+        }
+    }
+
+    HMODULE dxgi = LoadLibraryExW(L"dxgi.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+    if (dxgi != NULL) {
+        g_driver.dxgi_lib = dxgi;
+        g_driver.CreateDXGIFactory1 =
+            (CreateDXGIFactory1_fn)(void *)GetProcAddress(dxgi, "CreateDXGIFactory1");
+        if (g_driver.CreateDXGIFactory1 != NULL) {
+            g_driver.dxgi_ready = 1;
         }
     }
 
@@ -332,6 +367,267 @@ int32_t huiyu_gpu_cuda_free_vram(int32_t ordinal, uint64_t *out2) {
     }
     out2[0] = slot.total_vram;
     out2[1] = mem.free;
+    return 0;
+}
+
+typedef struct {
+    uint64_t total_vram;
+    uint64_t free_vram;
+    uint64_t used_vram;
+    int32_t budget_ok;
+    int32_t is_igpu;
+    uint32_t vendor_id;
+    char name[DEVICE_NAME_CAP];
+    char luid_id[DEVICE_PCI_CAP];
+} DxgiProbeResult;
+
+static int32_t probe_dxgi_hardware_adapter(int32_t ordinal, DxgiProbeResult *out) {
+    ensure_drivers_loaded();
+    if (out == NULL || ordinal < 0) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    if (!g_driver.dxgi_ready || g_driver.CreateDXGIFactory1 == NULL) {
+        return -1;
+    }
+
+    IDXGIFactory1 *factory1 = NULL;
+    if (FAILED(g_driver.CreateDXGIFactory1(&HUIYU_IID_IDXGIFactory1, (void **)&factory1)) || factory1 == NULL) {
+        return -1;
+    }
+
+    IDXGIFactory6 *factory6 = NULL;
+    if (FAILED(IDXGIFactory1_QueryInterface(factory1, &HUIYU_IID_IDXGIFactory6, (void **)&factory6))) {
+        factory6 = NULL;
+    }
+
+    IDXGIAdapter1 *matched = NULL;
+    DXGI_ADAPTER_DESC1 matched_desc;
+    memset(&matched_desc, 0, sizeof(matched_desc));
+
+    uint32_t hw_idx = 0;
+    for (UINT idx = 0; ; ++idx) {
+        IDXGIAdapter1 *cand = NULL;
+        HRESULT hr;
+        if (factory6 != NULL) {
+            hr = IDXGIFactory6_EnumAdapterByGpuPreference(
+                factory6,
+                idx,
+                DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE,
+                &HUIYU_IID_IDXGIAdapter1,
+                (void **)&cand
+            );
+        } else {
+            hr = IDXGIFactory1_EnumAdapters1(factory1, idx, &cand);
+        }
+        if (FAILED(hr) || cand == NULL) {
+            break;
+        }
+
+        DXGI_ADAPTER_DESC1 desc;
+        memset(&desc, 0, sizeof(desc));
+        if (SUCCEEDED(IDXGIAdapter1_GetDesc1(cand, &desc))) {
+            int is_sw = (desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) != 0;
+            int has_mem = (desc.DedicatedVideoMemory > 0 || desc.SharedSystemMemory > 0);
+            if (!is_sw && has_mem) {
+                if (hw_idx == (uint32_t)ordinal) {
+                    matched = cand;
+                    matched_desc = desc;
+                    break;
+                }
+                hw_idx++;
+            }
+        }
+        IDXGIAdapter1_Release(cand);
+    }
+
+    if (matched == NULL) {
+        if (factory6 != NULL) {
+            IDXGIFactory6_Release(factory6);
+        }
+        IDXGIFactory1_Release(factory1);
+        return -1;
+    }
+
+    int wlen = WideCharToMultiByte(
+        CP_UTF8,
+        0,
+        matched_desc.Description,
+        -1,
+        out->name,
+        DEVICE_NAME_CAP - 1,
+        NULL,
+        NULL
+    );
+    if (wlen <= 0) {
+        out->name[0] = '\0';
+    } else {
+        out->name[DEVICE_NAME_CAP - 1] = '\0';
+    }
+
+    out->vendor_id = (uint32_t)matched_desc.VendorId;
+    snprintf(
+        out->luid_id,
+        DEVICE_PCI_CAP,
+        "luid:%08lx-%08lx:%04x",
+        (unsigned long)(uint32_t)matched_desc.AdapterLuid.HighPart,
+        (unsigned long)(uint32_t)matched_desc.AdapterLuid.LowPart,
+        (unsigned int)(matched_desc.VendorId & 0xFFFFu)
+    );
+    out->luid_id[DEVICE_PCI_CAP - 1] = '\0';
+
+    uint64_t dedicated = (uint64_t)matched_desc.DedicatedVideoMemory;
+    uint64_t shared = (uint64_t)matched_desc.SharedSystemMemory;
+    int32_t is_igpu = (dedicated < HUIYU_IGPU_DEDICATED_THRESHOLD && shared > dedicated) ? 1 : 0;
+    out->is_igpu = is_igpu;
+
+    IDXGIAdapter3 *adapter3 = NULL;
+    int32_t local_ok = 0;
+    int32_t nonlocal_ok = 0;
+    DXGI_QUERY_VIDEO_MEMORY_INFO local_info;
+    DXGI_QUERY_VIDEO_MEMORY_INFO nonlocal_info;
+    memset(&local_info, 0, sizeof(local_info));
+    memset(&nonlocal_info, 0, sizeof(nonlocal_info));
+
+    if (SUCCEEDED(IDXGIAdapter1_QueryInterface(matched, &HUIYU_IID_IDXGIAdapter3, (void **)&adapter3)) && adapter3 != NULL) {
+        if (SUCCEEDED(IDXGIAdapter3_QueryVideoMemoryInfo(adapter3, 0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &local_info))) {
+            local_ok = 1;
+        }
+        if (is_igpu && SUCCEEDED(IDXGIAdapter3_QueryVideoMemoryInfo(adapter3, 0, DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL, &nonlocal_info))) {
+            nonlocal_ok = 1;
+        }
+        IDXGIAdapter3_Release(adapter3);
+    }
+
+    if (is_igpu) {
+        uint64_t local_budget = (local_ok && local_info.Budget > 0) ? (uint64_t)local_info.Budget : dedicated;
+        uint64_t local_usage = local_ok ? (uint64_t)local_info.CurrentUsage : 0ULL;
+        uint64_t nonlocal_budget = (nonlocal_ok && nonlocal_info.Budget > 0) ? (uint64_t)nonlocal_info.Budget : shared;
+        uint64_t nonlocal_usage = nonlocal_ok ? (uint64_t)nonlocal_info.CurrentUsage : 0ULL;
+
+        uint64_t total_budget = local_budget + nonlocal_budget;
+        uint64_t total_usage = local_usage + nonlocal_usage;
+        uint64_t raw_free = (total_budget > total_usage) ? (total_budget - total_usage) : 0ULL;
+
+        // Cap unified-memory iGPU total and free budgets against live host RAM/commit
+        // minus 2 GiB headroom so Windows and desktop apps are never starved.
+        MEMORYSTATUSEX mst;
+        memset(&mst, 0, sizeof(mst));
+        mst.dwLength = (DWORD)sizeof(mst);
+        int32_t host_ok = GlobalMemoryStatusEx(&mst) ? 1 : 0;
+        if (host_ok) {
+            uint64_t host_total = (uint64_t)mst.ullTotalPhys;
+            uint64_t host_total_cap = (host_total > HUIYU_IGPU_HOST_HEADROOM)
+                ? (host_total - HUIYU_IGPU_HOST_HEADROOM)
+                : 0ULL;
+            if (host_total_cap > 0 && total_budget > host_total_cap) {
+                total_budget = host_total_cap;
+            }
+            uint64_t avail_phys = (uint64_t)mst.ullAvailPhys;
+            uint64_t avail_page = (uint64_t)mst.ullAvailPageFile;
+            uint64_t host_avail = (avail_phys < avail_page) ? avail_phys : avail_page;
+            uint64_t host_free_cap = (host_avail > HUIYU_IGPU_HOST_HEADROOM)
+                ? (host_avail - HUIYU_IGPU_HOST_HEADROOM)
+                : 0ULL;
+            if (raw_free > host_free_cap) {
+                raw_free = host_free_cap;
+            }
+        }
+        if (raw_free > total_budget) {
+            raw_free = total_budget;
+        }
+        out->total_vram = total_budget;
+        if (local_ok || nonlocal_ok || host_ok) {
+            out->budget_ok = 1;
+            out->free_vram = raw_free;
+            out->used_vram = (total_budget > raw_free) ? (total_budget - raw_free) : 0ULL;
+        }
+    } else {
+        uint64_t total = dedicated;
+        if (local_ok && (uint64_t)local_info.Budget > total) {
+            total = (uint64_t)local_info.Budget;
+        }
+        out->total_vram = total;
+        if (local_ok && local_info.Budget > 0) {
+            uint64_t b = (uint64_t)local_info.Budget;
+            uint64_t u = (uint64_t)local_info.CurrentUsage;
+            uint64_t f = (b > u) ? (b - u) : 0ULL;
+            if (f > total) {
+                f = total;
+            }
+            out->budget_ok = 1;
+            out->free_vram = f;
+            out->used_vram = (total > f) ? (total - f) : 0ULL;
+        }
+    }
+
+    IDXGIAdapter1_Release(matched);
+    if (factory6 != NULL) {
+        IDXGIFactory6_Release(factory6);
+    }
+    IDXGIFactory1_Release(factory1);
+    return (out->total_vram > 0) ? 0 : -1;
+}
+
+// Writes (symmetric with huiyu_gpu_cuda_probe):
+//   out_u64_4: [total_vram, free_vram, used_vram, flags]
+//     flags bit 1 = live free/used budget valid, bit 3 = vulkan/dxgi ok, bit 4 = unified iGPU
+//   out_i32_5: [vendor_id, is_igpu, 0, name_len, luid_len]
+int32_t huiyu_gpu_vulkan_probe(
+    int32_t ordinal,
+    uint64_t *out_u64_4,
+    int32_t *out_i32_5,
+    uint8_t *name_buf,
+    int32_t name_cap,
+    uint8_t *pci_buf,
+    int32_t pci_cap
+) {
+    if (out_u64_4 == NULL || out_i32_5 == NULL) {
+        return -1;
+    }
+    memset(out_u64_4, 0, sizeof(uint64_t) * 4);
+    memset(out_i32_5, 0, sizeof(int32_t) * 5);
+
+    DxgiProbeResult res;
+    if (probe_dxgi_hardware_adapter(ordinal, &res) != 0) {
+        return -1;
+    }
+
+    uint64_t flags = 8ULL; // FLAG_VULKAN_OK
+    if (res.budget_ok) {
+        flags |= 2ULL; // FLAG_NVML_OK (live free/used valid)
+    }
+    if (res.is_igpu) {
+        flags |= 16ULL; // FLAG_IGPU_UNIFIED
+    }
+
+    out_u64_4[0] = res.total_vram;
+    out_u64_4[1] = res.budget_ok ? res.free_vram : 0ULL;
+    out_u64_4[2] = res.budget_ok ? res.used_vram : 0ULL;
+    out_u64_4[3] = flags;
+
+    out_i32_5[0] = (int32_t)res.vendor_id;
+    out_i32_5[1] = res.is_igpu;
+    out_i32_5[2] = 0;
+    out_i32_5[3] = copy_cstr_bounded(res.name, name_buf, name_cap);
+    out_i32_5[4] = copy_cstr_bounded(res.luid_id, pci_buf, pci_cap);
+    return 0;
+}
+
+// Fast-path live DXGI/Vulkan free memory sample.
+// Returns 0 on success (out2 = [total_vram, free_vram]), -1 if unavailable.
+int32_t huiyu_gpu_vulkan_free_vram(int32_t ordinal, uint64_t *out2) {
+    if (out2 == NULL) {
+        return -1;
+    }
+    out2[0] = 0;
+    out2[1] = 0;
+    DxgiProbeResult res;
+    if (probe_dxgi_hardware_adapter(ordinal, &res) != 0 || !res.budget_ok || res.total_vram == 0) {
+        return -1;
+    }
+    out2[0] = res.total_vram;
+    out2[1] = res.free_vram;
     return 0;
 }
 
@@ -1381,6 +1677,38 @@ int32_t huiyu_gpu_cuda_probe(
 }
 
 int32_t huiyu_gpu_cuda_free_vram(int32_t ordinal, uint64_t *out2) {
+    (void)ordinal;
+    if (out2 != NULL) {
+        out2[0] = 0;
+        out2[1] = 0;
+    }
+    return -1;
+}
+
+int32_t huiyu_gpu_vulkan_probe(
+    int32_t ordinal,
+    uint64_t *out_u64_4,
+    int32_t *out_i32_5,
+    uint8_t *name_buf,
+    int32_t name_cap,
+    uint8_t *pci_buf,
+    int32_t pci_cap
+) {
+    (void)ordinal;
+    (void)name_buf;
+    (void)name_cap;
+    (void)pci_buf;
+    (void)pci_cap;
+    if (out_u64_4 != NULL) {
+        memset(out_u64_4, 0, sizeof(uint64_t) * 4);
+    }
+    if (out_i32_5 != NULL) {
+        memset(out_i32_5, 0, sizeof(int32_t) * 5);
+    }
+    return -1;
+}
+
+int32_t huiyu_gpu_vulkan_free_vram(int32_t ordinal, uint64_t *out2) {
     (void)ordinal;
     if (out2 != NULL) {
         out2[0] = 0;
