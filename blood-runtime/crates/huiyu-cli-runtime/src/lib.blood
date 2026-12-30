@@ -1,4 +1,4 @@
-namespace huiyu_cli_bin
+namespace huiyu_cli_runtime
 
 // Native Blood CLI & MCP JSON-RPC 2.0 Stdio Server (`huiyu-cli.exe` / `huiyu-mcp.exe` / `cli-anything-huiyu.exe`).
 // Mirrors `bedae6e72:tools/cli-anything-huiyu/{cli,http,runner,stdio}.rs` with direct WinHTTP

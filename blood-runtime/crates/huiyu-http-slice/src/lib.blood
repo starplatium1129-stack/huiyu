@@ -239,7 +239,7 @@ pub layer CatalogApi.Fixture: CatalogApi {
     fn health() -> HealthStatus fails { StorageUnavailable } {
         HealthStatus {
             ok: true,
-            runtime: "blood-0.0.25",
+            runtime: "blood-0.0.27",
             version: "0.2.6",
             record_count: fixture.items.len(),
         }
@@ -503,7 +503,7 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
         }
         HealthStatus {
             ok: true,
-            runtime: "blood-0.0.25-bsqlite",
+            runtime: "blood-0.0.27-bsqlite",
             version: "0.2.6",
             record_count: count,
         }
@@ -864,7 +864,7 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
         }
         HealthStatus {
             ok: true,
-            runtime: "blood-0.0.25-sqlite3-ffi",
+            runtime: "blood-0.0.27-sqlite3-ffi",
             version: "0.2.6",
             record_count: count,
         }

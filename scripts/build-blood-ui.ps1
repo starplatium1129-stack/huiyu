@@ -16,7 +16,7 @@ if ([string]::IsNullOrWhiteSpace($UpstreamDir)) {
     }
 }
 if (-not (Test-Path (Join-Path $UpstreamDir "workspace.blood"))) {
-    throw "Blood 0.0.25 pkg/ui checkout not found at $UpstreamDir (override via -UpstreamDir or env:BLOOD_UI_UPSTREAM)"
+    throw "Blood 0.0.27 pkg/ui checkout not found at $UpstreamDir (override via -UpstreamDir or env:BLOOD_UI_UPSTREAM)"
 }
 Copy-Item -Recurse -Force (Join-Path $repoRoot "blood-runtime\ui\crates\huiyu-ui-media-ffi") (Join-Path $UpstreamDir "pkg\")
 Copy-Item -Recurse -Force (Join-Path $repoRoot "blood-runtime\ui\crates\huiyu-ui-kit") (Join-Path $UpstreamDir "pkg\")

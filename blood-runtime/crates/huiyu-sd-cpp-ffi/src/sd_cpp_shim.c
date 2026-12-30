@@ -42,6 +42,164 @@ static int huiyu_cpu_has_avx2(void) {
 static int huiyu_cpu_has_avx2(void) { return 0; }
 #endif
 
+// --- Persistent C CPU Thread Pool (eliminates per-call CreateThread/Wait/Close overhead) ---
+// Used by RCAS, Lanczos3 (RGB8/Gray8), Inpaint Dilate (up to 48 passes!), Inpaint Composite,
+// and Parallel SIMD PNG Encoder. Lazily initialized once; zero busy CPU when idle.
+
+#define HUIYU_CPU_POOL_MAX_WORKERS 7u
+#define HUIYU_CPU_POOL_SPIN_ITERS 4000u
+
+typedef void (*huiyu_pool_fn_t)(uint32_t worker_idx, void *ctx);
+
+typedef struct {
+    SRWLOCK dispatch_lock;
+    SRWLOCK state_lock;
+    CONDITION_VARIABLE wake_cv;
+    CONDITION_VARIABLE done_cv;
+    HANDLE threads[HUIYU_CPU_POOL_MAX_WORKERS];
+    DWORD thread_ids[HUIYU_CPU_POOL_MAX_WORKERS];
+    uint32_t worker_count; // background workers (1..7); total parallelism = worker_count + 1
+    volatile LONG generation;
+    volatile LONG remaining;
+    uint32_t active_workers;
+    huiyu_pool_fn_t fn;
+    void *ctx;
+} HuiyuCpuPool;
+
+static INIT_ONCE g_cpu_pool_once = INIT_ONCE_STATIC_INIT;
+static HuiyuCpuPool g_cpu_pool;
+
+typedef struct {
+    uint32_t idx; // 1..worker_count
+} HuiyuPoolWorkerArg;
+
+static HuiyuPoolWorkerArg g_cpu_pool_args[HUIYU_CPU_POOL_MAX_WORKERS];
+
+static inline void huiyu_cpu_pause(void) {
+#if defined(_M_X64) || defined(__x86_64__)
+    _mm_pause();
+#else
+    YieldProcessor();
+#endif
+}
+
+static DWORD WINAPI huiyu_cpu_pool_worker_proc(LPVOID arg) {
+    uint32_t my_idx = ((HuiyuPoolWorkerArg *)arg)->idx;
+    LONG my_gen = 0;
+    for (;;) {
+        LONG cur_gen = InterlockedCompareExchange(&g_cpu_pool.generation, 0, 0);
+        if (cur_gen == my_gen) {
+            for (uint32_t s = 0u; s < HUIYU_CPU_POOL_SPIN_ITERS; ++s) {
+                huiyu_cpu_pause();
+                cur_gen = InterlockedCompareExchange(&g_cpu_pool.generation, 0, 0);
+                if (cur_gen != my_gen) break;
+            }
+        }
+        if (cur_gen == my_gen) {
+            AcquireSRWLockExclusive(&g_cpu_pool.state_lock);
+            while ((cur_gen = InterlockedCompareExchange(&g_cpu_pool.generation, 0, 0)) == my_gen) {
+                SleepConditionVariableSRW(&g_cpu_pool.wake_cv, &g_cpu_pool.state_lock, INFINITE, 0);
+            }
+            ReleaseSRWLockExclusive(&g_cpu_pool.state_lock);
+        }
+        my_gen = cur_gen;
+        if (my_idx < g_cpu_pool.active_workers) {
+            huiyu_pool_fn_t fn = g_cpu_pool.fn;
+            void *ctx = g_cpu_pool.ctx;
+            if (fn != NULL) {
+                fn(my_idx, ctx);
+            }
+            if (InterlockedDecrement(&g_cpu_pool.remaining) == 0) {
+                AcquireSRWLockExclusive(&g_cpu_pool.state_lock);
+                WakeConditionVariable(&g_cpu_pool.done_cv);
+                ReleaseSRWLockExclusive(&g_cpu_pool.state_lock);
+            }
+        }
+    }
+    return 0;
+}
+
+static BOOL CALLBACK huiyu_cpu_pool_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+    (void)once;
+    (void)param;
+    (void)ctx;
+    memset(&g_cpu_pool, 0, sizeof(g_cpu_pool));
+    InitializeSRWLock(&g_cpu_pool.dispatch_lock);
+    InitializeSRWLock(&g_cpu_pool.state_lock);
+    InitializeConditionVariable(&g_cpu_pool.wake_cv);
+    InitializeConditionVariable(&g_cpu_pool.done_cv);
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    uint32_t cores = si.dwNumberOfProcessors;
+    uint32_t bg = (cores > 1u) ? (cores - 1u) : 0u;
+    if (bg > HUIYU_CPU_POOL_MAX_WORKERS) bg = HUIYU_CPU_POOL_MAX_WORKERS;
+    uint32_t created = 0u;
+    for (uint32_t i = 0u; i < bg; ++i) {
+        g_cpu_pool_args[created].idx = created + 1u;
+        DWORD tid = 0;
+        HANDLE h = CreateThread(NULL, 0, huiyu_cpu_pool_worker_proc, &g_cpu_pool_args[created], 0, &tid);
+        if (h != NULL) {
+            g_cpu_pool.threads[created] = h;
+            g_cpu_pool.thread_ids[created] = tid;
+            created += 1u;
+        }
+    }
+    g_cpu_pool.worker_count = created;
+    return TRUE;
+}
+
+static uint32_t huiyu_cpu_pool_max_parallelism(void) {
+    InitOnceExecuteOnce(&g_cpu_pool_once, huiyu_cpu_pool_init_cb, NULL, NULL);
+    return g_cpu_pool.worker_count + 1u;
+}
+
+static void huiyu_cpu_pool_run(huiyu_pool_fn_t fn, void *ctx, uint32_t total_workers) {
+    if (fn == NULL || total_workers == 0u) return;
+    InitOnceExecuteOnce(&g_cpu_pool_once, huiyu_cpu_pool_init_cb, NULL, NULL);
+    uint32_t max_w = g_cpu_pool.worker_count + 1u;
+    if (total_workers > max_w) total_workers = max_w;
+    if (total_workers <= 1u) {
+        fn(0u, ctx);
+        return;
+    }
+    // Re-entrancy guard: if called from a pool worker thread, execute inline to prevent deadlock.
+    DWORD me = GetCurrentThreadId();
+    for (uint32_t i = 0u; i < g_cpu_pool.worker_count; ++i) {
+        if (g_cpu_pool.thread_ids[i] == me) {
+            for (uint32_t w = 0u; w < total_workers; ++w) {
+                fn(w, ctx);
+            }
+            return;
+        }
+    }
+    AcquireSRWLockExclusive(&g_cpu_pool.dispatch_lock);
+    g_cpu_pool.fn = fn;
+    g_cpu_pool.ctx = ctx;
+    g_cpu_pool.active_workers = total_workers;
+    InterlockedExchange(&g_cpu_pool.remaining, (LONG)(total_workers - 1u));
+    AcquireSRWLockExclusive(&g_cpu_pool.state_lock);
+    InterlockedIncrement(&g_cpu_pool.generation);
+    WakeAllConditionVariable(&g_cpu_pool.wake_cv);
+    ReleaseSRWLockExclusive(&g_cpu_pool.state_lock);
+
+    fn(0u, ctx);
+
+    if (InterlockedCompareExchange(&g_cpu_pool.remaining, 0, 0) > 0) {
+        for (uint32_t s = 0u; s < HUIYU_CPU_POOL_SPIN_ITERS; ++s) {
+            huiyu_cpu_pause();
+            if (InterlockedCompareExchange(&g_cpu_pool.remaining, 0, 0) == 0) break;
+        }
+    }
+    if (InterlockedCompareExchange(&g_cpu_pool.remaining, 0, 0) > 0) {
+        AcquireSRWLockExclusive(&g_cpu_pool.state_lock);
+        while (InterlockedCompareExchange(&g_cpu_pool.remaining, 0, 0) > 0) {
+            SleepConditionVariableSRW(&g_cpu_pool.done_cv, &g_cpu_pool.state_lock, INFINITE, 0);
+        }
+        ReleaseSRWLockExclusive(&g_cpu_pool.state_lock);
+    }
+    ReleaseSRWLockExclusive(&g_cpu_pool.dispatch_lock);
+}
+
 #ifndef LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
 #define LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR 0x00000100
 #endif
@@ -1918,7 +2076,7 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
             continue;
         }
 
-        if (is_prewarm) {
+        if (is_prewarm && (cmd_json == NULL || cmd_json[0] == '\0')) {
             if (cmd_json) free(cmd_json);
             EnterCriticalSection(&s->lock);
             s->msg_buf[0] = '\0';
@@ -2664,6 +2822,11 @@ static DWORD WINAPI rcas_worker_proc(LPVOID arg) {
     return 0;
 }
 
+static void rcas_pool_task(uint32_t worker_idx, void *ctx) {
+    RcasThreadJob *jobs = (RcasThreadJob *)ctx;
+    rcas_worker_proc(&jobs[worker_idx]);
+}
+
 int32_t huiyu_sd_rcas_rgb8(
     const uint8_t *src,
     uint8_t *dst,
@@ -2686,16 +2849,17 @@ int32_t huiyu_sd_rcas_rgb8(
     uint32_t workers = 1u;
     if (height >= 256u) {
         workers = height / 128u;
+        uint32_t max_w = huiyu_cpu_pool_max_parallelism();
+        if (workers > max_w) workers = max_w;
         if (workers > 8u) workers = 8u;
         if (workers < 1u) workers = 1u;
     }
     if (workers <= 1u) {
-        rcas_sharpen_band(src, dst, width, height, channels, strength, 0u, height, rgb_unit);
+        RcasThreadJob j = { src, dst, width, height, channels, strength, 0u, height, rgb_unit };
+        rcas_worker_proc(&j);
         return 0;
     }
     RcasThreadJob jobs[8];
-    HANDLE threads[7];
-    uint32_t spawned = 0u;
     for (uint32_t t = 0u; t < workers; ++t) {
         uint32_t y0 = (uint32_t)(((uint64_t)height * (uint64_t)t) / (uint64_t)workers);
         uint32_t y1 = (uint32_t)(((uint64_t)height * (uint64_t)(t + 1u)) / (uint64_t)workers);
@@ -2708,22 +2872,8 @@ int32_t huiyu_sd_rcas_rgb8(
         jobs[t].y_start = y0;
         jobs[t].y_end = y1;
         jobs[t].rgb_unit = rgb_unit;
-        if (t > 0u) {
-            HANDLE h = CreateThread(NULL, 0, rcas_worker_proc, &jobs[t], 0, NULL);
-            if (h != NULL) {
-                threads[spawned++] = h;
-            } else {
-                rcas_sharpen_band(src, dst, width, height, channels, strength, y0, y1, rgb_unit);
-            }
-        }
     }
-    rcas_worker_proc(&jobs[0]);
-    if (spawned > 0u) {
-        WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
-        for (uint32_t i = 0u; i < spawned; ++i) {
-            CloseHandle(threads[i]);
-        }
-    }
+    huiyu_cpu_pool_run(rcas_pool_task, jobs, workers);
     return 0;
 }
 
@@ -2875,10 +3025,10 @@ typedef struct {
     uint32_t y_end;
 } LanczosThreadJob;
 
-static DWORD WINAPI lanczos_worker_proc(LPVOID arg) {
-    LanczosThreadJob *j = (LanczosThreadJob *)arg;
+static void lanczos_pool_task(uint32_t worker_idx, void *ctx) {
+    LanczosThreadJob *jobs = (LanczosThreadJob *)ctx;
+    LanczosThreadJob *j = &jobs[worker_idx];
     lanczos3_resize_band(j->src, j->src_w, j->dst, j->dst_w, j->rows, j->cols, j->y_start, j->y_end);
-    return 0;
 }
 
 int32_t huiyu_sd_resize_lanczos3_rgb8(
@@ -2907,6 +3057,8 @@ int32_t huiyu_sd_resize_lanczos3_rgb8(
     uint32_t workers = 1u;
     if (dst_h >= 256u) {
         workers = dst_h / 128u;
+        uint32_t max_w = huiyu_cpu_pool_max_parallelism();
+        if (workers > max_w) workers = max_w;
         if (workers > 8u) workers = 8u;
         if (workers < 1u) workers = 1u;
     }
@@ -2914,8 +3066,6 @@ int32_t huiyu_sd_resize_lanczos3_rgb8(
         lanczos3_resize_band(src, src_w, dst, dst_w, &rows, &cols, 0u, dst_h);
     } else {
         LanczosThreadJob jobs[8];
-        HANDLE threads[7];
-        uint32_t spawned = 0u;
         for (uint32_t t = 0u; t < workers; ++t) {
             uint32_t y0 = (uint32_t)(((uint64_t)dst_h * (uint64_t)t) / (uint64_t)workers);
             uint32_t y1 = (uint32_t)(((uint64_t)dst_h * (uint64_t)(t + 1u)) / (uint64_t)workers);
@@ -2927,22 +3077,8 @@ int32_t huiyu_sd_resize_lanczos3_rgb8(
             jobs[t].cols = &cols;
             jobs[t].y_start = y0;
             jobs[t].y_end = y1;
-            if (t > 0u) {
-                HANDLE h = CreateThread(NULL, 0, lanczos_worker_proc, &jobs[t], 0, NULL);
-                if (h != NULL) {
-                    threads[spawned++] = h;
-                } else {
-                    lanczos3_resize_band(src, src_w, dst, dst_w, &rows, &cols, y0, y1);
-                }
-            }
         }
-        lanczos3_resize_band(src, src_w, dst, dst_w, &rows, &cols, jobs[0].y_start, jobs[0].y_end);
-        if (spawned > 0u) {
-            WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
-            for (uint32_t i = 0u; i < spawned; ++i) {
-                CloseHandle(threads[i]);
-            }
-        }
+        huiyu_cpu_pool_run(lanczos_pool_task, jobs, workers);
     }
     free_lanczos3_spans(&cols);
     free_lanczos3_spans(&rows);
@@ -3000,10 +3136,10 @@ static void lanczos3_resize_gray8_band(
     free(scratch);
 }
 
-static DWORD WINAPI lanczos_gray8_worker_proc(LPVOID arg) {
-    LanczosThreadJob *j = (LanczosThreadJob *)arg;
+static void lanczos_gray8_pool_task(uint32_t worker_idx, void *ctx) {
+    LanczosThreadJob *jobs = (LanczosThreadJob *)ctx;
+    LanczosThreadJob *j = &jobs[worker_idx];
     lanczos3_resize_gray8_band(j->src, j->src_w, j->dst, j->dst_w, j->rows, j->cols, j->y_start, j->y_end);
-    return 0;
 }
 
 int32_t huiyu_sd_resize_lanczos3_gray8(
@@ -3030,6 +3166,8 @@ int32_t huiyu_sd_resize_lanczos3_gray8(
     uint32_t workers = 1u;
     if (dst_h >= 256u) {
         workers = dst_h / 128u;
+        uint32_t max_w = huiyu_cpu_pool_max_parallelism();
+        if (workers > max_w) workers = max_w;
         if (workers > 8u) workers = 8u;
         if (workers < 1u) workers = 1u;
     }
@@ -3037,8 +3175,6 @@ int32_t huiyu_sd_resize_lanczos3_gray8(
         lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, 0u, dst_h);
     } else {
         LanczosThreadJob jobs[8];
-        HANDLE threads[7];
-        uint32_t spawned = 0u;
         for (uint32_t t = 0u; t < workers; ++t) {
             uint32_t y0 = (uint32_t)(((uint64_t)dst_h * (uint64_t)t) / (uint64_t)workers);
             uint32_t y1 = (uint32_t)(((uint64_t)dst_h * (uint64_t)(t + 1u)) / (uint64_t)workers);
@@ -3050,20 +3186,8 @@ int32_t huiyu_sd_resize_lanczos3_gray8(
             jobs[t].cols = &cols;
             jobs[t].y_start = y0;
             jobs[t].y_end = y1;
-            if (t > 0u) {
-                HANDLE h = CreateThread(NULL, 0, lanczos_gray8_worker_proc, &jobs[t], 0, NULL);
-                if (h != NULL) {
-                    threads[spawned++] = h;
-                } else {
-                    lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, y0, y1);
-                }
-            }
         }
-        lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, jobs[0].y_start, jobs[0].y_end);
-        if (spawned > 0u) {
-            WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
-            for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
-        }
+        huiyu_cpu_pool_run(lanczos_gray8_pool_task, jobs, workers);
     }
     free_lanczos3_spans(&cols);
     free_lanczos3_spans(&rows);
@@ -3238,6 +3362,11 @@ static DWORD WINAPI dilate_band_worker(LPVOID arg) {
     return 0;
 }
 
+static void dilate_band_pool_task(uint32_t worker_idx, void *ctx) {
+    DilateBandJob *jobs = (DilateBandJob *)ctx;
+    dilate_band_worker(&jobs[worker_idx]);
+}
+
 int32_t huiyu_sd_dilate_mask_gray8(
     const uint8_t *src,
     uint8_t *dst,
@@ -3277,6 +3406,8 @@ int32_t huiyu_sd_dilate_mask_gray8(
     memcpy(cur, src, n);
     memset(nxt, 0, n);
     int use_avx2 = huiyu_cpu_has_avx2();
+    uint32_t max_w = huiyu_cpu_pool_max_parallelism();
+    if (max_w > 8u) max_w = 8u;
     for (uint32_t p = 0u; p < passes; ++p) {
         if (min_x > 0u) min_x -= 1u;
         if (min_y > 0u) min_y -= 1u;
@@ -3284,29 +3415,19 @@ int32_t huiyu_sd_dilate_mask_gray8(
         if (max_y + 1u < height) max_y += 1u;
         uint32_t span_h = max_y - min_y + 1u;
         uint32_t span_w = max_x - min_x + 1u;
-        uint32_t workers = ((uint64_t)span_h * (uint64_t)span_w >= 262144ULL && span_h >= 128u) ? 4u : 1u;
+        uint32_t workers = ((uint64_t)span_h * (uint64_t)span_w >= 262144ULL && span_h >= 128u) ? max_w : 1u;
+        if (workers > 4u) workers = 4u;
         if (workers <= 1u) {
             DilateBandJob j = { cur, nxt, width, height, min_x, max_x, min_y, max_y, use_avx2 };
             dilate_band_worker(&j);
         } else {
             DilateBandJob jobs[4];
-            HANDLE threads[3];
-            uint32_t spawned = 0u;
             for (uint32_t t = 0u; t < workers; ++t) {
                 uint32_t y0 = min_y + (uint32_t)(((uint64_t)span_h * t) / workers);
                 uint32_t y1 = min_y + (uint32_t)(((uint64_t)span_h * (t + 1u)) / workers) - 1u;
                 jobs[t] = (DilateBandJob){ cur, nxt, width, height, min_x, max_x, y0, y1, use_avx2 };
-                if (t > 0u) {
-                    HANDLE h = CreateThread(NULL, 0, dilate_band_worker, &jobs[t], 0, NULL);
-                    if (h) threads[spawned++] = h;
-                    else dilate_band_worker(&jobs[t]);
-                }
             }
-            dilate_band_worker(&jobs[0]);
-            if (spawned > 0u) {
-                WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
-                for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
-            }
+            huiyu_cpu_pool_run(dilate_band_pool_task, jobs, workers);
         }
         uint8_t *tmp = cur;
         cur = nxt;
@@ -3445,6 +3566,11 @@ static DWORD WINAPI composite_inpaint_worker(LPVOID arg) {
     return 0;
 }
 
+static void composite_inpaint_pool_task(uint32_t worker_idx, void *ctx) {
+    CompositeBandJob *jobs = (CompositeBandJob *)ctx;
+    composite_inpaint_worker(&jobs[worker_idx]);
+}
+
 int32_t huiyu_sd_composite_inpaint_rgb8(
     const uint8_t *generated_rgb,
     const uint8_t *reference_rgb,
@@ -3456,30 +3582,800 @@ int32_t huiyu_sd_composite_inpaint_rgb8(
     if (generated_rgb == NULL || reference_rgb == NULL || mask_gray == NULL || dst_rgb == NULL || width == 0u || height == 0u) {
         return -1;
     }
-    uint32_t workers = (height >= 256u && (uint64_t)width * (uint64_t)height >= 262144ULL) ? 4u : 1u;
+    uint32_t workers = (height >= 256u && (uint64_t)width * (uint64_t)height >= 262144ULL) ? huiyu_cpu_pool_max_parallelism() : 1u;
+    if (workers > 4u) workers = 4u;
     if (workers <= 1u) {
         CompositeBandJob j = { generated_rgb, reference_rgb, mask_gray, dst_rgb, width, 0u, height };
         composite_inpaint_worker(&j);
         return 0;
     }
     CompositeBandJob jobs[4];
-    HANDLE threads[3];
-    uint32_t spawned = 0u;
     for (uint32_t t = 0u; t < workers; ++t) {
         uint32_t y0 = (uint32_t)(((uint64_t)height * t) / workers);
         uint32_t y1 = (uint32_t)(((uint64_t)height * (t + 1u)) / workers);
         jobs[t] = (CompositeBandJob){ generated_rgb, reference_rgb, mask_gray, dst_rgb, width, y0, y1 };
-        if (t > 0u) {
-            HANDLE h = CreateThread(NULL, 0, composite_inpaint_worker, &jobs[t], 0, NULL);
-            if (h) threads[spawned++] = h;
-            else composite_inpaint_worker(&jobs[t]);
+    }
+    huiyu_cpu_pool_run(composite_inpaint_pool_task, jobs, workers);
+    return 0;
+}
+
+// --- Parallel SIMD Lossless RGB8 PNG Encoder (1:1 port of Rust huiyu-core/src/image_png.rs) ---
+// Uses persistent HuiyuCpuPool + Up row filtering + AVX2 Adler-32 + canonical DeltaDeflateTable
+// raw deflate strips joined into a single standard RFC 1950 zlib stream + slice-by-8 IEEE CRC-32.
+
+#define HUIYU_ADLER_BASE 65521u
+#define HUIYU_PARALLEL_PNG_MIN_BYTES (128u * 1024u)
+#define HUIYU_PARALLEL_PNG_MIN_ROWS 16u
+
+static uint32_t adler32_scalar(const uint8_t *data, size_t len) {
+    uint32_t s1 = 1u;
+    uint32_t s2 = 0u;
+    size_t pos = 0u;
+    while (pos < len) {
+        size_t chunk = len - pos;
+        if (chunk > 5552u) chunk = 5552u;
+        for (size_t i = 0u; i < chunk; ++i) {
+            s1 += (uint32_t)data[pos + i];
+            s2 += s1;
+        }
+        s1 %= HUIYU_ADLER_BASE;
+        s2 %= HUIYU_ADLER_BASE;
+        pos += chunk;
+    }
+    return (s2 << 16u) | s1;
+}
+
+#if defined(_M_X64) || defined(__x86_64__)
+HUIYU_TARGET_AVX2
+static uint32_t adler32_avx2(const uint8_t *data, size_t len) {
+    uint32_t s1 = 1u;
+    uint32_t s2 = 0u;
+    const __m256i zero = _mm256_setzero_si256();
+    const __m256i ones = _mm256_set1_epi16(1);
+    const __m256i weights = _mm256_setr_epi8(
+        32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17,
+        16, 15, 14, 13, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1
+    );
+    size_t pos = 0u;
+    while (pos < len) {
+        size_t block = len - pos;
+        if (block > 5536u) block = 5536u;
+        size_t n = block / 32u;
+        const uint8_t *p = data + pos;
+        if (n > 0u) {
+            __m256i vs1 = _mm256_setzero_si256();
+            __m256i vs2 = _mm256_setzero_si256();
+            __m256i vs1_prev = _mm256_setzero_si256();
+            for (size_t i = 0u; i < n; ++i) {
+                __m256i bytes = _mm256_loadu_si256((const __m256i *)(p + i * 32u));
+                vs1_prev = _mm256_add_epi32(vs1_prev, vs1);
+                __m256i sad = _mm256_sad_epu8(bytes, zero);
+                vs1 = _mm256_add_epi32(vs1, sad);
+                __m256i mad16 = _mm256_maddubs_epi16(bytes, weights);
+                __m256i mad32 = _mm256_madd_epi16(mad16, ones);
+                vs2 = _mm256_add_epi32(vs2, mad32);
+            }
+            s2 += s1 * (uint32_t)(n * 32u);
+            __m256i total_s2_vec = _mm256_add_epi32(vs2, _mm256_slli_epi32(vs1_prev, 5));
+            uint32_t tmp1[8];
+            uint32_t tmp2[8];
+            _mm256_storeu_si256((__m256i *)tmp1, vs1);
+            _mm256_storeu_si256((__m256i *)tmp2, total_s2_vec);
+            s1 += tmp1[0] + tmp1[2] + tmp1[4] + tmp1[6];
+            s2 += tmp2[0] + tmp2[1] + tmp2[2] + tmp2[3] + tmp2[4] + tmp2[5] + tmp2[6] + tmp2[7];
+        }
+        for (size_t i = n * 32u; i < block; ++i) {
+            s1 += (uint32_t)p[i];
+            s2 += s1;
+        }
+        s1 %= HUIYU_ADLER_BASE;
+        s2 %= HUIYU_ADLER_BASE;
+        pos += block;
+    }
+    return (s2 << 16u) | s1;
+}
+#endif
+
+static uint32_t adler32_fast(const uint8_t *data, size_t len, int use_avx2) {
+#if defined(_M_X64) || defined(__x86_64__)
+    if (use_avx2) {
+        return adler32_avx2(data, len);
+    }
+#else
+    (void)use_avx2;
+#endif
+    return adler32_scalar(data, len);
+}
+
+static uint32_t adler32_combine(uint32_t adler1, uint32_t adler2, size_t len2) {
+    uint32_t rem = (uint32_t)(len2 % (size_t)HUIYU_ADLER_BASE);
+    uint32_t sum1 = adler1 & 0xffffu;
+    uint32_t sum2 = (uint32_t)(((uint64_t)rem * (uint64_t)sum1) % (uint64_t)HUIYU_ADLER_BASE);
+    sum1 += (adler2 & 0xffffu) + HUIYU_ADLER_BASE - 1u;
+    sum2 += ((adler1 >> 16u) & 0xffffu) + ((adler2 >> 16u) & 0xffffu) + HUIYU_ADLER_BASE - rem;
+    if (sum1 >= HUIYU_ADLER_BASE) sum1 -= HUIYU_ADLER_BASE;
+    if (sum1 >= HUIYU_ADLER_BASE) sum1 -= HUIYU_ADLER_BASE;
+    if (sum2 >= (HUIYU_ADLER_BASE << 1u)) sum2 -= (HUIYU_ADLER_BASE << 1u);
+    if (sum2 >= HUIYU_ADLER_BASE) sum2 -= HUIYU_ADLER_BASE;
+    return sum1 | (sum2 << 16u);
+}
+
+// Slice-by-8 IEEE 802.3 CRC-32
+static INIT_ONCE g_png_tables_once = INIT_ONCE_STATIC_INIT;
+static uint32_t g_crc32_tab[8][256];
+
+typedef struct {
+    uint8_t *data;
+    size_t len;
+    size_t cap;
+    uint64_t buf;
+    uint32_t nbits;
+    int oom;
+} PngBitWriter;
+
+static void pbw_init(PngBitWriter *bw, size_t cap) {
+    bw->data = (uint8_t *)malloc(cap);
+    bw->len = 0u;
+    bw->cap = (bw->data != NULL) ? cap : 0u;
+    bw->buf = 0ULL;
+    bw->nbits = 0u;
+    bw->oom = (bw->data == NULL) ? 1 : 0;
+}
+
+static inline int pbw_reserve(PngBitWriter *bw, size_t extra) {
+    if (bw->oom) return 0;
+    if (bw->len + extra <= bw->cap) return 1;
+    size_t next_cap = (bw->cap > 0u) ? (bw->cap * 2u) : 256u;
+    while (next_cap < bw->len + extra) next_cap *= 2u;
+    uint8_t *p = (uint8_t *)realloc(bw->data, next_cap);
+    if (p == NULL) {
+        bw->oom = 1;
+        return 0;
+    }
+    bw->data = p;
+    bw->cap = next_cap;
+    return 1;
+}
+
+static inline void pbw_write_bits(PngBitWriter *bw, uint64_t bits, uint32_t n) {
+    bw->buf |= (bits << bw->nbits);
+    bw->nbits += n;
+    if (bw->nbits >= 64u) {
+        if (pbw_reserve(bw, 8u)) {
+            uint64_t v = bw->buf;
+            memcpy(bw->data + bw->len, &v, 8u);
+            bw->len += 8u;
+        }
+        bw->nbits -= 64u;
+        uint32_t shift = n - bw->nbits;
+        bw->buf = (shift < 64u) ? (bits >> shift) : 0ULL;
+    }
+}
+
+static inline void pbw_flush_to_byte(PngBitWriter *bw) {
+    if (bw->nbits > 0u) {
+        size_t bytes = (size_t)((bw->nbits + 7u) / 8u);
+        if (pbw_reserve(bw, bytes)) {
+            uint64_t v = bw->buf;
+            memcpy(bw->data + bw->len, &v, bytes);
+            bw->len += bytes;
+        }
+        bw->buf = 0ULL;
+        bw->nbits = 0u;
+    }
+}
+
+typedef struct {
+    uint16_t codes[286];
+    uint8_t lens[286];
+    uint8_t header_mid[256];
+    size_t header_mid_len;
+    uint64_t header_mid_buf;
+    uint32_t header_mid_nbits;
+    uint8_t header_last[256];
+    size_t header_last_len;
+    uint64_t header_last_buf;
+    uint32_t header_last_nbits;
+} HuiyuDeltaDeflateTable;
+
+static HuiyuDeltaDeflateTable g_delta_deflate;
+
+static uint16_t reverse_bits16(uint16_t v) {
+    uint16_t r = 0u;
+    for (int i = 0; i < 16; ++i) {
+        r = (uint16_t)((r << 1u) | (v & 1u));
+        v >>= 1u;
+    }
+    return r;
+}
+
+static uint64_t reverse_bits4(uint8_t v) {
+    uint8_t r = 0u;
+    for (int i = 0; i < 4; ++i) {
+        r = (uint8_t)((r << 1u) | (v & 1u));
+        v >>= 1u;
+    }
+    return (uint64_t)r;
+}
+
+static BOOL CALLBACK huiyu_png_tables_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+    (void)once;
+    (void)param;
+    (void)ctx;
+    // 1. Slice-by-8 IEEE CRC-32 tables
+    for (uint32_t i = 0u; i < 256u; ++i) {
+        uint32_t c = i;
+        for (int b = 0; b < 8; ++b) {
+            c = (c & 1u) ? (0xEDB88320u ^ (c >> 1u)) : (c >> 1u);
+        }
+        g_crc32_tab[0][i] = c;
+    }
+    for (int t = 1; t < 8; ++t) {
+        for (uint32_t i = 0u; i < 256u; ++i) {
+            uint32_t c = g_crc32_tab[t - 1][i];
+            g_crc32_tab[t][i] = g_crc32_tab[0][c & 0xFFu] ^ (c >> 8u);
         }
     }
-    composite_inpaint_worker(&jobs[0]);
-    if (spawned > 0u) {
-        WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
-        for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
+
+    // 2. Canonical Huffman DeltaDeflateTable tuned for Up-filtered image residuals
+    uint8_t *lens = g_delta_deflate.lens;
+    memset(lens, 0, 286u);
+    lens[0] = 2u;
+    for (uint32_t d = 1u; d <= 127u; ++d) {
+        uint8_t l;
+        if (d == 1u) l = 4u;
+        else if (d <= 3u) l = 5u;
+        else if (d <= 7u) l = 6u;
+        else if (d <= 15u) l = 7u;
+        else if (d <= 31u) l = 9u;
+        else if (d <= 63u) l = 10u;
+        else l = 11u;
+        lens[d] = l;
+        lens[(uint8_t)(0u - d)] = l;
     }
+    lens[128] = 10u;
+    lens[256] = 10u;
+    for (uint32_t s = 257u; s <= 264u; ++s) lens[s] = 8u;
+    for (uint32_t s = 265u; s <= 272u; ++s) lens[s] = 10u;
+    for (uint32_t s = 273u; s <= 284u; ++s) lens[s] = 11u;
+    lens[285] = 6u;
+
+    uint32_t bl_count[16];
+    memset(bl_count, 0, sizeof(bl_count));
+    for (uint32_t s = 0u; s < 286u; ++s) {
+        bl_count[lens[s]] += 1u;
+    }
+    uint16_t next_code[16];
+    memset(next_code, 0, sizeof(next_code));
+    uint16_t code = 0u;
+    for (uint32_t bits = 1u; bits <= 15u; ++bits) {
+        code = (uint16_t)((code + (uint16_t)bl_count[bits - 1u]) << 1u);
+        next_code[bits] = code;
+    }
+    for (uint32_t s = 0u; s < 286u; ++s) {
+        uint8_t l = lens[s];
+        uint16_t c = next_code[l]++;
+        g_delta_deflate.codes[s] = (uint16_t)(reverse_bits16(c) >> (16u - l));
+    }
+
+    static const uint32_t CL_ORDER[19] = {
+        16u, 17u, 18u, 0u, 8u, 7u, 9u, 6u, 10u, 5u, 11u, 4u, 12u, 3u, 13u, 2u, 14u, 1u, 15u
+    };
+    for (int last = 0; last < 2; ++last) {
+        PngBitWriter bw;
+        pbw_init(&bw, 256u);
+        pbw_write_bits(&bw, (uint64_t)last, 1u);
+        pbw_write_bits(&bw, 2ULL, 2u);
+        pbw_write_bits(&bw, (uint64_t)(286u - 257u), 5u);
+        pbw_write_bits(&bw, 0ULL, 5u);
+        pbw_write_bits(&bw, (uint64_t)(19u - 4u), 4u);
+        for (int i = 0; i < 19; ++i) {
+            pbw_write_bits(&bw, CL_ORDER[i] < 16u ? 4ULL : 0ULL, 3u);
+        }
+        for (uint32_t s = 0u; s < 286u; ++s) {
+            pbw_write_bits(&bw, reverse_bits4(lens[s]), 4u);
+        }
+        pbw_write_bits(&bw, reverse_bits4(1u), 4u);
+        if (last == 0) {
+            memcpy(g_delta_deflate.header_mid, bw.data, bw.len);
+            g_delta_deflate.header_mid_len = bw.len;
+            g_delta_deflate.header_mid_buf = bw.buf;
+            g_delta_deflate.header_mid_nbits = bw.nbits;
+        } else {
+            memcpy(g_delta_deflate.header_last, bw.data, bw.len);
+            g_delta_deflate.header_last_len = bw.len;
+            g_delta_deflate.header_last_buf = bw.buf;
+            g_delta_deflate.header_last_nbits = bw.nbits;
+        }
+        free(bw.data);
+    }
+    return TRUE;
+}
+
+static uint32_t crc32_update_fast(uint32_t crc, const uint8_t *buf, size_t len) {
+    uint32_t c = ~crc;
+    while (len >= 8u) {
+        uint32_t lo, hi;
+        memcpy(&lo, buf, 4u);
+        memcpy(&hi, buf + 4u, 4u);
+        lo ^= c;
+        c = g_crc32_tab[7][lo & 0xFFu]
+          ^ g_crc32_tab[6][(lo >> 8u) & 0xFFu]
+          ^ g_crc32_tab[5][(lo >> 16u) & 0xFFu]
+          ^ g_crc32_tab[4][(lo >> 24u) & 0xFFu]
+          ^ g_crc32_tab[3][hi & 0xFFu]
+          ^ g_crc32_tab[2][(hi >> 8u) & 0xFFu]
+          ^ g_crc32_tab[1][(hi >> 16u) & 0xFFu]
+          ^ g_crc32_tab[0][(hi >> 24u) & 0xFFu];
+        buf += 8u;
+        len -= 8u;
+    }
+    while (len > 0u) {
+        c = g_crc32_tab[0][(c ^ *buf++) & 0xFFu] ^ (c >> 8u);
+        len -= 1u;
+    }
+    return ~c;
+}
+
+static inline void deflate_len_code_c(uint32_t len, uint32_t *out_sym, uint32_t *out_en, uint64_t *out_ev) {
+    if (len <= 10u) { *out_sym = 254u + len; *out_en = 0u; *out_ev = 0ULL; }
+    else if (len <= 18u) { uint32_t o = len - 11u; *out_sym = 265u + (o >> 1u); *out_en = 1u; *out_ev = (uint64_t)(o & 1u); }
+    else if (len <= 34u) { uint32_t o = len - 19u; *out_sym = 269u + (o >> 2u); *out_en = 2u; *out_ev = (uint64_t)(o & 3u); }
+    else if (len <= 66u) { uint32_t o = len - 35u; *out_sym = 273u + (o >> 3u); *out_en = 3u; *out_ev = (uint64_t)(o & 7u); }
+    else if (len <= 130u) { uint32_t o = len - 67u; *out_sym = 277u + (o >> 4u); *out_en = 4u; *out_ev = (uint64_t)(o & 15u); }
+    else if (len <= 257u) { uint32_t o = len - 131u; *out_sym = 281u + (o >> 5u); *out_en = 5u; *out_ev = (uint64_t)(o & 31u); }
+    else { *out_sym = 285u; *out_en = 0u; *out_ev = 0ULL; }
+}
+
+static inline uint32_t ctz64_u(uint64_t x) {
+#if defined(_MSC_VER) && !defined(__clang__)
+    unsigned long idx = 0;
+    _BitScanForward64(&idx, x);
+    return (uint32_t)idx;
+#else
+    return (uint32_t)__builtin_ctzll(x);
+#endif
+}
+
+static inline uint32_t clz64_u(uint64_t x) {
+#if defined(_MSC_VER) && !defined(__clang__)
+    unsigned long idx = 0;
+    _BitScanReverse64(&idx, x);
+    return 63u - (uint32_t)idx;
+#else
+    return (uint32_t)__builtin_clzll(x);
+#endif
+}
+
+static inline void emit_zero_run_c(PngBitWriter *bw, const uint16_t *codes, const uint8_t *lens, uint32_t run) {
+    pbw_write_bits(bw, (uint64_t)codes[0], (uint32_t)lens[0]);
+    run -= 1u;
+    while (run >= 258u) {
+        pbw_write_bits(bw, (uint64_t)codes[285], (uint32_t)lens[285] + 1u);
+        run -= 258u;
+    }
+    if (run >= 4u) {
+        uint32_t sym, en;
+        uint64_t ev;
+        deflate_len_code_c(run, &sym, &en, &ev);
+        pbw_write_bits(bw, (uint64_t)codes[sym], (uint32_t)lens[sym]);
+        pbw_write_bits(bw, ev, en + 1u);
+    } else {
+        uint64_t c0 = (uint64_t)codes[0];
+        uint32_t l0 = (uint32_t)lens[0];
+        for (uint32_t i = 0u; i < run; ++i) {
+            pbw_write_bits(bw, c0, l0);
+        }
+    }
+}
+
+typedef struct {
+    const uint8_t *raw;
+    size_t stride;
+    uint32_t y_start;
+    uint32_t y_end;
+    int is_last;
+    int use_avx2;
+    uint8_t *deflate_out;
+    size_t deflate_len;
+    uint32_t adler;
+    size_t raw_filtered_len;
+    int failed;
+} PngStripJob;
+
+static void png_strip_pool_task(uint32_t worker_idx, void *ctx) {
+    PngStripJob *jobs = (PngStripJob *)ctx;
+    PngStripJob *j = &jobs[worker_idx];
+    size_t stride = j->stride;
+    size_t frow = stride + 1u;
+    size_t row_count = (size_t)(j->y_end - j->y_start);
+    size_t flen = row_count * frow;
+    uint8_t *filtered = (uint8_t *)malloc(flen);
+    if (filtered == NULL) {
+        j->failed = 1;
+        return;
+    }
+    for (size_t ly = 0u; ly < row_count; ++ly) {
+        size_t ry = (size_t)j->y_start + ly;
+        uint8_t *dst = filtered + ly * frow;
+        const uint8_t *curr = j->raw + ry * stride;
+        if (ry == 0u) {
+            dst[0] = 0u;
+            memcpy(dst + 1u, curr, stride);
+        } else {
+            const uint8_t *prev = j->raw + (ry - 1u) * stride;
+            dst[0] = 2u;
+            uint8_t *d = dst + 1u;
+            for (size_t x = 0u; x < stride; ++x) {
+                d[x] = (uint8_t)(curr[x] - prev[x]);
+            }
+        }
+    }
+    j->adler = adler32_fast(filtered, flen, j->use_avx2);
+    j->raw_filtered_len = flen;
+
+    const uint16_t *codes = g_delta_deflate.codes;
+    const uint8_t *lens = g_delta_deflate.lens;
+    PngBitWriter bw;
+    size_t hdr_len = j->is_last ? g_delta_deflate.header_last_len : g_delta_deflate.header_mid_len;
+    pbw_init(&bw, flen / 2u + hdr_len + 128u);
+    if (bw.oom) {
+        free(filtered);
+        j->failed = 1;
+        return;
+    }
+    if (j->is_last) {
+        memcpy(bw.data, g_delta_deflate.header_last, hdr_len);
+        bw.len = hdr_len;
+        bw.buf = g_delta_deflate.header_last_buf;
+        bw.nbits = g_delta_deflate.header_last_nbits;
+    } else {
+        memcpy(bw.data, g_delta_deflate.header_mid, hdr_len);
+        bw.len = hdr_len;
+        bw.buf = g_delta_deflate.header_mid_buf;
+        bw.nbits = g_delta_deflate.header_mid_nbits;
+    }
+
+    uint32_t run = 0u;
+    size_t n8 = flen / 8u;
+    const uint8_t *p = filtered;
+    for (size_t ci = 0u; ci < n8; ++ci) {
+        const uint8_t *chunk = p + ci * 8u;
+        uint64_t word;
+        memcpy(&word, chunk, 8u);
+        if (word == 0ULL) {
+            run += 8u;
+            continue;
+        }
+        if (run > 0u) {
+            uint32_t lead_zeros = ctz64_u(word) / 8u;
+            emit_zero_run_c(&bw, codes, lens, run + lead_zeros);
+            run = 0u;
+            if (lead_zeros > 0u) {
+                uint32_t trail_zeros = clz64_u(word) / 8u;
+                for (uint32_t k = lead_zeros; k < 8u - trail_zeros; ++k) {
+                    uint8_t b = chunk[k];
+                    pbw_write_bits(&bw, (uint64_t)codes[b], (uint32_t)lens[b]);
+                }
+                run = trail_zeros;
+                continue;
+            }
+        }
+        uint32_t trail_zeros = clz64_u(word) / 8u;
+        if (trail_zeros > 0u) {
+            for (uint32_t k = 0u; k < 8u - trail_zeros; ++k) {
+                uint8_t b = chunk[k];
+                pbw_write_bits(&bw, (uint64_t)codes[b], (uint32_t)lens[b]);
+            }
+            run = trail_zeros;
+            continue;
+        }
+        uint8_t b0 = chunk[0], b1 = chunk[1], b2 = chunk[2], b3 = chunk[3];
+        uint32_t l0 = lens[b0], l1 = lens[b1], l2 = lens[b2], l3 = lens[b3];
+        uint64_t pk1 = (uint64_t)codes[b0]
+            | ((uint64_t)codes[b1] << l0)
+            | ((uint64_t)codes[b2] << (l0 + l1))
+            | ((uint64_t)codes[b3] << (l0 + l1 + l2));
+        pbw_write_bits(&bw, pk1, l0 + l1 + l2 + l3);
+
+        uint8_t b4 = chunk[4], b5 = chunk[5], b6 = chunk[6], b7 = chunk[7];
+        uint32_t l4 = lens[b4], l5 = lens[b5], l6 = lens[b6], l7 = lens[b7];
+        uint64_t pk2 = (uint64_t)codes[b4]
+            | ((uint64_t)codes[b5] << l4)
+            | ((uint64_t)codes[b6] << (l4 + l5))
+            | ((uint64_t)codes[b7] << (l4 + l5 + l6));
+        pbw_write_bits(&bw, pk2, l4 + l5 + l6 + l7);
+    }
+    if (run > 0u) {
+        emit_zero_run_c(&bw, codes, lens, run);
+    }
+    for (size_t i = n8 * 8u; i < flen; ++i) {
+        uint8_t b = filtered[i];
+        pbw_write_bits(&bw, (uint64_t)codes[b], (uint32_t)lens[b]);
+    }
+    pbw_write_bits(&bw, (uint64_t)codes[256], (uint32_t)lens[256]);
+    if (!j->is_last) {
+        pbw_write_bits(&bw, 0ULL, 3u);
+        pbw_flush_to_byte(&bw);
+        if (pbw_reserve(&bw, 4u)) {
+            bw.data[bw.len++] = 0x00u;
+            bw.data[bw.len++] = 0x00u;
+            bw.data[bw.len++] = 0xFFu;
+            bw.data[bw.len++] = 0xFFu;
+        }
+    } else {
+        pbw_flush_to_byte(&bw);
+    }
+    free(filtered);
+    if (bw.oom) {
+        free(bw.data);
+        j->failed = 1;
+        return;
+    }
+    j->deflate_out = bw.data;
+    j->deflate_len = bw.len;
+}
+
+static inline void put_be32(uint8_t *dst, uint32_t v) {
+    dst[0] = (uint8_t)((v >> 24u) & 0xFFu);
+    dst[1] = (uint8_t)((v >> 16u) & 0xFFu);
+    dst[2] = (uint8_t)((v >> 8u) & 0xFFu);
+    dst[3] = (uint8_t)(v & 0xFFu);
+}
+
+// Returns 0 on success (*out_len written), -2 if image below parallel threshold (caller uses scalar fallback),
+// -3 if out_cap too small (*out_len set to required size), or negative on error.
+int32_t huiyu_sd_encode_png_rgb8(
+    const uint8_t *rgb,
+    uint32_t width,
+    uint32_t height,
+    uint8_t *out_buf,
+    uint64_t out_cap,
+    uint64_t *out_len
+) {
+    if (rgb == NULL || out_buf == NULL || out_len == NULL || width == 0u || height == 0u) {
+        return -1;
+    }
+    *out_len = 0ULL;
+    size_t stride = (size_t)width * 3u;
+    size_t expected = stride * (size_t)height;
+    if (expected < HUIYU_PARALLEL_PNG_MIN_BYTES || height < HUIYU_PARALLEL_PNG_MIN_ROWS) {
+        return -2;
+    }
+    InitOnceExecuteOnce(&g_png_tables_once, huiyu_png_tables_init_cb, NULL, NULL);
+    uint32_t strips = huiyu_cpu_pool_max_parallelism();
+    if (strips < 2u) strips = 2u;
+    if (strips > 8u) strips = 8u;
+    uint32_t max_by_rows = height / 8u;
+    if (max_by_rows < 1u) max_by_rows = 1u;
+    if (strips > max_by_rows) strips = max_by_rows;
+
+    PngStripJob jobs[8];
+    memset(jobs, 0, sizeof(jobs));
+    int use_avx2 = huiyu_cpu_has_avx2();
+    uint32_t base_rows = height / strips;
+    uint32_t extra_rows = height % strips;
+    uint32_t y = 0u;
+    for (uint32_t i = 0u; i < strips; ++i) {
+        uint32_t cnt = base_rows + (i < extra_rows ? 1u : 0u);
+        jobs[i].raw = rgb;
+        jobs[i].stride = stride;
+        jobs[i].y_start = y;
+        jobs[i].y_end = y + cnt;
+        jobs[i].is_last = (i + 1u == strips) ? 1 : 0;
+        jobs[i].use_avx2 = use_avx2;
+        y += cnt;
+    }
+    huiyu_cpu_pool_run(png_strip_pool_task, jobs, strips);
+
+    int any_fail = 0;
+    size_t total_deflate = 0u;
+    uint32_t combined_adler = 1u;
+    for (uint32_t i = 0u; i < strips; ++i) {
+        if (jobs[i].failed) {
+            any_fail = 1;
+            break;
+        }
+        total_deflate += jobs[i].deflate_len;
+        if (i == 0u) {
+            combined_adler = jobs[i].adler;
+        } else {
+            combined_adler = adler32_combine(combined_adler, jobs[i].adler, jobs[i].raw_filtered_len);
+        }
+    }
+    size_t zlib_len = 2u + total_deflate + 4u;
+    size_t total_png = 8u + (12u + 13u) + (12u + zlib_len) + 12u;
+    if (any_fail || (uint64_t)total_png > out_cap) {
+        for (uint32_t i = 0u; i < strips; ++i) free(jobs[i].deflate_out);
+        *out_len = (uint64_t)total_png;
+        return any_fail ? -4 : -3;
+    }
+
+    uint8_t *w = out_buf;
+    static const uint8_t PNG_SIG[8] = { 137u, 80u, 78u, 71u, 13u, 10u, 26u, 10u };
+    memcpy(w, PNG_SIG, 8u);
+    w += 8u;
+
+    // IHDR
+    uint8_t ihdr[13];
+    put_be32(ihdr, width);
+    put_be32(ihdr + 4u, height);
+    ihdr[8] = 8u;
+    ihdr[9] = 2u; // RGB8
+    ihdr[10] = 0u;
+    ihdr[11] = 0u;
+    ihdr[12] = 0u;
+    put_be32(w, 13u);
+    w += 4u;
+    memcpy(w, "IHDR", 4u);
+    memcpy(w + 4u, ihdr, 13u);
+    uint32_t ihdr_crc = crc32_update_fast(0u, w, 17u);
+    w += 17u;
+    put_be32(w, ihdr_crc);
+    w += 4u;
+
+    // IDAT
+    put_be32(w, (uint32_t)zlib_len);
+    w += 4u;
+    uint8_t *idat_start = w;
+    memcpy(w, "IDAT", 4u);
+    w += 4u;
+    w[0] = 0x78u;
+    w[1] = 0x01u;
+    w += 2u;
+    uint32_t idat_crc = crc32_update_fast(0u, idat_start, 6u);
+    for (uint32_t i = 0u; i < strips; ++i) {
+        memcpy(w, jobs[i].deflate_out, jobs[i].deflate_len);
+        idat_crc = crc32_update_fast(idat_crc, jobs[i].deflate_out, jobs[i].deflate_len);
+        w += jobs[i].deflate_len;
+        free(jobs[i].deflate_out);
+    }
+    uint8_t adler_be[4];
+    put_be32(adler_be, combined_adler);
+    memcpy(w, adler_be, 4u);
+    idat_crc = crc32_update_fast(idat_crc, adler_be, 4u);
+    w += 4u;
+    put_be32(w, idat_crc);
+    w += 4u;
+
+    // IEND
+    static const uint8_t IEND_CHUNK[12] = { 0u, 0u, 0u, 0u, 'I', 'E', 'N', 'D', 0xAEu, 0x42u, 0x60u, 0x82u };
+    memcpy(w, IEND_CHUNK, 12u);
+    w += 12u;
+
+    *out_len = (uint64_t)(w - out_buf);
+    return 0;
+}
+
+// Exact-size parallel SIMD PNG encoder returning an opaque C heap buffer handle
+// so Blood only allocates the exact compressed PNG size (zero 1.5x over-allocation zero-fill).
+int32_t huiyu_sd_encode_png_rgb8_alloc(
+    const uint8_t *rgb,
+    uint32_t width,
+    uint32_t height,
+    uint64_t *out_handle,
+    uint64_t *out_len
+) {
+    if (rgb == NULL || out_handle == NULL || out_len == NULL || width == 0u || height == 0u) {
+        return -1;
+    }
+    *out_handle = 0ULL;
+    *out_len = 0ULL;
+    size_t stride = (size_t)width * 3u;
+    size_t expected = stride * (size_t)height;
+    if (expected < HUIYU_PARALLEL_PNG_MIN_BYTES || height < HUIYU_PARALLEL_PNG_MIN_ROWS) {
+        return -2;
+    }
+    InitOnceExecuteOnce(&g_png_tables_once, huiyu_png_tables_init_cb, NULL, NULL);
+    uint32_t strips = huiyu_cpu_pool_max_parallelism();
+    if (strips < 2u) strips = 2u;
+    if (strips > 8u) strips = 8u;
+    uint32_t max_by_rows = height / 8u;
+    if (max_by_rows < 1u) max_by_rows = 1u;
+    if (strips > max_by_rows) strips = max_by_rows;
+
+    PngStripJob jobs[8];
+    memset(jobs, 0, sizeof(jobs));
+    int use_avx2 = huiyu_cpu_has_avx2();
+    uint32_t base_rows = height / strips;
+    uint32_t extra_rows = height % strips;
+    uint32_t y = 0u;
+    for (uint32_t i = 0u; i < strips; ++i) {
+        uint32_t cnt = base_rows + (i < extra_rows ? 1u : 0u);
+        jobs[i].raw = rgb;
+        jobs[i].stride = stride;
+        jobs[i].y_start = y;
+        jobs[i].y_end = y + cnt;
+        jobs[i].is_last = (i + 1u == strips) ? 1 : 0;
+        jobs[i].use_avx2 = use_avx2;
+        y += cnt;
+    }
+    huiyu_cpu_pool_run(png_strip_pool_task, jobs, strips);
+
+    int any_fail = 0;
+    size_t total_deflate = 0u;
+    uint32_t combined_adler = 1u;
+    for (uint32_t i = 0u; i < strips; ++i) {
+        if (jobs[i].failed) {
+            any_fail = 1;
+            break;
+        }
+        total_deflate += jobs[i].deflate_len;
+        if (i == 0u) {
+            combined_adler = jobs[i].adler;
+        } else {
+            combined_adler = adler32_combine(combined_adler, jobs[i].adler, jobs[i].raw_filtered_len);
+        }
+    }
+    size_t zlib_len = 2u + total_deflate + 4u;
+    size_t total_png = 8u + (12u + 13u) + (12u + zlib_len) + 12u;
+    uint8_t *out_buf = any_fail ? NULL : (uint8_t *)malloc(total_png);
+    if (out_buf == NULL) {
+        for (uint32_t i = 0u; i < strips; ++i) free(jobs[i].deflate_out);
+        return -4;
+    }
+
+    uint8_t *w = out_buf;
+    static const uint8_t PNG_SIG[8] = { 137u, 80u, 78u, 71u, 13u, 10u, 26u, 10u };
+    memcpy(w, PNG_SIG, 8u);
+    w += 8u;
+
+    uint8_t ihdr[13];
+    put_be32(ihdr, width);
+    put_be32(ihdr + 4u, height);
+    ihdr[8] = 8u;
+    ihdr[9] = 2u;
+    ihdr[10] = 0u;
+    ihdr[11] = 0u;
+    ihdr[12] = 0u;
+    put_be32(w, 13u);
+    w += 4u;
+    memcpy(w, "IHDR", 4u);
+    memcpy(w + 4u, ihdr, 13u);
+    uint32_t ihdr_crc = crc32_update_fast(0u, w, 17u);
+    w += 17u;
+    put_be32(w, ihdr_crc);
+    w += 4u;
+
+    put_be32(w, (uint32_t)zlib_len);
+    w += 4u;
+    uint8_t *idat_start = w;
+    memcpy(w, "IDAT", 4u);
+    w += 4u;
+    w[0] = 0x78u;
+    w[1] = 0x01u;
+    w += 2u;
+    uint32_t idat_crc = crc32_update_fast(0u, idat_start, 6u);
+    for (uint32_t i = 0u; i < strips; ++i) {
+        memcpy(w, jobs[i].deflate_out, jobs[i].deflate_len);
+        idat_crc = crc32_update_fast(idat_crc, jobs[i].deflate_out, jobs[i].deflate_len);
+        w += jobs[i].deflate_len;
+        free(jobs[i].deflate_out);
+    }
+    uint8_t adler_be[4];
+    put_be32(adler_be, combined_adler);
+    memcpy(w, adler_be, 4u);
+    idat_crc = crc32_update_fast(idat_crc, adler_be, 4u);
+    w += 4u;
+    put_be32(w, idat_crc);
+    w += 4u;
+
+    static const uint8_t IEND_CHUNK[12] = { 0u, 0u, 0u, 0u, 'I', 'E', 'N', 'D', 0xAEu, 0x42u, 0x60u, 0x82u };
+    memcpy(w, IEND_CHUNK, 12u);
+    w += 12u;
+
+    *out_handle = (uint64_t)(uintptr_t)out_buf;
+    *out_len = (uint64_t)(w - out_buf);
+    return 0;
+}
+
+int32_t huiyu_sd_buf_copy_free(uint64_t handle, uint8_t *dst, uint64_t len) {
+    if (handle == 0ULL) return -1;
+    uint8_t *src = (uint8_t *)(uintptr_t)handle;
+    if (dst != NULL && len > 0ULL) {
+        memcpy(dst, src, (size_t)len);
+    }
+    free(src);
     return 0;
 }
 

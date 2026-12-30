@@ -161,6 +161,45 @@ pub struct LiveGpuQueueSnapshot {
     pub last_wait_ms: Option<u64>
     pub last_run_ms: Option<u64>
     pub active_run_ms: Option<u64>
+    pub lora_pool_count: u64 = 0u64
+    pub lora_pool_bytes: u64 = 0u64
+    pub lora_pool_hits: u64 = 0u64
+    pub lora_pool_recycles: u64 = 0u64
+    pub cond_cache_count: u64 = 0u64
+    pub cond_cache_hits: u64 = 0u64
+    pub cond_prewarms: u64 = 0u64
+}
+
+@derive(Eq, Show)
+pub struct PrewarmRecipeRequest {
+    pub model_id: str
+    pub models_root: str
+    pub prompt: str = ""
+    pub negative_prompt: str = ""
+    pub cfg: f64 = 0.0f64
+    pub loras: Vec<huiyu_sd_cpp_ffi.LoraSpec> = []
+    pub recipe_warm: bool = false
+    pub model_switch: bool = false
+}
+
+@derive(Eq, Show)
+pub struct PrewarmOutcome {
+    pub state: str
+    pub recipe_warm: bool = false
+    pub recipe_cached: bool = false
+}
+
+const MAX_LORA_POOL_ENTRIES: u64 = 8u64
+const MAX_SINGLE_LORA_BYTES: u64 = 512u64 * 1024u64 * 1024u64
+const MAX_LORA_POOL_BYTES: u64 = 2u64 * 1024u64 * 1024u64 * 1024u64
+const MAX_CONDITIONING_CACHE: u64 = 32u64
+
+@derive(Eq, Show)
+priv struct PooledLoraEntry {
+    pub norm_path: str
+    pub basename: str
+    pub size_bytes: u64
+    pub mtime_ns: i64
 }
 
 priv struct HiresPlan {
@@ -232,7 +271,16 @@ priv linear struct ActiveSdJob {
 priv linear struct SdRenderStore {
     pub session: Option<huiyu_sd_cpp_ffi.SdAsyncSession>
     pub loaded_model_key: str
+    pub loaded_base_key: str
     pub resident_model_id: Option<str>
+    pub resident_unpacked_no_wtype_key: str
+    pub lora_pool: Vec<PooledLoraEntry>
+    pub lora_pool_bytes: u64
+    pub lora_pool_hits: u64
+    pub lora_pool_recycles: u64
+    pub cond_cache: Vec<str>
+    pub cond_cache_hits: u64
+    pub cond_prewarms: u64
     pub upscaler: Option<huiyu_sd_cpp_ffi.SdUpscaler>
     pub loaded_upscaler_path: str
     pub active: Option<ActiveSdJob>
@@ -503,7 +551,10 @@ pub fn resolve_effective_loras_root(models_root: str) -> str needs { WorkspaceEn
 
 priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
     let SdRenderStore {
-        session, loaded_model_key: _, resident_model_id: _, upscaler, loaded_upscaler_path: _,
+        session, loaded_model_key: _, loaded_base_key: _, resident_model_id: _, resident_unpacked_no_wtype_key: _,
+        lora_pool: _, lora_pool_bytes: _, lora_pool_hits: _, lora_pool_recycles: _,
+        cond_cache: _, cond_cache_hits: _, cond_prewarms: _,
+        upscaler, loaded_upscaler_path: _,
         active, pending_queue: _, queue_paused: _, sd_cpp_loads: _, last_wait_ms: _, last_run_ms: _,
         finished: _, images: _, previews: _, preview_jpegs: _, image_order: _, next_seq: _,
         last_used_ns: _, last_pressure_check_ns: _, resident_reclaimable_bytes: _, resident_idle_ttl_ns: _,
@@ -534,7 +585,16 @@ priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>>
     std.sync.Shared.new_mutex(SdRenderStore {
         session: .None,
         loaded_model_key: "",
+        loaded_base_key: "",
         resident_model_id: .None,
+        resident_unpacked_no_wtype_key: "",
+        lora_pool: Vec.new<PooledLoraEntry>(),
+        lora_pool_bytes: 0u64,
+        lora_pool_hits: 0u64,
+        lora_pool_recycles: 0u64,
+        cond_cache: Vec.new<str>(),
+        cond_cache_hits: 0u64,
+        cond_prewarms: 0u64,
         upscaler: .None,
         loaded_upscaler_path: "",
         active: .None,
@@ -554,6 +614,319 @@ priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>>
         resident_reclaimable_bytes: 0u64,
         resident_idle_ttl_ns: 0u64,
     })
+}
+
+priv fn reset_resident_session_locked(mut st: SdRenderStore) needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    match std.mem.replace(mut st.session, .None) {
+        .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
+        .None => {}
+    }
+    st.loaded_model_key = ""
+    st.loaded_base_key = ""
+    st.resident_model_id = .None
+    st.resident_unpacked_no_wtype_key = ""
+    st.lora_pool = Vec.new<PooledLoraEntry>()
+    st.lora_pool_bytes = 0u64
+    st.cond_cache = Vec.new<str>()
+    st.resident_reclaimable_bytes = 0u64
+    st.resident_idle_ttl_ns = 0u64
+}
+
+priv fn norm_lora_path_key(raw: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(raw.len())
+    for i in 0u64..raw.len() {
+        let b = raw.byte(i)
+        if b == 47u8 {
+            out.push_byte(92u8)
+        } else if b >= 65u8 && b <= 90u8 {
+            out.push_byte(b + 32u8)
+        } else {
+            out.push_byte(b)
+        }
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => raw.clone() }
+}
+
+priv fn norm_lora_basename(norm_p: str) -> str {
+    let last_sep = 0u64
+    let found = false
+    for i in 0u64..norm_p.len() {
+        if norm_p.byte(i) == 92u8 {
+            last_sep = i
+            found = true
+        }
+    }
+    if found { norm_p[(last_sep + 1u64)..norm_p.len()].clone() } else { norm_p.clone() }
+}
+
+priv fn parse_lora_wire_paths(wire: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    if wire.is_empty() {
+        return out
+    }
+    let n = wire.len()
+    let i = 0u64
+    while i < n {
+        let start = i
+        while i < n && wire.byte(i) != 59u8 {
+            i += 1u64
+        }
+        let seg = wire[start..i].clone()
+        let bar_opt: Option<u64> = for j in 0u64..seg.len() {
+            if seg.byte(j) == 124u8 {
+                break .Some(j)
+            }
+        } else {
+            .None
+        }
+        if bar_opt is .Some(bar) {
+            if bar > 0u64 {
+                out.push(seg[0u64..bar].clone())
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+priv fn stat_lora_identity(path: str) -> Option<(u64, i64)> needs { std.sys.Fs } {
+    try {
+        let st = std.sys.Fs.stat(path)?
+        if st.len == 0u64 { .None } else { .Some((st.len, st.modified.ns)) }
+    } catch {
+        std.sys.IoError { .. } => .None
+    }
+}
+
+priv fn session_base_model_key(cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig) -> str {
+    "${cfg.diffusion_path}|${cfg.llm_path}|${cfg.vae_path}|${cfg.tokenizer_path}|${cfg.sd_dll_dir}|${cfg.backend}|${cfg.linear_type}|${cfg.wtype}|${cfg.sage_attn}|${cfg.model_args}"
+}
+
+priv fn session_model_key_without_wtype(cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig) -> str {
+    "${cfg.diffusion_path}|${cfg.llm_path}|${cfg.vae_path}|${cfg.tokenizer_path}|${cfg.sd_dll_dir}|${cfg.backend}|${cfg.linear_type}||${cfg.sage_attn}|${cfg.model_args}"
+}
+
+priv struct CondCacheKeyInput {
+    pub model_key: str
+    pub loras_wire: str
+    pub prompt: str
+    pub neg_prompt: str
+    pub cfg_scale: f64
+}
+
+priv fn conditioning_cache_key(k: CondCacheKeyInput) -> str {
+    let p_trim = k.prompt.trim()
+    if p_trim.is_empty() {
+        return ""
+    }
+    let has_neg = if k.cfg_scale > 1.0f64 { "1" } else { "0" }
+    "${k.model_key}|${k.loras_wire}|${has_neg}|${p_trim}|${k.neg_prompt.trim()}"
+}
+
+priv fn cond_cache_contains(st: SdRenderStore, key: str) -> bool {
+    if key.is_empty() { return false }
+    for i in 0u64..st.cond_cache.len() {
+        if st.cond_cache[i] == key {
+            return true
+        }
+    }
+    false
+}
+
+priv fn cond_cache_record(mut st: SdRenderStore, key: str) {
+    if key.is_empty() { return }
+    let next = Vec.with_capacity<str>(MAX_CONDITIONING_CACHE)
+    for i in 0u64..st.cond_cache.len() {
+        if st.cond_cache[i] != key {
+            next.push(st.cond_cache[i].clone())
+        }
+    }
+    if next.len() >= MAX_CONDITIONING_CACHE {
+        let trimmed = Vec.with_capacity<str>(MAX_CONDITIONING_CACHE)
+        for i in 1u64..next.len() {
+            trimmed.push(next[i].clone())
+        }
+        trimmed.push(key.clone())
+        st.cond_cache = trimmed
+    } else {
+        next.push(key.clone())
+        st.cond_cache = next
+    }
+}
+
+priv fn lora_pool_touch(mut st: SdRenderStore, norm_path: str) {
+    let next = Vec.with_capacity<PooledLoraEntry>(st.lora_pool.len())
+    let found: Option<PooledLoraEntry> = .None
+    for i in 0u64..st.lora_pool.len() {
+        if st.lora_pool[i].norm_path == norm_path {
+            found = .Some(st.lora_pool[i].clone())
+        } else {
+            next.push(st.lora_pool[i].clone())
+        }
+    }
+    if found is .Some(e) {
+        next.push(e)
+        st.lora_pool = next
+    }
+}
+
+/// Validates and admits LoRAs into the bounded CPU main-memory LRU pool (<= 8 LoRAs, <= 2 GiB RAM)
+/// for hot-switching on a resident Anima worker. Returns true if the resident worker can hot-switch
+/// in place; false if the caller must cleanly recycle the worker context (e.g. pool full, file
+/// edited on disk, filename collision, or insufficient host RAM / VRAM headroom).
+priv fn try_admit_anima_loras_locked(
+    mut st: SdRenderStore,
+    loras_wire: str,
+    reserve_vram_bytes: u64,
+) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    let req_paths = parse_lora_wire_paths(loras_wire)
+    if req_paths.is_empty() {
+        // Clearing attached LoRAs on a warm Anima worker is always safe (`sd_opt_set_loras(0)`).
+        if !st.lora_pool.is_empty() {
+            st.lora_pool_hits += 1u64
+        }
+        return true
+    }
+
+    // Require >= 2 GiB host RAM headroom before hot-switching adapters.
+    let host_ok = match huiyu_gpu_ffi.GpuRuntime.host_memory() {
+        .Some(hm) => {
+            let min_host = if hm.avail_phys < hm.avail_commit { hm.avail_phys } else { hm.avail_commit }
+            min_host >= 2u64 * huiyu_control.GIB
+        }
+        .None => false
+    }
+    if !host_ok {
+        return false
+    }
+
+    let pending = Vec.new<PooledLoraEntry>()
+    let pending_bytes: u64 = 0u64
+    let hit_paths = Vec.new<str>()
+
+    for i in 0u64..req_paths.len() {
+        let raw_p = req_paths[i]
+        let norm_p = norm_lora_path_key(raw_p)
+        let base_n = norm_lora_basename(norm_p)
+        let .Some((sz, mtime)) = stat_lora_identity(raw_p) else {
+            return false
+        }
+        let existing_idx: Option<u64> = .None
+        for k in 0u64..st.lora_pool.len() {
+            if st.lora_pool[k].norm_path == norm_p {
+                existing_idx = .Some(k)
+                break
+            }
+        }
+        if existing_idx is .Some(idx) {
+            if st.lora_pool[idx].size_bytes != sz || st.lora_pool[idx].mtime_ns != mtime {
+                // File changed on disk -> recycle worker cleanly to avoid stale adapter tensors.
+                return false
+            }
+            hit_paths.push(norm_p)
+        } else {
+            if sz == 0u64 || sz > MAX_SINGLE_LORA_BYTES {
+                return false
+            }
+            // Enforce filename immutability (matches `c_allow_file_access` basename guard).
+            for k in 0u64..st.lora_pool.len() {
+                if st.lora_pool[k].basename == base_n {
+                    return false
+                }
+            }
+            let dup = for k in 0u64..pending.len() {
+                if pending[k].norm_path == norm_p {
+                    break true
+                }
+                if pending[k].basename == base_n {
+                    return false
+                }
+            } else {
+                false
+            }
+            if !dup {
+                pending_bytes += sz
+                pending.push(PooledLoraEntry {
+                    norm_path: norm_p,
+                    basename: base_n,
+                    size_bytes: sz,
+                    mtime_ns: mtime,
+                })
+            }
+        }
+    }
+
+    // Bounded 8-LoRA / 2 GiB CPU RAM pool check: recycle worker cleanly instead of failing C allowlist.
+    if st.lora_pool.len() + pending.len() > MAX_LORA_POOL_ENTRIES {
+        return false
+    }
+    if st.lora_pool_bytes + pending_bytes > MAX_LORA_POOL_BYTES {
+        return false
+    }
+
+    // Verify VRAM headroom (+1 GiB for pool hit, +2 GiB for new LoRA admission),
+    // reclaiming lower-priority residents (upscaler / ORT / voice) first.
+    let headroom = if pending.is_empty() { huiyu_control.GIB } else { 2u64 * huiyu_control.GIB }
+    let needed = reserve_vram_bytes + headroom
+    let dev0 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let free0 = dev0.free_vram ?? 0u64
+    if free0 < needed {
+        if st.upscaler.is_some() {
+            match std.mem.replace(mut st.upscaler, .None) {
+                .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                .None => {}
+            }
+            st.loaded_upscaler_path = ""
+        }
+        let dev1 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        if (dev1.free_vram ?? 0u64) < needed {
+            let _ = OrtService.unload_all()
+            let _ = VoiceService.unload()
+        }
+        let dev2 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        if (dev2.free_vram ?? 0u64) < needed {
+            return false
+        }
+    }
+
+    for i in 0u64..pending.len() {
+        st.lora_pool_bytes += pending[i].size_bytes
+        st.lora_pool.push(pending[i].clone())
+    }
+    for i in 0u64..hit_paths.len() {
+        lora_pool_touch(mut st, hit_paths[i])
+    }
+    if pending.is_empty() && !hit_paths.is_empty() {
+        st.lora_pool_hits += 1u64
+    }
+    true
+}
+
+priv fn record_initial_loras_in_pool_locked(mut st: SdRenderStore, loras_wire: str) needs { std.sys.Fs } {
+    let req_paths = parse_lora_wire_paths(loras_wire)
+    for i in 0u64..req_paths.len() {
+        let raw_p = req_paths[i]
+        let norm_p = norm_lora_path_key(raw_p)
+        let base_n = norm_lora_basename(norm_p)
+        if stat_lora_identity(raw_p) is .Some((sz, mtime)) {
+            let exists = for k in 0u64..st.lora_pool.len() {
+                if st.lora_pool[k].norm_path == norm_p {
+                    break true
+                }
+            } else {
+                false
+            }
+            if !exists && st.lora_pool.len() < MAX_LORA_POOL_ENTRIES {
+                st.lora_pool_bytes += sz
+                st.lora_pool.push(PooledLoraEntry {
+                    norm_path: norm_p,
+                    basename: base_n,
+                    size_bytes: sz,
+                    mtime_ns: mtime,
+                })
+            }
+        }
+    }
 }
 
 priv fn release_sd_render_shared(
@@ -1014,16 +1387,30 @@ priv fn start_queued_job_locked(
     st.last_wait_ms = .Some(wait_ms)
     st.last_used_ns = now_ns
 
-    // Release old model BEFORE probing VRAM when switching families/models so planner sees real free headroom
-    if st.loaded_model_key != job.model_key && st.session.is_some() {
-        match std.mem.replace(mut st.session, .None) {
-            .Some(old_sess) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_sess)
-            .None => {}
+    // Check if the resident Anima session can hot-switch LoRAs via the bounded 8-LoRA / 2 GiB LRU pool.
+    // For Anima, compare the VRAM-placement-independent base model key so already-resident VRAM occupancy
+    // never triggers false worker reloads on subsequent requests for the same checkpoint!
+    let job_base_key = session_base_model_key(job.sess_cfg)
+    let job_no_wtype_key = session_model_key_without_wtype(job.sess_cfg)
+    let can_reuse_same_model = st.session.is_some() && (
+        if job.family == "anima" {
+            st.loaded_base_key == job_base_key
+            || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
+        } else {
+            st.loaded_model_key == job.model_key
         }
-        st.loaded_model_key = ""
-        st.resident_model_id = .None
-        st.resident_reclaimable_bytes = 0u64
-        st.resident_idle_ttl_ns = 0u64
+    )
+    if can_reuse_same_model && job.family == "anima" {
+        let has_hf_now = job.hires_plan.is_some()
+        let hf_sc_now = match job.hires_plan { .Some(hp) => hp.scale, .None => 1.0f64 }
+        let act_res = anima_activation_reserve_bytes(job.cmd.width.to_u32(), job.cmd.height.to_u32(), has_hf_now, hf_sc_now)
+        if !try_admit_anima_loras_locked(mut st, job.cmd.loras_spec, act_res) {
+            st.lora_pool_recycles += 1u64
+            reset_resident_session_locked(mut st)
+        }
+    } else if !can_reuse_same_model && st.session.is_some() {
+        // Release old model BEFORE probing VRAM when switching families/models so planner sees real free headroom
+        reset_resident_session_locked(mut st)
     }
 
     let residents = collect_vram_residents_locked(st)
@@ -1085,22 +1472,29 @@ priv fn start_queued_job_locked(
     execute_reclamation_plan_locked(mut st, plan)
     let lease_id = lease.id()
 
-    let switched_model = st.loaded_model_key != job.model_key
-    if switched_model {
-        match std.mem.replace(mut st.session, .None) {
-            .Some(old_sess) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_sess)
-            .None => {}
+    let still_compatible = st.session.is_some() && (
+        if job.family == "anima" {
+            st.loaded_base_key == job_base_key
+            || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
+        } else {
+            st.loaded_model_key == job.model_key
         }
-        st.loaded_model_key = ""
-        st.resident_model_id = .None
-        st.resident_reclaimable_bytes = 0u64
-        st.resident_idle_ttl_ns = 0u64
+    )
+    if !still_compatible && st.session.is_some() {
+        reset_resident_session_locked(mut st)
     }
     // Live post-eviction VRAM re-check before launching a new Anima session (prevents
     // MOSS -> Anima or cold large-canvas OOM aborts when desktop/Live2D occupies 2-3+ GiB).
     let eff_sess_cfg = job.sess_cfg.clone()
     let eff_cmd = job.cmd.clone()
     let eff_model_key = job.model_key.clone()
+    if st.session.is_some() && job.family == "anima" && !eff_sess_cfg.eager_load && st.loaded_model_key.contains("|true|") {
+        // Reusing an already-resident eager Anima worker: do not inherit stale disk-offload vae_tiling
+        // that was computed at enqueue time while this very worker occupied VRAM.
+        if eff_cmd.width <= 1536i32 && eff_cmd.height <= 1536i32 {
+            eff_cmd.vae_tiling_enabled = false
+        }
+    }
     if st.session.is_none() && job.family == "anima" {
         let live_dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
         if live_dev.free_vram is .Some(free_now) {
@@ -1110,7 +1504,17 @@ priv fn start_queued_job_locked(
             let has_hf = job.hires_plan.is_some()
             let hf_sc = match job.hires_plan { .Some(hp) => hp.scale, .None => 1.0f64 }
             let res_b = anima_activation_reserve_bytes(eff_cmd.width.to_u32(), eff_cmd.height.to_u32(), has_hf, hf_sc)
-            if eff_sess_cfg.eager_load && free_now < (min_b + res_b) {
+            if !eff_sess_cfg.eager_load && free_now >= (min_b + res_b) {
+                // Old worker was released and GPU now has ample headroom: restore full resident eager_load!
+                eff_sess_cfg.eager_load = true
+                eff_sess_cfg.params_backend = ""
+                eff_sess_cfg.disable_prefetch = false
+                eff_sess_cfg.max_vram = ""
+                eff_model_key = session_model_key(eff_sess_cfg)
+                if eff_cmd.width <= 1536i32 && eff_cmd.height <= 1536i32 {
+                    eff_cmd.vae_tiling_enabled = false
+                }
+            } else if eff_sess_cfg.eager_load && free_now < (min_b + res_b) {
                 let budget_g = if free_now > res_b { (free_now - res_b) / huiyu_control.GIB } else { 6u64 }
                 let clamped_g = if budget_g < 4u64 { 4u64 } else if budget_g > 10u64 { 10u64 } else { budget_g }
                 eff_sess_cfg.eager_load = false
@@ -1142,10 +1546,19 @@ priv fn start_queued_job_locked(
                 let opened = huiyu_sd_cpp_ffi.SdRuntime.open_async(eff_sess_cfg)?
                 let (reclaim_b, ttl_ns) = compute_resident_vram_policy(job.model_id, eff_sess_cfg)
                 st.loaded_model_key = eff_model_key.clone()
+                st.loaded_base_key = session_base_model_key(eff_sess_cfg)
                 st.resident_model_id = .Some(job.model_id.clone())
+                st.resident_unpacked_no_wtype_key = if job.family == "anima" && eff_sess_cfg.wtype.is_empty() {
+                    session_model_key_without_wtype(eff_sess_cfg)
+                } else {
+                    ""
+                }
                 st.resident_reclaimable_bytes = reclaim_b
                 st.resident_idle_ttl_ns = ttl_ns
                 st.sd_cpp_loads += 1u64
+                if job.family == "anima" && !eff_cmd.loras_spec.is_empty() {
+                    record_initial_loras_in_pool_locked(mut st, eff_cmd.loras_spec)
+                }
                 .Ok(move opened)
             } catch {
                 err => .Err(err)
@@ -1192,6 +1605,16 @@ priv fn start_queued_job_locked(
         }
     }
 
+    let submit_ck = conditioning_cache_key(CondCacheKeyInput {
+        model_key: st.loaded_base_key.clone(),
+        loras_wire: eff_cmd.loras_spec.clone(),
+        prompt: eff_cmd.prompt.clone(),
+        neg_prompt: eff_cmd.neg_prompt.clone(),
+        cfg_scale: eff_cmd.cfg,
+    })
+    if cond_cache_contains(st, submit_ck) {
+        st.cond_cache_hits += 1u64
+    }
     let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
         .Ok(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, eff_cmd, job.init_rgb.view_of(), job.mask_gray.view_of())?)
     } catch {
@@ -1316,6 +1739,279 @@ priv fn build_queue_snapshot_locked(st: view SdRenderStore, now_ns: u64) -> Live
         last_wait_ms: st.last_wait_ms,
         last_run_ms: st.last_run_ms,
         active_run_ms,
+        lora_pool_count: st.lora_pool.len(),
+        lora_pool_bytes: st.lora_pool_bytes,
+        lora_pool_hits: st.lora_pool_hits,
+        lora_pool_recycles: st.lora_pool_recycles,
+        cond_cache_count: st.cond_cache.len(),
+        cond_cache_hits: st.cond_cache_hits,
+        cond_prewarms: st.cond_prewarms,
+    }
+}
+
+priv fn prewarm_recipe_impl(
+    state: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
+    req: PrewarmRecipeRequest,
+) -> PrewarmOutcome needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let loras_wire_res: Result<str, huiyu_sd_cpp_ffi.SdError> = try {
+        .Ok(huiyu_sd_cpp_ffi.encode_loras_wire(req.loras.view_of())?)
+    } catch {
+        err => .Err(err)
+    }
+    let .Ok(loras_wire) = loras_wire_res else {
+        return PrewarmOutcome { state: "unsupported" }
+    }
+    let has_loras = !loras_wire.is_empty()
+    let (sess_cfg, spec) = match resolve_session_config_strict(req.models_root, req.model_id, has_loras, "auto", dev.total_vram, dev.free_vram, huiyu_control.GIB) {
+        .Ok(pair) => pair
+        .Err(_) => return PrewarmOutcome { state: "unsupported" }
+    }
+    let target_key = session_model_key(sess_cfg)
+    let target_base_key = session_base_model_key(sess_cfg)
+    let target_no_wtype = session_model_key_without_wtype(sess_cfg)
+    let is_moss = spec.family == "moss-image"
+    let default_cfg = if is_moss {
+        if spec.cfg > 0.0f64 { spec.cfg } else { 1.0f64 }
+    } else if spec.cfg > 1.0f64 {
+        spec.cfg
+    } else {
+        4.5f64
+    }
+    let prime_cfg = if req.cfg > 0.0f64 && req.cfg <= 20.0f64 { req.cfg } else { default_cfg }
+    let warm_prompt = req.prompt.trim()
+    let warm_neg = if req.recipe_warm { req.negative_prompt.trim() } else { "" }
+    let has_recipe = req.recipe_warm && !warm_prompt.is_empty()
+    let prime_prompt = if !warm_prompt.is_empty() { warm_prompt.clone() } else { "1girl, solo" }
+    let now_ns = std.sys.Clock.now()
+
+    std.sync.Shared.with_mutex(state) { mut st =>
+        if st.active.is_some() || !st.pending_queue.is_empty() || st.queue_paused {
+            return PrewarmOutcome { state: "busy" }
+        }
+
+        let same_model = st.session.is_some() && (
+            if spec.family == "anima" {
+                st.loaded_base_key == target_base_key
+                || (!has_loras && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == target_no_wtype)
+            } else {
+                st.loaded_model_key == target_key
+            }
+        )
+        let eff_base_key = if same_model { st.loaded_base_key.clone() } else { target_base_key.clone() }
+        let cond_key = if has_recipe {
+            conditioning_cache_key(CondCacheKeyInput {
+                model_key: eff_base_key.clone(),
+                loras_wire: loras_wire.clone(),
+                prompt: warm_prompt.clone(),
+                neg_prompt: warm_neg.clone(),
+                cfg_scale: prime_cfg,
+            })
+        } else {
+            ""
+        }
+
+        if same_model {
+            if !has_recipe {
+                return PrewarmOutcome { state: "ready" }
+            }
+            if cond_cache_contains(st, cond_key) {
+                st.cond_cache_hits += 1u64
+                return PrewarmOutcome { state: "ready", recipe_warm: true, recipe_cached: true }
+            }
+            if spec.family == "anima" && !try_admit_anima_loras_locked(mut st, loras_wire, huiyu_control.GIB) {
+                return PrewarmOutcome { state: "skipped" }
+            }
+            let residents = collect_vram_residents_locked(st)
+            let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
+                .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
+                    0i32,
+                    .SpeculativePrewarm,
+                    2u64 * huiyu_control.GIB,
+                    residents,
+                    huiyu_control.VramDemand {
+                        required_free_bytes: 2u64 * huiyu_control.GIB,
+                        allow_voice_coexist: true,
+                        native_only: true,
+                        is_foreground: false,
+                    },
+                )?)
+            } catch {
+                e => .Err(e)
+            }
+            let .Ok(planned) = planned_res else { return PrewarmOutcome { state: "busy" } }
+            let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+            if !plan.allow_background {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                return PrewarmOutcome { state: "busy" }
+            }
+            let lease_id = lease.id()
+            let prime_cmd = huiyu_sd_cpp_ffi.WorkerCommand {
+                kind: "generate",
+                width: 512i32,
+                height: 512i32,
+                steps: 1i32,
+                cfg: prime_cfg,
+                seed: 1i64,
+                prompt: warm_prompt,
+                neg_prompt: warm_neg,
+                sampler: "euler",
+                scheduler: "simple",
+                loras_spec: loras_wire,
+                enable_preview: false,
+            }
+            let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = match st.session {
+                .Some(sess) => try {
+                    .Ok(huiyu_sd_cpp_ffi.SdRuntime.prewarm_with_cmd_async(sess, prime_cmd.clone())?)
+                } catch {
+                    e => .Err(e)
+                }
+                .None => .Err(huiyu_sd_cpp_ffi.SdError { code: -1i32, message: "missing session" })
+            }
+            match seq_res {
+                .Ok(seq) => {
+                    st.last_used_ns = now_ns
+                    put_active(mut st.active, ActiveSdJob {
+                        job_id: "prewarm-${seq}",
+                        model_id: spec.id,
+                        family: spec.family,
+                        seq,
+                        lease_id,
+                        mode: "prewarm",
+                        lora_count: req.loras.len(),
+                        lease: move lease,
+                        last_step: 0u64,
+                        last_state: .Queued,
+                        last_preview_seq: 0u64,
+                        hires_plan: .None,
+                        rcas_strength: 0.0f32,
+                        check_moss: false,
+                        is_prewarm: true,
+                        oom_retried: false,
+                        started_ns: now_ns,
+                        sess_cfg,
+                        cmd: prime_cmd,
+                        init_rgb: [],
+                        mask_gray: [],
+                        composite_ref: [],
+                        composite_mask: [],
+                    })
+                    return PrewarmOutcome { state: "warming", recipe_warm: true }
+                }
+                .Err(_) => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    return PrewarmOutcome { state: "busy" }
+                }
+            }
+        }
+
+        let residents = collect_vram_residents_locked(st)
+        let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
+            .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
+                0i32,
+                .SpeculativePrewarm,
+                2u64 * huiyu_control.GIB,
+                residents,
+                huiyu_control.VramDemand {
+                    required_free_bytes: 2u64 * huiyu_control.GIB,
+                    allow_voice_coexist: true,
+                    native_only: true,
+                    is_foreground: false,
+                },
+            )?)
+        } catch {
+            e => .Err(e)
+        }
+        let .Ok(planned) = planned_res else { return PrewarmOutcome { state: "busy" } }
+        let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+        if !plan.allow_background {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            return PrewarmOutcome { state: "busy" }
+        }
+        let lease_id = lease.id()
+
+        reset_resident_session_locked(mut st)
+
+        let sess_res: Result<huiyu_sd_cpp_ffi.SdAsyncSession, huiyu_sd_cpp_ffi.SdError> = try {
+            .Ok(huiyu_sd_cpp_ffi.SdRuntime.open_async(sess_cfg.clone())?)
+        } catch {
+            e => .Err(e)
+        }
+        let .Ok(sess) = sess_res else {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            return PrewarmOutcome { state: "unsupported" }
+        }
+        let (reclaim_b, ttl_ns) = compute_resident_vram_policy(spec.id, sess_cfg)
+        st.loaded_model_key = target_key
+        st.loaded_base_key = target_base_key
+        st.resident_model_id = .Some(spec.id.clone())
+        st.resident_unpacked_no_wtype_key = if spec.family == "anima" && sess_cfg.wtype.is_empty() {
+            target_no_wtype
+        } else {
+            ""
+        }
+        st.resident_reclaimable_bytes = reclaim_b
+        st.resident_idle_ttl_ns = ttl_ns
+        st.last_used_ns = now_ns
+        st.sd_cpp_loads += 1u64
+        if spec.family == "anima" && has_loras {
+            record_initial_loras_in_pool_locked(mut st, loras_wire)
+        }
+
+        let prime_cmd = huiyu_sd_cpp_ffi.WorkerCommand {
+            kind: "generate",
+            width: 512i32,
+            height: 512i32,
+            steps: 1i32,
+            cfg: prime_cfg,
+            seed: 1i64,
+            prompt: if has_recipe { warm_prompt } else { prime_prompt },
+            neg_prompt: warm_neg,
+            sampler: "euler",
+            scheduler: "simple",
+            loras_spec: loras_wire,
+            enable_preview: false,
+        }
+        let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
+            .Ok(huiyu_sd_cpp_ffi.SdRuntime.prewarm_with_cmd_async(sess, prime_cmd.clone())?)
+        } catch {
+            e => .Err(e)
+        }
+        put_session(mut st.session, move sess)
+        match seq_res {
+            .Ok(seq) => {
+                put_active(mut st.active, ActiveSdJob {
+                    job_id: "prewarm-${seq}",
+                    model_id: spec.id,
+                    family: spec.family,
+                    seq,
+                    lease_id,
+                    mode: "prewarm",
+                    lora_count: req.loras.len(),
+                    lease: move lease,
+                    last_step: 0u64,
+                    last_state: .Queued,
+                    last_preview_seq: 0u64,
+                    hires_plan: .None,
+                    rcas_strength: 0.0f32,
+                    check_moss: false,
+                    is_prewarm: true,
+                    oom_retried: false,
+                    started_ns: now_ns,
+                    sess_cfg,
+                    cmd: prime_cmd,
+                    init_rgb: [],
+                    mask_gray: [],
+                    composite_ref: [],
+                    composite_mask: [],
+                })
+                PrewarmOutcome { state: "warming", recipe_warm: has_recipe }
+            }
+            .Err(_) => {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                PrewarmOutcome { state: "busy" }
+            }
+        }
     }
 }
 
@@ -1332,6 +2028,7 @@ pub service SdRenderService {
     fn moss_vram_usage() -> (bool, u64, bool)
     fn set_queue_paused(paused: bool) -> LiveGpuQueueSnapshot
     fn prewarm(model_id: str, models_root: str) -> str
+    fn prewarm_recipe(req: PrewarmRecipeRequest) -> PrewarmOutcome
     fn cancel_prewarm() -> bool
     fn unload_session() -> bool
     fn has_resident_upscaler() -> bool
@@ -1568,7 +2265,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             }
             let t_png0 = std.sys.Clock.now()
             let png = try {
-                huiyu_sd_cpp_ffi.encode_rgb8_png(tw, th, resized.view_of())?
+                huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(tw, th, resized.view_of())?
             } catch {
                 err => {
                     huiyu_gpu_ffi.VramLease.release(move lease)
@@ -1947,6 +2644,14 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 }
                 .Ok((jid, "queued", lid, 0u64))
             } else {
+                // Immediately preempt any active speculative prewarm so formal foreground submissions never wait behind warmup!
+                if st.active is .Some(a) {
+                    if a.is_prewarm {
+                        if st.session is .Some(sess) {
+                            let _ = huiyu_sd_cpp_ffi.SdRuntime.cancel_async(sess, a.seq)
+                        }
+                    }
+                }
                 st.pending_queue.push(queued)
                 let pos = st.pending_queue.len()
                 .Ok((jid, "queued", 0u64, pos))
@@ -2135,112 +2840,14 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
     }
 
     fn prewarm(model_id: str, models_root: str) -> str {
-        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
-        let (sess_cfg, spec) = match resolve_session_config_strict(models_root, model_id, false, "auto", dev.total_vram, dev.free_vram, huiyu_control.GIB) {
-            .Ok(pair) => pair
-            .Err(_) => return "unsupported"
-        }
-        let target_key = session_model_key(sess_cfg)
-        let now_ns = std.sys.Clock.now()
-        std.sync.Shared.with_mutex(state) { mut st =>
-            if st.active.is_some() || !st.pending_queue.is_empty() || st.queue_paused {
-                return "busy"
-            }
-            if st.session.is_some() && st.loaded_model_key == target_key {
-                return "ready"
-            }
-            let residents = collect_vram_residents_locked(st)
-            let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
-                .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
-                    0i32,
-                    .SpeculativePrewarm,
-                    2u64 * huiyu_control.GIB,
-                    residents,
-                    huiyu_control.VramDemand {
-                        required_free_bytes: 2u64 * huiyu_control.GIB,
-                        allow_voice_coexist: true,
-                        native_only: true,
-                        is_foreground: false,
-                    },
-                )?)
-            } catch {
-                e => .Err(e)
-            }
-            let .Ok(planned) = planned_res else { return "busy" }
-            let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
-            if !plan.allow_background {
-                huiyu_gpu_ffi.VramLease.release(move lease)
-                return "busy"
-            }
-            let lease_id = lease.id()
+        prewarm_recipe_impl(state, PrewarmRecipeRequest {
+            model_id: model_id.clone(),
+            models_root: models_root.clone(),
+        }).state
+    }
 
-            match std.mem.replace(mut st.session, .None) {
-                .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
-                .None => {}
-            }
-            st.loaded_model_key = ""
-            st.resident_model_id = .None
-            st.resident_reclaimable_bytes = 0u64
-            st.resident_idle_ttl_ns = 0u64
-
-            let sess_res: Result<huiyu_sd_cpp_ffi.SdAsyncSession, huiyu_sd_cpp_ffi.SdError> = try {
-                .Ok(huiyu_sd_cpp_ffi.SdRuntime.open_async(sess_cfg.clone())?)
-            } catch {
-                e => .Err(e)
-            }
-            let .Ok(sess) = sess_res else {
-                huiyu_gpu_ffi.VramLease.release(move lease)
-                return "unsupported"
-            }
-            let (reclaim_b, ttl_ns) = compute_resident_vram_policy(spec.id, sess_cfg)
-            st.loaded_model_key = target_key
-            st.resident_model_id = .Some(spec.id.clone())
-            st.resident_reclaimable_bytes = reclaim_b
-            st.resident_idle_ttl_ns = ttl_ns
-            st.last_used_ns = now_ns
-            st.sd_cpp_loads += 1u64
-
-            let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
-                .Ok(huiyu_sd_cpp_ffi.SdRuntime.prewarm_async(sess)?)
-            } catch {
-                e => .Err(e)
-            }
-            put_session(mut st.session, move sess)
-            match seq_res {
-                .Ok(seq) => {
-                    put_active(mut st.active, ActiveSdJob {
-                        job_id: "prewarm-${seq}",
-                        model_id: spec.id,
-                        family: spec.family,
-                        seq,
-                        lease_id,
-                        mode: "prewarm",
-                        lora_count: 0u64,
-                        lease: move lease,
-                        last_step: 0u64,
-                        last_state: .Queued,
-                        last_preview_seq: 0u64,
-                        hires_plan: .None,
-                        rcas_strength: 0.0f32,
-                        check_moss: false,
-                        is_prewarm: true,
-                        oom_retried: false,
-                        started_ns: now_ns,
-                        sess_cfg,
-                        cmd: huiyu_sd_cpp_ffi.WorkerCommand { kind: "prewarm" },
-                        init_rgb: [],
-                        mask_gray: [],
-                        composite_ref: [],
-                        composite_mask: [],
-                    })
-                    "warming"
-                }
-                .Err(_) => {
-                    huiyu_gpu_ffi.VramLease.release(move lease)
-                    "busy"
-                }
-            }
-        }
+    fn prewarm_recipe(req: PrewarmRecipeRequest) -> PrewarmOutcome {
+        prewarm_recipe_impl(state, req)
     }
 
     fn cancel_prewarm() -> bool {
@@ -2272,12 +2879,9 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 return false
             }
             let unloaded = false
-            match std.mem.replace(mut st.session, .None) {
-                .Some(old_s) => {
-                    huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
-                    unloaded = true
-                }
-                .None => {}
+            if st.session.is_some() {
+                reset_resident_session_locked(mut st)
+                unloaded = true
             }
             match std.mem.replace(mut st.upscaler, .None) {
                 .Some(old_u) => {
@@ -2286,11 +2890,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 }
                 .None => {}
             }
-            st.loaded_model_key = ""
-            st.resident_model_id = .None
             st.loaded_upscaler_path = ""
-            st.resident_reclaimable_bytes = 0u64
-            st.resident_idle_ttl_ns = 0u64
             unloaded
         }
     }
@@ -2319,14 +2919,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 if st.session.is_some() && st.resident_idle_ttl_ns > 0u64 && st.last_used_ns > 0u64
                     && now_ns > st.last_used_ns && (now_ns - st.last_used_ns) >= st.resident_idle_ttl_ns
                 {
-                    match std.mem.replace(mut st.session, .None) {
-                        .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
-                        .None => {}
-                    }
-                    st.loaded_model_key = ""
-                    st.resident_model_id = .None
-                    st.resident_reclaimable_bytes = 0u64
-                    st.resident_idle_ttl_ns = 0u64
+                    reset_resident_session_locked(mut st)
                 }
                 // 3) External whole-card VRAM pressure guard (checked every 10s when idle >= 10s):
                 //    if another app drops free VRAM below 1.5 GiB, yield idle session cleanly.
@@ -2338,14 +2931,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
                     if dev.free_vram is .Some(free_b) {
                         if free_b < 1536u64 * 1024u64 * 1024u64 {
-                            match std.mem.replace(mut st.session, .None) {
-                                .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
-                                .None => {}
-                            }
-                            st.loaded_model_key = ""
-                            st.resident_model_id = .None
-                            st.resident_reclaimable_bytes = 0u64
-                            st.resident_idle_ttl_ns = 0u64
+                            reset_resident_session_locked(mut st)
                         }
                     }
                 }
@@ -2380,6 +2966,19 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             // Prewarm jobs have no PNG output and never emit user SSE frames
             if is_prewarm {
                 if p.state.is_terminal() {
+                    if p.state == .Completed {
+                        let ck = conditioning_cache_key(CondCacheKeyInput {
+                            model_key: st.loaded_base_key.clone(),
+                            loras_wire: cmd.loras_spec.clone(),
+                            prompt: cmd.prompt.clone(),
+                            neg_prompt: cmd.neg_prompt.clone(),
+                            cfg_scale: cmd.cfg,
+                        })
+                        if !ck.is_empty() {
+                            cond_cache_record(mut st, ck)
+                            st.cond_prewarms += 1u64
+                        }
+                    }
                     st.last_used_ns = now_ns
                     huiyu_gpu_ffi.VramLease.release(move lease)
                     if dispatch_next_queued_locked(mut st, now_ns) is .Some(ev) { out.push(ev) }
@@ -2419,7 +3018,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                         next_prev_seq = p.preview_seq
                     }
                     let prev_png: Option<Vec<u8>> = try {
-                        .Some(huiyu_sd_cpp_ffi.encode_rgb8_png(p.preview_width, p.preview_height, rgb.view_of())?)
+                        .Some(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(p.preview_width, p.preview_height, rgb.view_of())?)
                     } catch {
                         huiyu_sd_cpp_ffi.SdError { .. } => .None
                     }
@@ -2464,18 +3063,13 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     fb_cmd.vae_tile_overlap = 0.25f64
                     fb_cmd.enable_preview = false
 
-                    match std.mem.replace(mut st.session, .None) {
-                        .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
-                        .None => {}
-                    }
+                    reset_resident_session_locked(mut st)
                     // Also reclaim resident CUDA upscaler before conservative OOM retry
                     match std.mem.replace(mut st.upscaler, .None) {
                         .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
                         .None => {}
                     }
                     st.loaded_upscaler_path = ""
-                    st.loaded_model_key = ""
-                    st.resident_model_id = .None
 
                     let retry_sess_res: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
                         .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(fb_cfg)?)
@@ -2485,6 +3079,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     match retry_sess_res {
                         .Some(rsess) => {
                             st.loaded_model_key = session_model_key(fb_cfg)
+                            st.loaded_base_key = session_base_model_key(fb_cfg)
                             st.resident_model_id = .Some(model_id.clone())
                             st.sd_cpp_loads += 1u64
                             let rseq_opt: Option<u64> = try {
@@ -2533,12 +3128,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                 safe_cfg.backend = "cuda0,te=cpu"
                                 safe_cfg.eager_load = false
                                 safe_cfg.max_vram = "cuda0=12"
-                                match std.mem.replace(mut st.session, .None) {
-                                    .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
-                                    .None => {}
-                                }
-                                st.loaded_model_key = ""
-                                st.resident_model_id = .None
+                                reset_resident_session_locked(mut st)
                                 let safe_sess: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
                                     .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(safe_cfg)?)
                                 } catch {
@@ -2547,6 +3137,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                 match safe_sess {
                                     .Some(ss) => {
                                         st.loaded_model_key = session_model_key(safe_cfg)
+                                        st.loaded_base_key = session_base_model_key(safe_cfg)
                                         st.resident_model_id = .Some(model_id.clone())
                                         st.sd_cpp_loads += 1u64
                                         let sseq_opt: Option<u64> = try {
@@ -2728,7 +3319,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                             if err_override.is_empty() {
                                 let t0 = std.sys.Clock.now()
                                 let enc_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
-                                    .Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(final_w, final_h, final_rgb.view_of())?)
+                                    .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(final_w, final_h, final_rgb.view_of())?)
                                 } catch {
                                     err => .Err(err)
                                 }
@@ -2750,6 +3341,18 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     }
                 }
 
+                if p.state == .Completed {
+                    let done_ck = conditioning_cache_key(CondCacheKeyInput {
+                        model_key: st.loaded_base_key.clone(),
+                        loras_wire: cmd.loras_spec.clone(),
+                        prompt: cmd.prompt.clone(),
+                        neg_prompt: cmd.neg_prompt.clone(),
+                        cfg_scale: cmd.cfg,
+                    })
+                    if !done_ck.is_empty() {
+                        cond_cache_record(mut st, done_ck)
+                    }
+                }
                 // Release linear VramLease immediately on terminal transition!
                 huiyu_gpu_ffi.VramLease.release(move lease)
                 let run_ms = if now_ns >= started_ns { (now_ns - started_ns) / 1_000_000u64 } else { 0u64 }

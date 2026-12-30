@@ -191,6 +191,13 @@ pub struct GpuQueueWireResp {
     pub last_wait_ms: Option<u64>
     pub last_run_ms: Option<u64>
     pub active_run_ms: Option<u64>
+    pub lora_pool_count: u64 = 0u64
+    pub lora_pool_bytes: u64 = 0u64
+    pub lora_pool_hits: u64 = 0u64
+    pub lora_pool_recycles: u64 = 0u64
+    pub cond_cache_count: u64 = 0u64
+    pub cond_cache_hits: u64 = 0u64
+    pub cond_prewarms: u64 = 0u64
 }
 
 @derive(std.Json, Copy, Eq, Show)
@@ -1150,7 +1157,7 @@ pub layer DailyCompatService.Live: DailyCompatService
                 model_count: m_cnt,
                 lora_count: l_cnt,
                 missing,
-                runtime_receipt: .Some("blood-0.0.25-native"),
+                runtime_receipt: .Some("blood-0.0.27-native"),
                 preserves_saved_settings: true,
                 python_candidates: [],
                 scope: "local-files-only",
@@ -1214,7 +1221,7 @@ pub layer DailyCompatService.Live: DailyCompatService
                 lora_count: l_cnt,
                 sd_cpp_ready: sd_ready,
                 ort_ready,
-                runtime: "blood-0.0.25",
+                runtime: "blood-0.0.27",
             },
         }
     }
@@ -1238,6 +1245,13 @@ pub layer DailyCompatService.Live: DailyCompatService
             last_wait_ms: snap.last_wait_ms,
             last_run_ms: snap.last_run_ms,
             active_run_ms: snap.active_run_ms,
+            lora_pool_count: snap.lora_pool_count,
+            lora_pool_bytes: snap.lora_pool_bytes,
+            lora_pool_hits: snap.lora_pool_hits,
+            lora_pool_recycles: snap.lora_pool_recycles,
+            cond_cache_count: snap.cond_cache_count,
+            cond_cache_hits: snap.cond_cache_hits,
+            cond_prewarms: snap.cond_prewarms,
         }
     }
 
@@ -1263,6 +1277,13 @@ pub layer DailyCompatService.Live: DailyCompatService
             last_wait_ms: snap.last_wait_ms,
             last_run_ms: snap.last_run_ms,
             active_run_ms: snap.active_run_ms,
+            lora_pool_count: snap.lora_pool_count,
+            lora_pool_bytes: snap.lora_pool_bytes,
+            lora_pool_hits: snap.lora_pool_hits,
+            lora_pool_recycles: snap.lora_pool_recycles,
+            cond_cache_count: snap.cond_cache_count,
+            cond_cache_hits: snap.cond_cache_hits,
+            cond_prewarms: snap.cond_prewarms,
         }
     }
 
@@ -1350,7 +1371,7 @@ pub layer DailyCompatService.Live: DailyCompatService
             timestamp: std.time.format_rfc3339(std.sys.Clock.wall()),
             uptime: uptime_sec,
             port: cfg.port.to_u64(),
-            node_version: "blood-0.0.25",
+            node_version: "blood-0.0.27",
             platform: "win32",
             runtime: "blood-native",
             vram_free_bytes: dev.free_vram,

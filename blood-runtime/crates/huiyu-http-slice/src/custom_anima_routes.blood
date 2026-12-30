@@ -378,8 +378,60 @@ priv fn handle_prewarm_request(expected_family: str, body_str: str) -> http.Resp
         }
     }
     let models_root = resolve_effective_models_root("")
-    let state = SdRenderService.prewarm(model_id, models_root)
-    ws_json_response(200u16, "{\"ok\":true,\"state\":${std.json.encode(state)}}")
+    let raw_prompt = extract_json_str_field(body_str, "prompt") ?? ""
+    let neg_prompt = extract_json_str_field(body_str, "negativePrompt") ?? (extract_json_str_field(body_str, "negative") ?? "")
+    let cfg_val = extract_json_f64_or(body_str, "cfg", 0.0f64)
+    let recipe_warm = extract_json_bool_or(body_str, "recipeWarm", false)
+    let model_switch = extract_json_bool_or(body_str, "modelSwitch", false)
+    let lora_id = extract_json_str_field(body_str, "loraId") ?? ""
+    let lora_strength = extract_json_f64_or(body_str, "loraStrength", 0.8f64)
+
+    let loras = Vec.new<huiyu_sd_cpp_ffi.LoraSpec>()
+    let loras_root = resolve_effective_loras_root(models_root)
+    if !lora_id.is_empty() {
+        if resolve_lora_id_to_path(loras_root, lora_id) is .Some(lp) {
+            let clamped = if lora_strength >= -4.0f64 && lora_strength <= 4.0f64 { lora_strength } else { 0.8f64 }
+            loras.push(huiyu_sd_cpp_ffi.LoraSpec { path: lp, multiplier: clamped })
+        }
+    }
+    // Also parse inline `<lora:stem:strength>` tags from prompt so conditioning matches formal generation identically
+    let clean_prompt = raw_prompt.trim()
+    if !clean_prompt.is_empty() && expected_family == "anima" {
+        match huiyu_contracts.parse_lora_prompt(clean_prompt) {
+            .Ok(parsed) => {
+                clean_prompt = parsed.clean_prompt
+                for i in 0u64..parsed.tags.len() {
+                    let b = parsed.tags[i]
+                    if resolve_lora_id_to_path(loras_root, b.stem) is .Some(lp) {
+                        let dup = for k in 0u64..loras.len() {
+                            if huiyu_contracts.eq_ignore_ascii_case(loras[k].path, lp) { break true }
+                        } else {
+                            false
+                        }
+                        if !dup && loras.len() < huiyu_contracts.MAX_PROMPT_LORAS {
+                            loras.push(huiyu_sd_cpp_ffi.LoraSpec { path: lp, multiplier: b.weight })
+                        }
+                    }
+                }
+            }
+            .Err(_) => {}
+        }
+    }
+
+    let out = SdRenderService.prewarm_recipe(PrewarmRecipeRequest {
+        model_id,
+        models_root,
+        prompt: clean_prompt,
+        negative_prompt: neg_prompt.trim(),
+        cfg: cfg_val,
+        loras,
+        recipe_warm: recipe_warm || !clean_prompt.is_empty(),
+        model_switch,
+    })
+    ws_json_response(
+        200u16,
+        "{\"ok\":true,\"state\":${std.json.encode(out.state)},\"recipeWarm\":${out.recipe_warm},\"recipeCached\":${out.recipe_cached}}",
+    )
 }
 
 pub fn register_custom_anima_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {

@@ -1,7 +1,7 @@
 # 绘遇 · AI-CG-Studio Blood 迁移与原生化路线图
 
 > **基线日期**：2026-12-29（`main` 已完成 Phase C 零 Rust 切换，只读归档 tag：`archive/rust-tauri-final`）  
-> **工具链**：`blood 0.0.25`（`#02fef4fd`）  
+> **工具链**：`blood 0.0.27`（`#7bcb4607`，2026-12-30 于 Phase C/D 交界完成 `0.0.25 → 0.0.26 → 0.0.27` 升级）  
 > **实测主机**：Windows 11（i5-12600KF / 32 GB RAM / RTX 4070 Ti SUPER 16 GB SM89 / CUDA 12.8），全部性能基线归档于 [benchmarks.md](benchmarks.md)。
 
 ---
@@ -34,7 +34,7 @@
 ### 2. 已验证强项与当前边界
 - **已验证强项**：详细真机实测均归档于 [benchmarks.md](benchmarks.md) §5（含 Phase B1–B4 全链路门禁、`max_diff=0` 画质对照、非阻塞 P50 < 1.1 ms、Live2D BC7 4.00× 显存降幅与 Minisign 篡改拒装）。
 - **必须正视的边界与待补项**：
-  - `blood 0.0.25` 仍属 pre-alpha，Windows `pkg/ui` 为 `Experimental`；`http.serve` 为单线程 `WSAPoll`（阻塞任务必须继续走 `WorkerLane`/独立子进程），未捕获 runtime trap 会直接 exit 101；
+  - `blood 0.0.27` 仍属 pre-alpha，Windows `pkg/ui` 为 `Experimental`；`http.serve` 为单线程 `WSAPoll`（阻塞任务必须继续走 `WorkerLane`/独立子进程），未捕获 runtime trap 会直接 exit 101；
   - 本机尚未安装 Vulkan SDK 与 Anima SnapRef v3 权重（当前诚实返回 `424`），CLIPSeg 缺 ONNX 权重（当前诚实返回 `503`），待环境齐备后补真机画质建档；
   - `blood-runtime/ui/` 尚未脱离 `runtime/tmp/b0-lab/upstream` 临时目录构建，属于 Phase D1 首要阻塞项。
 
@@ -101,5 +101,5 @@ flowchart LR
 ## 五、持续执行的工程卫生规范
 
 1. **兼容与安全**：保留既有用户数据与无法识别的原始字段；网络/推理任务超时一律不自动重发；纯逻辑库坚持 `caps: []`，资源句柄使用 `linear struct`，HTTP 处理器严禁未捕获 runtime trap（exit 101）。
-2. **工具链治理**：钉死 `blood 0.0.25` 推进主干开发，仅在阶段边界（如 Phase C / Phase D 交界）评估上游升级与 `blood rewrite`，不在功能期频繁追新。
+2. **工具链治理**：钉死 `blood 0.0.27` 推进 Phase D 开发，仅在阶段边界评估上游升级与 `blood rewrite`，不在功能期频繁追新。
 3. **单一实测真相源**：不新增零散进度/性能日志文档，所有核验后的真机实测数据统一归入 [benchmarks.md](benchmarks.md)。

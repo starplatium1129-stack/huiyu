@@ -1,9 +1,8 @@
 Package {
     name: "huiyu_catalog_sqlite"
     version: "0.1.0"
-    entry: "huiyu_catalog_sqlite.main"
-    caps: [.Clock, .Env, .Fs, .Stdio]
+    caps: [.Clock, .Env, .Fs, .Random, .Stdio]
     deps: [
-        Dep { name: "bsqlite", source: .Blood, caps: [.Clock, .Fs, .Stdio] }
+        Dep { name: "bsqlite", source: .Blood, caps: [.Clock, .Fs, .Random, .Stdio] }
     ]
 }

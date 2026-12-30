@@ -1,0 +1,10 @@
+Package {
+    name: "huiyu_cli_runtime"
+    version: "0.1.0"
+    caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Stdio]
+    deps: [
+        Dep { name: "huiyu_cli", caps: [] }
+        Dep { name: "huiyu_contracts", caps: [] }
+        Dep { name: "huiyu_net_ffi", caps: [.Clock, .Env, .Fs, .Net, .Stdio], allow_ffi: true }
+    ]
+}

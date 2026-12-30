@@ -92,3 +92,17 @@
 | **B2-4**<br>通用 Remote Relay / Bridge + `/api/muse/*` | 2026-12-29<br>87 测 / 7/7 门禁（1,897 ms） | 多客户端（`muse`/`grok-bot`/`cli`/`custom`）DPAPI 令牌 + Scope RBAC（越权 403、退役 `qq-bot` 400/404、穿透代理仅放行数据面）；`/api/remote/v1/*` 与 `/api/muse/*` 薄适配全域实通；`requestKey` 幂等/409/跨主体隔离与冷重启 SQLite 持久化；通用 Bot 收件箱中继与 `cloudflared` 隧道监管实通。 |
 | **B3**<br>原生 Cubism Live2D C++/D3D11+BC7 + 桌面壳清零 | 2026-12-29<br>92 测 / 门禁 7,435 ms | 零 Rust `huiyu-live2d-renderer.exe`（Cubism 5-r.5 + D3D11 + DirectComposition + HLSL CS_5_0 BC7）：`nene` 8192² 显存 **357.9→89.48 MB（4.00×）**、**2.16 ms/帧**；`natsume` 14×4096²（`hiddenDrawables(101/102/104)`，`drawCalls=52`）**0.83 ms/帧**；`huiyu_desktop_shell.exe --smoke-test` **17/17 全过**（RSS **23.54 MiB**，RFC 2104 HMAC `desktopProof`、Live2D 桥接、Zoom/Mica/热键/托盘/剪贴板/自启/诊断导出），`bloodShellAdapter.ts` 28+ 占位彻底清零。 |
 | **B4**<br>性能追平与边缘补齐（B4-1/B4-2/B4-3） | 2026-12-29<br>**96 测 / 0 lint**<br>5/5 门禁（17,467 ms） | ① **Live2D `AICSBC71` 磁盘缓存 + 逐像素 Alpha 穿透 + NSIS**：`nene` 冷 **480.03 ms → 热 113.72 ms（4.22×**，`85.33 MB` VRAM）；`natsume` 冷 **3,744.35 ms → 热 317.12 ms（11.81×**，`298.67 MB` VRAM，15 文件 384 MB）；64×96 Alpha 位图 + 40 Hz 3×3 穿透；NSIS 自动打包 `huiyu-live2d-renderer.exe`。② **HTTP `.br`/`.gz`/`304`/`HEAD`/`Range 206`/`416` + Live2D Import Studio**：`dist/_app/*.js` `.br` `1,985→881 B` + `304`/`HEAD`；5.5 MiB MP4 `Range` 首/中 3 MiB/4 MiB 分块/尾字节均 `206` 零误差、越界 `416`；7 条 `/api/live2d-{model,texture,import*}` 全通（multipart 201/409/回滚/删除/护内置 ID）。③ **AVX2 CPU 核 + SQLite `ANALYZE` + 真 Minisign 热更新**：`1248×1824`（含 `624×912` 大遮罩）实测 `rcas` **4.215 ms**（`max_diff=0`）、`dilate(16/48)` **5.559 / 10.685 ms**、`composite` **2.247 ms**；`tasks_recovery_scan_v2` + 自动 `ANALYZE`（`sqlite_stat1` 就绪）；`--test-updater` 真 `ED` BLAKE2b-512+Ed25519 合法包通过（`key_id=6605d6a042241d41`）、篡改 1 字节自动删包拒装（`deleted=true`）；`--smoke-test` **17/17 全绿**（RSS `26.68 MiB`）。 |
+
+---
+
+## 6. Blood 0.0.27 升级与 5 项性能优化包实测（2026-12-30，bit-exact `max_diff=0`）
+
+> **口径**：同机 RTX 4070 Ti SUPER 16GB (SM89) / i5-12600KF / Blood `0.0.27 (#7bcb4607)`，发布产物启用 `--release --lto thin`。
+
+| 优化项 | 优化前 | 优化后 | 倍率 / 降幅 | 核验与备注 |
+| --- | ---: | ---: | ---: | --- |
+| **① Anima 多 LoRA 内存池热切**（7 张 `832×1216` 8 步，跨 4 真实 LoRA + 无 LoRA） | 35,489 ms（13 次加载） | **14,870 ms**（**1 次加载**） | **2.39×（−58.1%）** | 8 槽 / 2 GiB LRU 池；切新 LoRA `1,543–1,591 ms`，切回池内 LoRA **`1,206 ms`** ≈ 无 LoRA **`1,199 ms`**；归零/复用 SHA-256 100% 一致，`loraPoolCount=4`、`loraPoolHits=4`、`loraPoolRecycles=0` |
+| **② 并行 SIMD PNG 编码**（`832×1216` / `1248×1824` / `2048×3072` 合成；真实 GPU `832×1216` 1.9 MiB） | 5.389 / 10.882 / 30.446 ms | **2.293 / 4.791 / 11.952 ms**；真图 **3–5 ms** | **2.27×–2.55×** | C 常驻线程池 + Up 滤波 + AVX2 Adler-32 + 规范 `DeltaDeflateTable` + Slice-by-8 CRC32；回环解码 **`max_diff=0`** |
+| **③ C 侧常驻线程池**（`1248×1824` `dilate16` / `dilate48`） | 5.198 / 9.566 ms | **3.520 / 4.213 ms** | **1.48× / 2.27×** | `HuiyuCpuPool`（SRWLOCK+CV + 短自旋）替换 5 处 `CreateThread`（含 `dilate48` 144 次线程创建） |
+| **④ Conditioning 预热**（`/api/anima/prewarm` 冷预热 / 缓存复查 / 预热后首图 `832×1216`） | 仅载权不预热图与条件 | 冷 **1,710 ms** / 命中 **0 ms** / 首图 **1,218 ms** | 缓存命中 **< 1 ms** | 32 项尺寸无关 `ConditioningCacheIndex` + 1 步可抢占 `512×512` 图/条件预热；前台提交即时取消预热，`activeLeases=0` |
+| **⑤ `--lto thin` 发布编译**（纯 Blood 跨 crate 核：`median(11k)` / `print_screen(1:1)` / `value_map(fused)`） | 2.835 / 7.898 / 80.795 ms | **2.072 / 5.877 / 74.672 ms** | **−26.9% / −25.6% / −7.6%** | 全项 FNV-1a 校验一致；已接入 `scripts/build-blood-installer.ps1`（`huiyu-runtime.exe` 16.6 MiB，`Huiyu.exe` 1.30 MiB） |

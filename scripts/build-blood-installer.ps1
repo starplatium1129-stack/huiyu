@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Build the production zero-Rust Blood desktop distribution & NSIS installer for 绘遇 · HUIYU.
 .DESCRIPTION
@@ -47,9 +47,9 @@ if (-not $SkipBuild) {
     Write-Host "[Production Blood] Building Blood gateway & desktop shell..." -ForegroundColor Cyan
     Push-Location $BloodRoot
     try {
-        blood build --release crates/huiyu-http-slice -o target/bench/huiyu_http_slice.exe
+        blood build --release --lto thin crates/huiyu-http-slice -o target/bench/huiyu_http_slice.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_http_slice failed" }
-        blood build --release crates/huiyu-desktop-shell -o target/bench/huiyu_desktop_shell.exe
+        blood build --release --lto thin crates/huiyu-desktop-shell -o target/bench/huiyu_desktop_shell.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_desktop_shell failed" }
         $L2dSrcDir = Join-Path $BloodRoot "native-live2d-cpp"
         $L2dBuildDir = Join-Path $BloodRoot "target\native-live2d-build"

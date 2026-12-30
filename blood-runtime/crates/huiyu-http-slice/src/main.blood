@@ -46,6 +46,15 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             std.sys.Stdio.write_out(line)?
             return 0u8
         }
+        if args.len() >= 1u64 && args[0] == "--bench-cpu" {
+            let line = try {
+                run_cpu_perf_bench()?
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, message } => "CPU_BENCH ERR ${code}: ${message}\n"
+            }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
         if args.len() >= 2u64 && args[0] == "--bench-ort" {
             let out_png = if args.len() >= 3u64 { args[2].clone() } else { "" }
             let line = try {
@@ -294,4 +303,125 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
         }
     }
     0u8
+}
+
+priv fn bench_median_us(mut v: Vec<u64>) -> f64 {
+    v.sort()
+    v[v.len() / 2u64].to_f64() / 1000.0
+}
+
+priv fn make_anime_like_rgb(w: u32, h: u32) -> Vec<u8> {
+    let wu = w.to_u64()
+    let hu = h.to_u64()
+    let rgb = Vec.filled<u8>(wu * hu * 3u64, 0u8)
+    for y in 0u64..hu {
+        let base_r = (y * 200u64 / hu) + 28u64
+        for x in 0u64..wu {
+            let idx = (y * wu + x) * 3u64
+            let band = ((x / 64u64) + (y / 64u64)) % 4u64
+            let r = (base_r + band * 7u64) % 256u64
+            let g = ((x * 180u64 / wu) + 40u64 + (y / 32u64) * 3u64) % 256u64
+            let b = ((220u64 - (y * 120u64 / hu)) + ((x ^ y) % 5u64)) % 256u64
+            rgb[idx] = r.to_u8()
+            rgb[idx + 1u64] = g.to_u8()
+            rgb[idx + 2u64] = b.to_u8()
+        }
+    }
+    rgb
+}
+
+priv fn run_cpu_perf_bench() -> str needs { std.sys.Clock, huiyu_sd_cpp_ffi.SdRuntime } fails { huiyu_sd_cpp_ffi.SdError } {
+    let w: u32 = 1248u32
+    let h: u32 = 1824u32
+    let wu = w.to_u64()
+    let hu = h.to_u64()
+    let n_px = wu * hu
+    let rgb = make_anime_like_rgb(w, h)
+    let ref_rgb = Vec.filled<u8>(n_px * 3u64, 64u8)
+    let mask = Vec.filled<u8>(n_px, 128u8)
+    let mrgb = Vec.filled<u8>(n_px * 3u64, 0u8)
+    for y in (hu / 4u64)..((hu * 3u64) / 4u64) {
+        for x in (wu / 4u64)..((wu * 3u64) / 4u64) {
+            mrgb[(y * wu + x) * 3u64] = 255u8
+        }
+    }
+    let rgb_832 = make_anime_like_rgb(832u32, 1216u32)
+    let rgb_2048 = make_anime_like_rgb(2048u32, 3072u32)
+
+    // Warmup
+    let _ = huiyu_sd_cpp_ffi.SdRuntime.rcas_rgb8(rgb.view_of(), w, h, 0.65f32)?
+    let _ = huiyu_sd_cpp_ffi.SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 16u32)?
+    let _ = huiyu_sd_cpp_ffi.SdRuntime.composite_inpaint_rgb8(rgb.view_of(), ref_rgb.view_of(), mask.view_of(), w, h)?
+    let _ = huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(rgb_832.view_of(), 832u32, 1216u32, 1248u32, 1824u32)?
+    let _ = huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(832u32, 1216u32, rgb_832.view_of())?
+
+    // Bit-exact roundtrip verification on parallel SIMD PNG output (must be max_diff == 0)
+    let verify_png = huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(832u32, 1216u32, rgb_832.view_of())?
+    let decoded = huiyu_sd_cpp_ffi.decode_rgb8_png(verify_png.view_of())?
+    assert(decoded.width == 832u32 && decoded.height == 1216u32 && decoded.rgb.len() == rgb_832.len())
+    let max_diff: u8 = 0u8
+    for i in 0u64..rgb_832.len() {
+        let a = rgb_832[i]
+        let b = decoded.rgb[i]
+        let d: u8 = if a >= b { a - b } else { b - a }
+        if d > max_diff { max_diff = d }
+    }
+    assert(max_diff == 0u8)
+
+    let s_rcas = Vec.with_capacity<u64>(7u64)
+    let s_d16 = Vec.with_capacity<u64>(7u64)
+    let s_d48 = Vec.with_capacity<u64>(7u64)
+    let s_comp = Vec.with_capacity<u64>(7u64)
+    let s_lanc = Vec.with_capacity<u64>(7u64)
+    let s_png1 = Vec.with_capacity<u64>(7u64)
+    let s_png2 = Vec.with_capacity<u64>(7u64)
+    let s_png3 = Vec.with_capacity<u64>(5u64)
+    let png1_bytes: u64 = 0u64
+    let png2_bytes: u64 = 0u64
+    let png3_bytes: u64 = 0u64
+
+    for _ in 0u64..7u64 {
+        let t0 = std.sys.Clock.now()
+        let o0 = huiyu_sd_cpp_ffi.SdRuntime.rcas_rgb8(rgb.view_of(), w, h, 0.65f32)?
+        s_rcas.push((std.sys.Clock.now() - t0) / 1000u64)
+        assert(!o0.is_empty())
+
+        let t1 = std.sys.Clock.now()
+        let o1 = huiyu_sd_cpp_ffi.SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 16u32)?
+        s_d16.push((std.sys.Clock.now() - t1) / 1000u64)
+        assert(!o1.is_empty())
+
+        let t2 = std.sys.Clock.now()
+        let o2 = huiyu_sd_cpp_ffi.SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 48u32)?
+        s_d48.push((std.sys.Clock.now() - t2) / 1000u64)
+        assert(!o2.is_empty())
+
+        let t3 = std.sys.Clock.now()
+        let o3 = huiyu_sd_cpp_ffi.SdRuntime.composite_inpaint_rgb8(rgb.view_of(), ref_rgb.view_of(), mask.view_of(), w, h)?
+        s_comp.push((std.sys.Clock.now() - t3) / 1000u64)
+        assert(!o3.is_empty())
+
+        let t4 = std.sys.Clock.now()
+        let o4 = huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(rgb_832.view_of(), 832u32, 1216u32, 1248u32, 1824u32)?
+        s_lanc.push((std.sys.Clock.now() - t4) / 1000u64)
+        assert(!o4.is_empty())
+
+        let t5 = std.sys.Clock.now()
+        let p1 = huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(832u32, 1216u32, rgb_832.view_of())?
+        s_png1.push((std.sys.Clock.now() - t5) / 1000u64)
+        png1_bytes = p1.len()
+
+        let t6 = std.sys.Clock.now()
+        let p2 = huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(w, h, rgb.view_of())?
+        s_png2.push((std.sys.Clock.now() - t6) / 1000u64)
+        png2_bytes = p2.len()
+    }
+    for _ in 0u64..5u64 {
+        let t7 = std.sys.Clock.now()
+        let p3 = huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(2048u32, 3072u32, rgb_2048.view_of())?
+        s_png3.push((std.sys.Clock.now() - t7) / 1000u64)
+        png3_bytes = p3.len()
+    }
+
+    "CPU_PERF_BENCH max_diff=${max_diff} rcas_ms=${bench_median_us(mut s_rcas)} dilate16_ms=${bench_median_us(mut s_d16)} dilate48_ms=${bench_median_us(mut s_d48)} composite_ms=${bench_median_us(mut s_comp)} lanczos_ms=${bench_median_us(mut s_lanc)} png_832_ms=${bench_median_us(mut s_png1)}(${png1_bytes}B) png_1248_ms=${bench_median_us(mut s_png2)}(${png2_bytes}B) png_2048_ms=${bench_median_us(mut s_png3)}(${png3_bytes}B)\n"
 }

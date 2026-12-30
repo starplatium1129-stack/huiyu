@@ -197,6 +197,7 @@ pub service SdRuntime {
     fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
     fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError }
     fn prewarm_async(s: SdAsyncSession) -> u64 fails { SdError }
+    fn prewarm_with_cmd_async(s: SdAsyncSession, cmd: WorkerCommand) -> u64 fails { SdError }
     fn cancel_async(s: SdAsyncSession, seq: u64) -> bool
     fn poll_async(s: SdAsyncSession, seq: u64) -> AsyncJobPoll fails { SdError }
     fn read_pixels_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
@@ -217,6 +218,7 @@ pub service SdRuntime {
     fn prepare_manual_mask_gray8(mask_rgb: [u8], mask_w: u32, mask_h: u32, target_w: u32, target_h: u32, grow: u32) -> Vec<u8> fails { SdError }
     fn composite_inpaint_rgb8(generated_rgb: [u8], reference_rgb: [u8], mask_gray: [u8], width: u32, height: u32) -> Vec<u8> fails { SdError }
     fn encode_rgb8_jpeg(rgb: [u8], width: u32, height: u32, quality: i32) -> Vec<u8> fails { SdError }
+    fn encode_rgb8_png(width: u32, height: u32, rgb: [u8]) -> Vec<u8> fails { SdError }
 }
 
 priv fn upscaler_cstr_to_str(buf: [u8]) -> str {
@@ -325,6 +327,35 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         }
         if rc != 0i32 || out_seq[0] == 0u64 {
             fail SdError { code: rc, message: "prewarm_async failed (rc=${rc})" }
+        }
+        out_seq[0]
+    }
+
+    fn prewarm_with_cmd_async(s: SdAsyncSession, cmd: WorkerCommand) -> u64 fails { SdError } {
+        let cmd_json = std.json.encode(cmd)
+        let out_seq: [u64; 1] = [0u64]
+        let dummy: [u8; 1] = [0u8]
+        let rc = provide { std.mem.Arena } {
+            let c_cmd = try { std.ffi.CStr.from_str(cmd_json)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prewarm cmd json" } }
+            SdCppNative.async_submit(
+                s.raw,
+                cmd.width,
+                cmd.height,
+                cmd.steps,
+                1i32,
+                c_cmd,
+                dummy,
+                0u64,
+                dummy,
+                0u64,
+                mut out_seq,
+            )
+        }
+        if rc == -10i32 {
+            fail SdError { code: 409i32, message: "CUDA worker is busy" }
+        }
+        if rc != 0i32 || out_seq[0] == 0u64 {
+            fail SdError { code: rc, message: "prewarm_with_cmd_async failed (rc=${rc})" }
         }
         out_seq[0]
     }
@@ -661,11 +692,28 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         if rc != 0i32 || out_len_arr[0] == 0u64 || out_len_arr[0] > cap {
             fail SdError { code: rc, message: "encode_rgb8_jpeg failed (rc=${rc})" }
         }
-        let n = out_len_arr[0]
-        let trimmed = Vec.with_capacity<u8>(n)
-        for i in 0u64..n {
-            trimmed.push(buf[i])
+        buf.truncate(out_len_arr[0])
+        buf
+    }
+
+    fn encode_rgb8_png(width: u32, height: u32, rgb: [u8]) -> Vec<u8> fails { SdError } {
+        let expected = width.to_u64() * height.to_u64() * 3u64
+        if width == 0u32 || height == 0u32 || rgb.len() != expected {
+            fail SdError { code: 400i32, message: "invalid RGB8 buffer for PNG encoding" }
         }
-        trimmed
+        if expected < 131072u64 || height < 16u32 {
+            return encode_rgb8_png(width, height, rgb)?
+        }
+        let out_handle: [u64; 1] = [0u64]
+        let out_len_arr: [u64; 1] = [0u64]
+        let rc = SdCppNative.encode_png_rgb8_alloc(rgb, width, height, mut out_handle, mut out_len_arr)
+        if rc == 0i32 && out_handle[0] != 0u64 && out_len_arr[0] > 0u64 {
+            let n = out_len_arr[0]
+            let buf = Vec.filled<u8>(n, 0u8)
+            let _ = SdCppNative.buf_copy_free(out_handle[0], mut buf.items.slice_mut(0u64, n), n)
+            return buf
+        }
+        // Graceful fallback to pure-Blood lossless PNG encoder
+        encode_rgb8_png(width, height, rgb)?
     }
 }

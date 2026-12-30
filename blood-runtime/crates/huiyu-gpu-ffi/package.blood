@@ -1,7 +1,6 @@
 Package {
     name: "huiyu_gpu_ffi"
     version: "0.1.0"
-    entry: "huiyu_gpu_ffi.main"
     caps: [.Clock, .Env, .Stdio]
     deps: [
         Dep { name: "huiyu_control", caps: [] }

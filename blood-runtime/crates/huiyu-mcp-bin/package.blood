@@ -4,7 +4,7 @@ Package {
     entry: "huiyu_mcp_bin.main"
     caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Stdio]
     deps: [
-        Dep { name: "huiyu_cli_bin", caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Stdio] }
+        Dep { name: "huiyu_cli_runtime", caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Stdio] }
         Dep { name: "huiyu_net_ffi", caps: [.Clock, .Env, .Fs, .Net, .Stdio], allow_ffi: true }
     ]
 }

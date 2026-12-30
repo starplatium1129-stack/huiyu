@@ -338,7 +338,7 @@ priv fn multi_model_dispatch(
             huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "SNAPREF_RENDER_FAILED", message)
         }
         let png = try {
-            huiyu_sd_cpp_ffi.encode_rgb8_png(render.width, render.height, render.rgb.view_of())?
+            huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(render.width, render.height, render.rgb.view_of())?
         } catch {
             huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "PNG_ENCODE_FAILED", message)
         }

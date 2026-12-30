@@ -1,7 +1,6 @@
 Package {
     name: "huiyu_sqlite_ffi"
     version: "0.1.0"
-    entry: "huiyu_sqlite_ffi.main"
     caps: [.Clock, .Env, .Fs, .Random, .Stdio]
     deps: [
         Dep { name: "huiyu_contracts", caps: [] }

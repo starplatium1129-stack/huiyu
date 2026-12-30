@@ -334,7 +334,7 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         let opts = huiyu_manga_screen.FinishOptions.default()
         let rounds: u64 = 5
         let threads = std.tasks.Tasks.width()
-        std.sys.Stdio.write_out("=== Blood 0.0.25 MangaScreen Benchmark (1536x2048, rounds=${rounds}, threads=${threads}, pure kernel time) ===\n")?
+        std.sys.Stdio.write_out("=== Blood 0.0.27 MangaScreen Benchmark (1536x2048, rounds=${rounds}, threads=${threads}, pure kernel time) ===\n")?
 
         let rgb = huiyu_manga_screen.synthetic_manga_rgb(size)
         let luma = huiyu_manga_screen.luma_bt601(rgb, size)

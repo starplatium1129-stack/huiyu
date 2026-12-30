@@ -27,7 +27,7 @@
 
 ## 从源码启动
 
-1. **安装环境**：准备 Node.js (≥22.18) 与 `blood 0.0.25` 工具链（原 Rust/Tauri 版本归档于只读 tag `archive/rust-tauri-final`），在项目根目录执行：
+1. **安装环境**：准备 Node.js (≥22.18) 与 `blood 0.0.27` 工具链（原 Rust/Tauri 版本归档于只读 tag `archive/rust-tauri-final`），在项目根目录执行：
    ```powershell
    npm ci
    ```

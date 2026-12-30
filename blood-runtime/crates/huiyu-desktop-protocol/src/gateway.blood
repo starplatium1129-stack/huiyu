@@ -3,7 +3,7 @@ namespace huiyu_desktop_protocol
 /// Gateway protocol v1. A valid MAC is not authorization: peer/origin checks,
 /// timestamp and replay admission, and the owned-child lease remain at the endpoints.
 ///
-/// Security boundary note: Blood 0.0.25 `std.crypto` is marked unaudited upstream.
+/// Security boundary note: Blood 0.0.27 `std.crypto` is marked unaudited upstream.
 /// This module maintains byte-for-byte RFC 2104 parity with `runtime-rs/crates/huiyu-desktop-protocol`
 /// for local loopback IPC prototyping and parity testing; production cryptographic signing stays on
 /// audited Rust `hmac`+`sha2` until Blood `std.crypto` completes audit (Roadmap Phase 4).

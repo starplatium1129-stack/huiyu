@@ -1,7 +1,6 @@
 Package {
     name: "huiyu_sd_cpp_ffi"
     version: "0.1.0"
-    entry: "huiyu_sd_cpp_ffi.main"
     caps: [.Clock, .Env, .Fs, .Stdio]
     deps: [
         Dep { name: "huiyu_control", caps: [] }
