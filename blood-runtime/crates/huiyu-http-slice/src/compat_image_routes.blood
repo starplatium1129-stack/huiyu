@@ -1180,6 +1180,14 @@ priv fn st_scan_hires_upscalers(models_root: str) -> Vec<str> needs { std.sys.Fs
     {
         out.push("4x-UltraSharp")
     }
+    let seedvr2_runner_ok = dc_file_exists(std.path.join(models_root, "_runners/sd-cpp-blood-next/sd-cli.exe"))
+        || dc_file_exists(std.path.join(models_root, "_runners/sd-cpp-blood-next/stable-diffusion.dll"))
+    let seedvr2_dit_ok = dc_file_exists(std.path.join(up_dir, "seedvr2_7b_sharp_int8_convrot.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "seedvr2_ema_7b_sharp_Q8_0.gguf"))
+    let seedvr2_vae_ok = dc_file_exists(std.path.join(up_dir, "seedvr2_ema_vae_fp16.safetensors"))
+    if seedvr2_runner_ok && seedvr2_dit_ok && seedvr2_vae_ok {
+        out.push("seedvr2-7b-int8")
+    }
     out.push("Latent")
     out.push("Latent (nearest-exact)")
     out
@@ -3692,7 +3700,7 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Get, "/api/anima/status", ROUTE_ANIMA_STATUS)?
     b.add(.Get, "/api/creative/status", ROUTE_CREATIVE_STATUS)?
     b.add(.Post, "/api/anima/images/raw", ROUTE_ANIMA_UPLOAD_RAW)?
-    b.add(.Post, "/api/anima/jobs", ROUTE_DIRECT_ANIMA_POST)?
+    b.add_with_plan(.Post, "/api/anima/jobs", ROUTE_DIRECT_ANIMA_POST, http.BodyPlan.Worker {})?
     b.add(.Get, "/api/anima/requests/{key}", ROUTE_DIRECT_ANIMA_REQ_GET)?
     b.add(.Delete, "/api/anima/requests/{key}", ROUTE_DIRECT_ANIMA_REQ_DEL)?
     b.add(.Get, "/api/anima/jobs/{id}", ROUTE_ANIMA_JOB_GET)?

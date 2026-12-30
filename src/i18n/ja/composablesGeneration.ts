@@ -38,6 +38,7 @@ export default {
   arNativeNoHiresOnly: '現在のネイティブランタイムは拡大専用モードに非対応です。更新してください。',
   arAnimeSharpMissing: 'AnimeSharpV2 アップスケール重みが未準備です。コントロール室で 2x-AnimeSharpV2_MoSR_Sharp.pth を準備するか別モデルを選択してください。',
   arMosrMissing: 'MoSR アップスケール重みが未準備です。コントロール室で 4xNomos2_hq_mosr.safetensors を準備するか別モデルを選択してください。',
+  arSeedVr2Missing: 'SeedVR2 7B 拡散超解像の重みが未準備です。コントロール室で SeedVR2 7B INT8 と VAE を準備してください。',
   arRemacriMissing: 'Remacri は廃止されました。AnimeSharpV2 または MoSR に切り替えてください。',
   arUltraSharpMissing: '4x-UltraSharp ファイル未準備です。コントロール室で準備してください。',
   arTeaCacheMissing: '現在のランタイムに内蔵 TeaCache がありません。更新するか無効化してください。',

@@ -5183,11 +5183,11 @@ int32_t huiyu_sd_seedvr2_dgl(
         copy_err("null argument to huiyu_sd_seedvr2_dgl", err_buf, err_cap);
         return -1;
     }
-    int rc = ensure_upscaler_dll(runtime_dir, backend, err_buf, err_cap);
-    if (rc != 0) return rc;
-    if (g_upscaler_api.sd_dgl_check == NULL || g_upscaler_api.sd_dgl_run == NULL ||
-        g_upscaler_api.sd_dgl_ctx_create_once == NULL || g_upscaler_api.sd_dgl_ctx_free == NULL) {
-        copy_err("stable-diffusion.dll lacks sd_dgl_* SeedVR2 API symbols", err_buf, err_cap);
+    char cli_exe[MAX_PATH];
+    snprintf(cli_exe, sizeof(cli_exe), "%s\\sd-cli.exe", runtime_dir);
+    normalize_slashes(cli_exe);
+    if (!file_exists_a(cli_exe)) {
+        copy_err("sd-cli.exe not found in SeedVR2 runner directory (rebuild via scripts/build-sd-cpp-blood.ps1)", err_buf, err_cap);
         return -20;
     }
 
@@ -5340,49 +5340,116 @@ int32_t huiyu_sd_seedvr2_dgl(
     QueryPerformanceFrequency(&freq);
     QueryPerformanceCounter(&t0);
 
-    int32_t chk = g_upscaler_api.sd_dgl_check(dgl, false);
-    if (chk != SD_STATUS_OK) {
-        const char *m = g_upscaler_api.sd_dgl_error ? g_upscaler_api.sd_dgl_error() : g_upscaler_api.sd_get_last_error();
-        copy_err(m ? m : "sd_dgl_check failed for SeedVR2", err_buf, err_cap);
+    /* Write DGL program to a unique temp file and invoke isolated sd-cli.exe -M dgl.
+     * Running in a child process avoids Windows ggml.dll/stable-diffusion.dll basename
+     * collisions with _runners/sd-cpp and guarantees 100% CUDA VRAM reclamation on exit. */
+    char tmp_dir[MAX_PATH];
+    DWORD td_len = GetTempPathA(sizeof(tmp_dir), tmp_dir);
+    if (td_len == 0 || td_len >= sizeof(tmp_dir) - 48) {
+        copy_err("GetTempPathA failed for SeedVR2 DGL script", err_buf, err_cap);
+        return -21;
+    }
+    char script_path[MAX_PATH];
+    snprintf(script_path, sizeof(script_path), "%shuiyu-seedvr2-%lu-%llu.dgl",
+             tmp_dir, (unsigned long)GetCurrentProcessId(), (unsigned long long)t0.QuadPart);
+    FILE *sfp = fopen(script_path, "wb");
+    if (!sfp) {
+        copy_err("failed to write temporary SeedVR2 DGL script", err_buf, err_cap);
+        return -21;
+    }
+    size_t written = fwrite(dgl, 1, (size_t)n, sfp);
+    fclose(sfp);
+    if (written != (size_t)n) {
+        DeleteFileA(script_path);
+        copy_err("short write on temporary SeedVR2 DGL script", err_buf, err_cap);
+        return -21;
+    }
+
+    char cmdline[MAX_PATH * 4];
+    if (check_only != 0) {
+        snprintf(cmdline, sizeof(cmdline), "\"%s\" -M dgl --script \"%s\" --check", cli_exe, script_path);
+    } else {
+        snprintf(cmdline, sizeof(cmdline), "\"%s\" -M dgl --script \"%s\" --mmap --vae-tiling --backend %s",
+                 cli_exe, script_path, backend);
+    }
+
+    SECURITY_ATTRIBUTES sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.nLength = sizeof(sa);
+    sa.bInheritHandle = TRUE;
+    HANDLE pipe_r = NULL, pipe_w = NULL;
+    if (!CreatePipe(&pipe_r, &pipe_w, &sa, 0)) {
+        DeleteFileA(script_path);
+        copy_err("CreatePipe failed for SeedVR2 DGL subprocess", err_buf, err_cap);
         return -22;
     }
-    if (check_only != 0) {
-        QueryPerformanceCounter(&t1);
-        if (out_ms && freq.QuadPart > 0) {
-            *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
-        }
-        return 0;
-    }
+    SetHandleInformation(pipe_r, HANDLE_FLAG_INHERIT, 0);
 
-    void *dgl_ctx = g_upscaler_api.sd_dgl_ctx_create_once();
-    if (dgl_ctx == NULL) {
-        copy_err("sd_dgl_ctx_create_once failed", err_buf, err_cap);
+    STARTUPINFOA si;
+    PROCESS_INFORMATION pi;
+    memset(&si, 0, sizeof(si));
+    memset(&pi, 0, sizeof(pi));
+    si.cb = sizeof(si);
+    si.dwFlags = STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW;
+    si.wShowWindow = SW_HIDE;
+    si.hStdOutput = pipe_w;
+    si.hStdError = pipe_w;
+    si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+
+    char work_dir[MAX_PATH];
+    snprintf(work_dir, sizeof(work_dir), "%s", runtime_dir);
+    normalize_slashes(work_dir);
+
+    BOOL ok_proc = CreateProcessA(
+        NULL, cmdline, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, work_dir, &si, &pi
+    );
+    CloseHandle(pipe_w);
+    if (!ok_proc) {
+        CloseHandle(pipe_r);
+        DeleteFileA(script_path);
+        copy_err("failed to launch sd-cli.exe for SeedVR2 DGL", err_buf, err_cap);
         return -23;
     }
-    if (g_upscaler_api.sd_dgl_ctx_set != NULL) {
-        g_upscaler_api.sd_dgl_ctx_set(dgl_ctx, "enable_mmap", "true");
-    }
-    SeedVr2AllowCtx allow;
-    memset(&allow, 0, sizeof(allow));
-    normalize_allow_path(dit_path, allow.paths[0], MAX_PATH);
-    normalize_allow_path(vae_path, allow.paths[1], MAX_PATH);
-    normalize_allow_path(input_path, allow.paths[2], MAX_PATH);
-    normalize_allow_path(output_path, allow.paths[3], MAX_PATH);
-    if (g_upscaler_api.sd_dgl_ctx_set_file_access_callback != NULL) {
-        g_upscaler_api.sd_dgl_ctx_set_file_access_callback(dgl_ctx, c_seedvr2_allow_file, &allow);
-    }
 
-    void *res = NULL;
-    int32_t st = g_upscaler_api.sd_dgl_run(dgl_ctx, dgl, NULL, 0, &res);
-    if (res != NULL && g_upscaler_api.sd_dgl_result_free != NULL) {
-        g_upscaler_api.sd_dgl_result_free(res);
+    char log_tail[1024];
+    size_t log_len = 0;
+    log_tail[0] = '\0';
+    char rbuf[512];
+    DWORD got = 0;
+    while (ReadFile(pipe_r, rbuf, sizeof(rbuf) - 1, &got, NULL) && got > 0) {
+        rbuf[got] = '\0';
+        if (log_len + got < sizeof(log_tail) - 1) {
+            memcpy(log_tail + log_len, rbuf, got);
+            log_len += got;
+            log_tail[log_len] = '\0';
+        } else {
+            size_t keep = sizeof(log_tail) / 2;
+            if (got >= sizeof(log_tail) - 1) {
+                memcpy(log_tail, rbuf + (got - (sizeof(log_tail) - 1)), sizeof(log_tail) - 1);
+                log_len = sizeof(log_tail) - 1;
+            } else {
+                memmove(log_tail, log_tail + (log_len > keep ? log_len - keep : 0),
+                        log_len > keep ? keep : log_len);
+                log_len = log_len > keep ? keep : log_len;
+                size_t space = sizeof(log_tail) - 1 - log_len;
+                size_t cp = got < space ? got : space;
+                memcpy(log_tail + log_len, rbuf, cp);
+                log_len += cp;
+            }
+            log_tail[log_len] = '\0';
+        }
     }
-    g_upscaler_api.sd_dgl_ctx_free(dgl_ctx);
+    CloseHandle(pipe_r);
+    WaitForSingleObject(pi.hProcess, INFINITE);
+    DWORD exit_code = 1;
+    GetExitCodeProcess(pi.hProcess, &exit_code);
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    DeleteFileA(script_path);
 
-    if (st != SD_STATUS_OK) {
-        const char *m = g_upscaler_api.sd_dgl_error ? g_upscaler_api.sd_dgl_error() : g_upscaler_api.sd_get_last_error();
-        copy_err(m ? m : "sd_dgl_run SeedVR2 failed", err_buf, err_cap);
-        return st != 0 ? st : -24;
+    if (exit_code != 0) {
+        copy_err(log_len > 0 ? log_tail : "sd-cli SeedVR2 DGL exited with non-zero status", err_buf, err_cap);
+        return check_only != 0 ? -22 : -24;
     }
     QueryPerformanceCounter(&t1);
     if (out_ms && freq.QuadPart > 0) {

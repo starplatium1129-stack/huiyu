@@ -308,3 +308,49 @@ export function concatVideoBatch(id: string, signal?: AbortSignal): Promise<Vide
     },
   ).then(value => videoBatchResponse(value, id))
 }
+
+export interface VideoSeedVr2UpscaleResponse {
+  ok: true
+  resultUrl: string
+  outputPath: string
+  elapsedMs: number
+}
+
+export function upscaleVideoJobWithSeedVr2(
+  jobId: string,
+  options: { scale?: 2 | 4; windowSize?: number; fps?: number } = {},
+  signal?: AbortSignal,
+): Promise<VideoSeedVr2UpscaleResponse> {
+  return apiClient.request<VideoSeedVr2UpscaleResponse>(
+    `/api/video/jobs/${encodeURIComponent(jobId)}/upscale`,
+    {
+      method: 'POST',
+      body: {
+        scale: options.scale ?? 2,
+        windowSize: options.windowSize ?? 1,
+        fps: options.fps ?? 24,
+      },
+      signal,
+      timeoutMs: 600_000,
+    },
+  )
+}
+
+export interface SeedVr2ArtifactCapabilities {
+  installed: boolean
+  vaeInstalled: boolean
+  resourceId: string
+  vaeResourceId: string
+}
+
+export async function fetchSeedVr2Capabilities(signal?: AbortSignal): Promise<SeedVr2ArtifactCapabilities | null> {
+  try {
+    const res = await apiClient.request<{
+      ok?: boolean
+      artifacts?: { seedvr2_7b_int8?: SeedVr2ArtifactCapabilities }
+    }>('/api/sd/capabilities', { cache: 'no-store', signal, timeoutMs: 8_000 })
+    return res.artifacts?.seedvr2_7b_int8 ?? null
+  } catch {
+    return null
+  }
+}

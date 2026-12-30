@@ -15,6 +15,7 @@ const ROUTE_SD_SEEDVR2_PRESET: u32 = 11007u32
 const ROUTE_SD_CAPABILITIES: u32 = 11008u32
 const ROUTE_SD_SNAPREF_GENERATE: u32 = 11009u32
 const ROUTE_SD_SEEDVR2_UPSCALE: u32 = 11010u32
+const ROUTE_SD_SEEDVR2_OUTPUT: u32 = 11011u32
 
 priv struct MultiModelState {
     pub active_model_id: str
@@ -415,6 +416,8 @@ priv fn multi_model_dispatch(
         if extract_json_str_field(body_str, "inputPath") is .None {
             return ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"preset\":${std.json.encode(spec)},\"mode\":${std.json.encode(media_mode)},\"runnerDir\":${std.json.encode(active_runner_dir)},\"weightPath\":${std.json.encode(dit_path)}}")
         }
+        // Evict resident SD session so SeedVR2 7B INT8 + VAE gets full GPU VRAM
+        let _ = SdRenderService.unload_session()
         let lease = try {
             huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, spec.vram_estimate_mb * 1024u64 * 1024u64)?
         } catch {
@@ -438,7 +441,8 @@ priv fn multi_model_dispatch(
         } catch {
             huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "SEEDVR2_RUN_FAILED", message)
         }
-        return ws_json_response(200u16, "{\"ok\":true,\"mode\":${std.json.encode(media_mode)},\"backend\":${std.json.encode(backend)},\"elapsedMs\":${elapsed_ms},\"outputPath\":${std.json.encode(out_path)},\"preset\":${std.json.encode(spec)}}")
+        let result_url_opt = extract_json_str_field(body_str, "resultUrl") ?? ""
+        return ws_json_response(200u16, "{\"ok\":true,\"mode\":${std.json.encode(media_mode)},\"backend\":${std.json.encode(backend)},\"elapsedMs\":${elapsed_ms},\"outputPath\":${std.json.encode(out_path)},\"resultUrl\":${std.json.encode(result_url_opt)},\"preset\":${std.json.encode(spec)}}")
     }
 
     if route_id == ROUTE_MODELS_CATALOG {
@@ -653,15 +657,42 @@ pub fn register_studio_models_routes(mut b: http.RouterBuilder) fails { http.Rou
     b.add(.Post, "/api/sd/upscaler-preset", ROUTE_SD_SEEDVR2_PRESET)?
     b.add(.Get, "/api/sd/capabilities", ROUTE_SD_CAPABILITIES)?
     b.add(.Post, "/api/sd/snapref/generate", ROUTE_SD_SNAPREF_GENERATE)?
-    b.add(.Post, "/api/sd/seedvr2/upscale", ROUTE_SD_SEEDVR2_UPSCALE)?
+    b.add_with_plan(.Post, "/api/sd/seedvr2/upscale", ROUTE_SD_SEEDVR2_UPSCALE, http.BodyPlan.Worker {})?
+    b.add(.Get, "/api/sd/seedvr2/outputs/{file}", ROUTE_SD_SEEDVR2_OUTPUT)?
 }
 
 pub fn handle_studio_models_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { MultiModelService, std.sys.Fs, std.sys.Clock } {
+) -> Option<http.Outcome> needs { MultiModelService, WorkspaceEnv, huiyu_net_ffi.NetRuntime, std.sys.Fs, std.sys.Clock } {
     if meta.route_id < 11001u32 || meta.route_id > 11020u32 {
         return .None
+    }
+    if meta.route_id == ROUTE_SD_SEEDVR2_OUTPUT {
+        let fname = req.param(0u64) ?? ""
+        if fname.is_empty() || fname.contains("..") || fname.contains("/") || fname.contains("\\") {
+            return .Some(.Reply(http.Response.error_json(400u16, "INVALID_OUTPUT_NAME", "invalid seedvr2 output filename")))
+        }
+        let cfg = WorkspaceEnv.config()
+        let out_dir = std.path.join(if cfg.data_dir.is_empty() { "." } else { cfg.data_dir }, "seedvr2-outputs")
+        let full_path = std.path.join(out_dir, fname)
+        if !ws_path_exists(full_path) {
+            return .Some(.Reply(http.Response.error_json(404u16, "OUTPUT_NOT_FOUND", "seedvr2 output not found")))
+        }
+        let mime = if fname.ends_with(".mp4") { "video/mp4" } else if fname.ends_with(".avi") { "video/x-msvideo" } else { "image/png" }
+        let range_hdr = req.header("range") ?? ""
+        let inm = req.header("if-none-match") ?? ""
+        match serve_file_with_range(RangeFileReq {
+            full_path,
+            mime,
+            cache_hdr: "Cache-Control: private, max-age=3600\r\n",
+            range_hdr,
+            if_none_match: inm,
+            head_only: false,
+        }) {
+            .Some(r) => return .Some(.Reply(r))
+            .None => return .Some(.Reply(http.Response.error_json(500u16, "OUTPUT_READ_FAILED", "failed to read seedvr2 output")))
+        }
     }
     let body_slice = req.body_bytes()
     let body: Vec<u8> = Vec.with_capacity(body_slice.len())

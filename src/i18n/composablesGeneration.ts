@@ -41,6 +41,7 @@ const messages = {
   arNativeNoHiresOnly: '当前原生运行时暂不支持成片放大，请更新运行时。',
   arAnimeSharpMissing: 'AnimeSharpV2 动漫放大权重未就绪，请先在控制室准备 2x-AnimeSharpV2_MoSR_Sharp.pth，或切换其他放大模型。',
   arMosrMissing: 'MoSR 放大权重未就绪，请先在控制室准备 4xNomos2_hq_mosr.safetensors，或切换其他放大模型。',
+  arSeedVr2Missing: 'SeedVR2 7B 扩散超分权重未就绪，请先在控制室准备 SeedVR2 7B INT8 与因果 VAE 权重。',
   arRemacriMissing: 'Remacri 已退役，请改用 AnimeSharpV2 或 MoSR 放大模型。',
   arUltraSharpMissing: '4x-UltraSharp 文件未就绪，请先在控制室准备高清放大模型。',
   arTeaCacheMissing: '当前原生运行时尚未提供内置 TeaCache，请更新运行时，或暂时关闭特征缓存加速。',

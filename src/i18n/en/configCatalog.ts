@@ -3,6 +3,7 @@ import type { ConfigCatalogMessageKey } from '../configCatalog.ts'
 export default {
   hiresAnimeSharp: "AnimeSharpV2 anime upscale 2×",
   hiresMosr: "MoSR general upscale 4×",
+  hiresSeedVr2: "SeedVR2 7B diffusion SR",
   hiresUltraSharp: "UltraSharp upscale & refine",
   hiresRemacri: "Remacri upscale only",
   comboCinematicPureLabel: "Cinematic translucency",

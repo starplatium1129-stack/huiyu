@@ -620,6 +620,11 @@ pub fn is_pixel_only_upscaler(name: str) -> bool {
     name == "4xNomos2_hq_mosr" || name == "2x-AnimeSharpV2_MoSR_Sharp"
 }
 
+/// Diffusion super-resolution upscaler (SeedVR2 7B INT8 via isolated sd-cli DGL subprocess).
+pub fn is_seedvr2_upscaler(name: str) -> bool {
+    name == "seedvr2-7b-int8" || name == "seedvr2"
+}
+
 /// Validates hires upscaler choice, explicitly rejecting retired `Remacri`.
 pub fn validate_hires_upscaler(name: str) -> Result<str, str> {
     if is_retired_upscaler(name) {
@@ -633,6 +638,8 @@ pub fn validate_hires_upscaler(name: str) -> Result<str, str> {
         || name == "4xNomos2_hq_mosr"
         || name == "2x-AnimeSharpV2_MoSR_Sharp"
         || name == "4x-UltraSharp"
+        || name == "seedvr2-7b-int8"
+        || name == "seedvr2"
     {
         return .Ok(name.clone())
     }

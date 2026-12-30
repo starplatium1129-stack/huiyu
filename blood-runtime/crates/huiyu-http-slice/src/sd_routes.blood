@@ -2120,10 +2120,12 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             eff_height = src_h.to_i32()
         }
 
+        let is_seedvr2_standalone = req.hires_only && !init_rgb.is_empty()
+            && huiyu_contracts.is_seedvr2_upscaler(eff_upscaler)
         let is_pixel_only_standalone = req.hires_only && !init_rgb.is_empty()
             && (huiyu_contracts.is_pixel_only_upscaler(eff_upscaler)
                 || (eff_upscaler == "4x-UltraSharp" && !req.ultra_sharp_classic))
-        if !is_pixel_only_standalone {
+        if !is_pixel_only_standalone && !is_seedvr2_standalone {
             if eff_width < 256i32 || eff_height < 256i32 || eff_width > 2816i32 || eff_height > 2816i32 {
                 fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "width and height must be in [256, 2816]" }
             }
@@ -2207,6 +2209,213 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         }
 
         let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+
+        // Standalone SeedVR2 7B INT8 diffusion super-resolution (isolated sd-cli DGL subprocess)
+        if is_seedvr2_standalone {
+            let next_runner = std.path.join(std.path.join(eff_models_root, "_runners"), "sd-cpp-blood-next")
+            let runner_dir = if dc_file_exists(std.path.join(next_runner, "sd-cli.exe")) {
+                next_runner
+            } else {
+                match resolve_sd_runner_dir_strict(eff_models_root) {
+                    .Ok(r) => r
+                    .Err(e) => fail e
+                }
+            }
+            let up_dir = std.path.join(eff_models_root, "upscale_models")
+            let dit_st = std.path.join(up_dir, "seedvr2_7b_sharp_int8_convrot.safetensors")
+            let dit_gguf = std.path.join(up_dir, "seedvr2_ema_7b_sharp_Q8_0.gguf")
+            let dit_path = if dc_file_exists(dit_st) { dit_st } else { dit_gguf }
+            let vae_path = std.path.join(up_dir, "seedvr2_ema_vae_fp16.safetensors")
+            if !dc_file_exists(dit_path) {
+                fail huiyu_sd_cpp_ffi.SdError { code: 424i32, message: "SeedVR2 7B INT8 权重未就绪，请先在控制室准备 seedvr2_7b_sharp_int8_convrot.safetensors" }
+            }
+            if !dc_file_exists(vae_path) {
+                fail huiyu_sd_cpp_ffi.SdError { code: 424i32, message: "SeedVR2 因果 VAE 权重未就绪，请先在控制室准备 seedvr2_ema_vae_fp16.safetensors" }
+            }
+            // Evict resident SD session first so SeedVR2 7B INT8 + VAE has maximum free VRAM
+            std.sync.Shared.with_mutex(state) { mut st =>
+                if st.session.is_some() {
+                    reset_resident_session_locked(mut st)
+                }
+                match std.mem.replace(mut st.upscaler, .None) {
+                    .Some(old_up) => {
+                        huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_up)
+                    }
+                    .None => {}
+                }
+                st.loaded_upscaler_path = ""
+            }
+            let (tw, th) = huiyu_contracts.anima_hires_dimensions_for(
+                2048u32,
+                eff_width.to_u32(),
+                eff_height.to_u32(),
+                req.hires_scale,
+                true,
+            )
+            let sv2_factor: i32 = if req.hires_scale > 2.5f64 { 4i32 } else { 2i32 }
+            let reserved_sv2 = 8589934592u64
+            let planned = try {
+                huiyu_gpu_ffi.plan_and_acquire_lease(
+                    0i32,
+                    .Upscaler,
+                    reserved_sv2,
+                    huiyu_control.VramResidentState {},
+                    huiyu_control.VramDemand {
+                        required_free_bytes: reserved_sv2,
+                        allow_voice_coexist: false,
+                        native_only: true,
+                        is_foreground: true,
+                    },
+                )?
+            } catch {
+                huiyu_gpu_ffi.GpuError { code, message } => fail huiyu_sd_cpp_ffi.SdError { code, message }
+            }
+            let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+            let lease_id = lease.id()
+            let evict = evict_names(plan.evict.view_of())
+
+            let cfg_ws = WorkspaceEnv.config()
+            let tmp_root = std.path.join(if cfg_ws.data_dir.is_empty() { "." } else { cfg_ws.data_dir }, "seedvr2-tmp")
+            let _ = try { std.sys.Fs.make_dir_all(tmp_root)?; true } catch { std.sys.IoError { .. } => false }
+            let now_ns = std.sys.Clock.now()
+            let tmp_in = std.path.join(tmp_root, "sv2-in-${now_ns}.png")
+            let tmp_out = std.path.join(tmp_root, "sv2-out-${now_ns}.png")
+            let in_png = try {
+                huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(eff_width.to_u32(), eff_height.to_u32(), init_rgb.view_of())?
+            } catch {
+                err => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    fail err
+                }
+            }
+            try {
+                std.sys.Fs.write(tmp_in, in_png)?
+            } catch {
+                std.sys.IoError { .. } => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    fail huiyu_sd_cpp_ffi.SdError { code: 500i32, message: "failed to write SeedVR2 temp input PNG" }
+                }
+            }
+            let sv2_ms = try {
+                huiyu_sd_cpp_ffi.SdRuntime.run_seedvr2_dgl(huiyu_sd_cpp_ffi.SeedVr2DglRequest {
+                    runtime_dir: runner_dir,
+                    backend: "cuda0",
+                    dit_path,
+                    vae_path,
+                    input_path: tmp_in.clone(),
+                    output_path: tmp_out.clone(),
+                    is_video: false,
+                    scale_factor: sv2_factor,
+                    window_size: 1i32,
+                    fps: 24i32,
+                    seed: if req.seed >= 0i64 { req.seed } else { 42i64 },
+                    check_only: false,
+                })?
+            } catch {
+                err => {
+                    let _ = try { std.sys.Fs.remove(tmp_in)?; true } catch { std.sys.IoError { .. } => false }
+                    let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    fail err
+                }
+            }
+            let _ = try { std.sys.Fs.remove(tmp_in)?; true } catch { std.sys.IoError { .. } => false }
+            let out_bytes = try {
+                std.sys.Fs.read(tmp_out)?
+            } catch {
+                std.sys.IoError { .. } => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    fail huiyu_sd_cpp_ffi.SdError { code: 500i32, message: "SeedVR2 output PNG missing" }
+                }
+            }
+            let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+            let out_dec = try {
+                huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
+            } catch {
+                err => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    fail err
+                }
+            }
+            let t_png0 = std.sys.Clock.now()
+            let final_w = tw
+            let final_h = th
+            let png = if out_dec.width == tw && out_dec.height == th {
+                out_bytes
+            } else {
+                let resized = try {
+                    huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(out_dec.rgb.view_of(), out_dec.width, out_dec.height, tw, th)?
+                } catch {
+                    err => {
+                        huiyu_gpu_ffi.VramLease.release(move lease)
+                        fail err
+                    }
+                }
+                try {
+                    huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(tw, th, resized.view_of())?
+                } catch {
+                    err => {
+                        huiyu_gpu_ffi.VramLease.release(move lease)
+                        fail err
+                    }
+                }
+            }
+            let png_ms = (std.sys.Clock.now() - t_png0) / 1000000u64
+            let png_len = png.len()
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let now_up_ns = std.sys.Clock.now()
+            let job_id = std.sync.Shared.with_mutex(state) { mut st =>
+                let id_num = st.next_seq
+                st.next_seq = id_num + 1u64
+                st.last_used_ns = now_up_ns
+                let jid = make_hex32_id(now_up_ns, id_num, 0x7365656476723231u64)
+                cache_png_lru(mut st, jid.clone(), move png)
+                st.finished.insert(jid.clone(), SdJobWire {
+                    ok: true,
+                    job_id: jid.clone(),
+                    lease_id,
+                    state: "completed",
+                    mode: "upscale",
+                    model_id: req.model_id.clone(),
+                    lora_count: 0u64,
+                    current_step: 1u64,
+                    total_steps: 1u64,
+                    width: final_w,
+                    height: final_h,
+                    load_ms: 0u64,
+                    sampling_ms: sv2_ms,
+                    vae_decode_ms: 0u64,
+                    png_encode_ms: png_ms,
+                    png_bytes: png_len,
+                    rcas_strength: 0.0f32,
+                    preview_seq: 0u64,
+                    preview_width: 0u32,
+                    preview_height: 0u32,
+                    preview_url: "",
+                    cancel_requested: false,
+                    cancel_ack_us: 0u64,
+                    lease_released: true,
+                    active_leases: stats_after.active_leases,
+                    image_url: "/api/sd/jobs/${jid}/image.png",
+                    error: "",
+                })
+                jid
+            }
+            return SdGenerateAcceptedResponse {
+                ok: true,
+                job_id: job_id.clone(),
+                lease_id,
+                state: "completed",
+                mode: "upscale",
+                lora_count: 0u64,
+                events_url: "/api/sd/jobs/${job_id}/events",
+                image_url: "/api/sd/jobs/${job_id}/image.png",
+                preview_url: "",
+                evict,
+                active_leases: stats_after.active_leases,
+            }
+        }
 
         // Fast path: standalone pixel-only MoSR upscale (3072px aspect-preserving cap + C Lanczos3!)
         if is_pixel_only_standalone {

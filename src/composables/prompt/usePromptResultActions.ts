@@ -254,7 +254,9 @@ export function snapshotResult(ctx: {
           ? 'AnimeSharpV2'
           : metadata?.hiresUpscaler === '4xNomos2_hq_mosr'
             ? 'MoSR'
-            : 'Remacri')
+            : metadata?.hiresUpscaler === 'seedvr2-7b-int8'
+              ? 'SeedVR2 7B'
+              : 'Remacri')
       : (metadata?.sampler ?? animaState.value.sampler),
     cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : (metadata?.cfg ?? animaState.value.cfg),
     steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : (metadata?.steps ?? animaState.value.steps),

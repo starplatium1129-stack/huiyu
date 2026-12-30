@@ -152,6 +152,7 @@ const hiresModes = computed(() => [
   { value: '', label: t('offLevel') },
   { value: '2x-AnimeSharpV2_MoSR_Sharp', label: t('animeSharpFast'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('2x-AnimeSharpV2_MoSR_Sharp') },
   { value: '4xNomos2_hq_mosr', label: t('mosrFast'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4xNomos2_hq_mosr') },
+  { value: 'seedvr2-7b-int8', label: t('seedVr2'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('seedvr2-7b-int8') },
   { value: '4x-UltraSharp', label: t('ultraSharp'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp') },
   { value: 'Auto', label: t('auto') }, { value: 'Latent', label: t('latent') },
 ])
@@ -276,7 +277,7 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
           <label :for="idOf('upscaler')">{{ t('upscale') }}</label>
           <StudioSelect :id="idOf('upscaler')" v-model="hiresMode" :label="t('upscale')" :disabled="busy || (!canEnableHires && !hiresFix)" :options="hiresModes" />
         </div>
-        <template v-if="hiresUpscaler !== 'Remacri' && hiresUpscaler !== '2x-AnimeSharpV2_MoSR_Sharp' && hiresUpscaler !== '4xNomos2_hq_mosr'">
+        <template v-if="hiresUpscaler !== 'Remacri' && hiresUpscaler !== '2x-AnimeSharpV2_MoSR_Sharp' && hiresUpscaler !== '4xNomos2_hq_mosr' && hiresUpscaler !== 'seedvr2-7b-int8'">
           <div class="anima-field anima-field--slider">
             <label :for="idOf('denoise')">{{ t('redrawStrength') }}</label>
             <StudioSlider v-model="hiresDenoise" :min="0.1" :max="1" :step="0.05" compact :show-value="false"
@@ -304,6 +305,7 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         <p v-if="native && hiresUpscaler === 'Auto'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">{{ t('autoUpscale') }}</p>
         <RouterLink v-if="native && hiresUpscaler === '2x-AnimeSharpV2_MoSR_Sharp' && !selectedModel?.capabilities?.hiresUpscalers?.includes('2x-AnimeSharpV2_MoSR_Sharp')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['2x-AnimeSharpV2_MoSR_Sharp'].resource }, hash: '#control-image-resources' }">{{ t('setupAnimeSharp') }}</RouterLink>
         <RouterLink v-if="native && hiresUpscaler === '4xNomos2_hq_mosr' && !selectedModel?.capabilities?.hiresUpscalers?.includes('4xNomos2_hq_mosr')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['4xNomos2_hq_mosr'].resource }, hash: '#control-image-resources' }">{{ t('setupMosr') }}</RouterLink>
+        <RouterLink v-if="native && hiresUpscaler === 'seedvr2-7b-int8' && !selectedModel?.capabilities?.hiresUpscalers?.includes('seedvr2-7b-int8')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['seedvr2-7b-int8'].resource }, hash: '#control-image-resources' }">{{ t('setupSeedVr2') }}</RouterLink>
         <RouterLink v-if="hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource }, hash: '#control-image-resources' }">{{ t('setupUltra') }}</RouterLink>
       </div>
 

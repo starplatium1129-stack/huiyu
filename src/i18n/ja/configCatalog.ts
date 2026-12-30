@@ -3,6 +3,7 @@ import type { ConfigCatalogMessageKey } from '../configCatalog.ts'
 export default {
   hiresAnimeSharp: "AnimeSharpV2 アニメ拡大 2×",
   hiresMosr: "MoSR 汎用高速拡大 4×",
+  hiresSeedVr2: "SeedVR2 7B 拡散超解像",
   hiresUltraSharp: "UltraSharp 高解像度化＆再描画",
   hiresRemacri: "Remacri 純粋アップスケール",
   comboCinematicPureLabel: "映画的な透明感",

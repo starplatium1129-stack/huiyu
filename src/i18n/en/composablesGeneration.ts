@@ -38,6 +38,7 @@ export default {
   arNativeNoHiresOnly: 'Current native runtime does not support upscale-only mode. Update the runtime.',
   arAnimeSharpMissing: 'AnimeSharpV2 upscaler weights missing. Prepare 2x-AnimeSharpV2_MoSR_Sharp.pth in Control Room or pick another upscaler.',
   arMosrMissing: 'MoSR upscaler weights missing. Prepare 4xNomos2_hq_mosr.safetensors in Control Room or pick another upscaler.',
+  arSeedVr2Missing: 'SeedVR2 7B diffusion SR weights missing. Prepare SeedVR2 7B INT8 and VAE weights in Control Room.',
   arRemacriMissing: 'Remacri has been retired. Please switch to AnimeSharpV2 or MoSR.',
   arUltraSharpMissing: '4x-UltraSharp file missing. Prepare it in Control Room.',
   arTeaCacheMissing: 'Current native runtime lacks built-in TeaCache. Update runtime or disable TeaCache.',

@@ -96,11 +96,11 @@ pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
             category: "upscaler",
             family: "seedvr2",
             relative_path: "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors",
-            url: "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/seedvr2_7b_sharp_int8_convrot.safetensors",
-            mirror_url: "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/seedvr2_7b_sharp_int8_convrot.safetensors",
+            url: "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_7b_sharp_int8_convrot.safetensors",
+            mirror_url: "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_7b_sharp_int8_convrot.safetensors",
             model_card_url: "https://huggingface.co/Comfy-Org/SeedVR2",
             license_url: "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
-            expected_bytes: 0u64,
+            expected_bytes: 8334897976u64,
             sha256: "",
             required: false,
             blood_exclusive: true,
@@ -111,11 +111,11 @@ pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
             category: "upscaler",
             family: "seedvr2",
             relative_path: "upscale_models/seedvr2_ema_vae_fp16.safetensors",
-            url: "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/seedvr2_ema_vae_fp16.safetensors",
-            mirror_url: "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/seedvr2_ema_vae_fp16.safetensors",
+            url: "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
+            mirror_url: "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
             model_card_url: "https://huggingface.co/Comfy-Org/SeedVR2",
             license_url: "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
-            expected_bytes: 0u64,
+            expected_bytes: 501324814u64,
             sha256: "",
             required: false,
             blood_exclusive: true,
@@ -216,6 +216,8 @@ pub fn find_resource_by_id(id: str) -> Option<ResourceArtifact> {
         "mosr-anime-2x"
     } else if id == "ultrasharp" || id == "upscaler-ultrasharp" || id == "4x-UltraSharp" {
         "ultrasharp-4x"
+    } else if id == "seedvr2" || id == "upscaler-seedvr2" {
+        "seedvr2-7b-int8"
     } else {
         id.clone()
     }
