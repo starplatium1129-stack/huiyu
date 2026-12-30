@@ -1,0 +1,29 @@
+{
+  "name": "cli-anything-huiyu",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Zero-dependency cross-platform CLI and stdio MCP server for HUIYU Desktop & Muse Relay (Linux/macOS/Windows)",
+  "license": "MIT",
+  "engines": { "node": ">=18.18.0" },
+  "bin": {
+    "cli-anything-huiyu": "cli.mjs",
+    "huiyu-cli": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "muse.mjs",
+    "download.mjs",
+    "drawing.mjs",
+    "media.mjs",
+    "diagnostics.mjs",
+    "setup.mjs",
+    "mcp.mjs",
+    "engines.mjs",
+    "commands.json",
+    "mcp-tools.json",
+    "engine-manifest.json",
+    "tool.json",
+    "README.md",
+    "LICENSE"
+  ]
+}

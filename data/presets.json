@@ -516,10 +516,13 @@
       "id": "anima_miaomiao_harem_anime_29b",
       "engine": "anima",
       "model_id": "anima-miaomiao-harem-anime-2.9b-sdcpp",
-      "name": "MiaoMiao Harem Anime 2.9B",
+      "name": "MiaoMiao Harem · Anime Coloring 2.0 (Anima 2.9B)",
       "match": [
         "anima-miaomiao-harem-anime-2.9b",
         "anima-miaomiao-harem-anime-2.9b-sdcpp",
+        "MiaoMiao Harem _Anime_Coloring_2.0",
+        "MiaoMiao Harem_Anime_Coloring_2.0",
+        "anime_coloring_2.0",
         "miaomiao20harem20Anime",
         "miaomiao20harem20Anime.5e0096d490df48e2560a2d9983c22e01",
         "miaomiaoHarem_anime29B"

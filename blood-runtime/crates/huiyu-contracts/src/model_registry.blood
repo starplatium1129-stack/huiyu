@@ -286,7 +286,7 @@ pub fn lookup_image_model_spec(id: str) -> Option<ImageModelSpec> {
     }
     if id == "anima-miaomiao-harem-anime-2.9b-sdcpp" {
         return .Some(anima_29b_spec(AnimaSpecDef {
-            id: id.clone(), label: "MiaoMiao Harem Anime 2.9B · 免 Python 原生", profile_id: "anima_miaomiao_harem_anime_29b",
+            id: id.clone(), label: "MiaoMiao Harem · Anime Coloring 2.0 (Anima 2.9B) · 免 Python 原生", profile_id: "anima_miaomiao_harem_anime_29b",
             ckpt: "miaomiao20harem20Anime.5e0096d490df48e2560a2d9983c22e01.safetensors", steps: 30u64, cfg: 4.0f64, sampler: "euler", scheduler: "normal",
             sizes: ["928x1536", "1536x928", "832x1216", "1216x832", "1024x1024", "1152x1536", "1536x1152"],
         }))
@@ -660,6 +660,9 @@ pub fn image_model_checkpoint_candidates(model_id: str) -> Vec<str> {
             out.push(spec.checkpoint_filename.clone())
         }
         if model_id == "anima-miaomiao-harem-anime-2.9b-sdcpp" {
+            out.push("MiaoMiao Harem _Anime_Coloring_2.0.safetensors")
+            out.push("MiaoMiao Harem_Anime_Coloring_2.0.safetensors")
+            out.push("miaomiaoHarem_animeColoring20.safetensors")
             out.push("miaomiaoHarem_anime29B.safetensors")
             out.push("miaomiaoHarem_anime29B10.safetensors")
             out.push("miaomiao harem Anime.safetensors")

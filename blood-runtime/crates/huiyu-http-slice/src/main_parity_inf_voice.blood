@@ -292,7 +292,7 @@ priv fn mp_dispatch(
             if !matched_id.is_empty() { break }
         }
         if matched_id.is_empty() {
-            if total_b == 5_843_202_344u64 || (leaf_low.contains("harem") && leaf_low.contains("anime")) {
+            if total_b == 5_843_202_344u64 || (leaf_low.contains("harem") && leaf_low.contains("anime")) || (leaf_low.contains("anime") && leaf_low.contains("coloring") && leaf_low.contains("2.0")) {
                 matched_id = "anima-miaomiao-harem-anime-2.9b-sdcpp"
             } else if insp.family == "anima" {
                 if leaf_low.contains("pvc") {

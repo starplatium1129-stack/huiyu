@@ -466,7 +466,7 @@ priv fn st_anima_model_meta(id: str) -> (str, str, str, bool, bool, u64, str, st
         return ("NyaNya Harem Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_nyanya_29b_v10")
     }
     if id == "anima-miaomiao-harem-anime-2.9b-sdcpp" {
-        return ("MiaoMiao Harem Anime 2.9B · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "normal", "[\"928x1536\",\"1536x928\",\"832x1216\",\"1216x832\",\"1024x1024\",\"1152x1536\",\"1536x1152\"]", "anima_miaomiao_harem_anime_29b")
+        return ("MiaoMiao Harem · Anime Coloring 2.0 (Anima 2.9B) · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "normal", "[\"928x1536\",\"1536x928\",\"832x1216\",\"1216x832\",\"1024x1024\",\"1152x1536\",\"1536x1152\"]", "anima_miaomiao_harem_anime_29b")
     }
     if id == "anima-miaomiao-coloring-v1.0-sdcpp" || id == "anima-miaomiao-reality-v1.1-sdcpp" || id == "anima-miaomiao-blocks-v1.0-sdcpp" || id == "anima-miaomiao-25d-v1.0-sdcpp" {
         return (id.clone(), "anima", "anima-2b", true, true, 30u64, "4.0", "euler", "normal", "[\"928x1536\",\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", id.clone())
