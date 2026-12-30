@@ -239,6 +239,7 @@ pub service SdRuntime {
     fn run_snapref_v3(req: SnapRefRunRequest, ref1_rgb: [u8], ref2_rgb: [u8]) -> SnapRefRgbOutput fails { SdError }
     fn rcas_rgb8(rgb: [u8], width: u32, height: u32, strength: f32) -> Vec<u8> fails { SdError }
     fn resize_lanczos3_rgb8(rgb: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError }
+    fn kandinsky_color_fix_rgb8(cropped_rgb: [u8], src_rgb: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError }
     fn resize_nearest_gray8(gray: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError }
     fn fit_canvas_rgb8(rgb: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError }
     fn dilate_mask_gray8(mask: [u8], width: u32, height: u32, passes: u32) -> Vec<u8> fails { SdError }
@@ -639,6 +640,37 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         let rc = SdCppNative.resize_lanczos3_rgb8(rgb, src_w, src_h, mut out.items.slice_mut(0u64, out_len), dst_w, dst_h)
         if rc != 0i32 {
             fail SdError { code: rc, message: "resize_lanczos3_rgb8 failed (rc=${rc})" }
+        }
+        out
+    }
+
+    fn kandinsky_color_fix_rgb8(
+        cropped_rgb: [u8],
+        src_rgb: [u8],
+        src_w: u32,
+        src_h: u32,
+        dst_w: u32,
+        dst_h: u32,
+    ) -> Vec<u8> fails { SdError } {
+        let src_len = src_w.to_u64() * src_h.to_u64() * 3u64
+        let dst_len = dst_w.to_u64() * dst_h.to_u64() * 3u64
+        if src_w == 0u32 || src_h == 0u32 || dst_w == 0u32 || dst_h == 0u32
+            || src_rgb.len() != src_len || cropped_rgb.len() != dst_len
+        {
+            fail SdError { code: 400i32, message: "invalid RGB8 dimensions for Kandinsky color fix" }
+        }
+        let out = Vec.filled<u8>(dst_len, 0u8)
+        let rc = SdCppNative.kandinsky_color_fix_rgb8(
+            cropped_rgb,
+            src_rgb,
+            src_w,
+            src_h,
+            mut out.items.slice_mut(0u64, dst_len),
+            dst_w,
+            dst_h,
+        )
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "kandinsky_color_fix_rgb8 failed (rc=${rc})" }
         }
         out
     }

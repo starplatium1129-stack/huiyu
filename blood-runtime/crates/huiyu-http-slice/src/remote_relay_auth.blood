@@ -1,0 +1,672 @@
+namespace huiyu_http_slice
+
+// Phase B2-4: Generic Remote Relay / Bridge (`/api/remote/v1/*` + thin `/api/muse/*` compatibility adapter).
+// - Unified multi-client Bearer token + fine-grained scope authentication (DPAPI-sealed on disk, SHA-256 constant-time verify).
+// - Supports Muse, Grok Bot, CLI, and custom bots under per-client principals (`remote:<client_id>`).
+// - Strictly excludes retired QQ / WeChat companion channels (404).
+// - Persists remote tasks & batches in SQLite (`WorkspaceStore`) with strict `requestKey` idempotency and conflict checks (409).
+// - Real non-blocking `cloudflared` tunnel & share-link supervision (`NetRuntime.exec_*` with Win32 Job Object cleanup).
+// - Real generic external bot desktop chat inbox/reply relay (replaces `/api/chat/muse/status`, `/api/control/muse-relay/status`,
+//   `/api/inference/muse-token`, and `/api/share-link` stubs).
+
+const ROUTE_REM_CLIENTS_LIST: u32 = 11701u32
+const ROUTE_REM_CLIENTS_CREATE: u32 = 11702u32
+const ROUTE_REM_CLIENT_ROTATE: u32 = 11703u32
+const ROUTE_REM_CLIENT_UPDATE: u32 = 11704u32
+const ROUTE_REM_CLIENT_DELETE: u32 = 11705u32
+const ROUTE_REM_STATUS: u32 = 11706u32
+const ROUTE_REM_TUNNEL_STATUS: u32 = 11707u32
+const ROUTE_REM_TUNNEL_START: u32 = 11708u32
+const ROUTE_REM_TUNNEL_STOP: u32 = 11709u32
+const ROUTE_REM_INBOX_ENQUEUE: u32 = 11710u32
+const ROUTE_REM_TURN_GET: u32 = 11711u32
+const ROUTE_REM_SHARE_LINK_ALIAS: u32 = 11712u32
+const ROUTE_REM_MUSE_RELAY_ALIAS: u32 = 11713u32
+const ROUTE_REM_MUSE_TOKEN_GET: u32 = 11714u32
+const ROUTE_REM_MUSE_TOKEN_POST: u32 = 11715u32
+const ROUTE_REM_CHAT_MUSE_STATUS: u32 = 11716u32
+
+const ROUTE_REM_GUIDE: u32 = 11720u32
+const ROUTE_REM_HEALTH: u32 = 11721u32
+const ROUTE_REM_QUEUE: u32 = 11722u32
+const ROUTE_REM_OPTIONS: u32 = 11723u32
+const ROUTE_REM_CATALOG_LIST: u32 = 11724u32
+const ROUTE_REM_CATALOG_ITEM: u32 = 11725u32
+const ROUTE_REM_GALLERY_LIST: u32 = 11726u32
+const ROUTE_REM_GALLERY_ITEM: u32 = 11727u32
+const ROUTE_REM_GALLERY_FILE: u32 = 11728u32
+const ROUTE_REM_JOB_PREVIEW: u32 = 11729u32
+const ROUTE_REM_JOBS_CREATE: u32 = 11730u32
+const ROUTE_REM_JOBS_LIST: u32 = 11731u32
+const ROUTE_REM_JOB_GET: u32 = 11732u32
+const ROUTE_REM_JOB_DELETE: u32 = 11733u32
+const ROUTE_REM_BATCHES_CREATE: u32 = 11734u32
+const ROUTE_REM_BATCH_GET: u32 = 11735u32
+const ROUTE_REM_BATCH_DELETE: u32 = 11736u32
+const ROUTE_REM_UPSCALE: u32 = 11737u32
+const ROUTE_REM_VIDEO_STATUS: u32 = 11738u32
+const ROUTE_REM_VIDEO_JOBS_POST: u32 = 11739u32
+const ROUTE_REM_VIDEO_JOB_GET: u32 = 11740u32
+const ROUTE_REM_VIDEO_JOB_DEL: u32 = 11741u32
+const ROUTE_REM_VIDEO_JOB_RESULT: u32 = 11742u32
+const ROUTE_REM_VOICE_STATUS: u32 = 11743u32
+const ROUTE_REM_INTERROGATE_STATUS: u32 = 11744u32
+const ROUTE_REM_INBOX_PULL: u32 = 11745u32
+const ROUTE_REM_INBOX_REPLY: u32 = 11746u32
+const ROUTE_REM_JOB_RESULT: u32 = 11747u32
+const ROUTE_REM_BATCH_ITEM_GET: u32 = 11748u32
+const ROUTE_REM_BATCH_ITEM_DELETE: u32 = 11749u32
+const ROUTE_REM_INPUTS_UPLOAD: u32 = 11750u32
+const ROUTE_REM_INPUT_GET: u32 = 11751u32
+const ROUTE_REM_INTERROGATE_POST: u32 = 11752u32
+const ROUTE_REM_VOICE_SAY: u32 = 11753u32
+const ROUTE_REM_VIDEO_BATCHES_POST: u32 = 11754u32
+const ROUTE_REM_VIDEO_BATCH_GET: u32 = 11755u32
+const ROUTE_REM_VIDEO_BATCH_DEL: u32 = 11756u32
+const ROUTE_REM_VIDEO_BATCH_CONCAT: u32 = 11757u32
+const ROUTE_REM_VIDEO_BATCH_RETRY: u32 = 11758u32
+const ROUTE_REM_STUDIO_PROJECTS: u32 = 11759u32
+const ROUTE_REM_STUDIO_PROJECT_ONE: u32 = 11760u32
+const ROUTE_REM_VOICE_SYNTH: u32 = 11761u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StoredRemoteClient {
+    pub id: str
+    pub name: str
+    pub kind: str = "custom"
+    pub scopes: Vec<str> = []
+    pub token_sha256: str
+    pub token_masked: str
+    pub sealed_token: Option<str> = .None
+    pub enabled: bool = true
+    pub created_at: str = ""
+    pub last_seen_at: Option<str> = .None
+    pub last_agent: Option<str> = .None
+    pub request_count: u64 = 0u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StoredRemoteRelayDisk {
+    pub version: u64 = 1u64
+    pub clients: Vec<StoredRemoteClient> = []
+}
+
+@derive(Eq, Show)
+priv struct RemoteChatTurn {
+    pub turn_id: str
+    pub request_key: str
+    pub target_client_id: Option<str> = .None
+    pub character_id: str = ""
+    pub prompt_json: str = "{}"
+    pub drawing_allowed: bool = true
+    pub created_at_ms: i64 = 0i64
+    pub expires_at_ms: i64 = 0i64
+    pub status: str = "pending"
+    pub answered_by: Option<str> = .None
+    pub reply_text: str = ""
+    pub drawing_json: Option<str> = .None
+    pub reply_digest: str = ""
+}
+
+@derive(Eq, Show)
+priv struct RemoteTunnelRuntime {
+    pub exec_handle: u64 = 0u64
+    pub managed: bool = false
+    pub origin_url: str = ""
+    pub invite_secret: str = ""
+    pub status: str = "disabled"
+    pub last_error: Option<str> = .None
+    pub started_at_ms: i64 = 0i64
+}
+
+priv struct RemoteRelayState {
+    pub loaded: bool = false
+    pub disk: StoredRemoteRelayDisk
+    pub inbox_last_poll_ms: Map<str, i64>
+    pub turns: Vec<RemoteChatTurn>
+    pub next_turn_seq: u64 = 1u64
+    pub tunnel: RemoteTunnelRuntime
+    pub bridge_handle: u64 = 0u64
+    pub bridge_token_sha256: str = ""
+    pub muse_relay_url: str = ""
+}
+
+priv struct RemoteAuthPrincipal {
+    pub client_id: str
+    pub name: str
+    pub kind: str
+    pub scopes: Vec<str>
+}
+
+pub struct RemoteDispatchReq {
+    pub route_id: u32
+    pub p0: str
+    pub p1: str
+    pub query: str
+    pub auth_hdr: Option<str>
+    pub alt_token_hdr: Option<str>
+    pub agent_hdr: Option<str>
+    pub session_hdr: Option<str>
+    pub body: Vec<u8>
+}
+
+pub service RemoteRelayService {
+    fn handle(req: RemoteDispatchReq) -> http.Response
+    fn status_json() -> str
+    fn share_link_json() -> str
+    fn chat_bridge_status_json() -> str
+    fn handle_muse_token(is_post: bool, body_str: str) -> http.Response
+}
+
+priv fn new_remote_relay_shared() -> std.sync.Shared<std.sync.Mutex<RemoteRelayState>> {
+    std.sync.Shared.new_mutex(RemoteRelayState {
+        loaded: false,
+        disk: StoredRemoteRelayDisk { version: 1u64, clients: [] },
+        inbox_last_poll_ms: Map.new(),
+        turns: [],
+        next_turn_seq: 1u64,
+        tunnel: RemoteTunnelRuntime {},
+        bridge_handle: 0u64,
+        bridge_token_sha256: "",
+        muse_relay_url: "",
+    })
+}
+
+priv fn release_remote_relay_shared(move s: std.sync.Shared<std.sync.Mutex<RemoteRelayState>>) needs { huiyu_net_ffi.NetRuntime } {
+    let (h, bh) = std.sync.Shared.with_mutex(s) { mut st =>
+        let cur = st.tunnel.exec_handle
+        st.tunnel.exec_handle = 0u64
+        let cur_b = st.bridge_handle
+        st.bridge_handle = 0u64
+        (cur, cur_b)
+    }
+    if bh != 0u64 {
+        huiyu_net_ffi.NetRuntime.muse_relay_stop(bh)
+    }
+    if h != 0u64 {
+        let _ = huiyu_net_ffi.NetRuntime.exec_cancel(h)
+        huiyu_net_ffi.NetRuntime.exec_close(h)
+    }
+    std.sync.Shared.release_mutex(move s)
+}
+
+priv fn rem_extract_xml_tag_value(xml: str, open_tag: str, close_tag: str) -> Option<str> {
+    if xml.len() < open_tag.len() + close_tag.len() { return .None }
+    let xb = std.bytes.of_str(xml)
+    let ob = std.bytes.of_str(open_tag)
+    let cb = std.bytes.of_str(close_tag)
+    let start_pos: Option<u64> = for i in 0u64..(xb.len() - ob.len() + 1u64) {
+        let ok = for j in 0u64..ob.len() {
+            if xb[i + j] != ob[j] { break false }
+        } else { true }
+        if ok { break .Some(i + ob.len()) }
+    } else { .None }
+    let .Some(s0) = start_pos else { return .None }
+    if s0 + cb.len() > xb.len() { return .None }
+    let end_pos: Option<u64> = for i in s0..(xb.len() - cb.len() + 1u64) {
+        let ok = for j in 0u64..cb.len() {
+            if xb[i + j] != cb[j] { break false }
+        } else { true }
+        if ok { break .Some(i) }
+    } else { .None }
+    let .Some(s1) = end_pos else { return .None }
+    try {
+        .Some(std.text.from_utf8_slice(xb.view_of()[s0..s1])?.trim())
+    } catch {
+        std.Malformed { .. } => .None
+    }
+}
+
+priv fn rem_read_muse_relay_file() -> Option<(str, str)> needs { WorkspaceEnv, std.sys.Fs } {
+    let cfg = WorkspaceEnv.config()
+    if cfg.runtime_root.is_empty() { return .None }
+    let p = std.path.join(cfg.runtime_root, "muse-relay.json")
+    let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(p)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+    let .Some(raw) = raw_opt else { return .None }
+    let url = (extract_json_str_field(raw, "url") ?? "").trim()
+    let agent_tok = (extract_json_str_field(raw, "agentToken") ?? "").trim()
+    if url.is_empty() || agent_tok.is_empty() { return .None }
+    if !url.starts_with("https://") && !url.starts_with("http://") { return .None }
+    let clean_url = if url.ends_with("/") { url[0u64..(url.len() - 1u64)].clone() } else { url }
+    .Some((clean_url, agent_tok))
+}
+
+/// Reads the user's DPAPI-sealed Cloudflare Worker `MUSE_TOKEN` from `%LOCALAPPDATA%\com.aics.studio\muse-relay\connection.clixml`
+/// and verifies its `Agent` matches `<runtime_root>/muse-relay.json` (100% lossless compatibility with Rust `setup.ps1`).
+priv fn rem_read_muse_clixml_credentials() -> Option<(str, str)> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    let .Some((relay_url, conn_agent)) = rem_read_muse_relay_file() else { return .None }
+    let la = std.sys.Env.var("LOCALAPPDATA") ?? ""
+    if la.trim().is_empty() { return .None }
+    let clixml_path = std.path.join(std.path.join(std.path.join(la, "com.aics.studio"), "muse-relay"), "connection.clixml")
+    let xml_opt: Option<str> = try { .Some(std.sys.Fs.read_text(clixml_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+    let .Some(xml) = xml_opt else { return .None }
+    let .Some(agent_hex) = rem_extract_xml_tag_value(xml, "<SS N=\"Agent\">", "</SS>") else { return .None }
+    let .Some(muse_hex) = rem_extract_xml_tag_value(xml, "<SS N=\"Muse\">", "</SS>") else { return .None }
+    let dec_agent = try { huiyu_net_ffi.NetRuntime.dpapi_unprotect_utf16(agent_hex)? } catch { huiyu_net_ffi.NetError { .. } => return .None }
+    if !huiyu_contracts.constant_time_eq_str(dec_agent, conn_agent) {
+        return .None
+    }
+    let dec_muse = try { huiyu_net_ffi.NetRuntime.dpapi_unprotect_utf16(muse_hex)? } catch { huiyu_net_ffi.NetError { .. } => return .None }
+    if dec_muse.trim().is_empty() { return .None }
+    .Some((relay_url, dec_muse.trim()))
+}
+
+priv fn rem_fetch_worker_relay_status(relay_url: str, muse_tok: str) -> Result<str, http.Response> needs { huiyu_net_ffi.NetRuntime } {
+    let target = "${relay_url}/api/muse/connection"
+    let hdrs = "Accept: application/json\r\nUser-Agent: Huiyu-Muse/1.0\r\nX-Token: ${muse_tok}\r\n"
+    let (status, body) = try {
+        huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+            method: "GET",
+            url: target,
+            headers: hdrs,
+            body: "",
+            connect_timeout_ms: 5000i32,
+            recv_timeout_ms: 6000i32,
+            allow_loopback_http: false,
+            disallow_redirects: true,
+        }, 16384u64)?
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => {
+            return .Err(http.Response.error_json(502u16, "MUSE_STATUS_UNAVAILABLE", "无法连接已配置的 Muse 中转：${message}"))
+        }
+    }
+    if status != 200u16 {
+        return .Err(http.Response.error_json(502u16, "MUSE_STATUS_REJECTED", "中转返回 HTTP ${status}，请检查中转配置"))
+    }
+    let doc = try {
+        std.json.Doc.parse(body)?
+    } catch {
+        std.json.Bad { .. } => return .Err(http.Response.error_json(502u16, "MUSE_STATUS_PROTOCOL", "中转返回的状态格式无效"))
+    }
+    let root = doc.root()
+    let online = match root.get("laptopOnline") { .Some(v) => v.as_bool() ?? false, .None => false }
+    let last_seen_json = match root.get("lastSeenAt") {
+        .Some(v) => match v.as_i64() { .Some(n) => "${n}", .None => "null" }
+        .None => "null"
+    }
+    let storage_json = match extract_raw_json_field(body, "storage") { .Some(s) => s, .None => "null" }
+    let cap_json = match extract_raw_json_field(body, "capabilities") { .Some(s) => s, .None => "null" }
+    .Ok("{\"ok\":true,\"url\":${std.json.encode(relay_url)},\"laptopOnline\":${online},\"lastSeenAt\":${last_seen_json},\"storage\":${storage_json},\"capabilities\":${cap_json}}")
+}
+
+priv fn rem_start_outbound_bridge_locked(mut st: RemoteRelayState) needs { WorkspaceEnv, std.sys.Fs, huiyu_net_ffi.NetRuntime, ControlLogService } {
+    if st.bridge_handle != 0u64 { return }
+    let .Some((relay_url, agent_tok)) = rem_read_muse_relay_file() else { return }
+    let cfg = WorkspaceEnv.config()
+    if cfg.port == 0u16 { return }
+    let local_tok = match rem_generate_token() {
+        .Ok(t) => t
+        .Err(_) => return
+    }
+    let tok_sha = match rem_sha256_token(local_tok) {
+        .Ok(h) => h
+        .Err(_) => return
+    }
+    let h_opt: Option<u64> = try {
+        .Some(huiyu_net_ffi.NetRuntime.muse_relay_start(huiyu_net_ffi.MuseRelayBridgeConfig {
+            relay_url: relay_url.clone(),
+            agent_token: agent_tok,
+            local_port: cfg.port,
+            local_token: local_tok,
+        })?)
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => {
+            ControlLogService.push("warn", "muse-relay", "Failed to start outbound Muse relay bridge: ${message}")
+            .None
+        }
+    }
+    if h_opt is .Some(h) {
+        st.bridge_handle = h
+        st.bridge_token_sha256 = tok_sha
+        st.muse_relay_url = relay_url.clone()
+        ControlLogService.push("info", "muse-relay", "Started outbound Muse Cloudflare Worker bridge -> ${relay_url}")
+    }
+}
+
+priv fn rem_store_path() -> str needs { WorkspaceEnv } {
+    let cfg = WorkspaceEnv.config()
+    let base = if !cfg.runtime_root.is_empty() { cfg.runtime_root } else { cfg.workspace_dir }
+    if base.is_empty() { return "" }
+    std.path.join(std.path.join(base, "state"), "remote-relay.dpapi.json")
+}
+
+priv fn rem_save_disk(st: RemoteRelayState) needs { std.sys.Fs, WorkspaceEnv } {
+    let path = rem_store_path()
+    if path.is_empty() { return }
+    let cfg = WorkspaceEnv.config()
+    let base = if !cfg.runtime_root.is_empty() { cfg.runtime_root } else { cfg.workspace_dir }
+    let _ = ws_try_mkdir(std.path.join(base, "state"))
+    let encoded = std.json.encode(st.disk)
+    let _ = try {
+        std.sys.Fs.write(path, std.bytes.of_str(encoded))?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn rem_generate_token() -> Result<str, str> needs { huiyu_net_ffi.NetRuntime } {
+    let raw = try {
+        huiyu_net_ffi.NetRuntime.random_bytes(32u64)?
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => return .Err(message)
+    }
+    .Ok("hy_rem_${base64url_encode_nopad(raw.view_of())}")
+}
+
+priv fn rem_sha256_token(token: str) -> Result<str, str> needs { huiyu_net_ffi.NetRuntime } {
+    try {
+        .Ok(huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(token))?)
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => .Err(message)
+    }
+}
+
+priv fn rem_seal_token(token: str) -> Option<str> needs { huiyu_net_ffi.NetRuntime } {
+    try {
+        .Some(huiyu_net_ffi.NetRuntime.dpapi_protect(token)?)
+    } catch {
+        huiyu_net_ffi.NetError { .. } => .None
+    }
+}
+
+priv fn rem_ensure_loaded(mut st: RemoteRelayState) needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    if st.loaded { return }
+    st.loaded = true
+    let path = rem_store_path()
+    if !path.is_empty() {
+        let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+        if raw_opt is .Some(raw) {
+            let dec_opt: Option<StoredRemoteRelayDisk> = try {
+                .Some(std.json.decode<StoredRemoteRelayDisk>(raw)?)
+            } catch {
+                std.json.Bad { .. } => .None
+            }
+            if dec_opt is .Some(d) {
+                st.disk = d
+            }
+        }
+    }
+    // Bootstrap env token (`HUIYU_REMOTE_TOKEN` or `HUIYU_MUSE_TOKEN`) if no env-seeded client exists yet.
+    let env_tok = (std.sys.Env.var("HUIYU_REMOTE_TOKEN") ?? std.sys.Env.var("HUIYU_MUSE_TOKEN") ?? "").trim()
+    if !env_tok.is_empty() {
+        let has_env = for i in 0u64..st.disk.clients.len() {
+            if st.disk.clients[i].id == "env-default" { break true }
+        } else {
+            false
+        }
+        if !has_env {
+            if rem_sha256_token(env_tok) is .Ok(sha) {
+                st.disk.clients.push(StoredRemoteClient {
+                    id: "env-default",
+                    name: "Env Remote Client",
+                    kind: "muse",
+                    scopes: huiyu_contracts.default_remote_scopes(),
+                    token_sha256: sha,
+                    token_masked: huiyu_contracts.mask_remote_token(env_tok),
+                    sealed_token: rem_seal_token(env_tok),
+                    enabled: true,
+                    created_at: std.time.format_rfc3339(std.sys.Clock.wall()),
+                })
+            }
+        }
+    }
+}
+
+priv fn rem_client_public_json(c: StoredRemoteClient, last_poll_opt: Option<i64>, now_ms: i64) -> str {
+    let receiving = match last_poll_opt {
+        .Some(ts) => now_ms - ts <= huiyu_contracts.REMOTE_INBOX_RECENT_POLL_MS
+        .None => false
+    }
+    let ls_json = match c.last_seen_at {
+        .Some(v) => std.json.encode(v)
+        .None => "null"
+    }
+    let la_json = match c.last_agent {
+        .Some(v) => std.json.encode(v)
+        .None => "null"
+    }
+    "{\"id\":${std.json.encode(c.id)},\"name\":${std.json.encode(c.name)},\"kind\":${std.json.encode(c.kind)},\"scopes\":${std.json.encode(c.scopes)},\"tokenMasked\":${std.json.encode(c.token_masked)},\"enabled\":${c.enabled},\"createdAt\":${std.json.encode(c.created_at)},\"lastSeenAt\":${ls_json},\"lastAgent\":${la_json},\"requestCount\":${c.request_count},\"inboxReceiving\":${receiving}}"
+}
+
+priv fn rem_extract_raw_token(auth_hdr: Option<str>, alt_hdr: Option<str>) -> Option<str> {
+    if auth_hdr is .Some(ah) {
+        if huiyu_contracts.parse_bearer_token(ah) is .Some(tok) {
+            return .Some(tok)
+        }
+    }
+    if alt_hdr is .Some(alt) {
+        let t = alt.trim()
+        if !t.is_empty() {
+            return .Some(t)
+        }
+    }
+    .None
+}
+
+priv fn rem_authenticate(
+    mut st: RemoteRelayState,
+    auth_hdr: Option<str>,
+    alt_hdr: Option<str>,
+    agent_hdr: Option<str>,
+    required_scope: str,
+) -> Result<RemoteAuthPrincipal, http.Response> needs { std.sys.Clock, huiyu_net_ffi.NetRuntime } {
+    let .Some(raw_tok) = rem_extract_raw_token(auth_hdr, alt_hdr) else {
+        return .Err(http.Response.error_json(401u16, "REMOTE_UNAUTHORIZED", "缺少远程接入 Bearer 令牌"))
+    }
+    let tok_sha = match rem_sha256_token(raw_tok) {
+        .Ok(h) => h
+        .Err(m) => return .Err(http.Response.error_json(500u16, "TOKEN_HASH_FAILED", m))
+    }
+    // Accept internal outbound Muse Cloudflare Worker bridge token
+    if !st.bridge_token_sha256.is_empty() && huiyu_contracts.constant_time_eq_str(st.bridge_token_sha256, tok_sha) {
+        return .Ok(RemoteAuthPrincipal {
+            client_id: "muse-relay-bridge",
+            name: "Muse Cloudflare Worker Bridge",
+            kind: "muse",
+            scopes: huiyu_contracts.default_remote_scopes(),
+        })
+    }
+    let match_idx: Option<u64> = for i in 0u64..st.disk.clients.len() {
+        if huiyu_contracts.constant_time_eq_str(st.disk.clients[i].token_sha256, tok_sha) {
+            break .Some(i)
+        }
+    } else {
+        .None
+    }
+    let .Some(idx) = match_idx else {
+        return .Err(http.Response.error_json(401u16, "REMOTE_UNAUTHORIZED", "远程接入令牌无效"))
+    }
+    if !st.disk.clients[idx].enabled {
+        return .Err(http.Response.error_json(403u16, "REMOTE_CLIENT_DISABLED", "该远程客户端已被禁用"))
+    }
+    if !huiyu_contracts.remote_scopes_satisfy(st.disk.clients[idx].scopes.view_of(), required_scope) {
+        return .Err(http.Response.error_json(403u16, "REMOTE_FORBIDDEN_SCOPE", "远程客户端缺少权限范围：${required_scope}"))
+    }
+    let now_iso = std.time.format_rfc3339(std.sys.Clock.wall())
+    st.disk.clients[idx].last_seen_at = .Some(now_iso)
+    st.disk.clients[idx].request_count += 1u64
+    if agent_hdr is .Some(ag) {
+        if !ag.trim().is_empty() {
+            st.disk.clients[idx].last_agent = .Some(ag.trim())
+        }
+    }
+    let c = st.disk.clients[idx]
+    .Ok(RemoteAuthPrincipal {
+        client_id: c.id.clone(),
+        name: c.name.clone(),
+        kind: c.kind.clone(),
+        scopes: c.scopes.clone(),
+    })
+}
+
+// --- Tunnel & Share-Link Supervision ---
+
+priv fn rem_discover_cloudflared() -> str needs { std.sys.Env, std.sys.Fs } {
+    if std.sys.Env.var("CLOUDFLARED_PATH") is .Some(p) {
+        if !p.trim().is_empty() && dc_file_exists(p.trim()) {
+            return p.trim()
+        }
+    }
+    let def1 = "C:\\Program Files (x86)\\cloudflared\\cloudflared.exe"
+    if dc_file_exists(def1) { return def1 }
+    let def2 = "C:\\Program Files\\cloudflared\\cloudflared.exe"
+    if dc_file_exists(def2) { return def2 }
+    ""
+}
+
+priv fn rem_poll_tunnel_locked(mut st: RemoteRelayState) needs { huiyu_net_ffi.NetRuntime } {
+    if st.tunnel.exec_handle == 0u64 { return }
+    let snap = huiyu_net_ffi.NetRuntime.exec_poll(st.tunnel.exec_handle)
+    if st.tunnel.origin_url.is_empty() && !snap.output.is_empty() {
+        if huiyu_contracts.extract_trycloudflare_url(snap.output) is .Some(u) {
+            st.tunnel.origin_url = u
+            st.tunnel.status = "active"
+            st.tunnel.last_error = .None
+        }
+    }
+    if snap.is_terminal() {
+        huiyu_net_ffi.NetRuntime.exec_close(st.tunnel.exec_handle)
+        st.tunnel.exec_handle = 0u64
+        if st.tunnel.status != "disabled" {
+            st.tunnel.status = "error"
+            st.tunnel.last_error = .Some("cloudflared exited (rc=${snap.exit_code})")
+        }
+        st.tunnel.origin_url = ""
+    }
+}
+
+priv fn rem_format_share_link_json(mut st: RemoteRelayState) -> str needs { std.sys.Env, std.sys.Fs, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    rem_poll_tunnel_locked(mut st)
+    let cfg = WorkspaceEnv.config()
+    let port_u64 = cfg.port.to_u64()
+    let local_url = "http://127.0.0.1:${port_u64}"
+    let cf_bin = rem_discover_cloudflared()
+    let tunnel_disabled = (std.sys.Env.var("DISABLE_TUNNEL") ?? "") == "1"
+    let tunnel_available = !cf_bin.is_empty() && !tunnel_disabled
+    let share_link_str = if st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty() {
+        "${st.tunnel.origin_url}/try#${st.tunnel.invite_secret}"
+    } else {
+        ""
+    }
+    let share_url_json = if !share_link_str.is_empty() {
+        std.json.encode(share_link_str)
+    } else {
+        "null"
+    }
+    let available = !share_link_str.is_empty()
+    let err_json = match st.tunnel.last_error {
+        .Some(e) => std.json.encode(e)
+        .None => "null"
+    }
+    "{\"ok\":true,\"shareLink\":${std.json.encode(share_link_str)},\"available\":${available},\"url\":${share_url_json},\"localUrl\":${std.json.encode(local_url)},\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"tunnelManaged\":${st.tunnel.managed},\"tunnelAvailable\":${tunnel_available},\"cloudflaredPath\":${std.json.encode(cf_bin)},\"lastError\":${err_json}}"
+}
+
+priv fn rem_prune_expired_turns(mut st: RemoteRelayState, now_ms: i64) {
+    let kept: Vec<RemoteChatTurn> = []
+    for i in 0u64..st.turns.len() {
+        let t = st.turns[i]
+        if t.status == "pending" && t.expires_at_ms > 0i64 && now_ms > t.expires_at_ms {
+            let exp_t = t.clone()
+            exp_t.status = "expired"
+            kept.push(exp_t)
+        } else if now_ms - t.created_at_ms <= 900_000i64 {
+            kept.push(t.clone())
+        }
+    }
+    st.turns = kept
+}
+
+priv fn rem_effective_url(st: RemoteRelayState) -> str needs { WorkspaceEnv } {
+    if !st.muse_relay_url.is_empty() {
+        return st.muse_relay_url.clone()
+    }
+    if st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty() {
+        return st.tunnel.origin_url.clone()
+    }
+    let cfg = WorkspaceEnv.config()
+    "http://127.0.0.1:${cfg.port.to_u64()}"
+}
+
+priv fn rem_unseal_token(sealed: Option<str>) -> Option<str> needs { huiyu_net_ffi.NetRuntime } {
+    let .Some(hex) = sealed else { return .None }
+    if hex.is_empty() { return .None }
+    try {
+        .Some(huiyu_net_ffi.NetRuntime.dpapi_unprotect(hex)?)
+    } catch {
+        huiyu_net_ffi.NetError { .. } => .None
+    }
+}
+
+priv fn rem_format_status_json(mut st: RemoteRelayState, now_ms: i64, voice_online: bool) -> str needs { WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    rem_poll_tunnel_locked(mut st)
+    rem_prune_expired_turns(mut st, now_ms)
+    let cfg = WorkspaceEnv.config()
+    let port_u64 = cfg.port.to_u64()
+    let enabled_cnt: u64 = 0u64
+    let active_receiving: u64 = 0u64
+    let peers_buf = std.bytes.Bytes.with_capacity(256u64)
+    peers_buf.push_byte('[')
+    let p_cnt: u64 = 0u64
+    for i in 0u64..st.disk.clients.len() {
+        let c = st.disk.clients[i]
+        if c.enabled { enabled_cnt += 1u64 }
+        let lp = st.inbox_last_poll_ms.lookup(c.id)
+        if lp is .Some(ts) {
+            if now_ms - ts <= huiyu_contracts.REMOTE_INBOX_RECENT_POLL_MS {
+                active_receiving += 1u64
+            }
+        }
+        if p_cnt > 0u64 { peers_buf.push_byte(',') }
+        peers_buf.push_str(rem_client_public_json(c, lp, now_ms))
+        p_cnt += 1u64
+    }
+    peers_buf.push_byte(']')
+    let peers_json = peers_buf.to_str() ?? "[]"
+    let pending_turns: u64 = 0u64
+    for i in 0u64..st.turns.len() {
+        if st.turns[i].status == "pending" { pending_turns += 1u64 }
+    }
+    let connected = active_receiving > 0u64
+    let status_lbl = if connected { "connected" } else if enabled_cnt > 0u64 { "ready" } else { "idle" }
+    let eff_url = rem_effective_url(st)
+    let share_url_json = if st.tunnel.status == "active" && !st.tunnel.origin_url.is_empty() {
+        std.json.encode("${st.tunnel.origin_url}/try#${st.tunnel.invite_secret}")
+    } else {
+        "null"
+    }
+    let seen_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
+    "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"laptopOnline\":true,\"lastSeenAt\":${seen_u},\"storage\":{\"usedBytes\":0,\"maxBytes\":1073741824,\"readyFiles\":0,\"transferringFiles\":0,\"oldestExpiresAt\":null},\"capabilities\":{\"voice\":${voice_online},\"modelRead\":true},\"protocolVersion\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"enabled\":${enabled_cnt > 0u64},\"connected\":${connected},\"status\":${std.json.encode(status_lbl)},\"clientCount\":${st.disk.clients.len()},\"enabledClients\":${enabled_cnt},\"activeReceivers\":${active_receiving},\"pendingInboxTurns\":${pending_turns},\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":${std.json.encode(st.tunnel.status)},\"shareUrl\":${share_url_json},\"peers\":${peers_json}}"
+}
+
+priv fn rem_format_chat_bridge_status_json(mut st: RemoteRelayState, now_ms: i64) -> str {
+    rem_prune_expired_turns(mut st, now_ms)
+    let enabled_cnt: u64 = 0u64
+    let receiving = false
+    for i in 0u64..st.disk.clients.len() {
+        let c = st.disk.clients[i]
+        if c.enabled && huiyu_contracts.remote_scopes_satisfy(c.scopes.view_of(), "chat") {
+            enabled_cnt += 1u64
+            if st.inbox_last_poll_ms.lookup(c.id) is .Some(ts) {
+                if now_ms - ts <= huiyu_contracts.REMOTE_INBOX_RECENT_POLL_MS {
+                    receiving = true
+                }
+            }
+        }
+    }
+    let pending: u64 = 0u64
+    for i in 0u64..st.turns.len() {
+        if st.turns[i].status == "pending" { pending += 1u64 }
+    }
+    let transport_json = if enabled_cnt > 0u64 { "\"relay\"" } else { "null" }
+    "{\"available\":${enabled_cnt > 0u64},\"receiving\":${receiving},\"transport\":${transport_json},\"pendingTurns\":${pending}}"
+}
+
+// --- Remote Data-Plane Handlers ---
+
+priv fn rem_build_guide_json() -> str {
+    "{\"ok\":true,\"protocol\":\"huiyu-remote-relay\",\"version\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"compatibleClients\":[\"muse\",\"grok-bot\",\"cli\",\"custom\"],\"auth\":{\"scheme\":\"Bearer\",\"header\":\"Authorization\",\"scopes\":[\"read\",\"draw\",\"video\",\"voice\",\"interrogate\",\"chat\",\"admin\"]},\"idempotency\":{\"headerOrField\":\"requestKey\",\"conflictStatus\":409,\"autoResubmitOnTimeout\":false},\"endpoints\":{\"health\":\"GET /api/remote/v1/health\",\"queue\":\"GET /api/remote/v1/queue\",\"options\":\"GET /api/remote/v1/options\",\"catalog\":\"GET /api/remote/v1/catalog\",\"catalogItem\":\"GET /api/remote/v1/catalog/{kind}/{id}\",\"gallery\":\"GET /api/remote/v1/gallery\",\"galleryItem\":\"GET /api/remote/v1/gallery/{id}\",\"galleryFile\":\"GET /api/remote/v1/gallery/{id}/file\",\"jobPreview\":\"POST /api/remote/v1/jobs/preview\",\"jobs\":\"GET|POST /api/remote/v1/jobs\",\"job\":\"GET|DELETE /api/remote/v1/jobs/{key}\",\"batches\":\"POST /api/remote/v1/batches\",\"batch\":\"GET|DELETE /api/remote/v1/batches/{key}\",\"upscale\":\"POST /api/remote/v1/upscale\",\"videoStatus\":\"GET /api/remote/v1/video/status\",\"videoJobs\":\"POST /api/remote/v1/video/jobs\",\"voiceStatus\":\"GET /api/remote/v1/voice/status\",\"interrogateStatus\":\"GET /api/remote/v1/interrogate/status\",\"inbox\":\"GET /api/remote/v1/inbox\",\"reply\":\"POST /api/remote/v1/reply\"},\"museCompatPrefix\":\"/api/muse/*\"}"
+}
+

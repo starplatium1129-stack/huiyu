@@ -1,0 +1,906 @@
+namespace huiyu_http_slice
+
+// Production main-app route parity layer (route IDs 11501..11548):
+// - Real character-art serving (`GET /api/character-art/{id}/{revision}/{file}`, `POST /api/maintenance/character-art`)
+// - Catalog export/import aliases (`/api/catalog/export`, `/api/catalog/import`)
+// - Voice profile CRUD & setup plans (backed by `<runtime_root>/config.json`)
+// - Video studio jobs/requests/batches/storyboard/drivers & `/api/video-ai/*`
+// - Generation jobs, companion-draw, inference model inspect/setup, interrogate extras
+// - Client metadata, share-link, muse-relay, llama setup, desktop screen tools, companion channels
+// Zero `ffi` declared here.
+
+const ROUTE_MP_CHAR_ART_ASSET: u32 = 11501u32
+const ROUTE_MP_CHAR_ART_SAVE: u32 = 11502u32
+const ROUTE_MP_CATALOG_EXPORT: u32 = 11503u32
+const ROUTE_MP_CATALOG_IMPORT: u32 = 11504u32
+const ROUTE_MP_CLIENT: u32 = 11505u32
+const ROUTE_MP_SHARE_LINK: u32 = 11506u32
+const ROUTE_MP_MUSE_RELAY_STATUS: u32 = 11507u32
+const ROUTE_MP_GEN_JOB_GET: u32 = 11508u32
+const ROUTE_MP_GEN_JOB_DEL: u32 = 11509u32
+const ROUTE_MP_COMPANION_DRAW: u32 = 11510u32
+const ROUTE_MP_INF_MODEL_INSPECT: u32 = 11511u32
+const ROUTE_MP_INF_MODEL_IMPORT: u32 = 11512u32
+const ROUTE_MP_INF_MODEL_DOWNLOAD: u32 = 11513u32
+const ROUTE_MP_INF_RES_DOWNLOAD: u32 = 11514u32
+const ROUTE_MP_INF_IDENTIFY_CKPT: u32 = 11515u32
+const ROUTE_MP_INF_SETUP_PREPARE: u32 = 11516u32
+const ROUTE_MP_INF_RUNTIME_PREPARE: u32 = 11517u32
+const ROUTE_MP_INF_RUNTIME_INSTALL: u32 = 11518u32
+const ROUTE_MP_INF_RUNNERS_INSTALL: u32 = 11519u32
+const ROUTE_MP_INF_RUNNERS_ROLLBACK: u32 = 11520u32
+const ROUTE_MP_INF_MUSE_TOKEN_GET: u32 = 11521u32
+const ROUTE_MP_INF_MUSE_TOKEN_POST: u32 = 11522u32
+const ROUTE_MP_INTERROGATE_FUSE: u32 = 11523u32
+const ROUTE_MP_INTERROGATE_PREPARE: u32 = 11524u32
+const ROUTE_MP_VOICE_PROFILE_GET: u32 = 11525u32
+const ROUTE_MP_VOICE_PROFILE_PUT: u32 = 11526u32
+const ROUTE_MP_VOICE_PROFILE_DEL: u32 = 11527u32
+const ROUTE_MP_IRODORI_PROFILE_GET: u32 = 11528u32
+const ROUTE_MP_IRODORI_PROFILE_PUT: u32 = 11529u32
+const ROUTE_MP_IRODORI_PROFILE_DEL: u32 = 11530u32
+const ROUTE_MP_VOICE_SETUP_PLAN: u32 = 11531u32
+const ROUTE_MP_VOICE_SETUP_PREPARE: u32 = 11532u32
+const ROUTE_MP_VOICE_IRODORI_PREPARE: u32 = 11533u32
+const ROUTE_MP_VOICE_IMPORT_PACK: u32 = 11534u32
+const ROUTE_MP_SPEECH_TRANSCRIBE: u32 = 11535u32
+const ROUTE_MP_VIDEO_JOBS_LIST: u32 = 11536u32
+const ROUTE_MP_VIDEO_JOBS_POST: u32 = 11537u32
+const ROUTE_MP_VIDEO_JOB_GET: u32 = 11538u32
+const ROUTE_MP_VIDEO_JOB_DEL: u32 = 11539u32
+const ROUTE_MP_VIDEO_JOB_RESULT: u32 = 11540u32
+const ROUTE_MP_VIDEO_JOB_UPSCALE: u32 = 11599u32
+const ROUTE_MP_VIDEO_REQ_GET: u32 = 11541u32
+const ROUTE_MP_VIDEO_REQ_POST: u32 = 11542u32
+const ROUTE_MP_VIDEO_BATCH_GET: u32 = 11543u32
+const ROUTE_MP_VIDEO_BATCH_POST: u32 = 11544u32
+const ROUTE_MP_VIDEO_DRIVER_AUDIO: u32 = 11545u32
+const ROUTE_MP_VIDEO_DRIVER_GET: u32 = 11546u32
+const ROUTE_MP_VIDEO_STORYBOARD: u32 = 11547u32
+const ROUTE_MP_STUDIO_VIDEO_PROJ_GET: u32 = 11548u32
+const ROUTE_MP_STUDIO_VIDEO_PROJ_POST: u32 = 11549u32
+const ROUTE_MP_VIDEO_AI_STATUS: u32 = 11550u32
+const ROUTE_MP_VIDEO_AI_SCRIPT: u32 = 11551u32
+const ROUTE_MP_SCREEN_SOURCES: u32 = 11552u32
+const ROUTE_MP_SCREEN_FRAME: u32 = 11553u32
+const ROUTE_MP_VIDEO_AI_DIALOGUE: u32 = 11560u32
+const ROUTE_MP_VIDEO_AI_POLISH: u32 = 11561u32
+const ROUTE_MP_VIDEO_AI_REWRITE: u32 = 11562u32
+const ROUTE_MP_VIDEO_AI_REVIEW: u32 = 11563u32
+const ROUTE_MP_LIVE2D_COMPANIONS: u32 = 11564u32
+const ROUTE_MP_VIDEO_BATCHES_LIST: u32 = 11565u32
+const ROUTE_MP_VIDEO_BATCHES_CREATE: u32 = 11566u32
+const ROUTE_MP_VIDEO_BATCH_RESULT: u32 = 11567u32
+const ROUTE_MP_VIDEO_BATCH_CONCAT: u32 = 11568u32
+const ROUTE_MP_VIDEO_REQ_DEL: u32 = 11569u32
+const ROUTE_MP_VIDEO_BATCH_DEL: u32 = 11570u32
+const ROUTE_MP_VIDEO_BATCH_RETRY: u32 = 11571u32
+const ROUTE_MP_VIDEO_BATCH_REQ_GET: u32 = 11572u32
+const ROUTE_MP_VIDEO_BATCH_REQ_DEL: u32 = 11573u32
+const ROUTE_MP_IRODORI_PROFILE_POST: u32 = 11574u32
+const ROUTE_MP_STUDIO_VIDEO_BATCH_POST: u32 = 11575u32
+const ROUTE_MP_STUDIO_VIDEO_RUN_CANCEL: u32 = 11576u32
+const ROUTE_MP_STUDIO_VIDEO_SHOT_CURRENT: u32 = 11577u32
+const ROUTE_MP_STUDIO_VIDEO_EXPORT_POST: u32 = 11578u32
+const ROUTE_MP_STUDIO_VIDEO_EXPORT_CANCEL: u32 = 11579u32
+const ROUTE_MP_DT_PERM_GET: u32 = 11580u32
+const ROUTE_MP_DT_PERM_PATCH: u32 = 11581u32
+const ROUTE_MP_DT_EXEC: u32 = 11582u32
+const ROUTE_MP_CD_CATALOG: u32 = 11583u32
+const ROUTE_MP_CD_AGENT: u32 = 11584u32
+const ROUTE_MP_CD_AGENT_IMG: u32 = 11585u32
+const ROUTE_MP_CD_BATCH_GET: u32 = 11586u32
+const ROUTE_MP_CD_BATCH_POST: u32 = 11587u32
+const ROUTE_MP_CD_BATCH_PATCH: u32 = 11588u32
+const ROUTE_MP_CD_BATCH_DEL: u32 = 11589u32
+const ROUTE_MP_CD_ITEM_GET: u32 = 11590u32
+const ROUTE_MP_CD_ITEM_PATCH: u32 = 11591u32
+const ROUTE_MP_GUEST_CATALOG: u32 = 11592u32
+const ROUTE_MP_GUEST_SESSION: u32 = 11593u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportRecordWire {
+    pub kind: str
+    pub id: str
+    pub revision: i64 = 0i64
+    pub expected_revision: Option<i64> = .None
+    pub sort_order: Option<i64> = .None
+    pub created_at: Option<str> = .None
+    pub updated_at: Option<str> = .None
+    pub data: Option<RawJsonBody> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportSnapshotWire {
+    pub version: i64 = 0i64
+    pub preview: bool = false
+    pub records: Vec<CatalogImportRecordWire> = []
+    pub retired: Vec<CatalogImportRecordWire> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportEnvelopeWire {
+    pub snapshot: Option<CatalogImportSnapshotWire> = .None
+    pub preview: bool = false
+    pub version: i64 = 0i64
+    pub records: Vec<CatalogImportRecordWire> = []
+    pub retired: Vec<CatalogImportRecordWire> = []
+}
+
+priv struct ParityReq {
+    pub route_id: u32
+    pub p0: str
+    pub p1: str
+    pub p2: str
+    pub session_hdr: Option<str>
+    pub range_hdr: str = ""
+    pub if_none_match: str = ""
+    pub content_type: str = ""
+    pub idempotency_key: str = ""
+    pub query: str = ""
+    pub body: Vec<u8>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct PersistedVideoJobWire {
+    pub id: str
+    pub prompt: str = ""
+    pub model_id: str = "minimax-h3"
+    pub engine: str = "huiyu-h3-cuda"
+    pub width: u64 = 480u64
+    pub height: u64 = 832u64
+    pub duration: u64 = 5u64
+    pub fps: u64 = 24u64
+    pub seed: u64 = 42u64
+    pub created_at: i64 = 0i64
+    pub output_path: str = ""
+    pub status: str = "interrupted"
+    pub code: str = ""
+    pub error: str = ""
+}
+
+priv struct ParityVideoJob {
+    pub id: str
+    pub prompt: str
+    pub model_id: str
+    pub engine: str
+    pub width: u64 = 480u64
+    pub height: u64 = 832u64
+    pub duration: u64 = 5u64
+    pub fps: u64 = 24u64
+    pub seed: u64 = 42u64
+    pub created_at: i64
+    pub output_path: str
+    pub h3_handle: u64
+    pub static_status: str
+    pub static_code: str = ""
+    pub static_error: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct VideoReceiptRecordWire {
+    pub request_key: str
+    pub fingerprint: str = ""
+    pub target_id: str = ""
+    pub rejected_status: u16 = 0u16
+    pub rejected_code: str = ""
+    pub rejected_message: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct VideoBatchShotInputWire {
+    pub prompt: str = ""
+    pub dialogue: Option<str> = .None
+    pub shot_size: Option<str> = .None
+    pub camera: str = "still"
+    pub motion: str = "subtle"
+    pub duration: u64 = 5u64
+    pub seed: u64 = 42u64
+    pub image: Option<str> = .None
+    pub last_frame: Option<str> = .None
+    pub references: Vec<str> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CreateVideoBatchReqWire {
+    pub id: Option<str> = .None
+    pub request_key: Option<str> = .None
+    pub model_id: str = "minimax-h3"
+    pub aspect_ratio: str = "landscape"
+    pub quality: str = "standard"
+    pub steps: u64 = 4u64
+    pub link_last_frame: bool = true
+    pub shots: Vec<VideoBatchShotInputWire> = []
+    pub clip_paths: Vec<str> = []
+    pub job_ids: Vec<str> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct VideoBatchRetryReqWire {
+    pub indices: Vec<u64> = []
+    pub request_key: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoSettingsWire {
+    pub mode: str = "first"
+    pub camera: str = "fixed"
+    pub motion: str = "medium"
+    pub quality: str = "standard"
+    pub resolution: u64 = 480u64
+    pub seconds: u64 = 5u64
+    pub seed: Option<i64> = .None
+    pub prompt: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoShotInWire {
+    pub shot_id: str = ""
+    pub expected_revision: i64 = 1i64
+    pub template_id: str = ""
+    pub mode: str = "first"
+    pub camera: str = "fixed"
+    pub motion: str = "medium"
+    pub quality: str = "standard"
+    pub resolution: u64 = 480u64
+    pub seconds: u64 = 5u64
+    pub seed: Option<i64> = .None
+    pub prompt: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoBatchPostWire {
+    pub shots: Vec<StudioVideoShotInWire> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportShotInWire {
+    pub shot_id: str = ""
+    pub expected_revision: i64 = 1i64
+    pub clip_version_id: str = ""
+}
+
+@derive(Copy, std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportOptsWire {
+    pub prefer_nvenc: bool = true
+    pub upscale: bool = false
+    pub interpolate: bool = false
+    pub use_shot_audio: bool = true
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportPostWire {
+    pub shots: Vec<StudioExportShotInWire> = []
+    pub options: StudioExportOptsWire = StudioExportOptsWire {}
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioVideoRunWire {
+    pub id: str
+    pub batch_id: str
+    pub project_id: str
+    pub shot_id: str
+    pub shot_title: str
+    pub shot_revision: i64 = 1i64
+    pub template_id: str
+    pub template_version: u64 = 1u64
+    pub settings: StudioVideoSettingsWire
+    pub first_version_id: Option<str> = .None
+    pub last_version_id: Option<str> = .None
+    pub audio_version_id: Option<str> = .None
+    pub status: str = "queued"
+    pub task_id: Option<str> = .None
+    pub clip_version_id: Option<str> = .None
+    pub created_at: i64 = 0i64
+    pub error: Option<str> = .None
+    pub cancel_requested: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportShotOutWire {
+    pub shot_id: str
+    pub shot_title: str = ""
+    pub clip_version_id: str
+    pub audio_version_id: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioExportRecordWire {
+    pub id: str
+    pub project_id: str
+    pub status: str = "queued"
+    pub progress: Option<f64> = .None
+    pub message: str = ""
+    pub clip_version_id: Option<str> = .None
+    pub error: Option<str> = .None
+    pub cancel_requested: bool = false
+    pub created_at: i64 = 0i64
+    pub shots: Vec<StudioExportShotOutWire> = []
+    pub options: StudioExportOptsWire = StudioExportOptsWire {}
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StudioProjectStateWire {
+    pub project_id: str = ""
+    pub runs: Vec<StudioVideoRunWire> = []
+    pub exports: Vec<StudioExportRecordWire> = []
+    pub selected_runs: Map<str, str> = Map.new()
+}
+
+priv struct ParityState {
+    pub loaded: bool
+    pub video_jobs: Map<str, ParityVideoJob>
+    pub video_requests: Map<str, str>
+    pub video_batch_requests: Map<str, str>
+    pub video_batches: Map<str, str>
+    pub video_drivers: Map<str, str>
+    pub studio_projects: Map<str, str>
+    pub fuse_cache: Map<str, str>
+    pub companion_batches: Map<str, str>
+    pub seq: u64
+}
+
+priv fn new_parity_shared() -> std.sync.Shared<std.sync.Mutex<ParityState>> {
+    std.sync.Shared.new_mutex(ParityState {
+        loaded: false,
+        video_jobs: Map.new<str, ParityVideoJob>(),
+        video_requests: Map.new<str, str>(),
+        video_batch_requests: Map.new<str, str>(),
+        video_batches: Map.new<str, str>(),
+        video_drivers: Map.new<str, str>(),
+        studio_projects: Map.new<str, str>(),
+        fuse_cache: Map.new<str, str>(),
+        companion_batches: Map.new<str, str>(),
+        seq: 1u64,
+    })
+}
+
+priv fn mp_persist_video_job(job: ParityVideoJob, now_ms: i64) needs { huiyu_sqlite_ffi.WorkspaceStore } {
+    let wire = PersistedVideoJobWire {
+        id: job.id.clone(),
+        prompt: job.prompt.clone(),
+        model_id: job.model_id.clone(),
+        engine: job.engine.clone(),
+        width: job.width,
+        height: job.height,
+        duration: job.duration,
+        fps: job.fps,
+        seed: job.seed,
+        created_at: job.created_at,
+        output_path: job.output_path.clone(),
+        status: job.static_status.clone(),
+        code: job.static_code.clone(),
+        error: job.static_error.clone(),
+    }
+    let _ = try {
+        huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_job", job.id, std.json.encode(wire), now_ms)?
+        true
+    } catch {
+        huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+    }
+}
+
+priv fn mp_ensure_video_state_loaded(mut st: ParityState) needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore } {
+    if st.loaded { return }
+    st.loaded = true
+    let jobs_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_job")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..jobs_rows.len() {
+        let (_, body) = jobs_rows[i]
+        let parsed: Option<PersistedVideoJobWire> = try { .Some(std.json.decode<PersistedVideoJobWire>(body)?) } catch { std.json.Bad { .. } => .None }
+        if parsed is .Some(w) {
+            // Crash-recovery rule: never auto-resubmit previously running GPU video jobs after restart
+            let recovered_status = if w.status == "running" || w.status == "queued" {
+                if !w.output_path.is_empty() && dc_file_exists(w.output_path) { "succeeded" } else { "failed" }
+            } else {
+                w.status.clone()
+            }
+            let recovered_code = if (w.status == "running" || w.status == "queued") && recovered_status == "failed" {
+                "VIDEO_JOB_INTERRUPTED"
+            } else {
+                w.code.clone()
+            }
+            let recovered_err = if recovered_status == "failed" && w.error.is_empty() {
+                "runtime restarted while video job was running (not auto-resubmitted)"
+            } else {
+                w.error.clone()
+            }
+            st.video_jobs.insert(w.id.clone(), ParityVideoJob {
+                id: w.id,
+                prompt: w.prompt,
+                model_id: w.model_id,
+                engine: w.engine,
+                width: w.width,
+                height: w.height,
+                duration: w.duration,
+                fps: w.fps,
+                seed: w.seed,
+                created_at: w.created_at,
+                output_path: w.output_path,
+                h3_handle: 0u64,
+                static_status: recovered_status,
+                static_code: recovered_code,
+                static_error: recovered_err,
+            })
+        }
+    }
+    let req_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_request")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..req_rows.len() {
+        let (k, v) = req_rows[i]
+        st.video_requests.insert(k.clone(), v.clone())
+    }
+    let breq_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_batch_request")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..breq_rows.len() {
+        let (k, v) = breq_rows[i]
+        st.video_batch_requests.insert(k.clone(), v.clone())
+    }
+    let batch_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_batch")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..batch_rows.len() {
+        let (k, v) = batch_rows[i]
+        st.video_batches.insert(k.clone(), v.clone())
+    }
+    let drv_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_driver")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..drv_rows.len() {
+        let (k, v) = drv_rows[i]
+        st.video_drivers.insert(k.clone(), v.clone())
+    }
+    let proj_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("studio_project")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..proj_rows.len() {
+        let (k, v) = proj_rows[i]
+        st.studio_projects.insert(k.clone(), v.clone())
+    }
+    let bump = jobs_rows.len() + batch_rows.len() + drv_rows.len() + 1u64
+    if bump > st.seq { st.seq = bump }
+}
+
+priv fn release_parity_shared(move s: std.sync.Shared<std.sync.Mutex<ParityState>>) needs { huiyu_gpu_ffi.GpuRuntime } {
+    std.sync.Shared.with_mutex(s) { mut st =>
+        let ks = st.video_jobs.keys()
+        for i in 0u64..ks.len() {
+            if st.video_jobs.lookup(ks[i]) is .Some(j) && j.h3_handle != 0u64 {
+                huiyu_gpu_ffi.GpuRuntime.h3_close(j.h3_handle)
+            }
+        }
+    }
+    std.sync.Shared.release_mutex(move s)
+}
+
+priv fn mp_remove_nested_config_key(runtime_root: str, section_key: str, item_key: str) -> bool needs { std.sys.Fs } {
+    if runtime_root.is_empty() || item_key.is_empty() { return false }
+    let existing = mp_read_gateway_config_text(runtime_root)
+    let had_key = match extract_raw_json_field(existing, section_key) {
+        .Some(sec) => extract_raw_json_field(sec, item_key).is_some()
+        .None => false
+    }
+    if !had_key { return false }
+    let patch = "{\"${section_key}\":{${std.json.encode(item_key)}:null}}"
+    let merged = huiyu_workspace_core.merge_json_objects(existing, patch, true)
+    ws_try_write_text(std.path.join(runtime_root, "config.json"), merged)
+}
+
+priv fn mp_luma_changed(before_b64: str, after: [u8]) -> bool {
+    if before_b64.is_empty() || after.len() != 1296u64 { return true }
+    let before = match huiyu_net_ffi.base64_decode_strict(before_b64) {
+        .Ok(bs) => bs
+        .Err(_) => return true
+    }
+    if before.len() != 1296u64 { return true }
+    let total: u64 = 0u64
+    let strongest: u64 = 0u64
+    let ty: u64 = 0u64
+    while ty < 27u64 {
+        let tx: u64 = 0u64
+        while tx < 48u64 {
+            let tile_ch: u64 = 0u64
+            for row in ty..(ty + 9u64) {
+                for col in tx..(tx + 8u64) {
+                    let idx = row * 48u64 + col
+                    let a = before[idx]
+                    let b = after[idx]
+                    let diff = if a >= b { a - b } else { b - a }
+                    if diff >= 20u8 { tile_ch += 1u64 }
+                }
+            }
+            total += tile_ch
+            if tile_ch > strongest { strongest = tile_ch }
+            tx += 8u64
+        }
+        ty += 9u64
+    }
+    total >= 72u64 || strongest >= 16u64
+}
+
+priv fn mp_format_video_job_json(job: ParityVideoJob) -> str needs { std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime } {
+    let status = job.static_status.clone()
+    let progress_str = if status == "succeeded" { "1.0" } else { "null" }
+    let step_u: u64 = 0u64
+    let total_u: u64 = 4u64
+    let elapsed_ms: u64 = 0u64
+    let stage = status.clone()
+    let err_msg = job.static_error.clone()
+    let err_code = job.static_code.clone()
+    if job.h3_handle != 0u64 {
+        let poll_res: Result<huiyu_gpu_ffi.H3JobPollSnapshot, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.h3_poll(job.h3_handle)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        if poll_res is .Ok(snap) {
+            step_u = snap.step
+            total_u = if snap.total_steps > 0u64 { snap.total_steps } else { 4u64 }
+            elapsed_ms = snap.elapsed_ms
+            stage = snap.message.clone()
+            if snap.state == 0u64 {
+                status = "running"
+                let pct_x100 = (step_u * 100u64) / total_u
+                let whole = pct_x100 / 100u64
+                let frac = pct_x100 % 100u64
+                let pad = if frac < 10u64 { "0" } else { "" }
+                progress_str = "${whole}.${pad}${frac}"
+            } else if snap.state == 1u64 {
+                status = "succeeded"
+                progress_str = "1.0"
+            } else if snap.state == 3u64 {
+                status = "cancelled"
+                err_code = "ABORT_ERR"
+            } else {
+                status = "failed"
+                err_msg = snap.message
+                if err_code.is_empty() { err_code = "VIDEO_GENERATION_FAILED" }
+            }
+        }
+    }
+    let res_avail = !job.output_path.is_empty() && dc_file_exists(job.output_path)
+    if res_avail && status == "running" {
+        status = "succeeded"
+        progress_str = "1.0"
+    }
+    let is_terminal = status == "succeeded" || status == "failed" || status == "cancelled"
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let elapsed_secs: u64 = if elapsed_ms > 0u64 {
+        elapsed_ms / 1000u64
+    } else if now_ms > job.created_at && job.created_at > 0i64 {
+        ((now_ms - job.created_at) / 1000i64).to_u64()
+    } else {
+        0u64
+    }
+    let res_url = if res_avail { std.json.encode("/api/video/jobs/${job.id}/result") } else { "null" }
+    let err_json = if err_msg.is_empty() { "null" } else { std.json.encode(err_msg) }
+    let code_json = if err_code.is_empty() { "null" } else { std.json.encode(err_code) }
+    "{\"id\":${std.json.encode(job.id)},\"status\":${std.json.encode(status)},\"provider\":\"native\",\"upstreamSettled\":${is_terminal},\"unknown\":false,\"progress\":${progress_str},\"estimatedSeconds\":0,\"elapsedSeconds\":${elapsed_secs},\"step\":${step_u},\"totalSteps\":${total_u},\"elapsedMs\":${elapsed_ms},\"stage\":${std.json.encode(stage)},\"prompt\":${std.json.encode(job.prompt)},\"modelId\":${std.json.encode(job.model_id)},\"engine\":${std.json.encode(job.engine)},\"width\":${job.width},\"height\":${job.height},\"duration\":${job.duration},\"fps\":${job.fps},\"seed\":${job.seed},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"error\":${err_json},\"code\":${code_json},\"createdAt\":${job.created_at}}"
+}
+
+priv fn mp_format_video_receipt_json(
+    key: str,
+    field: str,
+    target_json: str,
+    rej_status: u16,
+    rej_code: str,
+    rej_msg: str,
+) -> str {
+    let rej_json = if rej_status > 0u16 {
+        "{\"status\":${rej_status},\"code\":${std.json.encode(rej_code)},\"message\":${std.json.encode(rej_msg)}}"
+    } else {
+        "null"
+    }
+    "{\"ok\":true,\"requestKey\":${std.json.encode(key)},\"${field}\":${target_json},\"rejected\":${rej_json}}"
+}
+
+priv fn mp_format_video_batch_shots_json(shots: [VideoBatchShotInputWire], status: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(512u64)
+    out.push_byte('[')
+    for i in 0u64..shots.len() {
+        if i > 0u64 { out.push_byte(',') }
+        let sh = shots[i]
+        let idx1 = i + 1u64
+        let dlg_json = match sh.dialogue { .Some(d) => std.json.encode(d), .None => "null" }
+        let sz_json = match sh.shot_size { .Some(s) => std.json.encode(s), .None => "null" }
+        let cam = if sh.camera.is_empty() { "still" } else { sh.camera.clone() }
+        let mot = if sh.motion.is_empty() { "subtle" } else { sh.motion.clone() }
+        let dur = if sh.duration == 0u64 { 5u64 } else { sh.duration }
+        out.push_str("{\"index\":${idx1},\"status\":${std.json.encode(status)},\"prompt\":${std.json.encode(sh.prompt)},\"dialogue\":${dlg_json},\"shotSize\":${sz_json},\"camera\":${std.json.encode(cam)},\"motion\":${std.json.encode(mot)},\"duration\":${dur},\"seed\":${sh.seed},\"attempts\":0,\"error\":null,\"code\":null,\"resultAvailable\":false,\"resultUrl\":null}")
+    }
+    out.push_byte(']')
+    out.to_str() catch { std.Malformed { .. } => "[]" }
+}
+
+priv fn mp_studio_board_envelope(project_id: str, runtime_epoch: str, pstate: StudioProjectStateWire) -> str {
+    let templates = "[{\"id\":\"h3-ref2va-first\",\"version\":1,\"label\":\"MiniMax H3 First Frame\",\"mode\":\"first\",\"steps\":{\"fast\":4,\"standard\":8,\"quality\":8}},{\"id\":\"h3-ref2va-first-last\",\"version\":1,\"label\":\"MiniMax H3 First+Last\",\"mode\":\"first-last\",\"steps\":{\"fast\":4,\"standard\":8,\"quality\":8}},{\"id\":\"h3-ref2va-dialogue\",\"version\":1,\"label\":\"MiniMax H3 Dialogue\",\"mode\":\"dialogue\",\"steps\":{\"fast\":4,\"standard\":8,\"quality\":8}}]"
+    let runs_json = std.json.encode(pstate.runs)
+    let exports_json = std.json.encode(pstate.exports)
+    let _ = project_id
+    "{\"ok\":true,\"runtimeEpoch\":${std.json.encode(runtime_epoch)},\"result\":{\"templates\":${templates},\"templateWarnings\":[],\"runs\":${runs_json},\"exports\":${exports_json}}}"
+}
+
+priv fn mp_load_studio_project(st: ParityState, project_id: str) -> StudioProjectStateWire {
+    match st.studio_projects.lookup(project_id) {
+        .Some(raw) => {
+            let dec: Option<StudioProjectStateWire> = try { .Some(std.json.decode<StudioProjectStateWire>(raw)?) } catch { std.json.Bad { .. } => .None }
+            match dec {
+                .Some(p) => p
+                .None => StudioProjectStateWire { project_id: project_id.clone() }
+            }
+        }
+        .None => StudioProjectStateWire { project_id: project_id.clone() }
+    }
+}
+
+priv fn mp_save_studio_project(mut st: ParityState, project_id: str, pstate: StudioProjectStateWire, now_ms: i64) needs { huiyu_sqlite_ffi.WorkspaceStore } {
+    let encoded = std.json.encode(pstate)
+    st.studio_projects.insert(project_id.clone(), encoded.clone())
+    let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("studio_project", project_id, encoded, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+}
+
+priv struct SpeechMultipartParsed {
+    pub endpoint: str = ""
+    pub model: str = ""
+    pub api_key: str = ""
+    pub language: str = "zh"
+    pub audio_wav: Vec<u8> = []
+}
+
+priv fn mp_find_bytes(hay: [u8], needle: [u8], from: u64) -> Option<u64> {
+    if needle.is_empty() || hay.len() < needle.len() || from > hay.len() - needle.len() {
+        return .None
+    }
+    let limit = hay.len() - needle.len() + 1u64
+    let i = from
+    while i < limit {
+        let matched = for k in 0u64..needle.len() {
+            if hay[i + k] != needle[k] {
+                break false
+            }
+        } else {
+            true
+        }
+        if matched { return .Some(i) }
+        i += 1u64
+    }
+    .None
+}
+
+priv fn mp_extract_boundary(content_type: str) -> Option<str> {
+    let lower = huiyu_workspace_core.ascii_to_lower(content_type)
+    let pos_opt: Option<u64> = try { .Some(lower.find("boundary=")?) } catch { NotFound { .. } => .None }
+    let .Some(pos) = pos_opt else { return .None }
+    let rest = content_type[(pos + 9u64)..content_type.len()].trim()
+    let end_semi: Option<u64> = try { .Some(rest.find(";")?) } catch { NotFound { .. } => .None }
+    let raw = match end_semi {
+        .Some(e) => rest[0u64..e].trim()
+        .None => rest
+    }
+    let cleaned = if raw.starts_with("\"") && raw.ends_with("\"") && raw.len() >= 2u64 {
+        raw[1u64..(raw.len() - 1u64)].clone()
+    } else {
+        raw
+    }
+    if cleaned.is_empty() { .None } else { .Some(cleaned) }
+}
+
+priv fn mp_parse_speech_multipart(content_type: str, body: [u8]) -> Option<SpeechMultipartParsed> {
+    let .Some(boundary) = mp_extract_boundary(content_type) else { return .None }
+    let delim_str = "--${boundary}"
+    let delim = std.bytes.of_str(delim_str)
+    let crlfcrlf = std.bytes.of_str("\r\n\r\n")
+    let out = SpeechMultipartParsed {}
+    let cur: u64 = 0u64
+    while true {
+        let .Some(start) = mp_find_bytes(body, delim, cur) else { break }
+        let after = start + delim.len()
+        if after + 2u64 <= body.len() && body[after] == '-' && body[after + 1u64] == '-' {
+            break
+        }
+        let part_start = if after + 2u64 <= body.len() && body[after] == '\r' && body[after + 1u64] == '\n' {
+            after + 2u64
+        } else {
+            after
+        }
+        let .Some(next_delim) = mp_find_bytes(body, delim, part_start) else { break }
+        let part_end = if next_delim >= 2u64 && body[next_delim - 2u64] == '\r' && body[next_delim - 1u64] == '\n' {
+            next_delim - 2u64
+        } else {
+            next_delim
+        }
+        if mp_find_bytes(body, crlfcrlf, part_start) is .Some(hdr_end) {
+            if hdr_end < part_end {
+                let hdr_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body[part_start..hdr_end])?) } catch { std.Malformed { .. } => .None }
+                let hdr_txt = hdr_opt ?? ""
+                let val_start = hdr_end + 4u64
+                if hdr_txt.contains("name=\"file\"") {
+                    let wav = Vec.with_capacity<u8>(part_end - val_start)
+                    for wi in val_start..part_end { wav.push(body[wi]) }
+                    out.audio_wav = wav
+                } else {
+                    let val_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body[val_start..part_end])?) } catch { std.Malformed { .. } => .None }
+                    let val_txt = (val_opt ?? "").trim()
+                    if hdr_txt.contains("name=\"endpoint\"") { out.endpoint = val_txt }
+                    else if hdr_txt.contains("name=\"model\"") { out.model = val_txt }
+                    else if hdr_txt.contains("name=\"apiKey\"") { out.api_key = val_txt }
+                    else if hdr_txt.contains("name=\"language\"") { out.language = val_txt }
+                }
+            }
+        }
+        cur = next_delim
+    }
+    .Some(out)
+}
+
+priv fn mp_safe_segment(seg: str) -> bool {
+    if seg.is_empty() || seg.len() > 160u64 { return false }
+    if seg.contains("..") || seg.contains("/") || seg.contains("\\") || seg.contains(":") { return false }
+    true
+}
+
+priv fn mp_body_text(body: [u8]) -> str {
+    try { std.text.from_utf8_slice(body)? } catch { std.Malformed { .. } => "{}" }
+}
+
+priv fn mp_read_gateway_config_text(runtime_root: str) -> str needs { std.sys.Fs } {
+    if runtime_root.is_empty() { return "{}" }
+    let path = std.path.join(runtime_root, "config.json")
+    try { std.sys.Fs.read_text(path)? } catch {
+        std.sys.IoError { .. } => "{}"
+        std.Malformed { .. } => "{}"
+    }
+}
+
+pub fn mp_merge_gateway_config(runtime_root: str, patch_json: str) -> bool needs { std.sys.Fs } {
+    if runtime_root.is_empty() { return false }
+    let existing = mp_read_gateway_config_text(runtime_root)
+    let merged = huiyu_workspace_core.merge_json_objects(existing, patch_json, false)
+    let _ = ws_try_mkdir(runtime_root)
+    ws_try_write_text(std.path.join(runtime_root, "config.json"), merged)
+}
+
+priv fn mp_handle_character_art_asset(runtime_root: str, req: ParityReq) -> http.Response needs { std.sys.Fs } {
+    if !mp_safe_segment(req.p0) || !mp_safe_segment(req.p1) || !mp_safe_segment(req.p2) {
+        return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", "invalid character-art path segment")
+    }
+    if runtime_root.is_empty() {
+        return http.Response.error_json(404u16, "CHARACTER_ART_NOT_FOUND", "character-art root not configured")
+    }
+    let full = std.path.join(std.path.join(std.path.join(std.path.join(runtime_root, "character-art"), req.p0), req.p1), req.p2)
+    let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(full)?) } catch { std.sys.IoError { .. } => .None }
+    let .Some(bytes) = data_opt else {
+        return http.Response.error_json(404u16, "CHARACTER_ART_NOT_FOUND", "character-art asset not found")
+    }
+    let ct = if req.p2.ends_with(".png") {
+        "image/png"
+    } else if req.p2.ends_with(".webp") {
+        "image/webp"
+    } else if req.p2.ends_with(".jpg") || req.p2.ends_with(".jpeg") {
+        "image/jpeg"
+    } else if req.p2.ends_with(".json") {
+        "application/json; charset=utf-8"
+    } else {
+        "application/octet-stream"
+    }
+    http.Response {
+        status: 200u16,
+        content_type: ct,
+        headers: "Cache-Control: private, no-cache\r\nX-Content-Type-Options: nosniff\r\n",
+        body: http.Body.Bytes(move bytes),
+    }
+}
+
+priv fn mp_file_size(p: str) -> u64 needs { std.sys.Fs } {
+    try {
+        let st = std.sys.Fs.lstat(p)?
+        st.len
+    } catch {
+        std.sys.IoError { .. } => 0u64
+    }
+}
+
+@derive(Copy)
+priv struct DesktopToolPermissionsWire {
+    pub enabled: bool = false
+    pub read_files: bool = false
+    pub write_files: bool = false
+    pub capture_screen: bool = false
+    pub commands: bool = false
+}
+
+priv fn mp_dt_permissions_path(cfg: WorkspaceConfig) -> str {
+    let base = if !cfg.runtime_root.is_empty() {
+        cfg.runtime_root.clone()
+    } else if !cfg.workspace_dir.is_empty() {
+        cfg.workspace_dir.clone()
+    } else {
+        "runtime"
+    }
+    std.path.join(std.path.join(base, "state"), "desktop-tool-permissions.json")
+}
+
+priv fn mp_dt_read_permissions(cfg: WorkspaceConfig) -> DesktopToolPermissionsWire needs { std.sys.Fs } {
+    let p = mp_dt_permissions_path(cfg)
+    if !dc_file_exists(p) {
+        return DesktopToolPermissionsWire {}
+    }
+    let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(p)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+    let .Some(raw) = raw_opt else { return DesktopToolPermissionsWire {} }
+    DesktopToolPermissionsWire {
+        enabled: dc_extract_bool_or(raw, "enabled", false),
+        read_files: dc_extract_bool_or(raw, "readFiles", false),
+        write_files: dc_extract_bool_or(raw, "writeFiles", false),
+        capture_screen: dc_extract_bool_or(raw, "captureScreen", false),
+        commands: dc_extract_bool_or(raw, "commands", false),
+    }
+}
+
+priv fn mp_dt_format_permissions_json(p: DesktopToolPermissionsWire) -> str {
+    "{\"enabled\":${p.enabled},\"readFiles\":${p.read_files},\"writeFiles\":${p.write_files},\"captureScreen\":${p.capture_screen},\"commands\":${p.commands}}"
+}
+
+priv fn mp_dt_write_permissions(cfg: WorkspaceConfig, p: DesktopToolPermissionsWire) -> bool needs { std.sys.Fs } {
+    let path = mp_dt_permissions_path(cfg)
+    let parent = if !cfg.runtime_root.is_empty() {
+        std.path.join(cfg.runtime_root, "state")
+    } else if !cfg.workspace_dir.is_empty() {
+        std.path.join(cfg.workspace_dir, "state")
+    } else {
+        "runtime/state"
+    }
+    let _ = ws_try_mkdir(parent)
+    try {
+        let bs = std.bytes.of_str(mp_dt_format_permissions_json(p))
+        std.sys.Fs.write(path, bs)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn mp_dt_allowed(perms: DesktopToolPermissionsWire, name: str, screen_authorized: bool) -> bool {
+    if !perms.enabled { return false }
+    if name == "read_file" || name == "read_image" || name == "list_files" { return perms.read_files }
+    if name == "write_file" { return perms.write_files }
+    if name == "capture_screen" { return perms.capture_screen && screen_authorized }
+    if name == "run_command" { return perms.commands }
+    name == "get_workspace_info"
+        || name == "search_drawing_catalog"
+        || name == "generate_drawing_batch"
+        || name == "huiyu_drawing"
+        || name == "huiyu_query"
+        || name == "huiyu_draw"
+        || name == "huiyu_vision"
+        || name == "huiyu_media"
+}
+
+priv fn mp_dt_safe_resolve(root: str, rel: str) -> Option<str> {
+    let clean = rel.trim().replace("\\", "/")
+    if clean.is_empty() || clean == "." {
+        return .Some(root.clone())
+    }
+    if clean.starts_with("/") || clean.contains(":") || clean.contains("..") {
+        return .None
+    }
+    .Some(std.path.join(root, clean))
+}
+
+priv fn mp_extract_opt_bool(raw: str, key: str) -> Option<bool> {
+    let needle = "\"${key}\":"
+    let idx_opt: Option<u64> = try { .Some(raw.find(needle)?) } catch { std.NotFound { .. } => .None }
+    let .Some(idx) = idx_opt else { return .None }
+    let tail = raw[idx + needle.len()..raw.len()].trim_start()
+    if tail.starts_with("true") { return .Some(true) }
+    if tail.starts_with("false") { return .Some(false) }
+    .None
+}

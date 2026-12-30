@@ -1,0 +1,772 @@
+namespace huiyu_http_slice
+
+priv fn rem_handle_dispatch_impl(
+    shared: std.sync.Shared<std.sync.Mutex<RemoteRelayState>>,
+    req: RemoteDispatchReq,
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_gpu_ffi.GpuRuntime, huiyu_sqlite_ffi.WorkspaceStore, CatalogApi, ControlLogService, SdRenderService, StudioTaskService, VoiceService, VideoService, OrtService, MainParityService } {
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let rid = req.route_id
+    let body_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.body.view_of())?) } catch { std.Malformed { .. } => .None }
+    let body_str = body_opt ?? ""
+
+    // --- 1. Local-only Admin / Management Routes (11701..11711) ---
+    if rid == ROUTE_REM_CLIENTS_LIST {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            let buf = std.bytes.Bytes.with_capacity(256u64)
+            buf.push_str("{\"ok\":true,\"clients\":[")
+            for i in 0u64..st.disk.clients.len() {
+                if i > 0u64 { buf.push_byte(',') }
+                let c = st.disk.clients[i]
+                buf.push_str(rem_client_public_json(c, st.inbox_last_poll_ms.lookup(c.id), now_ms))
+            }
+            buf.push_str("]}")
+            ws_json_response(200u16, buf.to_str() ?? "{\"ok\":true,\"clients\":[]}")
+        }
+    }
+
+    if rid == ROUTE_REM_CLIENTS_CREATE {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            let name = (extract_json_str_field(body_str, "name") ?? "").trim()
+            if name.is_empty() || name.len() > huiyu_contracts.REMOTE_MAX_CLIENT_NAME_LEN {
+                return http.Response.error_json(400u16, "INVALID_CLIENT_NAME", "name 须为 1..=64 字符")
+            }
+            let raw_kind = extract_json_str_field(body_str, "kind") ?? "custom"
+            let .Some(kind) = huiyu_contracts.normalize_remote_client_kind(raw_kind) else {
+                return http.Response.error_json(400u16, "INVALID_CLIENT_KIND", "不支持的远程客户端类型（仅支持 muse / grok-bot / cli / custom）")
+            }
+            let raw_scopes = huiyu_workspace_core.extract_str_array_field(body_str, "scopes")
+            let .Some(scopes) = huiyu_contracts.normalize_remote_scopes(raw_scopes.view_of()) else {
+                return http.Response.error_json(400u16, "INVALID_SCOPES", "包含未知的远程权限范围")
+            }
+            let req_id = (extract_json_str_field(body_str, "id") ?? "").trim()
+            let cid = if !req_id.is_empty() {
+                if !huiyu_contracts.validate_remote_request_key(req_id) {
+                    return http.Response.error_json(400u16, "INVALID_CLIENT_ID", "client id 包含非法字符")
+                }
+                req_id
+            } else {
+                let rb = try { huiyu_net_ffi.NetRuntime.random_bytes(8u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
+                "rc-${base64url_encode_nopad(rb.view_of())}"
+            }
+            let dup = for i in 0u64..st.disk.clients.len() {
+                if st.disk.clients[i].id == cid { break true }
+            } else {
+                false
+            }
+            if dup {
+                return http.Response.error_json(409u16, "CLIENT_EXISTS", "远程客户端 ID 已存在：${cid}")
+            }
+            let supplied = (extract_json_str_field(body_str, "token") ?? "").trim()
+            let plain_tok = if !supplied.is_empty() {
+                supplied
+            } else {
+                match rem_generate_token() {
+                    .Ok(t) => t
+                    .Err(m) => return http.Response.error_json(500u16, "TOKEN_GEN_FAILED", m)
+                }
+            }
+            let sha = match rem_sha256_token(plain_tok) {
+                .Ok(h) => h
+                .Err(m) => return http.Response.error_json(500u16, "TOKEN_HASH_FAILED", m)
+            }
+            let masked = huiyu_contracts.mask_remote_token(plain_tok)
+            let rec = StoredRemoteClient {
+                id: cid.clone(),
+                name: name.clone(),
+                kind: kind.clone(),
+                scopes: scopes.clone(),
+                token_sha256: sha,
+                token_masked: masked,
+                sealed_token: rem_seal_token(plain_tok),
+                enabled: true,
+                created_at: std.time.format_rfc3339(std.sys.Clock.wall()),
+            }
+            let pub_json = rem_client_public_json(rec, .None, now_ms)
+            st.disk.clients.push(rec)
+            rem_save_disk(st)
+            ControlLogService.push("info", "remote-relay", "Registered remote client ${cid} (${kind}, DPAPI sealed)")
+            ws_json_response(201u16, "{\"ok\":true,\"token\":${std.json.encode(plain_tok)},\"client\":${pub_json}}")
+        }
+    }
+
+    if rid == ROUTE_REM_CLIENT_ROTATE {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            let idx_opt: Option<u64> = for i in 0u64..st.disk.clients.len() {
+                if st.disk.clients[i].id == req.p0 { break .Some(i) }
+            } else {
+                .None
+            }
+            let .Some(idx) = idx_opt else {
+                return http.Response.error_json(404u16, "CLIENT_NOT_FOUND", "找不到远程客户端：${req.p0}")
+            }
+            let plain_tok = match rem_generate_token() {
+                .Ok(t) => t
+                .Err(m) => return http.Response.error_json(500u16, "TOKEN_GEN_FAILED", m)
+            }
+            let sha = match rem_sha256_token(plain_tok) {
+                .Ok(h) => h
+                .Err(m) => return http.Response.error_json(500u16, "TOKEN_HASH_FAILED", m)
+            }
+            st.disk.clients[idx].token_sha256 = sha
+            st.disk.clients[idx].token_masked = huiyu_contracts.mask_remote_token(plain_tok)
+            st.disk.clients[idx].sealed_token = rem_seal_token(plain_tok)
+            let pub_json = rem_client_public_json(st.disk.clients[idx], st.inbox_last_poll_ms.lookup(req.p0), now_ms)
+            rem_save_disk(st)
+            ControlLogService.push("info", "remote-relay", "Rotated token for remote client ${req.p0}")
+            ws_json_response(200u16, "{\"ok\":true,\"token\":${std.json.encode(plain_tok)},\"client\":${pub_json}}")
+        }
+    }
+
+    if rid == ROUTE_REM_CLIENT_UPDATE {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            let idx_opt: Option<u64> = for i in 0u64..st.disk.clients.len() {
+                if st.disk.clients[i].id == req.p0 { break .Some(i) }
+            } else {
+                .None
+            }
+            let .Some(idx) = idx_opt else {
+                return http.Response.error_json(404u16, "CLIENT_NOT_FOUND", "找不到远程客户端：${req.p0}")
+            }
+            if huiyu_workspace_core.extract_bool_field(body_str, "enabled") is .Some(en) {
+                st.disk.clients[idx].enabled = en
+            }
+            if extract_json_str_field(body_str, "name") is .Some(nm) {
+                if !nm.trim().is_empty() && nm.trim().len() <= huiyu_contracts.REMOTE_MAX_CLIENT_NAME_LEN {
+                    st.disk.clients[idx].name = nm.trim()
+                }
+            }
+            if extract_raw_json_field(body_str, "scopes") is .Some(_) {
+                let raw_sc = huiyu_workspace_core.extract_str_array_field(body_str, "scopes")
+                let .Some(sc) = huiyu_contracts.normalize_remote_scopes(raw_sc.view_of()) else {
+                    return http.Response.error_json(400u16, "INVALID_SCOPES", "包含未知的远程权限范围")
+                }
+                st.disk.clients[idx].scopes = sc
+            }
+            let pub_json = rem_client_public_json(st.disk.clients[idx], st.inbox_last_poll_ms.lookup(req.p0), now_ms)
+            rem_save_disk(st)
+            ws_json_response(200u16, "{\"ok\":true,\"client\":${pub_json}}")
+        }
+    }
+
+    if rid == ROUTE_REM_CLIENT_DELETE {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            let kept: Vec<StoredRemoteClient> = []
+            let removed = false
+            for i in 0u64..st.disk.clients.len() {
+                if st.disk.clients[i].id == req.p0 {
+                    removed = true
+                } else {
+                    kept.push(st.disk.clients[i].clone())
+                }
+            }
+            if !removed {
+                return http.Response.error_json(404u16, "CLIENT_NOT_FOUND", "找不到远程客户端：${req.p0}")
+            }
+            st.disk.clients = kept
+            let _ = st.inbox_last_poll_ms.remove(req.p0)
+            rem_save_disk(st)
+            ControlLogService.push("info", "remote-relay", "Revoked remote client ${req.p0}")
+            ws_json_response(200u16, "{\"ok\":true,\"deleted\":true,\"id\":${std.json.encode(req.p0)}}")
+        }
+    }
+
+    if rid == ROUTE_REM_MUSE_RELAY_ALIAS {
+        if rem_read_muse_clixml_credentials() is .Some((relay_url, muse_tok)) {
+            match rem_fetch_worker_relay_status(relay_url, muse_tok) {
+                .Ok(body) => return ws_json_response(200u16, body)
+                .Err(resp) => return resp
+            }
+        }
+        let voice_online = VoiceService.get_status().online
+        return ws_json_response(200u16, std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            rem_format_status_json(mut st, now_ms, voice_online)
+        })
+    }
+
+    if rid == ROUTE_REM_STATUS {
+        let voice_online = VoiceService.get_status().online
+        return ws_json_response(200u16, std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            rem_format_status_json(mut st, now_ms, voice_online)
+        })
+    }
+
+    if rid == ROUTE_REM_TUNNEL_STATUS || rid == ROUTE_REM_SHARE_LINK_ALIAS {
+        return ws_json_response(200u16, std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            rem_format_share_link_json(mut st)
+        })
+    }
+
+    if rid == ROUTE_REM_CHAT_MUSE_STATUS {
+        return ws_json_response(200u16, std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            rem_format_chat_bridge_status_json(mut st, now_ms)
+        })
+    }
+
+    if rid == ROUTE_REM_MUSE_TOKEN_GET || rid == ROUTE_REM_MUSE_TOKEN_POST {
+        let is_post = rid == ROUTE_REM_MUSE_TOKEN_POST
+        if is_post && (extract_json_str_field(body_str, "token") ?? "").trim().is_empty()
+            && !(huiyu_workspace_core.extract_bool_field(body_str, "clear") ?? false)
+            && !(huiyu_workspace_core.extract_bool_field(body_str, "rotate") ?? false) {
+            if rem_read_muse_clixml_credentials() is .Some((relay_url, muse_tok)) {
+                return ws_json_response(200u16, "{\"ok\":true,\"url\":${std.json.encode(relay_url)},\"token\":${std.json.encode(muse_tok)},\"configured\":true}")
+            }
+        }
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            if !is_post {
+                let idx_opt: Option<u64> = for i in 0u64..st.disk.clients.len() {
+                    if st.disk.clients[i].id == "muse-default" || st.disk.clients[i].kind == "muse" {
+                        break .Some(i)
+                    }
+                } else {
+                    .None
+                }
+                match idx_opt {
+                    .Some(idx) => {
+                        let c = st.disk.clients[idx]
+                        return ws_json_response(200u16, "{\"ok\":true,\"configured\":${c.enabled},\"tokenMasked\":${std.json.encode(c.token_masked)},\"clientId\":${std.json.encode(c.id)},\"scopes\":${std.json.encode(c.scopes)}}")
+                    }
+                    .None => return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"tokenMasked\":\"\",\"clientId\":null,\"scopes\":[]}")
+                }
+            }
+            let clear = huiyu_workspace_core.extract_bool_field(body_str, "clear") ?? false
+            let eff_url = rem_effective_url(st)
+            if clear {
+                let kept: Vec<StoredRemoteClient> = []
+                for i in 0u64..st.disk.clients.len() {
+                    if st.disk.clients[i].id != "muse-default" {
+                        kept.push(st.disk.clients[i].clone())
+                    }
+                }
+                st.disk.clients = kept
+                rem_save_disk(st)
+                ControlLogService.push("info", "remote-relay", "Cleared muse-default remote token")
+                return ws_json_response(200u16, "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"token\":\"\",\"configured\":false,\"tokenMasked\":\"\",\"clientId\":null}")
+            }
+            let supplied = (extract_json_str_field(body_str, "token") ?? "").trim()
+            let want_rotate = huiyu_workspace_core.extract_bool_field(body_str, "rotate") ?? false
+            if supplied.is_empty() && !want_rotate {
+                for i in 0u64..st.disk.clients.len() {
+                    if st.disk.clients[i].id == "muse-default" && st.disk.clients[i].enabled {
+                        if rem_unseal_token(st.disk.clients[i].sealed_token.clone()) is .Some(existing_tok) {
+                            return ws_json_response(200u16, "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"token\":${std.json.encode(existing_tok)},\"configured\":true,\"clientId\":\"muse-default\",\"tokenMasked\":${std.json.encode(st.disk.clients[i].token_masked)}}")
+                        }
+                    }
+                }
+            }
+            let plain_tok = if !supplied.is_empty() {
+                supplied
+            } else {
+                match rem_generate_token() {
+                    .Ok(t) => t
+                    .Err(m) => return http.Response.error_json(500u16, "TOKEN_GEN_FAILED", m)
+                }
+            }
+            let sha = match rem_sha256_token(plain_tok) {
+                .Ok(h) => h
+                .Err(m) => return http.Response.error_json(500u16, "TOKEN_HASH_FAILED", m)
+            }
+            let masked = huiyu_contracts.mask_remote_token(plain_tok)
+            let new_c = StoredRemoteClient {
+                id: "muse-default",
+                name: "Muse Default Bridge",
+                kind: "muse",
+                scopes: huiyu_contracts.default_remote_scopes(),
+                token_sha256: sha,
+                token_masked: masked.clone(),
+                sealed_token: rem_seal_token(plain_tok),
+                enabled: true,
+                created_at: std.time.format_rfc3339(std.sys.Clock.wall()),
+            }
+            let replaced = for i in 0u64..st.disk.clients.len() {
+                if st.disk.clients[i].id == "muse-default" {
+                    st.disk.clients[i] = new_c.clone()
+                    break true
+                }
+            } else {
+                false
+            }
+            if !replaced {
+                st.disk.clients.push(new_c)
+            }
+            rem_save_disk(st)
+            ControlLogService.push("info", "remote-relay", "Configured muse-default remote token (DPAPI sealed)")
+            ws_json_response(200u16, "{\"ok\":true,\"url\":${std.json.encode(eff_url)},\"configured\":true,\"clientId\":\"muse-default\",\"token\":${std.json.encode(plain_tok)},\"tokenMasked\":${std.json.encode(masked)}}")
+        }
+    }
+
+    if rid == ROUTE_REM_TUNNEL_START {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            rem_poll_tunnel_locked(mut st)
+            if (std.sys.Env.var("DISABLE_TUNNEL") ?? "") == "1" {
+                return http.Response.error_json(403u16, "TUNNEL_DISABLED", "已通过 DISABLE_TUNNEL=1 禁用远程隧道")
+            }
+            if st.tunnel.exec_handle != 0u64 {
+                return ws_json_response(200u16, rem_format_share_link_json(mut st))
+            }
+            let cf_bin = rem_discover_cloudflared()
+            if cf_bin.is_empty() {
+                return http.Response.error_json(503u16, "CLOUDFLARED_MISSING", "未找到 cloudflared，请安装或配置 CLOUDFLARED_PATH")
+            }
+            let cfg = WorkspaceEnv.config()
+            let port_u64 = cfg.port.to_u64()
+            let invite_b = try { huiyu_net_ffi.NetRuntime.random_bytes(16u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
+            let invite = base64url_encode_nopad(invite_b.view_of())
+            let cmd = "\"${cf_bin}\" tunnel --no-autoupdate --url http://127.0.0.1:${port_u64}"
+            let handle = try {
+                huiyu_net_ffi.NetRuntime.exec_start(cmd, "", 86_400_000u32)?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(503u16, "TUNNEL_START_FAILED", message)
+            }
+            st.tunnel = RemoteTunnelRuntime {
+                exec_handle: handle,
+                managed: false,
+                origin_url: "",
+                invite_secret: invite,
+                status: "connecting",
+                last_error: .None,
+                started_at_ms: now_ms,
+            }
+            ControlLogService.push("info", "tunnel", "Started cloudflared quick tunnel on port ${port_u64}")
+            ws_json_response(202u16, rem_format_share_link_json(mut st))
+        }
+    }
+
+    if rid == ROUTE_REM_TUNNEL_STOP {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            if st.tunnel.exec_handle != 0u64 {
+                let _ = huiyu_net_ffi.NetRuntime.exec_cancel(st.tunnel.exec_handle)
+                huiyu_net_ffi.NetRuntime.exec_close(st.tunnel.exec_handle)
+                st.tunnel.exec_handle = 0u64
+            }
+            st.tunnel.status = "disabled"
+            st.tunnel.origin_url = ""
+            st.tunnel.last_error = .None
+            ControlLogService.push("info", "tunnel", "Stopped cloudflared tunnel")
+            ws_json_response(200u16, rem_format_share_link_json(mut st))
+        }
+    }
+
+    if rid == ROUTE_REM_INBOX_ENQUEUE {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            rem_prune_expired_turns(mut st, now_ms)
+            let pending_cnt: u64 = 0u64
+            for i in 0u64..st.turns.len() {
+                if st.turns[i].status == "pending" { pending_cnt += 1u64 }
+            }
+            if pending_cnt >= huiyu_contracts.REMOTE_INBOX_MAX_PENDING {
+                return http.Response.error_json(429u16, "INBOX_FULL", "远程对话收件箱队列已满")
+            }
+            let rk = (extract_json_str_field(body_str, "requestKey") ?? "").trim()
+            let turn_id = if !rk.is_empty() && huiyu_contracts.validate_remote_request_key(rk) {
+                rk.clone()
+            } else {
+                let seq = st.next_turn_seq
+                st.next_turn_seq += 1u64
+                "turn-${now_ms}-${seq}"
+            }
+            let dup_opt: Option<RemoteChatTurn> = for i in 0u64..st.turns.len() {
+                if st.turns[i].turn_id == turn_id { break .Some(st.turns[i].clone()) }
+            } else {
+                .None
+            }
+            if dup_opt is .Some(prev) {
+                return ws_json_response(200u16, "{\"ok\":true,\"replayed\":true,\"turnId\":${std.json.encode(prev.turn_id)},\"status\":${std.json.encode(prev.status)}}")
+            }
+            let target_cid: Option<str> = match extract_json_str_field(body_str, "clientId") {
+                .Some(v) => if v.trim().is_empty() { .None } else { .Some(v.trim()) }
+                .None => .None
+            }
+            let char_id = extract_json_str_field(body_str, "characterId") ?? ""
+            let draw_ok = huiyu_workspace_core.extract_bool_field(body_str, "drawingAllowed") ?? true
+            let t = RemoteChatTurn {
+                turn_id: turn_id.clone(),
+                request_key: turn_id.clone(),
+                target_client_id: target_cid,
+                character_id: char_id,
+                prompt_json: if body_str.trim().is_empty() { "{}" } else { body_str.trim() },
+                drawing_allowed: draw_ok,
+                created_at_ms: now_ms,
+                expires_at_ms: now_ms + huiyu_contracts.REMOTE_INBOX_TURN_TTL_MS,
+                status: "pending",
+            }
+            st.turns.push(t)
+            ws_json_response(202u16, "{\"ok\":true,\"replayed\":false,\"turnId\":${std.json.encode(turn_id)},\"status\":\"pending\"}")
+        }
+    }
+
+    if rid == ROUTE_REM_TURN_GET {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_ensure_loaded(mut st)
+            rem_prune_expired_turns(mut st, now_ms)
+            let found_opt: Option<RemoteChatTurn> = for i in 0u64..st.turns.len() {
+                if st.turns[i].turn_id == req.p0 { break .Some(st.turns[i].clone()) }
+            } else {
+                .None
+            }
+            let .Some(t) = found_opt else {
+                return http.Response.error_json(404u16, "TURN_NOT_FOUND", "找不到对话轮次：${req.p0}")
+            }
+            let draw_json = t.drawing_json ?? "null"
+            let ans_by = match t.answered_by {
+                .Some(a) => std.json.encode(a)
+                .None => "null"
+            }
+            ws_json_response(200u16, "{\"ok\":true,\"turnId\":${std.json.encode(t.turn_id)},\"status\":${std.json.encode(t.status)},\"answeredBy\":${ans_by},\"text\":${std.json.encode(t.reply_text)},\"drawing\":${draw_json}}")
+        }
+    }
+
+    // --- 2. Authenticated Remote Data Plane (11720..11760) ---
+    let required_scope = if rid == ROUTE_REM_JOB_PREVIEW
+        || rid == ROUTE_REM_JOBS_CREATE
+        || rid == ROUTE_REM_JOB_DELETE
+        || rid == ROUTE_REM_BATCHES_CREATE
+        || rid == ROUTE_REM_BATCH_DELETE
+        || rid == ROUTE_REM_BATCH_ITEM_DELETE
+        || rid == ROUTE_REM_UPSCALE
+        || rid == ROUTE_REM_INPUTS_UPLOAD
+    {
+        "draw"
+    } else if rid == ROUTE_REM_VIDEO_STATUS
+        || rid == ROUTE_REM_VIDEO_JOBS_POST
+        || rid == ROUTE_REM_VIDEO_JOB_GET
+        || rid == ROUTE_REM_VIDEO_JOB_DEL
+        || rid == ROUTE_REM_VIDEO_JOB_RESULT
+        || rid == ROUTE_REM_VIDEO_BATCHES_POST
+        || rid == ROUTE_REM_VIDEO_BATCH_GET
+        || rid == ROUTE_REM_VIDEO_BATCH_DEL
+        || rid == ROUTE_REM_VIDEO_BATCH_CONCAT
+        || rid == ROUTE_REM_VIDEO_BATCH_RETRY
+    {
+        "video"
+    } else if rid == ROUTE_REM_VOICE_STATUS || rid == ROUTE_REM_VOICE_SAY || rid == ROUTE_REM_VOICE_SYNTH {
+        "voice"
+    } else if rid == ROUTE_REM_INTERROGATE_STATUS || rid == ROUTE_REM_INTERROGATE_POST {
+        "interrogate"
+    } else if rid == ROUTE_REM_INBOX_PULL || rid == ROUTE_REM_INBOX_REPLY {
+        "chat"
+    } else {
+        "read"
+    }
+
+    let auth_res = std.sync.Shared.with_mutex(shared) { mut st =>
+        rem_ensure_loaded(mut st)
+        rem_authenticate(mut st, req.auth_hdr, req.alt_token_hdr, req.agent_hdr, required_scope)
+    }
+    let principal = match auth_res {
+        .Ok(p) => p
+        .Err(resp) => return resp
+    }
+
+    if rid == ROUTE_REM_GUIDE {
+        return ws_json_response(200u16, rem_build_guide_json())
+    }
+    if rid == ROUTE_REM_HEALTH {
+        let lstats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let voice = VoiceService.get_status()
+        return ws_json_response(200u16, "{\"ok\":true,\"runtime\":\"blood\",\"protocolVersion\":${std.json.encode(huiyu_contracts.REMOTE_RELAY_PROTOCOL_VERSION)},\"client\":{\"id\":${std.json.encode(principal.client_id)},\"name\":${std.json.encode(principal.name)},\"kind\":${std.json.encode(principal.kind)},\"scopes\":${std.json.encode(principal.scopes)}},\"activeVramLeases\":${lstats.active_leases},\"voiceOnline\":${voice.online},\"retiredChannels\":[\"qq\",\"wechat\",\"local-llama\"]}")
+    }
+    if rid == ROUTE_REM_QUEUE {
+        let lstats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let (_, tasks) = try {
+            huiyu_sqlite_ffi.WorkspaceStore.list_tasks("remote:${principal.client_id}", 0i64, 20u64)?
+        } catch {
+            e => return ws_db_err_response(e)
+        }
+        let waiting: u64 = 0u64
+        let running: u64 = 0u64
+        for i in 0u64..tasks.len() {
+            if tasks[i].status == "queued" || tasks[i].status == "waiting" { waiting += 1u64 }
+            else if tasks[i].status == "running" { running += 1u64 }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"waiting\":${waiting},\"running\":${running},\"activeVramLeases\":${lstats.active_leases},\"totalRecentTasks\":${tasks.len()}}")
+    }
+    if rid == ROUTE_REM_OPTIONS {
+        return rem_handle_options()
+    }
+    if rid == ROUTE_REM_CATALOG_LIST {
+        return rem_handle_catalog_list(req.query)
+    }
+    if rid == ROUTE_REM_CATALOG_ITEM {
+        return rem_handle_catalog_item(req.p0, req.p1)
+    }
+    if rid == ROUTE_REM_GALLERY_LIST {
+        return rem_handle_gallery_list(req.query)
+    }
+    if rid == ROUTE_REM_GALLERY_ITEM {
+        return rem_handle_gallery_item(req.p0, false)
+    }
+    if rid == ROUTE_REM_GALLERY_FILE {
+        return rem_handle_gallery_item(req.p0, true)
+    }
+    if rid == ROUTE_REM_JOB_PREVIEW {
+        return rem_handle_job_preview(body_str)
+    }
+    if rid == ROUTE_REM_JOBS_CREATE {
+        return rem_handle_jobs_create(principal, body_str, now_ms)
+    }
+    if rid == ROUTE_REM_JOBS_LIST {
+        return rem_handle_jobs_list(principal, req.query)
+    }
+    if rid == ROUTE_REM_JOB_GET {
+        return rem_handle_job_one(principal, req.p0, false, now_ms)
+    }
+    if rid == ROUTE_REM_JOB_DELETE {
+        return rem_handle_job_one(principal, req.p0, true, now_ms)
+    }
+    if rid == ROUTE_REM_JOB_RESULT {
+        return rem_handle_job_result(principal, req.p0)
+    }
+    if rid == ROUTE_REM_BATCHES_CREATE {
+        return rem_handle_batches_create(principal, body_str, now_ms)
+    }
+    if rid == ROUTE_REM_BATCH_GET {
+        return rem_handle_batch_one(principal, req.p0, false, now_ms)
+    }
+    if rid == ROUTE_REM_BATCH_DELETE {
+        return rem_handle_batch_one(principal, req.p0, true, now_ms)
+    }
+    if rid == ROUTE_REM_BATCH_ITEM_GET {
+        return rem_handle_batch_item(principal, req.p0, req.p1, false, now_ms)
+    }
+    if rid == ROUTE_REM_BATCH_ITEM_DELETE {
+        return rem_handle_batch_item(principal, req.p0, req.p1, true, now_ms)
+    }
+    if rid == ROUTE_REM_INPUTS_UPLOAD {
+        let raw_bytes: Vec<u8> = if body_str.trim().starts_with("{") {
+            let b64 = extract_json_str_field(body_str, "imageBase64")
+                ?? extract_json_str_field(body_str, "image")
+                ?? ""
+            match decode_data_url_or_b64(b64) {
+                .Ok(v) => v
+                .Err(m) => return http.Response.error_json(400u16, "INVALID_INPUT_IMAGE", m)
+            }
+        } else {
+            req.body.clone()
+        }
+        match save_controlled_image_upload("muse-inputs", "muse_in", raw_bytes.view_of()) {
+            .Ok(w) => return http.Response.json(200u16, w)
+            .Err(m) => return http.Response.error_json(400u16, "INPUT_UPLOAD_FAILED", m)
+        }
+    }
+    if rid == ROUTE_REM_INPUT_GET {
+        let fname = req.p0.trim()
+        if fname.is_empty() || fname.contains("..") || fname.contains("/") || fname.contains("\\") {
+            return http.Response.error_json(400u16, "INVALID_INPUT_ID", "无效的输入图 ID")
+        }
+        let cfg = WorkspaceEnv.config()
+        let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let abs = std.path.join(std.path.join(base, "muse-inputs"), fname)
+        let bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs)?) } catch { std.sys.IoError { .. } => .None }
+        let .Some(bs) = bytes_opt else {
+            return http.Response.error_json(404u16, "INPUT_NOT_FOUND", "找不到远程输入图：${fname}")
+        }
+        return http.Response {
+            status: 200u16,
+            content_type: mime_for_path(fname),
+            headers: "Cache-Control: private, max-age=3600\r\n",
+            body: http.Body.Bytes(move bs),
+        }
+    }
+    if rid == ROUTE_REM_UPSCALE {
+        return StudioTaskService.handle_request(ROUTE_SD_UPSCALE, "", "", req.query, req.session_hdr, req.body)
+    }
+    if rid == ROUTE_REM_VIDEO_STATUS {
+        return http.Response.json(200u16, VideoService.get_status())
+    }
+    if rid == ROUTE_REM_VIDEO_JOBS_POST {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_JOBS_POST, p0: "", p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_JOB_GET {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_JOB_GET, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_JOB_DEL {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_JOB_DEL, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_JOB_RESULT {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_JOB_RESULT, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_BATCHES_POST {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCHES_CREATE, p0: "", p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_BATCH_GET {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_GET, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_BATCH_DEL {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_DEL, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_BATCH_CONCAT {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_CONCAT, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VIDEO_BATCH_RETRY {
+        return MainParityService.handle(ParityReq { route_id: ROUTE_MP_VIDEO_BATCH_RETRY, p0: req.p0.clone(), p1: "", p2: "", session_hdr: req.session_hdr.clone(), body: req.body.clone() })
+    }
+    if rid == ROUTE_REM_VOICE_STATUS {
+        return http.Response.json(200u16, VoiceService.get_status())
+    }
+    if rid == ROUTE_REM_VOICE_SAY || rid == ROUTE_REM_VOICE_SYNTH {
+        let parsed = try {
+            std.json.decode<VoiceTtsRequestWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "voice/say 参数 JSON 格式无效")
+        }
+        match VoiceService.synthesize(parsed) {
+            .Ok(out) => return http.Response {
+                status: 200u16,
+                content_type: "audio/wav",
+                headers: "X-Voice-Engine: ${out.engine}\r\nX-Voice-Sample-Rate: ${out.sample_rate}\r\nX-Voice-Duration-Ms: ${out.duration_ms}\r\n",
+                body: http.Body.Bytes(move out.wav_bytes),
+            }
+            .Err(msg) => return http.Response.error_json(503u16, "VOICE_SYNTH_FAILED", msg)
+        }
+    }
+    if rid == ROUTE_REM_INTERROGATE_STATUS {
+        let ppaths = resolve_pixai_model_paths(PixaiPathQuery {})
+        let ready = !ppaths.model_path.is_empty() && dc_file_exists(ppaths.model_path) && !ppaths.tags_path.is_empty() && dc_file_exists(ppaths.tags_path)
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":${ready},\"provider\":\"pixai-ort-webgpu\",\"modelPath\":${std.json.encode(ppaths.model_path)}}")
+    }
+    if rid == ROUTE_REM_INTERROGATE_POST {
+        let b64 = extract_json_str_field(body_str, "imageBase64")
+            ?? extract_json_str_field(body_str, "image")
+            ?? ""
+        let init_id = (extract_json_str_field(body_str, "initImage") ?? "").trim()
+        let cfg = WorkspaceEnv.config()
+        let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let img_path = if !b64.trim().is_empty() {
+            let raw_bs = match decode_data_url_or_b64(b64) {
+                .Ok(v) => v
+                .Err(m) => return http.Response.error_json(400u16, "INVALID_IMAGE", m)
+            }
+            match save_controlled_image_upload("muse-inputs", "muse_tag", raw_bs.view_of()) {
+                .Ok(w) => std.path.join(std.path.join(base, "muse-inputs"), w.name)
+                .Err(m) => return http.Response.error_json(400u16, "INPUT_SAVE_FAILED", m)
+            }
+        } else if !init_id.is_empty() && !init_id.contains("..") && !init_id.contains("/") && !init_id.contains("\\") {
+            std.path.join(std.path.join(base, "muse-inputs"), init_id)
+        } else {
+            return http.Response.error_json(400u16, "MISSING_IMAGE", "interrogate 需要提供 imageBase64 或已上传的 initImage")
+        }
+        let thresh = 0.35f64
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+        let ort_res: Result<OrtPixaiTagResponse, huiyu_ort_ffi.OrtError> = try {
+            OrtService.run_pixai_tag(OrtPixaiTagRequest {
+                image_path: img_path,
+                threshold: thresh,
+                runtime_dir: resolve_ort_runtime_dir(""),
+                model_path: pp.model_path,
+                tags_path: pp.tags_path,
+            })?
+        }
+        match ort_res {
+            .Ok(res) => return ws_json_response(200u16, format_pixai_interrogate_json(res.result, thresh))
+            .Err(err) => return http.Response.error_json(503u16, "INTERROGATE_FAILED", err.message)
+        }
+    }
+    if rid == ROUTE_REM_STUDIO_PROJECTS {
+        let items = try { huiyu_sqlite_ffi.WorkspaceStore.studio_list_projects()? } catch { e => return ws_db_err_response(e) }
+        let out = std.bytes.Bytes.with_capacity(256u64)
+        out.push_str("{\"ok\":true,\"projects\":[")
+        for i in 0u64..items.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str(items[i])
+        }
+        out.push_str("]}")
+        return ws_json_response(200u16, out.to_str() ?? "{\"ok\":true,\"projects\":[]}")
+    }
+    if rid == ROUTE_REM_STUDIO_PROJECT_ONE {
+        let snap_opt = try { huiyu_sqlite_ffi.WorkspaceStore.studio_get_project(req.p0)? } catch { e => return ws_db_err_response(e) }
+        let .Some((proj, shots, assets, versions)) = snap_opt else {
+            return http.Response.error_json(404u16, "STUDIO_PROJECT_NOT_FOUND", "工作室项目不存在：${req.p0}")
+        }
+        let out = std.bytes.Bytes.with_capacity(512u64)
+        out.push_str("{\"ok\":true,\"project\":${proj},\"shots\":[")
+        for i in 0u64..shots.len() { if i > 0u64 { out.push_byte(',') }; out.push_str(shots[i]) }
+        out.push_str("],\"assets\":[")
+        for i in 0u64..assets.len() { if i > 0u64 { out.push_byte(',') }; out.push_str(assets[i]) }
+        out.push_str("],\"versions\":[")
+        for i in 0u64..versions.len() { if i > 0u64 { out.push_byte(',') }; out.push_str(versions[i]) }
+        out.push_str("]}")
+        return ws_json_response(200u16, out.to_str() ?? "{\"ok\":true,\"project\":null}")
+    }
+
+    if rid == ROUTE_REM_INBOX_PULL {
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_prune_expired_turns(mut st, now_ms)
+            st.inbox_last_poll_ms.insert(principal.client_id.clone(), now_ms)
+            let buf = std.bytes.Bytes.with_capacity(256u64)
+            buf.push_str("{\"ok\":true,\"clientId\":${std.json.encode(principal.client_id)},\"items\":[")
+            let cnt: u64 = 0u64
+            for i in 0u64..st.turns.len() {
+                let t = st.turns[i]
+                if t.status != "pending" { continue }
+                let target_ok = match t.target_client_id {
+                    .Some(tid) => tid == principal.client_id
+                    .None => true
+                }
+                if !target_ok { continue }
+                if cnt > 0u64 { buf.push_byte(',') }
+                buf.push_str("{\"turnId\":${std.json.encode(t.turn_id)},\"requestKey\":${std.json.encode(t.request_key)},\"characterId\":${std.json.encode(t.character_id)},\"drawingAllowed\":${t.drawing_allowed},\"createdAt\":${t.created_at_ms},\"expiresAt\":${t.expires_at_ms},\"payload\":${t.prompt_json}}")
+                cnt += 1u64
+            }
+            buf.push_str("]}")
+            ws_json_response(200u16, buf.to_str() ?? "{\"ok\":true,\"items\":[]}")
+        }
+    }
+
+    if rid == ROUTE_REM_INBOX_REPLY {
+        let turn_id = (extract_json_str_field(body_str, "turnId") ?? extract_json_str_field(body_str, "requestKey") ?? "").trim()
+        if turn_id.is_empty() {
+            return http.Response.error_json(400u16, "INVALID_REPLY", "缺少 turnId / requestKey")
+        }
+        let reply_text = (extract_json_str_field(body_str, "text") ?? extract_json_str_field(body_str, "reply") ?? "").trim()
+        let drawing_raw = extract_raw_json_field(body_str, "drawing")
+        if reply_text.is_empty() && drawing_raw.is_none() {
+            return http.Response.error_json(400u16, "EMPTY_REPLY", "回复文本与 drawing 不能同时为空")
+        }
+        let digest = match rem_sha256_token(body_str.trim()) {
+            .Ok(h) => h
+            .Err(_) => ""
+        }
+        return std.sync.Shared.with_mutex(shared) { mut st =>
+            rem_prune_expired_turns(mut st, now_ms)
+            let idx_opt: Option<u64> = for i in 0u64..st.turns.len() {
+                if st.turns[i].turn_id == turn_id { break .Some(i) }
+            } else {
+                .None
+            }
+            let .Some(idx) = idx_opt else {
+                return http.Response.error_json(404u16, "TURN_NOT_FOUND", "找不到对应对话轮次：${turn_id}")
+            }
+            if st.turns[idx].status == "answered" {
+                if !digest.is_empty() && st.turns[idx].reply_digest == digest {
+                    return ws_json_response(200u16, "{\"ok\":true,\"replayed\":true,\"turnId\":${std.json.encode(turn_id)},\"status\":\"answered\"}")
+                }
+                return http.Response.error_json(409u16, "TURN_ALREADY_ANSWERED", "该轮次已被回复且内容不一致")
+            }
+            if st.turns[idx].status == "expired" {
+                return http.Response.error_json(410u16, "TURN_EXPIRED", "该对话轮次已超时")
+            }
+            st.turns[idx].status = "answered"
+            st.turns[idx].answered_by = .Some(principal.client_id.clone())
+            st.turns[idx].reply_text = reply_text
+            st.turns[idx].drawing_json = if st.turns[idx].drawing_allowed { drawing_raw } else { .None }
+            st.turns[idx].reply_digest = digest
+            ControlLogService.push("info", "remote-relay", "Accepted remote reply for ${turn_id} from ${principal.client_id}")
+            ws_json_response(200u16, "{\"ok\":true,\"replayed\":false,\"turnId\":${std.json.encode(turn_id)},\"status\":\"answered\"}")
+        }
+    }
+
+    http.Response.error_json(404u16, "NOT_FOUND", "unknown remote relay route")
+}

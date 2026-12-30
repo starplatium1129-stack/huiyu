@@ -1,0 +1,805 @@
+namespace huiyu_http_slice
+
+priv fn mp_dispatch_video(
+    mut st: ParityState,
+    req: ParityReq,
+    cfg: WorkspaceConfig,
+    rid: u32,
+    now_ms: i64,
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ChatHostService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
+    if rid == ROUTE_MP_VIDEO_JOBS_LIST {
+        let out = std.bytes.Bytes.with_capacity(256u64)
+        out.push_str("{\"ok\":true,\"jobs\":[")
+        let ks = st.video_jobs.keys()
+        for i in 0u64..ks.len() {
+            if i > 0u64 { out.push_byte(',') }
+            if st.video_jobs.lookup(ks[i]) is .Some(j) {
+                out.push_str(mp_format_video_job_json(j))
+            }
+        }
+        out.push_str("]}")
+        let json = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"jobs\":[]}" }
+        return ws_json_response(200u16, json)
+    }
+    if rid == ROUTE_MP_VIDEO_JOBS_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let req_key = (extract_json_str_field(body_str, "requestKey") ?? req.idempotency_key).trim()
+        let fp_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(body_str))?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        let fp = fp_opt ?? ""
+        if !req_key.is_empty() {
+            if st.video_requests.lookup(req_key) is .Some(existing_raw) {
+                let parsed_rc: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(existing_raw)?) } catch { std.json.Bad { .. } => .None }
+                if parsed_rc is .Some(rc) {
+                    if !rc.fingerprint.is_empty() && !fp.is_empty() && rc.fingerprint != fp {
+                        return http.Response.error_json(409u16, "REQUEST_KEY_CONFLICT", "requestKey 已绑定到不同的视频请求参数")
+                    }
+                    if rc.rejected_status > 0u16 {
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+                    }
+                    if !rc.target_id.is_empty() {
+                        if st.video_jobs.lookup(rc.target_id) is .Some(existing_j) {
+                            let j_json = mp_format_video_job_json(existing_j)
+                            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "job", j_json, 0u16, "", ""))
+                        }
+                    }
+                }
+            }
+        }
+        let seq = st.seq
+        st.seq += 1u64
+        let id = "vjob-${seq}"
+        let prompt = extract_json_str_field(body_str, "prompt") ?? ""
+        let model_id = extract_json_str_field(body_str, "modelId") ?? "minimax-h3"
+        let mode = extract_json_str_field(body_str, "mode") ?? ""
+        let width = extract_json_u64_field(body_str, "width") ?? 480u64
+        let height = extract_json_u64_field(body_str, "height") ?? 832u64
+        let frames = extract_json_u64_field(body_str, "frames") ?? 73u64
+        let steps = extract_json_u64_field(body_str, "steps") ?? 4u64
+        let fps = extract_json_u64_field(body_str, "fps") ?? 24u64
+        let duration = extract_json_u64_field(body_str, "duration") ?? (if frames >= fps && fps > 0u64 { frames / fps } else { 5u64 })
+        let seed = extract_json_u64_field(body_str, "seed") ?? 42u64
+        let out_dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "video-outputs")
+        } else {
+            "runtime\\video-outputs"
+        }
+        let _ = ws_try_mkdir(out_dir)
+        let out_mp4 = std.path.join(out_dir, "${id}.mp4")
+
+        // Fast FFmpeg NVENC export mode (image-to-video / clip export / testPattern)
+        let img_path = extract_json_str_field(body_str, "imagePath") ?? ""
+        let is_test = dc_extract_bool_or(body_str, "testPattern", false)
+        if mode == "ffmpeg" || is_test || !img_path.is_empty() {
+            let exp_req = VideoExportRequestWire {
+                image_path: img_path,
+                output_path: out_mp4.clone(),
+                prefer_nvenc: true,
+                width,
+                height,
+                fps,
+                duration_sec: if duration > 0u64 { duration } else { 2u64 },
+                test_pattern: is_test,
+            }
+            match VideoService.export_video(exp_req) {
+                .Ok(exp_res) => {
+                    let rec = ParityVideoJob {
+                        id: id.clone(),
+                        prompt,
+                        model_id,
+                        engine: exp_res.encoder,
+                        width: exp_res.width.to_u64(),
+                        height: exp_res.height.to_u64(),
+                        duration,
+                        fps: if exp_res.fps > 0u64 { exp_res.fps } else { fps },
+                        seed,
+                        created_at: now_ms,
+                        output_path: exp_res.output_path,
+                        h3_handle: 0u64,
+                        static_status: "succeeded",
+                        static_code: "",
+                        static_error: "",
+                    }
+                    st.video_jobs.insert(id.clone(), rec.clone())
+                    mp_persist_video_job(rec, now_ms)
+                    if !req_key.is_empty() {
+                        let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: id.clone() })
+                        st.video_requests.insert(req_key.clone(), rwire.clone())
+                        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                        return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "job", mp_format_video_job_json(rec), 0u16, "", ""))
+                    }
+                    return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+                }
+                .Err(msg) => {
+                    if !req_key.is_empty() {
+                        let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, rejected_status: 500u16, rejected_code: "VIDEO_EXPORT_FAILED", rejected_message: msg.clone() })
+                        st.video_requests.insert(req_key.clone(), rwire.clone())
+                        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", 500u16, "VIDEO_EXPORT_FAILED", msg))
+                    }
+                    return http.Response.error_json(500u16, "VIDEO_EXPORT_FAILED", msg)
+                }
+            }
+        }
+
+        // Native SM89 `huiyu-h3.exe` asynchronous video generation with Kill-On-Close Job & JSONL progress
+        let models_root = st_models_root()
+        let h3_exe = discover_h3_runner(models_root)
+        if h3_exe.is_empty() {
+            if !req_key.is_empty() {
+                let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, rejected_status: 503u16, rejected_code: "H3_RUNNER_MISSING", rejected_message: "huiyu-h3.exe not found on this machine" })
+                st.video_requests.insert(req_key.clone(), rwire.clone())
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", 503u16, "H3_RUNNER_MISSING", "huiyu-h3.exe not found on this machine"))
+            }
+            return http.Response.error_json(503u16, "H3_RUNNER_MISSING", "huiyu-h3.exe not found on this machine")
+        }
+        let h3_model_dir = std.path.join(models_root, model_id)
+        if !dc_dir_exists(h3_model_dir) {
+            if !req_key.is_empty() {
+                let m = "model directory not found: ${h3_model_dir}"
+                let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, rejected_status: 400u16, rejected_code: "H3_MODEL_MISSING", rejected_message: m.clone() })
+                st.video_requests.insert(req_key.clone(), rwire.clone())
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", "null", 400u16, "H3_MODEL_MISSING", m))
+            }
+            return http.Response.error_json(400u16, "H3_MODEL_MISSING", "model directory not found: ${h3_model_dir}")
+        }
+        let work_dir = match parent_dir_any(h3_exe) {
+            .Some(d) => d
+            .None => "."
+        }
+        let cuda_dir = discover_shared_cuda_dir(models_root)
+        let cmd_line = "\"${h3_exe}\" \"ffmpeg\" 0 --serve"
+        let input_img = extract_json_str_field(body_str, "inputImagePath") ?? ""
+        let input_img_json = if input_img.is_empty() { "null" } else { std.json.encode(input_img) }
+        let wire_req = "{\"id\":${std.json.encode(id)},\"op\":\"generate\",\"modelDir\":${std.json.encode(h3_model_dir)},\"outputPath\":${std.json.encode(out_mp4)},\"inputImagePath\":${input_img_json},\"input\":{\"modelId\":${std.json.encode(model_id)},\"nativeModelFormat\":\"h3-comfy-packed-v1\",\"h3Decoder\":\"lightvae\",\"h3VideoShift\":12.0,\"videoAttention\":\"auto\",\"prompt\":${std.json.encode(prompt)},\"width\":${width},\"height\":${height},\"frames\":${frames},\"steps\":${steps},\"fps\":${fps},\"cfg\":1.0,\"seed\":${seed}}}"
+        let launch_res: Result<u64, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.h3_start(cmd_line, work_dir, cuda_dir, wire_req)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match launch_res {
+            .Ok(handle) => {
+                let rec = ParityVideoJob {
+                    id: id.clone(),
+                    prompt,
+                    model_id,
+                    engine: "huiyu-h3-cuda",
+                    width,
+                    height,
+                    duration,
+                    fps,
+                    seed,
+                    created_at: now_ms,
+                    output_path: out_mp4,
+                    h3_handle: handle,
+                    static_status: "running",
+                    static_code: "",
+                    static_error: "",
+                }
+                st.video_jobs.insert(id.clone(), rec.clone())
+                mp_persist_video_job(rec, now_ms)
+                if !req_key.is_empty() {
+                    let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: id.clone() })
+                    st.video_requests.insert(req_key.clone(), rwire.clone())
+                    let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                    return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "job", mp_format_video_job_json(rec), 0u16, "", ""))
+                }
+                return ws_json_response(202u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+            }
+            .Err(err) => {
+                return http.Response.error_json(503u16, "H3_LAUNCH_FAILED", err.message)
+            }
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_JOB_GET {
+        match st.video_jobs.lookup(req.p0) {
+            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+            .None => return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_JOB_DEL {
+        let .Some(rec) = st.video_jobs.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
+        }
+        if rec.h3_handle != 0u64 {
+            let _ = huiyu_gpu_ffi.GpuRuntime.h3_cancel(rec.h3_handle)
+            huiyu_gpu_ffi.GpuRuntime.h3_close(rec.h3_handle)
+        }
+        let cancelled = ParityVideoJob {
+            id: rec.id,
+            prompt: rec.prompt,
+            model_id: rec.model_id,
+            engine: rec.engine,
+            width: rec.width,
+            height: rec.height,
+            duration: rec.duration,
+            fps: rec.fps,
+            seed: rec.seed,
+            created_at: rec.created_at,
+            output_path: rec.output_path,
+            h3_handle: 0u64,
+            static_status: "cancelled",
+            static_code: "ABORT_ERR",
+            static_error: "cancelled by user",
+        }
+        st.video_jobs.insert(req.p0.clone(), cancelled.clone())
+        mp_persist_video_job(cancelled, now_ms)
+        return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(cancelled)}}")
+    }
+    if rid == ROUTE_MP_VIDEO_JOB_RESULT {
+        let .Some(rec) = st.video_jobs.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
+        }
+        if rec.output_path.is_empty() || !dc_file_exists(rec.output_path) {
+            return http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet")
+        }
+        match serve_file_with_range(RangeFileReq {
+            full_path: rec.output_path,
+            mime: "video/mp4",
+            cache_hdr: "Cache-Control: private, max-age=3600\r\n",
+            range_hdr: req.range_hdr.clone(),
+            if_none_match: req.if_none_match.clone(),
+            head_only: false,
+        }) {
+            .Some(r) => return r
+            .None => return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read video output")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_JOB_UPSCALE {
+        let .Some(rec) = st.video_jobs.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
+        }
+        if rec.output_path.is_empty() || !dc_file_exists(rec.output_path) {
+            return http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet")
+        }
+        let raw_b = mp_body_text(req.body.view_of())
+        let req_upscaler = extract_json_str_field(raw_b, "upscaler") ?? preferred_video_seedvr2_preset(resolve_effective_models_root(""))
+        let scale_n = extract_json_f64_or(raw_b, "scale", 2.0f64).to_i64()
+        let scale_i = if scale_n == 4i64 { 4i64 } else { 2i64 }
+        let win_i = extract_json_f64_or(raw_b, "windowSize", 1.0f64).to_i64()
+        let fps_i = extract_json_f64_or(raw_b, "fps", 24.0f64).to_i64()
+        let out_dir = std.path.join(if cfg.data_dir.is_empty() { "." } else { cfg.data_dir }, "seedvr2-outputs")
+        let _ = try { std.sys.Fs.make_dir_all(out_dir)?; true } catch { std.sys.IoError { .. } => false }
+        let safe_id = if mp_safe_segment(req.p0) { req.p0.clone() } else { "job" }
+        let fname = "sv2-${safe_id}-${scale_i}x-${now_ms}.mp4"
+        let out_path = std.path.join(out_dir, fname)
+        let result_url = "/api/sd/seedvr2/outputs/${fname}"
+        let fwd_json = "{\"mode\":\"video\",\"upscaler\":${std.json.encode(req_upscaler)},\"inputPath\":${std.json.encode(rec.output_path)},\"outputPath\":${std.json.encode(out_path)},\"resultUrl\":${std.json.encode(result_url)},\"scale\":${scale_i},\"windowSize\":${win_i},\"fps\":${fps_i}}"
+        let fwd_bytes = std.bytes.of_str(fwd_json)
+        let fwd_vec: Vec<u8> = Vec.with_capacity(fwd_bytes.len())
+        for bi in 0u64..fwd_bytes.len() { fwd_vec.push(fwd_bytes[bi]) }
+        return MultiModelService.handle_request(ROUTE_SD_SEEDVR2_UPSCALE, fwd_vec)
+    }
+    if rid == ROUTE_MP_VIDEO_REQ_GET {
+        let .Some(raw_rc) = st.video_requests.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "REQUEST_NOT_FOUND", "video request receipt not found")
+        }
+        let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+        if parsed is .Some(rc) {
+            if rc.rejected_status > 0u16 {
+                return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+            }
+            if !rc.target_id.is_empty() {
+                if st.video_jobs.lookup(rc.target_id) is .Some(j) {
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", mp_format_video_job_json(j), 0u16, "", ""))
+                }
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(req.p0)},\"request\":${raw_rc},\"job\":null,\"rejected\":null}")
+    }
+    if rid == ROUTE_MP_VIDEO_REQ_DEL {
+        if st.video_requests.lookup(req.p0) is .Some(raw_rc) {
+            let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+            if parsed is .Some(rc) && !rc.target_id.is_empty() {
+                if st.video_jobs.lookup(rc.target_id) is .Some(rec) {
+                    if rec.h3_handle != 0u64 {
+                        let _ = huiyu_gpu_ffi.GpuRuntime.h3_cancel(rec.h3_handle)
+                        huiyu_gpu_ffi.GpuRuntime.h3_close(rec.h3_handle)
+                    }
+                    let cancelled = ParityVideoJob {
+                        id: rec.id, prompt: rec.prompt, model_id: rec.model_id, engine: rec.engine,
+                        width: rec.width, height: rec.height, duration: rec.duration, fps: rec.fps, seed: rec.seed,
+                        created_at: rec.created_at, output_path: rec.output_path, h3_handle: 0u64,
+                        static_status: "cancelled", static_code: "ABORT_ERR", static_error: "cancelled by user",
+                    }
+                    st.video_jobs.insert(rc.target_id.clone(), cancelled.clone())
+                    mp_persist_video_job(cancelled, now_ms)
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", mp_format_video_job_json(cancelled), 0u16, "", ""))
+                }
+            }
+        }
+        let fence = std.json.encode(VideoReceiptRecordWire {
+            request_key: req.p0.clone(),
+            rejected_status: 499u16,
+            rejected_code: "ABORT_ERR",
+            rejected_message: "视频请求在提交前已取消",
+        })
+        st.video_requests.insert(req.p0.clone(), fence.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req.p0, fence, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "job", "null", 499u16, "ABORT_ERR", "视频请求在提交前已取消"))
+    }
+    if rid == ROUTE_MP_VIDEO_REQ_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        st.video_requests.insert(req.p0.clone(), body_str.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req.p0, body_str, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"key\":${std.json.encode(req.p0)},\"saved\":true}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCHES_LIST {
+        let out = std.bytes.Bytes.with_capacity(256u64)
+        out.push_str("{\"ok\":true,\"batches\":[")
+        let ks = st.video_batches.keys()
+        for i in 0u64..ks.len() {
+            if i > 0u64 { out.push_byte(',') }
+            if st.video_batches.lookup(ks[i]) is .Some(b) {
+                out.push_str(b)
+            }
+        }
+        out.push_str("]}")
+        let js = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"batches\":[]}" }
+        return ws_json_response(200u16, js)
+    }
+    if rid == ROUTE_MP_VIDEO_BATCHES_CREATE {
+        let body_str = mp_body_text(req.body.view_of())
+        let parsed = try {
+            std.json.decode<CreateVideoBatchReqWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_BATCH_JSON", "视频分镜批次 JSON 无效")
+        }
+        let req_key = (parsed.request_key ?? req.idempotency_key).trim()
+        let fp_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(body_str))?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        let fp = fp_opt ?? ""
+        if !req_key.is_empty() {
+            if st.video_batch_requests.lookup(req_key) is .Some(ex_raw) {
+                let prc: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(ex_raw)?) } catch { std.json.Bad { .. } => .None }
+                if prc is .Some(rc) {
+                    if !rc.fingerprint.is_empty() && !fp.is_empty() && rc.fingerprint != fp {
+                        return http.Response.error_json(409u16, "REQUEST_KEY_CONFLICT", "requestKey 已绑定到不同的分镜批次参数")
+                    }
+                    if rc.rejected_status > 0u16 {
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "batch", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+                    }
+                    if !rc.target_id.is_empty() {
+                        if st.video_batches.lookup(rc.target_id) is .Some(ex_b) {
+                            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", ex_b, 0u16, "", ""))
+                        }
+                    }
+                }
+            }
+        }
+        let shots = parsed.shots
+        if shots.is_empty() {
+            shots = [VideoBatchShotInputWire { prompt: "default shot" }]
+        }
+        if shots.len() > 30u64 {
+            return http.Response.error_json(400u16, "TOO_MANY_SHOTS", "单批最多支持 30 个分镜")
+        }
+        let seq = st.seq
+        st.seq += 1u64
+        let bid = match parsed.id {
+            .Some(v) => if !v.trim().is_empty() { v.trim() } else { "vbatch-${seq}" }
+            .None => "vbatch-${seq}"
+        }
+        let shots_json = mp_format_video_batch_shots_json(shots.view_of(), "pending")
+        let stored = "{\"id\":${std.json.encode(bid)},\"status\":\"running\",\"upstreamSettled\":false,\"unknown\":false,\"modelId\":${std.json.encode(parsed.model_id)},\"aspectRatio\":${std.json.encode(parsed.aspect_ratio)},\"quality\":${std.json.encode(parsed.quality)},\"steps\":${parsed.steps},\"linkLastFrame\":${parsed.link_last_frame},\"progress\":{\"total\":${shots.len()},\"succeeded\":0,\"failed\":0},\"createdAt\":${now_ms},\"updatedAt\":${now_ms},\"shots\":${shots_json},\"clipPaths\":${std.json.encode(parsed.clip_paths)},\"jobIds\":${std.json.encode(parsed.job_ids)},\"concatStage\":\"none\",\"concatAvailable\":false,\"concatUrl\":null}"
+        st.video_batches.insert(bid.clone(), stored.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", bid, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        if !req_key.is_empty() {
+            let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: bid.clone() })
+            st.video_batch_requests.insert(req_key.clone(), rwire.clone())
+            let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", stored, 0u16, "", ""))
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(bid)},\"batch\":${stored}}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_GET {
+        match st.video_batches.lookup(req.p0) {
+            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"batch\":${rec}}")
+            .None => return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_DEL {
+        let .Some(batch_raw) = st.video_batches.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
+        }
+        let updated = huiyu_workspace_core.merge_json_objects(
+            batch_raw,
+            "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"unknown\":false,\"updatedAt\":${now_ms}}",
+            false,
+        )
+        st.video_batches.insert(req.p0.clone(), updated.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, updated, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"batch\":${updated}}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_RETRY {
+        let .Some(src_raw) = st.video_batches.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
+        }
+        let body_str = mp_body_text(req.body.view_of())
+        let rreq = try {
+            std.json.decode<VideoBatchRetryReqWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_RETRY_JSON", "invalid retry payload")
+        }
+        if rreq.indices.is_empty() || rreq.indices.len() > 30u64 {
+            return http.Response.error_json(400u16, "INVALID_RETRY_INDICES", "indices 须为 1..30 个分镜序号")
+        }
+        let req_key = (rreq.request_key ?? req.idempotency_key).trim()
+        let fp_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(body_str))?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        let fp = fp_opt ?? ""
+        if !req_key.is_empty() {
+            if st.video_batch_requests.lookup(req_key) is .Some(ex_raw) {
+                let prc: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(ex_raw)?) } catch { std.json.Bad { .. } => .None }
+                if prc is .Some(rc) {
+                    if !rc.fingerprint.is_empty() && !fp.is_empty() && rc.fingerprint != fp {
+                        return http.Response.error_json(409u16, "REQUEST_KEY_CONFLICT", "requestKey 已绑定到不同的重试参数")
+                    }
+                    if rc.rejected_status > 0u16 {
+                        return ws_json_response(202u16, mp_format_video_receipt_json(req_key, "batch", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+                    }
+                    if !rc.target_id.is_empty() {
+                        if st.video_batches.lookup(rc.target_id) is .Some(ex_b) {
+                            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", ex_b, 0u16, "", ""))
+                        }
+                    }
+                }
+            }
+        }
+        let step_indices: Vec<u64> = []
+        let retry_shots: Vec<VideoBatchShotInputWire> = []
+        for ii in 0u64..rreq.indices.len() {
+            let idx1 = rreq.indices[ii]
+            if idx1 == 0u64 {
+                return http.Response.error_json(400u16, "INVALID_RETRY_INDICES", "分镜序号从 1 开始")
+            }
+            step_indices.push(idx1 - 1u64)
+            retry_shots.push(VideoBatchShotInputWire { prompt: "retry shot #${idx1}" })
+        }
+        let seq = st.seq
+        st.seq += 1u64
+        let bid = "vbatch-retry-${seq}"
+        let model_id = extract_json_str_field(src_raw, "modelId") ?? "minimax-h3"
+        let ar = extract_json_str_field(src_raw, "aspectRatio") ?? "landscape"
+        let qual = extract_json_str_field(src_raw, "quality") ?? "standard"
+        let steps_u = extract_json_u64_field(src_raw, "steps") ?? 4u64
+        let shots_json = mp_format_video_batch_shots_json(retry_shots.view_of(), "pending")
+        let stored = "{\"id\":${std.json.encode(bid)},\"status\":\"running\",\"upstreamSettled\":false,\"unknown\":false,\"retrySource\":{\"batchId\":${std.json.encode(req.p0)},\"stepIndices\":${std.json.encode(step_indices)}},\"modelId\":${std.json.encode(model_id)},\"aspectRatio\":${std.json.encode(ar)},\"quality\":${std.json.encode(qual)},\"steps\":${steps_u},\"linkLastFrame\":false,\"progress\":{\"total\":${retry_shots.len()},\"succeeded\":0,\"failed\":0},\"createdAt\":${now_ms},\"updatedAt\":${now_ms},\"shots\":${shots_json},\"concatStage\":\"none\",\"concatAvailable\":false,\"concatUrl\":null}"
+        st.video_batches.insert(bid.clone(), stored.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", bid, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        if !req_key.is_empty() {
+            let rwire = std.json.encode(VideoReceiptRecordWire { request_key: req_key.clone(), fingerprint: fp, target_id: bid.clone() })
+            st.video_batch_requests.insert(req_key.clone(), rwire.clone())
+            let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch_request", req_key, rwire, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+            return ws_json_response(200u16, mp_format_video_receipt_json(req_key, "batch", stored, 0u16, "", ""))
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"batch\":${stored}}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_REQ_GET {
+        let .Some(raw_rc) = st.video_batch_requests.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "REQUEST_NOT_FOUND", "video batch request receipt not found")
+        }
+        let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+        if parsed is .Some(rc) {
+            if rc.rejected_status > 0u16 {
+                return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", "null", rc.rejected_status, rc.rejected_code, rc.rejected_message))
+            }
+            if !rc.target_id.is_empty() {
+                if st.video_batches.lookup(rc.target_id) is .Some(b) {
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", b, 0u16, "", ""))
+                }
+            }
+        }
+        return http.Response.error_json(404u16, "REQUEST_NOT_FOUND", "video batch request receipt not found")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_REQ_DEL {
+        if st.video_batch_requests.lookup(req.p0) is .Some(raw_rc) {
+            let parsed: Option<VideoReceiptRecordWire> = try { .Some(std.json.decode<VideoReceiptRecordWire>(raw_rc)?) } catch { std.json.Bad { .. } => .None }
+            if parsed is .Some(rc) && !rc.target_id.is_empty() {
+                if st.video_batches.lookup(rc.target_id) is .Some(braw) {
+                    let updated = huiyu_workspace_core.merge_json_objects(braw, "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"unknown\":false,\"updatedAt\":${now_ms}}", false)
+                    st.video_batches.insert(rc.target_id.clone(), updated.clone())
+                    let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", rc.target_id, updated, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                    return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", updated, 0u16, "", ""))
+                }
+            }
+        }
+        let fence = std.json.encode(VideoReceiptRecordWire {
+            request_key: req.p0.clone(),
+            rejected_status: 499u16,
+            rejected_code: "ABORT_ERR",
+            rejected_message: "视频分镜批次在提交前已取消",
+        })
+        st.video_batch_requests.insert(req.p0.clone(), fence.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch_request", req.p0, fence, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, mp_format_video_receipt_json(req.p0, "batch", "null", 499u16, "ABORT_ERR", "视频分镜批次在提交前已取消"))
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let stored = huiyu_workspace_core.merge_json_objects(body_str, "{\"id\":${std.json.encode(req.p0)},\"updatedAt\":${now_ms}}", false)
+        st.video_batches.insert(req.p0.clone(), stored.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true,\"batch\":${stored}}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_CONCAT {
+        let body_str = mp_body_text(req.body.view_of())
+        let batch_raw = st.video_batches.lookup(req.p0) ?? "{\"id\":${std.json.encode(req.p0)},\"status\":\"done\",\"upstreamSettled\":true,\"unknown\":false,\"modelId\":\"minimax-h3\",\"aspectRatio\":\"landscape\",\"quality\":\"standard\",\"steps\":4,\"linkLastFrame\":false,\"progress\":{\"total\":1,\"succeeded\":1,\"failed\":0},\"createdAt\":${now_ms},\"shots\":[{\"index\":1,\"status\":\"succeeded\",\"prompt\":\"\",\"dialogue\":null,\"shotSize\":null,\"camera\":\"still\",\"motion\":\"subtle\",\"duration\":5,\"seed\":42,\"attempts\":1,\"error\":null,\"code\":null,\"resultAvailable\":false,\"resultUrl\":null}]}"
+        let clips = huiyu_workspace_core.extract_str_array_field(body_str, "clipPaths")
+        if clips.is_empty() {
+            clips = huiyu_workspace_core.extract_str_array_field(batch_raw, "clipPaths")
+        }
+        if clips.is_empty() {
+            let job_ids = huiyu_workspace_core.extract_str_array_field(body_str, "jobIds")
+            if job_ids.is_empty() {
+                job_ids = huiyu_workspace_core.extract_str_array_field(batch_raw, "jobIds")
+            }
+            for ji in 0u64..job_ids.len() {
+                if st.video_jobs.lookup(job_ids[ji]) is .Some(j) {
+                    if !j.output_path.is_empty() && dc_file_exists(j.output_path) {
+                        clips.push(j.output_path.clone())
+                    }
+                }
+            }
+        }
+        if clips.len() < 2u64 {
+            return http.Response.error_json(400u16, "BATCH_CONCAT_NEEDS_CLIPS", "批量合并至少需要 2 个有效的 MP4 片段（clipPaths 或已完成 jobIds）")
+        }
+        let out_dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "video-outputs")
+        } else {
+            "runtime\\video-outputs"
+        }
+        let _ = ws_try_mkdir(out_dir)
+        let out_mp4 = std.path.join(out_dir, "batch-${req.p0}.mp4")
+        match VideoService.export_video(VideoExportRequestWire {
+            clip_paths: clips,
+            output_path: out_mp4.clone(),
+            prefer_nvenc: true,
+        }) {
+            .Ok(res) => {
+                let c_url = "/api/video/batches/${req.p0}/result"
+                let updated = huiyu_workspace_core.merge_json_objects(
+                    batch_raw,
+                    "{\"id\":${std.json.encode(req.p0)},\"status\":\"done\",\"upstreamSettled\":true,\"unknown\":false,\"outputPath\":${std.json.encode(res.output_path)},\"concatStage\":\"available\",\"concatAvailable\":true,\"concatUrl\":${std.json.encode(c_url)},\"resultUrl\":${std.json.encode(c_url)},\"encoder\":${std.json.encode(res.encoder)},\"fastCopy\":${res.fast_copy},\"updatedAt\":${now_ms}}",
+                    false,
+                )
+                st.video_batches.insert(req.p0.clone(), updated.clone())
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, updated, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"resultUrl\":${std.json.encode(c_url)},\"batch\":${updated},\"export\":${std.json.encode(res)}}")
+            }
+            .Err(msg) => return http.Response.error_json(400u16, "BATCH_CONCAT_FAILED", msg)
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_RESULT {
+        let .Some(batch_raw) = st.video_batches.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
+        }
+        let out_p = extract_json_str_field(batch_raw, "outputPath") ?? ""
+        if out_p.is_empty() || !dc_file_exists(out_p) {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_RESULT_NOT_READY", "video batch output not ready")
+        }
+        match serve_file_with_range(RangeFileReq {
+            full_path: out_p,
+            mime: "video/mp4",
+            cache_hdr: "Cache-Control: private, max-age=3600\r\n",
+            range_hdr: req.range_hdr.clone(),
+            if_none_match: req.if_none_match.clone(),
+            head_only: false,
+        }) {
+            .Some(r) => return r
+            .None => return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read batch mp4")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_DRIVER_AUDIO {
+        let seq = st.seq
+        st.seq += 1u64
+        let did = "drv-audio-${seq}"
+        let ddir = if !cfg.workspace_dir.is_empty() { std.path.join(cfg.workspace_dir, "video-drivers") } else { "runtime\\video-drivers" }
+        let _ = ws_try_mkdir(ddir)
+        let dpath = std.path.join(ddir, "${did}.wav")
+        let _ = ws_try_write_bytes(dpath, req.body)
+        st.video_drivers.insert(did.clone(), dpath.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_driver", did, dpath, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(did)},\"kind\":\"audio\",\"path\":${std.json.encode(dpath)}}")
+    }
+    if rid == ROUTE_MP_VIDEO_DRIVER_GET {
+        if st.video_drivers.lookup(req.p0) is .Some(dpath) && dc_file_exists(dpath) {
+            let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(dpath)?) } catch { std.sys.IoError { .. } => .None }
+            if data_opt is .Some(bs) {
+                return http.Response {
+                    status: 200u16,
+                    content_type: "audio/wav",
+                    headers: "Cache-Control: private, max-age=3600\r\n",
+                    body: http.Body.Bytes(move bs),
+                }
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"drivers\":[]}")
+    }
+    if rid == ROUTE_MP_VIDEO_STORYBOARD {
+        let body_str = mp_body_text(req.body.view_of())
+        let parsed_opt: Option<VideoExportRequestWire> = try {
+            .Some(std.json.decode<VideoExportRequestWire>(body_str)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        if parsed_opt is .Some(exp_req) && !exp_req.clip_paths.is_empty() {
+            match VideoService.export_video(exp_req) {
+                .Ok(res) => return http.Response.json(200u16, res)
+                .Err(msg) => return http.Response.error_json(400u16, "STORYBOARD_CONCAT_FAILED", msg)
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"shots\":[]}")
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_PROJ_GET {
+        let pstate = mp_load_studio_project(st, req.p0)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_PROJ_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let parsed: Option<StudioProjectStateWire> = try { .Some(std.json.decode<StudioProjectStateWire>(body_str)?) } catch { std.json.Bad { .. } => .None }
+        let pstate = match parsed {
+            .Some(p) => p
+            .None => mp_load_studio_project(st, req.p0)
+        }
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_BATCH_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let spec = try {
+            std.json.decode<StudioVideoBatchPostWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_STUDIO_BATCH", "分镜批次格式无效")
+        }
+        if spec.shots.is_empty() || spec.shots.len() > 64u64 {
+            return http.Response.error_json(400u16, "INVALID_STUDIO_BATCH", "分镜批次必须包含 1..64 个镜头")
+        }
+        let pstate = mp_load_studio_project(st, req.p0)
+        // Idempotent batchId admission
+        let exists = for ri in 0u64..pstate.runs.len() {
+            if pstate.runs[ri].batch_id == req.p1 {
+                break true
+            }
+        } else {
+            false
+        }
+        if !exists {
+            for si in 0u64..spec.shots.len() {
+                let sh = spec.shots[si]
+                let seq = st.seq
+                st.seq += 1u64
+                let tpl = if !sh.template_id.is_empty() {
+                    sh.template_id.clone()
+                } else if sh.mode == "first-last" {
+                    "h3-ref2va-first-last"
+                } else if sh.mode == "dialogue" {
+                    "h3-ref2va-dialogue"
+                } else {
+                    "h3-ref2va-first"
+                }
+                pstate.runs.push(StudioVideoRunWire {
+                    id: "srun-${seq}",
+                    batch_id: req.p1.clone(),
+                    project_id: req.p0.clone(),
+                    shot_id: sh.shot_id.clone(),
+                    shot_title: sh.shot_id.clone(),
+                    shot_revision: sh.expected_revision,
+                    template_id: tpl,
+                    template_version: 1u64,
+                    settings: StudioVideoSettingsWire {
+                        mode: sh.mode.clone(),
+                        camera: sh.camera.clone(),
+                        motion: sh.motion.clone(),
+                        quality: sh.quality.clone(),
+                        resolution: sh.resolution,
+                        seconds: sh.seconds,
+                        seed: sh.seed,
+                        prompt: sh.prompt.clone(),
+                    },
+                    status: "queued",
+                    created_at: now_ms,
+                })
+            }
+            mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        }
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_RUN_CANCEL {
+        let pstate = mp_load_studio_project(st, req.p0)
+        for ri in 0u64..pstate.runs.len() {
+            if pstate.runs[ri].id == req.p1 {
+                pstate.runs[ri].cancel_requested = true
+                if pstate.runs[ri].status == "queued" || pstate.runs[ri].status == "running" {
+                    pstate.runs[ri].status = "cancelled"
+                }
+            }
+        }
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_SHOT_CURRENT {
+        let body_str = mp_body_text(req.body.view_of())
+        let run_id = (extract_json_str_field(body_str, "runId") ?? "").trim()
+        if run_id.is_empty() {
+            return http.Response.error_json(400u16, "INVALID_STUDIO_SELECT", "请选择该镜头的历史结果")
+        }
+        let pstate = mp_load_studio_project(st, req.p0)
+        pstate.selected_runs.insert(req.p1.clone(), run_id)
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_EXPORT_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let spec = try {
+            std.json.decode<StudioExportPostWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_STUDIO_EXPORT", "导出请求格式无效")
+        }
+        if spec.shots.is_empty() || spec.shots.len() > 64u64 {
+            return http.Response.error_json(400u16, "INVALID_STUDIO_EXPORT", "导出列表必须包含 1..64 个镜头")
+        }
+        let pstate = mp_load_studio_project(st, req.p0)
+        let exists = for ei in 0u64..pstate.exports.len() {
+            if pstate.exports[ei].id == req.p1 {
+                break true
+            }
+        } else {
+            false
+        }
+        if !exists {
+            let out_shots: Vec<StudioExportShotOutWire> = []
+            for si in 0u64..spec.shots.len() {
+                out_shots.push(StudioExportShotOutWire {
+                    shot_id: spec.shots[si].shot_id.clone(),
+                    shot_title: spec.shots[si].shot_id.clone(),
+                    clip_version_id: spec.shots[si].clip_version_id.clone(),
+                })
+            }
+            pstate.exports.push(StudioExportRecordWire {
+                id: req.p1.clone(),
+                project_id: req.p0.clone(),
+                status: "queued",
+                progress: .Some(0.0f64),
+                message: "已加入导出队列",
+                created_at: now_ms,
+                shots: out_shots,
+                options: spec.options,
+            })
+            mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        }
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_EXPORT_CANCEL {
+        let pstate = mp_load_studio_project(st, req.p0)
+        for ei in 0u64..pstate.exports.len() {
+            if pstate.exports[ei].id == req.p1 {
+                pstate.exports[ei].cancel_requested = true
+                if pstate.exports[ei].status == "queued" || pstate.exports[ei].status == "running" {
+                    pstate.exports[ei].status = "cancelled"
+                    pstate.exports[ei].message = "已取消导出"
+                }
+            }
+        }
+        mp_save_studio_project(mut st, req.p0, pstate, now_ms)
+        return ws_json_response(200u16, mp_studio_board_envelope(req.p0, cfg.runtime_epoch, pstate))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_STATUS {
+        return handle_video_ai_status()
+    }
+    if rid == ROUTE_MP_VIDEO_AI_SCRIPT {
+        return handle_video_ai_action("script", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_DIALOGUE {
+        return handle_video_ai_action("dialogue", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_POLISH {
+        return handle_video_ai_action("polish", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_REWRITE {
+        return handle_video_ai_action("rewrite", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_REVIEW {
+        return handle_video_ai_action("review", mp_body_text(req.body.view_of()))
+    }
+    mp_dispatch_desktop_guest(mut st, req, cfg, rid, now_ms)
+}

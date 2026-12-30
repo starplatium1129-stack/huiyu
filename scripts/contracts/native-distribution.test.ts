@@ -294,6 +294,51 @@ test('Blood Endgame A desktop packaging stays zero-Tauri/zero-Rust with strict c
   }
   const httpManifest = fs.readFileSync(path.join(repoRoot, 'blood-runtime/crates/huiyu-http-slice/package.blood'), 'utf8')
   assert.ok(!/^\s*ffi\s*:/m.test(httpManifest), 'huiyu-http-slice must never declare ffi directly')
+
+  // Modularity & single-source VRAM policy guards (prevent monolith regression)
+  const checkBlood = pkg.scripts?.['check:blood'] ?? ''
+  assert.match(checkBlood, /blood lint;[\s\S]*blood test;/, 'check:blood must run backend blood test')
+
+  for (const [rel, maxLines] of [
+    ['blood-runtime/crates/huiyu-sqlite-ffi/src/workspace_db.blood', 1000],
+    ['blood-runtime/crates/huiyu-http-slice/src/sd_routes.blood', 1000],
+    ['blood-runtime/crates/huiyu-http-slice/src/compat_image_routes.blood', 1000],
+    ['blood-runtime/crates/huiyu-http-slice/src/main_parity_routes.blood', 1000],
+    ['blood-runtime/crates/huiyu-http-slice/src/remote_relay.blood', 1000],
+    ['blood-runtime/crates/huiyu-http-slice/src/daily_compat_routes.blood', 1000],
+  ] as const) {
+    const lines = fs.readFileSync(path.join(repoRoot, rel), 'utf8').split(/\r?\n/).length
+    assert.ok(lines <= maxLines, `${rel} must remain decomposed (<= ${maxLines} lines, got ${lines})`)
+  }
+
+  const vramPolicyPath = path.join(repoRoot, 'blood-runtime/crates/huiyu-control/src/sd_vram_policy.blood')
+  assert.ok(fs.existsSync(vramPolicyPath), 'pure VRAM policy must live in huiyu-control/src/sd_vram_policy.blood')
+  const httpSrcDir = path.join(repoRoot, 'blood-runtime/crates/huiyu-http-slice/src')
+  const httpSources = fs.readdirSync(httpSrcDir).filter((f) => f.endsWith('.blood')).map((f) =>
+    fs.readFileSync(path.join(httpSrcDir, f), 'utf8'),
+  ).join('\n')
+  assert.doesNotMatch(httpSources, /priv fn (anima_minimum_vram_bytes|compute_safe_disk_budget_gib)\b/, 'VRAM budget formulas must not be duplicated in huiyu-http-slice')
+
+  for (const route of [
+    '/api/sd/generate',
+    '/api/sd/upscale',
+    '/api/anima/jobs',
+    '/api/ort/manga-line',
+    '/api/ort/pixai-tag',
+    '/api/tts-stream',
+    '/api/voice/prepare',
+    '/api/voice/irodori/probe',
+    '/api/voice/test-api',
+    '/api/video/last-frame',
+    '/api/video/jobs/{id}/upscale',
+  ]) {
+    const esc = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    assert.match(
+      httpSources,
+      new RegExp(`"${esc}"[^\\n]*http\\.BodyPlan\\.Worker`),
+      `heavy route ${route} must remain offloaded on http.BodyPlan.Worker`,
+    )
+  }
 })
 
 test('Phase D1 Blood native UI workspace is decoupled from b0-lab and locked to Blood 0.0.27 official packages', () => {

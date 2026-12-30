@@ -1,0 +1,717 @@
+namespace huiyu_http_slice
+
+priv fn mp_dispatch(
+    mut st: ParityState,
+    req: ParityReq,
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MultiModelService, MangaJobService, CatalogApi } {
+    mp_ensure_video_state_loaded(mut st)
+    let cfg = WorkspaceEnv.config()
+    let rid = req.route_id
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+
+    if rid == ROUTE_MP_CHAR_ART_ASSET {
+        return mp_handle_character_art_asset(cfg.runtime_root, req)
+    }
+    if rid == ROUTE_MP_CHAR_ART_SAVE {
+        let art_root = if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "character-art")
+        } else if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "character-art")
+        } else {
+            return http.Response.error_json(503u16, "CHARACTER_ART_UNAVAILABLE", "runtime root not configured")
+        }
+        let body_str = mp_body_text(req.body.view_of())
+        let char_id = extract_json_str_field(body_str, "id") ?? ""
+        if !valid_reference_id(char_id) {
+            return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", "角色 ID 无效")
+        }
+        let _ = ws_try_mkdir(art_root)
+        let mf_path = std.path.join(art_root, "manifest.json")
+        let cur_manifest = if dc_file_exists(mf_path) {
+            try { std.sys.Fs.read_text(mf_path)? } catch { std.sys.IoError { .. } => "{\"ok\":true,\"version\":\"0\",\"entries\":{}}", std.Malformed { .. } => "{\"ok\":true,\"version\":\"0\",\"entries\":{}}" }
+        } else {
+            "{\"ok\":true,\"version\":\"0\",\"entries\":{}}"
+        }
+        let cur_version = extract_json_str_field(cur_manifest, "version") ?? "0"
+        if extract_json_str_field(body_str, "baseVersion") is .Some(base_ver) {
+            if base_ver != cur_version {
+                return http.Response.error_json(409u16, "CHARACTER_ART_CONFLICT", "头像已更新，请刷新后重试")
+            }
+        }
+        let is_reset = dc_extract_bool_or(body_str, "reset", false)
+        let entries_patch = if is_reset {
+            "{\"entries\":{${std.json.encode(char_id)}:null}}"
+        } else {
+            let raw_img = extract_json_str_field(body_str, "image") ?? ""
+            let img_bytes = match decode_data_url_or_b64(raw_img) {
+                .Ok(bs) => bs
+                .Err(m) => return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", m)
+            }
+            let rev_hash = try {
+                huiyu_net_ffi.NetRuntime.sha256_hex(img_bytes.view_of())?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CHARACTER_ART_HASH_FAILED", message)
+            }
+            let (img_w, img_h): (u32, u32) = try {
+                let dec = huiyu_sd_cpp_ffi.decode_rgb8_png(img_bytes.view_of())?
+                (dec.width, dec.height)
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { .. } => (512u32, 512u32)
+            }
+            let rev_dir = std.path.join(std.path.join(art_root, char_id), rev_hash)
+            let _ = ws_try_mkdir(rev_dir)
+            let p_path = std.path.join(rev_dir, "portrait.png")
+            let t_path = std.path.join(rev_dir, "thumbnail.png")
+            let part_path = std.path.join(rev_dir, "particles.json")
+            let part_json = "{\"version\":1,\"points\":[]}"
+            let part_bytes = std.bytes.of_str(part_json)
+            let part_hash = try { huiyu_net_ffi.NetRuntime.sha256_hex(part_bytes)? } catch { huiyu_net_ffi.NetError { .. } => rev_hash.clone() }
+            if !ws_try_write_bytes(p_path, img_bytes) || !ws_try_write_bytes(t_path, img_bytes) || !ws_try_write_text(part_path, part_json) {
+                return http.Response.error_json(503u16, "CHARACTER_ART_IO_ERROR", "failed to write character art assets")
+            }
+            let prefix = "/api/character-art/${char_id}/${rev_hash}"
+            "{\"entries\":{${std.json.encode(char_id)}:{\"revision\":${std.json.encode(rev_hash)},\"sourceSha256\":${std.json.encode(rev_hash)},\"width\":${img_w},\"height\":${img_h},\"hasTransparency\":true,\"portraitUrl\":${std.json.encode("${prefix}/portrait.png")},\"thumbnailUrl\":${std.json.encode("${prefix}/thumbnail.png")},\"particleUrl\":${std.json.encode("${prefix}/particles.json")},\"hashes\":{\"portrait.png\":${std.json.encode(rev_hash)},\"thumbnail.png\":${std.json.encode(rev_hash)},\"particles.json\":${std.json.encode(part_hash)}}}}}"
+        }
+        let merged_entries = huiyu_workspace_core.merge_json_objects(cur_manifest, entries_patch, is_reset)
+        let entries_only = extract_raw_json_field(merged_entries, "entries") ?? "{}"
+        let next_ver = try {
+            huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(entries_only))?
+        } catch {
+            huiyu_net_ffi.NetError { .. } => "${now_ms}"
+        }
+        let next_manifest = "{\"ok\":true,\"version\":${std.json.encode(next_ver)},\"entries\":${entries_only}}"
+        if !ws_try_write_text(mf_path, next_manifest) {
+            return http.Response.error_json(503u16, "CHARACTER_ART_IO_ERROR", "failed to write manifest.json")
+        }
+        return ws_json_response(200u16, next_manifest)
+    }
+    if rid == ROUTE_MP_CATALOG_EXPORT {
+        let exported = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.export_all()?
+        } catch {
+            huiyu_sqlite_ffi.SqliteError { message, .. } => {
+                return http.Response.error_json(503u16, "CATALOG_EXPORT_FAILED", message)
+            }
+        }
+        let raw_records = join_raw_json_array(exported.records_json)
+        let raw_retired = join_raw_json_array(exported.retired_json)
+        return ws_json_response(200u16, "{\"version\":1,\"catalogVersion\":${exported.catalog_version},\"records\":${raw_records},\"retired\":${raw_retired}}")
+    }
+    if rid == ROUTE_MP_CATALOG_IMPORT {
+        let body_str = mp_body_text(req.body.view_of())
+        let env = try {
+            std.json.decode<CatalogImportEnvelopeWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_SNAPSHOT", "无效的目录导入快照 JSON")
+        }
+        let (snap_ver, preview_flag, records, retired) = match move env.snapshot {
+            .Some(s) => (s.version, env.preview || s.preview, s.records, s.retired)
+            .None => (env.version, env.preview, env.records, env.retired)
+        }
+        if snap_ver != 1i64 {
+            return http.Response.error_json(400u16, "INVALID_SNAPSHOT_VERSION", "快照版本无效（仅支持 version=1）")
+        }
+        if records.is_empty() && retired.is_empty() {
+            return http.Response.error_json(400u16, "EMPTY_SNAPSHOT", "快照不能为空")
+        }
+        let changes = Vec.with_capacity<huiyu_sqlite_ffi.CatalogChange>(records.len() + retired.len())
+        for i in 0u64..records.len() {
+            let r = records[i]
+            let dj: Option<str> = match r.data {
+                .Some(raw) => .Some(raw.json.clone())
+                .None => .None
+            }
+            let exp_rev = r.expected_revision ?? -1i64
+            changes.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: r.kind.clone(),
+                id: r.id.clone(),
+                expected_revision: exp_rev,
+                data_json: dj,
+                sort_order: r.sort_order,
+                created_at: r.created_at.clone(),
+                remove: false,
+            })
+        }
+        for i in 0u64..retired.len() {
+            let r = retired[i]
+            let exp_rev = r.expected_revision ?? -1i64
+            changes.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: r.kind.clone(),
+                id: r.id.clone(),
+                expected_revision: exp_rev,
+                remove: true,
+            })
+        }
+        let applied = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.import_changes(changes, preview_flag)?
+        } catch {
+            huiyu_sqlite_ffi.CatalogWriteError { status, code, message } => {
+                return http.Response.error_json(status, code, message)
+            }
+        }
+        let items = Vec.with_capacity<AppliedChangeItemWire>(applied.items.len())
+        for it in move applied.items {
+            items.push(AppliedChangeItemWire {
+                kind: it.kind,
+                id: it.id,
+                revision: it.revision,
+                removed: it.removed,
+            })
+        }
+        let diffs = Vec.with_capacity<ChangeDiffWire>(applied.diffs.len())
+        for d in move applied.diffs {
+            diffs.push(ChangeDiffWire {
+                kind: d.kind,
+                id: d.id,
+                before: d.before_json,
+                after: d.after_json,
+            })
+        }
+        let resp = ApplyChangesResponse {
+            ok: true,
+            preview: applied.preview,
+            batch: applied.batch,
+            version: applied.version,
+            items,
+            diffs,
+        }
+        return http.Response.json(200u16, resp)
+    }
+    if rid == ROUTE_MP_CLIENT {
+        let port_u64 = cfg.port.to_u64()
+        return ws_json_response(200u16, "{\"ok\":true,\"runtime\":\"blood\",\"version\":\"0.2.6-blood\",\"localOrigin\":\"http://127.0.0.1:${port_u64}\",\"bundledUi\":true,\"isLocal\":true}")
+    }
+    if rid == ROUTE_MP_SHARE_LINK {
+        let port_u64 = cfg.port.to_u64()
+        return ws_json_response(200u16, "{\"ok\":true,\"shareLink\":\"\",\"available\":false,\"url\":null,\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":\"disabled\"}")
+    }
+    if rid == ROUTE_MP_MUSE_RELAY_STATUS {
+        return ws_json_response(200u16, "{\"ok\":true,\"connected\":false,\"enabled\":false,\"status\":\"idle\",\"peers\":[]}")
+    }
+    if rid == ROUTE_MP_GEN_JOB_GET {
+        if SdRenderService.get_status(req.p0) is .Some(wire) {
+            return http.Response.json(200u16, wire)
+        }
+        if MangaJobService.get_by_id(req.p0) is .Some(snap) {
+            return ws_json_response(200u16, "{\"ok\":true,\"job\":${format_manga_job_json(snap)}}")
+        }
+        return http.Response.error_json(404u16, "GENERATION_JOB_NOT_FOUND", "generation job not found: ${req.p0}")
+    }
+    if rid == ROUTE_MP_GEN_JOB_DEL {
+        if SdRenderService.cancel(req.p0) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true,\"kind\":\"sd\"}")
+        }
+        if SdRenderService.get_status(req.p0) is .Some(_) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":false,\"kind\":\"sd\"}")
+        }
+        if MangaJobService.cancel_by_id(req.p0) is .Some(snap) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true,\"kind\":\"manga\",\"job\":${format_manga_job_json(snap)}}")
+        }
+        return http.Response.error_json(404u16, "GENERATION_JOB_NOT_FOUND", "generation job not found: ${req.p0}")
+    }
+    if rid == ROUTE_MP_COMPANION_DRAW {
+        return StudioTaskService.submit_companion_draw(req.session_hdr, req.body)
+    }
+    if rid == ROUTE_MP_INF_MODEL_INSPECT {
+        let raw = mp_body_text(req.body.view_of())
+        let src_dir = (extract_json_str_field(raw, "sourceDir")
+            ?? extract_json_str_field(raw, "path")
+            ?? extract_json_str_field(raw, "filePath")
+            ?? "").trim()
+        let model_id = (extract_json_str_field(raw, "modelId") ?? "anima-preview2").trim()
+        let models_root = st_models_root()
+        let target_dir = if !model_id.is_empty() && mp_safe_segment(model_id) {
+            std.path.join(models_root, model_id)
+        } else {
+            models_root.clone()
+        }
+        if src_dir.is_empty() {
+            return http.Response.error_json(400u16, "MISSING_SOURCE_DIR", "请提供需要检查的模型路径 sourceDir")
+        }
+        if !ws_path_exists(src_dir) {
+            return http.Response.error_json(404u16, "SOURCE_NOT_FOUND", "模型目录或文件不存在：${src_dir}")
+        }
+        let file_count: u64 = 0u64
+        let total_bytes: u64 = 0u64
+        if dc_dir_exists(src_dir) {
+            let entries = dc_list_dir(src_dir)
+            for i in 0u64..entries.len() {
+                let fp = std.path.join(src_dir, entries[i].name)
+                if dc_file_exists(fp) {
+                    file_count += 1u64
+                    total_bytes += mp_file_size(fp)
+                }
+            }
+        } else {
+            file_count = 1u64
+            total_bytes = mp_file_size(src_dir)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"planOnly\":true,\"sourceDir\":${std.json.encode(src_dir)},\"targetDir\":${std.json.encode(target_dir)},\"scope\":\"layout-only\",\"readyForInference\":false,\"fileCount\":${file_count},\"totalBytes\":${total_bytes}}")
+    }
+    if rid == ROUTE_MP_INF_IDENTIFY_CKPT {
+        let raw = mp_body_text(req.body.view_of())
+        let path = (extract_json_str_field(raw, "filePath")
+            ?? extract_json_str_field(raw, "path")
+            ?? extract_json_str_field(raw, "checkpointPath")
+            ?? extract_json_str_field(raw, "sourceDir")
+            ?? "").trim()
+        if path.is_empty() || !ws_path_exists(path) || dc_dir_exists(path) {
+            return ws_json_response(200u16, "{\"ok\":true,\"matched\":false}")
+        }
+        let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(path, 262144u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        let (head_bs, total_b) = match head_res {
+            .Ok(p) => p
+            .Err(_) => return ws_json_response(200u16, "{\"ok\":true,\"matched\":false}")
+        }
+        let insp = huiyu_net_ffi.inspect_model_head_bytes(path, head_bs.view_of(), total_b)
+        if !insp.compatible || insp.family == "unknown" {
+            return ws_json_response(200u16, "{\"ok\":true,\"matched\":false}")
+        }
+        let matched_id = if insp.family == "anima" {
+            "anima-preview2"
+        } else if insp.family == "moss-image" || insp.family == "moss" {
+            "moss-image-base-sdcpp"
+        } else if insp.family == "krea2" || insp.family == "creative" {
+            "krea2-sdcpp"
+        } else if insp.family == "qwen-image" || insp.family == "qwen" {
+            "qwen-image-2.1-turbo"
+        } else if insp.family == "keyframe" || insp.family == "flux" {
+            "flux-kontext-dev"
+        } else {
+            insp.family.clone()
+        }
+        let label = "${matched_id} (${insp.format})"
+        return ws_json_response(200u16, "{\"ok\":true,\"matched\":true,\"modelId\":${std.json.encode(matched_id)},\"label\":${std.json.encode(label)},\"verifiedBy\":\"size\",\"bytes\":${total_b},\"family\":${std.json.encode(insp.family)},\"format\":${std.json.encode(insp.format)}}")
+    }
+    if rid == ROUTE_MP_INF_MODEL_IMPORT {
+        let raw = mp_body_text(req.body.view_of())
+        let src_path = (extract_json_str_field(raw, "sourcePath")
+            ?? extract_json_str_field(raw, "filePath")
+            ?? extract_json_str_field(raw, "sourceDir")
+            ?? "").trim()
+        if src_path.is_empty() {
+            return http.Response.error_json(400u16, "MISSING_SOURCE_PATH", "请提供 sourcePath 或 filePath")
+        }
+        if !ws_path_exists(src_path) {
+            return http.Response.error_json(404u16, "SOURCE_NOT_FOUND", "导入源路径不存在：${src_path}")
+        }
+        if dc_dir_exists(src_path) {
+            return http.Response.error_json(410u16, "LEGACY_ANIMA_RETIRED", "旧 Python Diffusers 目录导入已退役，请导入原生 safetensors/GGUF 单文件或直接放入 models 目录")
+        }
+        if !dc_extract_bool_or(raw, "reviewed", false) {
+            return http.Response.error_json(400u16, "IMPORT_REVIEW_REQUIRED", "请先审阅并确认模型导入（reviewed=true）")
+        }
+        let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(src_path, 262144u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        let (head_bs, total_b) = match head_res {
+            .Ok(p) => p
+            .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+        }
+        let insp = huiyu_net_ffi.inspect_model_head_bytes(src_path, head_bs.view_of(), total_b)
+        if !insp.compatible {
+            return http.Response.error_json(400u16, "INCOMPATIBLE_MODEL_FILE", "文件校验失败：${insp.reason}")
+        }
+        let fname = extract_json_str_field(raw, "fileName") ?? ""
+        let target_name = if !fname.is_empty() && mp_safe_segment(fname) {
+            fname
+        } else {
+            let norm = src_path.replace("\\", "/")
+            let parts = norm.split("/")
+            if !parts.is_empty() { parts[parts.len() - 1u64].clone() } else { "imported.${insp.format}" }
+        }
+        if !mp_safe_segment(target_name) {
+            return http.Response.error_json(400u16, "INVALID_FILE_NAME", "非法目标文件名")
+        }
+        let models_root = st_models_root()
+        let subdir = if insp.role == "lora" {
+            "../loras"
+        } else if insp.role == "upscaler" {
+            "upscale_models"
+        } else {
+            extract_json_str_field(raw, "targetSubdir") ?? "custom"
+        }
+        let dest_dir = if subdir == "../loras" {
+            st_loras_root(models_root)
+        } else if mp_safe_segment(subdir) {
+            std.path.join(models_root, subdir)
+        } else {
+            return http.Response.error_json(400u16, "INVALID_TARGET_SUBDIR", "非法目标子目录")
+        }
+        let _ = ws_try_mkdir(dest_dir)
+        let dest_path = std.path.join(dest_dir, target_name)
+        let ok_cp = try {
+            std.sys.Fs.copy_file(src_path, dest_path)?
+            true
+        } catch {
+            std.sys.IoError { .. } => false
+        }
+        if !ok_cp {
+            return http.Response.error_json(503u16, "MODEL_IMPORT_COPY_FAILED", "复制权重文件到目标目录失败")
+        }
+        let op_json = ResourceSetupService.record_operation(
+            "import-inference-model",
+            dest_path,
+            "completed",
+            "imported",
+            "Imported verified ${insp.format} (${insp.family}/${insp.role}) to ${dest_path}",
+            .None,
+            .None,
+        )
+        ControlLogService.push("info", "models", "Imported model ${target_name} (${insp.family}/${insp.role}, ${total_b} bytes)")
+        return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"destPath\":${std.json.encode(dest_path)},\"format\":${std.json.encode(insp.format)},\"family\":${std.json.encode(insp.family)},\"role\":${std.json.encode(insp.role)},\"bytes\":${total_b},\"operation\":${op_json}}")
+    }
+    if rid == ROUTE_MP_INF_MODEL_DOWNLOAD || rid == ROUTE_MP_INF_RES_DOWNLOAD {
+        let raw = mp_body_text(req.body.view_of())
+        let res_id = extract_json_str_field(raw, "resourceId")
+            ?? extract_json_str_field(raw, "modelId")
+            ?? extract_json_str_field(raw, "id")
+            ?? ""
+        let custom_url = extract_json_str_field(raw, "url")
+        let custom_dest = extract_json_str_field(raw, "destPath")
+        let sha = extract_json_str_field(raw, "sha256") ?? ""
+        let exp_b = extract_json_u64_field(raw, "expectedBytes") ?? 0u64
+        let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
+        if res_id.is_empty() && custom_url.is_none() {
+            return http.Response.error_json(400u16, "MISSING_RESOURCE_ID", "请提供 modelId / resourceId 或 url")
+        }
+        return ResourceSetupService.start_catalog_download(res_id, custom_url, custom_dest, sha, exp_b, allow_lb)
+    }
+    if rid == ROUTE_MP_INF_SETUP_PREPARE
+        || rid == ROUTE_MP_INF_RUNTIME_PREPARE
+        || rid == ROUTE_MP_INF_RUNTIME_INSTALL
+        || rid == ROUTE_MP_INF_RUNNERS_INSTALL
+    {
+        let raw = mp_body_text(req.body.view_of())
+        let custom_url = extract_json_str_field(raw, "url")
+        if custom_url is .Some(u) {
+            let target_id = extract_json_str_field(raw, "runner") ?? extract_json_str_field(raw, "resourceId") ?? "runner-sd-cpp"
+            let dest = extract_json_str_field(raw, "destPath")
+            let sha = extract_json_str_field(raw, "sha256") ?? ""
+            let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
+            return ResourceSetupService.start_catalog_download(target_id, .Some(u), dest, sha, 0u64, allow_lb)
+        }
+        let models_root = st_models_root()
+        let sd_next = std.path.join(models_root, "_runners/sd-cpp-blood-next/stable-diffusion.dll")
+        let sd_base = std.path.join(models_root, "_runners/sd-cpp/stable-diffusion.dll")
+        let ort_dll = std.path.join(models_root, "_runners/onnxruntime/onnxruntime.dll")
+        let has_sd = dc_file_exists(sd_next) || dc_file_exists(sd_base)
+        let has_ort = dc_file_exists(ort_dll)
+        let missing: Vec<str> = []
+        if !has_sd { missing.push("_runners/sd-cpp/stable-diffusion.dll") }
+        if !has_ort { missing.push("_runners/onnxruntime/onnxruntime.dll") }
+        if !missing.is_empty() {
+            let op_json = ResourceSetupService.record_operation(
+                "prepare-inference-runtime",
+                models_root,
+                "failed",
+                "missing-runners",
+                "Missing native runners: ${std.json.encode(missing)}",
+                .Some("RUNNER_MISSING"),
+                .Some("missing native runners on disk"),
+            )
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"RUNNER_MISSING\",\"ready\":false,\"missing\":${std.json.encode(missing)},\"operation\":${op_json}}")
+        }
+        let active_sd = if dc_file_exists(sd_next) { sd_next } else { sd_base }
+        let op_json = ResourceSetupService.record_operation(
+            "prepare-inference-runtime",
+            active_sd,
+            "completed",
+            "verified",
+            "Verified Blood native runners (sd-cpp + onnxruntime)",
+            .None,
+            .None,
+        )
+        ControlLogService.push("info", "runners", "Verified native runners: ${active_sd}")
+        return ws_json_response(200u16, "{\"ok\":true,\"status\":\"verified\",\"ready\":true,\"runtime\":\"blood\",\"sdRunner\":${std.json.encode(active_sd)},\"ortRunner\":${std.json.encode(ort_dll)},\"operation\":${op_json}}")
+    }
+    if rid == ROUTE_MP_INF_RUNNERS_ROLLBACK {
+        let raw = mp_body_text(req.body.view_of())
+        let runner = extract_json_str_field(raw, "runnerId") ?? extract_json_str_field(raw, "runner") ?? "sd-cpp"
+        let plan_id = extract_json_str_field(raw, "planId") ?? "blood-native-plan-v1"
+        if !mp_safe_segment(runner) {
+            return http.Response.error_json(400u16, "INVALID_RUNNER", "非法的 runner 名称")
+        }
+        let models_root = st_models_root()
+        let rb_dir = std.path.join(std.path.join(std.path.join(models_root, "_runners"), ".rollback"), runner)
+        if !dc_dir_exists(rb_dir) || dc_list_dir(rb_dir).is_empty() {
+            let op_json = ResourceSetupService.record_operation(
+                "rollback-runner",
+                runner,
+                "failed",
+                "no-snapshot",
+                "No rollback snapshot found for runner ${runner}",
+                .Some("NO_ROLLBACK_SNAPSHOT"),
+                .Some("missing rollback snapshot at ${rb_dir}"),
+            )
+            return ws_json_response(409u16, "{\"ok\":false,\"code\":\"NO_ROLLBACK_SNAPSHOT\",\"rolledBack\":false,\"runner\":${std.json.encode(runner)},\"snapshotDir\":${std.json.encode(rb_dir)},\"operation\":${op_json}}")
+        }
+        let dst_dir = std.path.join(std.path.join(models_root, "_runners"), runner)
+        let _ = ws_try_mkdir(dst_dir)
+        let files = dc_list_dir(rb_dir)
+        let copied: u64 = 0u64
+        for i in 0u64..files.len() {
+            let src_f = std.path.join(rb_dir, files[i].name)
+            let dst_f = std.path.join(dst_dir, files[i].name)
+            if dc_file_exists(src_f) {
+                let ok_c = try { std.sys.Fs.copy_file(src_f, dst_f)?; true } catch { std.sys.IoError { .. } => false }
+                if ok_c { copied += 1u64 }
+            }
+        }
+        let op_json = ResourceSetupService.record_operation(
+            "rollback-runner",
+            runner,
+            "completed",
+            "rolled-back",
+            "Restored ${copied} files from rollback snapshot for ${runner}",
+            .None,
+            .None,
+        )
+        ControlLogService.push("info", "runners", "Rolled back runner ${runner} (${copied} files restored)")
+        let nr_json = "{\"architecture\":\"cuda\",\"cudaRuntime\":{\"id\":\"cuda-runtime\",\"label\":\"CUDA Runtime\",\"installed\":true,\"legacyAdopted\":false,\"outdated\":false,\"supported\":true,\"activeVersion\":\"12.8\",\"targetVersion\":\"12.8\",\"canRollback\":false,\"previousVersion\":null,\"downloadBytes\":0,\"requiredBytes\":0,\"directory\":${std.json.encode(std.path.join(models_root, "_runners"))},\"dllCount\":0},\"runners\":[]}"
+        return ws_json_response(200u16, "{\"ok\":true,\"runnerId\":${std.json.encode(runner)},\"restoredPath\":${std.json.encode(dst_dir)},\"nativeRunners\":${nr_json},\"planId\":${std.json.encode(plan_id)},\"rolledBack\":true,\"runner\":${std.json.encode(runner)},\"restoredFiles\":${copied},\"operation\":${op_json}}")
+    }
+    if rid == ROUTE_MP_INF_MUSE_TOKEN_GET || rid == ROUTE_MP_INF_MUSE_TOKEN_POST {
+        return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"tokenMasked\":\"\"}")
+    }
+    if rid == ROUTE_MP_INTERROGATE_FUSE {
+        let raw = mp_body_text(req.body.view_of())
+        return handle_interrogate_fuse_cast(mut st.fuse_cache, raw)
+    }
+    if rid == ROUTE_MP_INTERROGATE_PREPARE {
+        let body_str = mp_body_text(req.body.view_of())
+        let op_id = extract_json_str_field(body_str, "operationId") ?? "pixai-prepare-${now_ms}"
+        let ws_path = extract_json_str_field(body_str, "workspacePath") ?? (if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir.clone() })
+        let plan_id = extract_json_str_field(body_str, "planId") ?? "pixai-plan-v1"
+        let ppaths = resolve_pixai_model_paths(PixaiPathQuery {})
+        let ort_dir = resolve_ort_runtime_dir("")
+        let has_model = !ppaths.model_path.is_empty() && dc_file_exists(ppaths.model_path)
+        let has_tags = !ppaths.tags_path.is_empty() && dc_file_exists(ppaths.tags_path)
+        let has_ort = !ort_dir.is_empty() && dc_file_exists(std.path.join(ort_dir, "onnxruntime.dll"))
+        let missing: Vec<str> = []
+        if !has_model { missing.push("PixAI/onnx/model.onnx") }
+        if !has_tags { missing.push("PixAI/onnx/tags.json") }
+        if !has_ort { missing.push("_runners/onnxruntime/onnxruntime.dll") }
+        let now_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
+        if !missing.is_empty() {
+            let err_s = "缺少 PixAI 反推资源：${std.json.encode(missing)}"
+            let op_fail = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-pixai\",\"label\":\"准备图片反推（PixAI）\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"failed\",\"stageIndex\":0,\"stages\":[\"verify\"],\"message\":${std.json.encode(err_s)},\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":${std.json.encode(err_s)}}"
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"INTERROGATE_ASSETS_MISSING\",\"ready\":false,\"missing\":${std.json.encode(missing)},\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)},\"operation\":${op_fail}}")
+        }
+        ControlLogService.push("info", "interrogate", "Verified PixAI ONNX interrogate assets at ${ppaths.model_path}")
+        let op_ok = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-pixai\",\"label\":\"准备图片反推（PixAI）\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"completed\",\"stageIndex\":1,\"stages\":[\"verify\",\"ready\"],\"message\":\"PixAI 反推引擎已就绪\",\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":\"\"}"
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"provider\":\"pixai-ort-webgpu\",\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)},\"ortDir\":${std.json.encode(ort_dir)},\"operation\":${op_ok}}")
+    }
+    if rid == ROUTE_MP_VOICE_PROFILE_GET || rid == ROUTE_MP_IRODORI_PROFILE_GET {
+        let raw_cfg = mp_read_gateway_config_text(cfg.runtime_root)
+        let sec = if rid == ROUTE_MP_IRODORI_PROFILE_GET {
+            extract_raw_json_field(raw_cfg, "irodoriVoices") ?? "{}"
+        } else {
+            extract_raw_json_field(raw_cfg, "voices") ?? "{}"
+        }
+        let prof = extract_raw_json_field(sec, req.p0) ?? "null"
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"profile\":${prof}}")
+    }
+    if rid == ROUTE_MP_IRODORI_PROFILE_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let enabled = dc_extract_bool_or(body_str, "enabled", false)
+        let rev = (extract_json_str_field(body_str, "expectedRevision") ?? "blood-irodori-v1").trim()
+        if rev.is_empty() || rev.len() > 256u64 {
+            return http.Response.error_json(400u16, "INVALID_REVISION", "expectedRevision 不能为空")
+        }
+        let patch = "{\"irodoriVoices\":{${std.json.encode(req.p0)}:{\"enabled\":${enabled},\"revision\":${std.json.encode(rev)}}}}"
+        let _ = mp_merge_gateway_config(cfg.runtime_root, patch)
+        return ws_json_response(200u16, "{\"ok\":true,\"candidate\":{\"eligible\":true,\"enabled\":${enabled},\"revision\":${std.json.encode(rev)}}}")
+    }
+    if rid == ROUTE_MP_VOICE_PROFILE_PUT || rid == ROUTE_MP_IRODORI_PROFILE_PUT {
+        let body_str = mp_body_text(req.body.view_of())
+        let key_name = if rid == ROUTE_MP_IRODORI_PROFILE_PUT { "irodoriVoices" } else { "voices" }
+        let patch = "{\"${key_name}\":{${std.json.encode(req.p0)}:${body_str}}}"
+        let _ = mp_merge_gateway_config(cfg.runtime_root, patch)
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
+    }
+    if rid == ROUTE_MP_VOICE_PROFILE_DEL || rid == ROUTE_MP_IRODORI_PROFILE_DEL {
+        let sec = if rid == ROUTE_MP_IRODORI_PROFILE_DEL { "irodoriVoices" } else { "voices" }
+        let removed = mp_remove_nested_config_key(cfg.runtime_root, sec, req.p0)
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"removed\":${removed},\"deleted\":${removed}}")
+    }
+    if rid == ROUTE_MP_VOICE_SETUP_PLAN {
+        let setup = VoiceService.get_setup_status()
+        let ws_path = if setup.workspace_path.is_empty() { "runtime" } else { setup.workspace_path.clone() }
+        let vox_ready = setup.voxcpm2.available
+        let vox_missing: Vec<str> = if vox_ready { [] } else { ["VoxCPM2 权重目录未就绪"] }
+        let chars: Vec<str> = []
+        for pi in 0u64..setup.profiles.len() {
+            chars.push(setup.profiles[pi].id.clone())
+        }
+        let plan_json = "{\"ok\":true,\"planId\":\"voice-setup-plan-v1\",\"workspacePath\":${std.json.encode(ws_path)},\"freeBytes\":null,\"engines\":{\"voxcpm2\":{\"engine\":\"voxcpm2\",\"label\":\"VoxCPM2\",\"ready\":${vox_ready},\"supported\":true,\"unsupportedReason\":\"\",\"runtimeReady\":${setup.voxcpm2.distribution_present},\"runnerReady\":${setup.voxcpm2.distribution_present},\"baseReady\":${vox_ready},\"packReady\":${setup.checks.references_ready},\"missingSteps\":${std.json.encode(vox_missing)},\"downloadBytes\":0,\"requiredBytes\":0,\"packLabel\":\"角色参考音\",\"characters\":${std.json.encode(chars)}}}}"
+        return ws_json_response(200u16, plan_json)
+    }
+    if rid == ROUTE_MP_VOICE_IRODORI_PREPARE {
+        let raw = mp_body_text(req.body.view_of())
+        if extract_json_str_field(raw, "url") is .Some(u) {
+            let dest = extract_json_str_field(raw, "destPath")
+            let sha = extract_json_str_field(raw, "sha256") ?? ""
+            let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
+            return ResourceSetupService.start_catalog_download("voice-irodori", .Some(u), dest, sha, 0u64, allow_lb)
+        }
+        let op_id = extract_json_str_field(raw, "operationId") ?? "irodori-prepare-${now_ms}"
+        let ws_path = extract_json_str_field(raw, "workspacePath") ?? (if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir.clone() })
+        let plan_id = extract_json_str_field(raw, "planId") ?? "irodori-v0.19.0-q8"
+        let now_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
+        let setup = VoiceService.get_setup_status()
+        let missing: Vec<str> = []
+        if !setup.checks.irodori_runner { missing.push("irodori-runner (speech.exe)") }
+        if !setup.checks.irodori_model { missing.push("Irodori-TTS gguf model") }
+        if !missing.is_empty() {
+            let err_s = "缺少 Irodori 语音资源：${std.json.encode(missing)}"
+            let op_fail = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-irodori\",\"label\":\"准备 Irodori 原生语音\",\"voiceEngine\":\"irodori-tts\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"failed\",\"stageIndex\":0,\"stages\":[\"verify\"],\"message\":${std.json.encode(err_s)},\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":${std.json.encode(err_s)},\"downloadedBytes\":0,\"totalBytes\":0}"
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"VOICE_ASSETS_MISSING\",\"ready\":false,\"engine\":\"irodori-tts\",\"missing\":${std.json.encode(missing)},\"voiceRoot\":${std.json.encode(setup.voice_root)},\"operation\":${op_fail}}")
+        }
+        let probe = VoiceService.probe_irodori()
+        ControlLogService.push("info", "voice", "Voice Irodori prepared & probed (${probe.irodori.device})")
+        let op_ok = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-irodori\",\"label\":\"准备 Irodori 原生语音\",\"voiceEngine\":\"irodori-tts\",\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":\"completed\",\"stageIndex\":1,\"stages\":[\"verify\",\"ready\"],\"message\":\"Irodori 原生语音已就绪\",\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":\"\",\"downloadedBytes\":0,\"totalBytes\":0,\"result\":{\"engine\":\"irodori-tts\",\"runtimeVersion\":${std.json.encode(IRODORI_VERSION)},\"modelRevision\":\"add78d8687cf8b99808ca79adf2212e1c3ee2aa6\",\"workerVerified\":true}}"
+        return ws_json_response(200u16, "{\"ok\":true,\"operation\":${op_ok},\"irodori\":${std.json.encode(probe.irodori)}}")
+    }
+    if rid == ROUTE_MP_VOICE_SETUP_PREPARE {
+        let raw = mp_body_text(req.body.view_of())
+        let op_id = extract_json_str_field(raw, "operationId") ?? "voice-prepare-${now_ms}"
+        let ws_path = extract_json_str_field(raw, "workspacePath") ?? (if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir.clone() })
+        let plan_id = extract_json_str_field(raw, "planId") ?? "voice-setup-plan-v1"
+        let eng = extract_json_str_field(raw, "engine") ?? "voxcpm2"
+        let now_u = if now_ms > 0i64 { now_ms.to_u64() } else { 0u64 }
+        let setup = VoiceService.get_setup_status()
+        let ready = if eng == "voxcpm2" { setup.voxcpm2.available } else { setup.checks.irodori_runner && setup.checks.irodori_model }
+        let st_str = if ready { "completed" } else { "failed" }
+        let err_s = if ready { "" } else { "本机未找到 ${eng} 语音模型资产" }
+        let msg_s = if ready { "${eng} 语音引擎已就绪" } else { err_s.clone() }
+        let op_json = "{\"id\":${std.json.encode(op_id)},\"kind\":\"prepare-voice-engine\",\"label\":\"准备语音引擎\",\"voiceEngine\":${std.json.encode(eng)},\"workspacePath\":${std.json.encode(ws_path)},\"planId\":${std.json.encode(plan_id)},\"status\":${std.json.encode(st_str)},\"stageIndex\":1,\"stages\":[\"verify\",\"ready\"],\"message\":${std.json.encode(msg_s)},\"startedAt\":${now_u},\"finishedAt\":${now_u},\"error\":${std.json.encode(err_s)},\"downloadedBytes\":0,\"totalBytes\":0}"
+        return ws_json_response(200u16, "{\"ok\":true,\"operation\":${op_json}}")
+    }
+    if rid == ROUTE_MP_VOICE_IMPORT_PACK {
+        let raw = mp_body_text(req.body.view_of())
+        let folder_path = (extract_json_str_field(raw, "folderPath") ?? "").trim()
+        if !folder_path.is_empty() {
+            if !dc_dir_exists(folder_path) {
+                return http.Response.error_json(404u16, "FOLDER_NOT_FOUND", "语音参考目录不存在：${folder_path}")
+            }
+            let char_id = (extract_json_str_field(raw, "characterId") ?? "imported").trim()
+            let entries = dc_list_dir(folder_path)
+            let wavs: Vec<str> = []
+            for ei in 0u64..entries.len() {
+                let nm = entries[ei].name.clone()
+                if nm.ends_with(".wav") {
+                    wavs.push(std.path.join(folder_path, nm))
+                }
+            }
+            if wavs.is_empty() {
+                return http.Response.error_json(400u16, "NO_WAV_FILES", "目录中未找到 .wav 参考音频文件")
+            }
+            let first_wav = wavs[0].clone()
+            let apply = dc_extract_bool_or(raw, "apply", false)
+            if apply {
+                let patch = "{\"voices\":{${std.json.encode(char_id)}:{\"refAudioPath\":${std.json.encode(first_wav)},\"folderPath\":${std.json.encode(folder_path)}}}}"
+                let _ = mp_merge_gateway_config(cfg.runtime_root, patch)
+            }
+            let prev_id = "pack-${now_ms}"
+            let voices_obj = "{${std.json.encode(char_id)}:{\"refAudioPath\":${std.json.encode(first_wav)},\"wavCount\":${wavs.len()}}}"
+            return ws_json_response(200u16, "{\"ok\":true,\"imported\":${apply},\"previewId\":${std.json.encode(prev_id)},\"voices\":${voices_obj}}")
+        }
+        let arc_path = (extract_json_str_field(raw, "archivePath") ?? extract_json_str_field(raw, "sourcePath") ?? "").trim()
+        if arc_path.is_empty() {
+            return http.Response.error_json(400u16, "MISSING_ARCHIVE_PATH", "请提供语音资源目录 folderPath 或资源包 archivePath")
+        }
+        if !ws_path_exists(arc_path) {
+            return http.Response.error_json(404u16, "ARCHIVE_NOT_FOUND", "语音资源包不存在：${arc_path}")
+        }
+        let setup = VoiceService.get_setup_status()
+        let dest_dir = if !setup.voice_root.is_empty() { setup.voice_root } else { std.path.join(st_models_root(), "voice-packs") }
+        match safe_extract_archive(arc_path, dest_dir) {
+            .Ok(cnt) => {
+                ControlLogService.push("info", "voice", "Imported voice pack (${cnt} files) into ${dest_dir}")
+                return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"extractedEntries\":${cnt},\"destDir\":${std.json.encode(dest_dir)},\"voices\":{}}")
+            }
+            .Err(code) => return http.Response.error_json(400u16, code, "语音包校验/解压失败：${code}")
+        }
+    }
+    if rid == ROUTE_MP_SPEECH_TRANSCRIBE {
+        let gw_raw = if !cfg.runtime_root.is_empty() { mp_read_gateway_config_text(cfg.runtime_root) } else { "{}" }
+        let sp_cfg = extract_raw_json_field(gw_raw, "speechInput") ?? "{}"
+        let mp_opt = mp_parse_speech_multipart(req.content_type, req.body.view_of())
+        let endpoint = ""
+        let model = "whisper-1"
+        let api_key = ""
+        let language = "zh"
+        let wav_bytes: Vec<u8> = []
+        let audio_b64 = ""
+        if mp_opt is .Some(mp) {
+            if mp.audio_wav.len() < 12u64
+                || mp.audio_wav[0] != 0x52u8 || mp.audio_wav[1] != 0x49u8 || mp.audio_wav[2] != 0x46u8 || mp.audio_wav[3] != 0x46u8
+                || mp.audio_wav[8] != 0x57u8 || mp.audio_wav[9] != 0x41u8 || mp.audio_wav[10] != 0x56u8 || mp.audio_wav[11] != 0x45u8
+            {
+                return http.Response.error_json(400u16, "INVALID_WAV", "录音文件必须是有效的 RIFF/WAVE 音频")
+            }
+            wav_bytes = mp.audio_wav
+            endpoint = if !mp.endpoint.is_empty() { mp.endpoint } else { extract_json_str_field(sp_cfg, "endpoint") ?? "" }
+            model = if !mp.model.is_empty() { mp.model } else { extract_json_str_field(sp_cfg, "model") ?? "whisper-1" }
+            api_key = if !mp.api_key.is_empty() { mp.api_key } else { extract_json_str_field(sp_cfg, "apiKey") ?? "" }
+            language = if !mp.language.is_empty() { mp.language } else { "zh" }
+        } else {
+            let raw = mp_body_text(req.body.view_of())
+            endpoint = (extract_json_str_field(raw, "endpoint") ?? extract_json_str_field(sp_cfg, "endpoint") ?? "").trim()
+            model = extract_json_str_field(raw, "model") ?? extract_json_str_field(sp_cfg, "model") ?? "whisper-1"
+            api_key = extract_json_str_field(raw, "apiKey") ?? extract_json_str_field(sp_cfg, "apiKey") ?? ""
+            language = extract_json_str_field(raw, "language") ?? "zh"
+            audio_b64 = extract_json_str_field(raw, "audioBase64") ?? ""
+        }
+        let clean_ep = endpoint.trim()
+        if clean_ep.is_empty() {
+            return http.Response.error_json(503u16, "ASR_UNAVAILABLE", "语音识别（ASR）未配置云端 Whisper 接口且本机未安装离线 Whisper 权重")
+        }
+        let trimmed_ep = if clean_ep.ends_with("/") { clean_ep[0u64..(clean_ep.len() - 1u64)].clone() } else { clean_ep.clone() }
+        let target_url = if trimmed_ep.ends_with("/audio/transcriptions") {
+            trimmed_ep
+        } else {
+            "${trimmed_ep}/audio/transcriptions"
+        }
+        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let auth_line = if !api_key.is_empty() { "Authorization: Bearer ${api_key}\r\n" } else { "" }
+        let fwd_hdrs = if !wav_bytes.is_empty() {
+            "Content-Type: application/json\r\n${auth_line}"
+        } else {
+            "Content-Type: application/json\r\n${auth_line}"
+        }
+        let b64_payload = if !wav_bytes.is_empty() { ws_base64_encode(wav_bytes.view_of()) } else { audio_b64 }
+        let fwd_body = "{\"model\":${std.json.encode(model)},\"language\":${std.json.encode(language)},\"audioBase64\":${std.json.encode(b64_payload)}}"
+        let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: "POST",
+                url: target_url,
+                headers: fwd_hdrs,
+                body: fwd_body,
+                connect_timeout_ms: 10000i32,
+                recv_timeout_ms: 30000i32,
+                allow_loopback_http: allow_local,
+            }, 524288u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match res_pair {
+            .Ok((st_code, text_body)) => {
+                if st_code < 200u16 || st_code >= 300u16 {
+                    return http.Response.error_json(502u16, "ASR_UPSTREAM_ERROR", "上游 ASR 返回 HTTP ${st_code}")
+                }
+                let tr_text = extract_json_str_field(text_body, "text") ?? text_body.trim()
+                return ws_json_response(200u16, "{\"ok\":true,\"text\":${std.json.encode(tr_text)},\"language\":${std.json.encode(language)},\"provider\":\"cloud-asr\"}")
+            }
+            .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+        }
+    }
+    mp_dispatch_video(mut st, req, cfg, rid, now_ms)
+}

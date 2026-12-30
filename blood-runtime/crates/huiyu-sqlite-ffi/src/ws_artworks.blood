@@ -1,0 +1,776 @@
+namespace huiyu_sqlite_ffi
+
+// --- Artworks CRUD, lossless patching, FTS5 search, trash & restore ---
+
+priv fn load_project_ids_for_artwork(mut db: SqliteDb, artwork_key: str) -> Vec<str> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let stmt = db.prepare("SELECT project_key FROM project_artworks WHERE artwork_key = ?1 ORDER BY position ASC") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, artwork_key) catch { e => fail map_sql_err(e) }
+    let out: Vec<str> = []
+    loop {
+        let rc = stmt.step() catch { e => fail map_sql_err(e) }
+        if rc != SQLITE_ROW { break }
+        let pk = stmt.col_text(0i32) catch { e => fail map_sql_err(e) }
+        out.push(if pk.starts_with("s:") || pk.starts_with("n:") { pk[2u64..pk.len()].clone() } else { pk })
+    }
+    out
+}
+
+priv fn resolve_artwork_key_variants(id_str: str) -> (str, str) {
+    if id_str.starts_with("s:") || id_str.starts_with("n:") {
+        return (id_str.clone(), id_str.clone())
+    }
+    ("s:${id_str}", "n:${id_str}")
+}
+
+priv fn find_artwork_id_key(mut db: SqliteDb, id_str: str) -> Option<str> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let (k1, k2) = resolve_artwork_key_variants(id_str)
+    let stmt = db.prepare("SELECT id_key FROM artworks WHERE id_key = ?1 OR id_key = ?2 OR id_key = ?3 LIMIT 1") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, k1) catch { e => fail map_sql_err(e) }
+    stmt.bind_text(2i32, k2) catch { e => fail map_sql_err(e) }
+    stmt.bind_text(3i32, id_str) catch { e => fail map_sql_err(e) }
+    let rc = stmt.step() catch { e => fail map_sql_err(e) }
+    if rc == SQLITE_ROW {
+        return .Some(stmt.col_text(0i32) catch { e => fail map_sql_err(e) })
+    }
+    .None
+}
+
+pub fn WorkspaceDb.append_artwork(
+    mut ws: WorkspaceDb,
+    body_json: str,
+    now_ms: i64,
+) -> (str, str, i64) needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+
+    let next_rev = bump_meta_rev(mut ws.db, "revision")?
+    let (id_key, id_json) = match huiyu_workspace_core.extract_raw_field(body_json, "id") {
+        .Some(raw) => {
+            let (k, j, _) = huiyu_workspace_core.normalize_id_key(raw)
+            (k, j)
+        }
+        .None => {
+            let gen_id = "art-${now_ms}-${next_rev}"
+            ("s:${gen_id}", std.json.encode(gen_id))
+        }
+    }
+    let final_body = if huiyu_workspace_core.extract_raw_field(body_json, "id") is .None {
+        huiyu_workspace_core.merge_json_objects(body_json, "{\"id\":${id_json}}", false)
+    } else {
+        body_json.clone()
+    }
+    let created_at = huiyu_workspace_core.extract_i64_field(final_body, "timestamp")
+        ?? huiyu_workspace_core.extract_i64_field(final_body, "createdAt")
+        ?? now_ms
+    let search_text = huiyu_workspace_core.build_artwork_search_text(final_body)
+
+    if ws.legacy_v9 {
+        let up = ws.db.prepare("INSERT INTO artworks(id_key, id_json, body, revision, deleted_at) VALUES(?1, ?2, ?3, ?4, NULL) ON CONFLICT(id_key) DO UPDATE SET body=excluded.body, revision=excluded.revision, deleted_at=NULL") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, id_json) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, final_body) catch { e => fail map_sql_err(e) }
+        up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    } else {
+        let up = ws.db.prepare("INSERT INTO artworks(id_key, id_json, body, revision, created_at, deleted_at, search_text) VALUES(?1, ?2, ?3, ?4, ?5, NULL, ?6) ON CONFLICT(id_key) DO UPDATE SET body=excluded.body, revision=excluded.revision, deleted_at=NULL, search_text=excluded.search_text") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, id_json) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, final_body) catch { e => fail map_sql_err(e) }
+        up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
+        up.bind_i64(5i32, created_at) catch { e => fail map_sql_err(e) }
+        up.bind_text(6i32, search_text) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    }
+
+    let _ = bump_meta_rev(mut ws.db, "artworkRevision")?
+    commit_tx(mut ws.db)?
+    committed = true
+    (id_key, id_json, next_rev)
+}
+
+pub fn WorkspaceDb.get_artwork(mut ws: WorkspaceDb, id_str: str) -> Option<huiyu_workspace_core.ArtworkRecord> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let .Some(id_key) = find_artwork_id_key(mut ws.db, id_str)? else { return .None }
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, deleted_at FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        let rc = stmt.step() catch { e => fail map_sql_err(e) }
+        if rc != SQLITE_ROW { return .None }
+        let body = stmt.col_text(2i32) catch { e => fail map_sql_err(e) }
+        let del_opt: Option<i64> = if stmt.col_is_null(4i32) { .None } else { .Some(stmt.col_i64(4i32)) }
+        let pids = load_project_ids_for_artwork(mut ws.db, id_key)?
+        let ca = huiyu_workspace_core.extract_i64_field(body, "timestamp") ?? huiyu_workspace_core.extract_i64_field(body, "createdAt") ?? 0i64
+        let st = huiyu_workspace_core.build_artwork_search_text(body)
+        return .Some(huiyu_workspace_core.ArtworkRecord {
+            id_key: stmt.col_text(0i32) catch { e => fail map_sql_err(e) },
+            id_json: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },
+            body_json: body,
+            revision: stmt.col_i64(3i32),
+            created_at: ca,
+            deleted_at: del_opt,
+            search_text: st,
+            project_ids: pids,
+        })
+    }
+    let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, created_at, deleted_at, search_text FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+    let rc = stmt.step() catch { e => fail map_sql_err(e) }
+    if rc != SQLITE_ROW { return .None }
+    let del_opt: Option<i64> = if stmt.col_is_null(5i32) { .None } else { .Some(stmt.col_i64(5i32)) }
+    let pids = load_project_ids_for_artwork(mut ws.db, id_key)?
+    .Some(huiyu_workspace_core.ArtworkRecord {
+        id_key: stmt.col_text(0i32) catch { e => fail map_sql_err(e) },
+        id_json: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },
+        body_json: stmt.col_text(2i32) catch { e => fail map_sql_err(e) },
+        revision: stmt.col_i64(3i32),
+        created_at: stmt.col_i64(4i32),
+        deleted_at: del_opt,
+        search_text: stmt.col_text(6i32) catch { e => fail map_sql_err(e) },
+        project_ids: pids,
+    })
+}
+
+pub fn WorkspaceDb.list_all_artworks(mut ws: WorkspaceDb) -> Vec<huiyu_workspace_core.ArtworkRecord> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    // Load project memberships in one pass
+    let proj_map: Map<str, Vec<str>> = Map.new()
+    {
+        let ps = ws.db.prepare("SELECT artwork_key, project_key FROM project_artworks ORDER BY position ASC") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move ps)
+        loop {
+            let rc = ps.step() catch { e => fail map_sql_err(e) }
+            if rc != SQLITE_ROW { break }
+            let ak = ps.col_text(0i32) catch { e => fail map_sql_err(e) }
+            let pk_raw = ps.col_text(1i32) catch { e => fail map_sql_err(e) }
+            let pk = if pk_raw.starts_with("s:") || pk_raw.starts_with("n:") { pk_raw[2u64..pk_raw.len()].clone() } else { pk_raw }
+            let list = proj_map.remove(ak) ?? []
+            list.push(pk)
+            proj_map.insert(ak, list)
+        }
+    }
+
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, deleted_at FROM artworks ORDER BY revision DESC") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        let out: Vec<huiyu_workspace_core.ArtworkRecord> = []
+        loop {
+            let rc = stmt.step() catch { e => fail map_sql_err(e) }
+            if rc != SQLITE_ROW { break }
+            let ak = stmt.col_text(0i32) catch { e => fail map_sql_err(e) }
+            let body = stmt.col_text(2i32) catch { e => fail map_sql_err(e) }
+            let del_opt: Option<i64> = if stmt.col_is_null(4i32) { .None } else { .Some(stmt.col_i64(4i32)) }
+            let pids = proj_map.lookup(ak) ?? []
+            let ca = huiyu_workspace_core.extract_i64_field(body, "timestamp") ?? huiyu_workspace_core.extract_i64_field(body, "createdAt") ?? 0i64
+            let st = huiyu_workspace_core.build_artwork_search_text(body)
+            out.push(huiyu_workspace_core.ArtworkRecord {
+                id_key: ak,
+                id_json: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },
+                body_json: body,
+                revision: stmt.col_i64(3i32),
+                created_at: ca,
+                deleted_at: del_opt,
+                search_text: st,
+                project_ids: pids,
+            })
+        }
+        return out
+    }
+
+    let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, created_at, deleted_at, search_text FROM artworks ORDER BY created_at DESC, revision DESC") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move stmt)
+    let out: Vec<huiyu_workspace_core.ArtworkRecord> = []
+    loop {
+        let rc = stmt.step() catch { e => fail map_sql_err(e) }
+        if rc != SQLITE_ROW { break }
+        let ak = stmt.col_text(0i32) catch { e => fail map_sql_err(e) }
+        let del_opt: Option<i64> = if stmt.col_is_null(5i32) { .None } else { .Some(stmt.col_i64(5i32)) }
+        let pids = proj_map.lookup(ak) ?? []
+        out.push(huiyu_workspace_core.ArtworkRecord {
+            id_key: ak,
+            id_json: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },
+            body_json: stmt.col_text(2i32) catch { e => fail map_sql_err(e) },
+            revision: stmt.col_i64(3i32),
+            created_at: stmt.col_i64(4i32),
+            deleted_at: del_opt,
+            search_text: stmt.col_text(6i32) catch { e => fail map_sql_err(e) },
+            project_ids: pids,
+        })
+    }
+    out
+}
+
+/// Full-text search across live artworks using SQLite FTS5 trigram index (with automatic LIKE fallback for 1-2 char queries or v9 DBs).
+pub fn WorkspaceDb.search_artworks_fts(
+    mut ws: WorkspaceDb,
+    terms: [str],
+    limit: u64,
+) -> Vec<huiyu_workspace_core.ArtworkRecord> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let clean_terms: Vec<str> = []
+    let use_fts = !ws.legacy_v9
+    for i in 0u64..terms.len() {
+        let t = huiyu_workspace_core.ascii_to_lower(terms[i].trim())
+        if !t.is_empty() {
+            if t.len() < 3u64 { use_fts = false }
+            clean_terms.push(t)
+        }
+    }
+    if clean_terms.is_empty() {
+        return []
+    }
+    let lim = if limit == 0u64 { 60u64 } else if limit > 500u64 { 500u64 } else { limit }
+
+    if use_fts {
+        let fts_parts: Vec<str> = []
+        for i in 0u64..clean_terms.len() {
+            fts_parts.push(huiyu_workspace_core.fts5_quote_term(clean_terms[i]))
+        }
+        let match_expr = std.text.join(fts_parts, " AND ")
+        let stmt = ws.db.prepare("SELECT a.id_key, a.id_json, a.body, a.revision, a.created_at, a.deleted_at, a.search_text FROM artworks_fts f JOIN artworks a ON a.id_key = f.id_key WHERE a.deleted_at IS NULL AND artworks_fts MATCH ?1 ORDER BY a.created_at DESC, a.revision DESC LIMIT ?2") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, match_expr) catch { e => fail map_sql_err(e) }
+        stmt.bind_i64(2i32, lim.to_i64()) catch { e => fail map_sql_err(e) }
+        let out: Vec<huiyu_workspace_core.ArtworkRecord> = []
+        loop {
+            let rc = stmt.step() catch { e => fail map_sql_err(e) }
+            if rc != SQLITE_ROW { break }
+            let ak = stmt.col_text(0i32) catch { e => fail map_sql_err(e) }
+            out.push(huiyu_workspace_core.ArtworkRecord {
+                id_key: ak,
+                id_json: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },
+                body_json: stmt.col_text(2i32) catch { e => fail map_sql_err(e) },
+                revision: stmt.col_i64(3i32),
+                created_at: stmt.col_i64(4i32),
+                deleted_at: .None,
+                search_text: stmt.col_text(6i32) catch { e => fail map_sql_err(e) },
+                project_ids: [],
+            })
+        }
+        return out
+    }
+
+    // Short 1-2 byte terms: scan live artworks safely using exact substring matching
+    let all = ws.list_all_artworks()?
+    let out: Vec<huiyu_workspace_core.ArtworkRecord> = []
+    for i in 0u64..all.len() {
+        if out.len() >= lim { break }
+        if all[i].deleted_at is .Some(_) { continue }
+        let ok = for j in 0u64..clean_terms.len() {
+            if !all[i].search_text.contains(clean_terms[j]) { break false }
+        } else {
+            true
+        }
+        if ok {
+            out.push(all[i].clone())
+        }
+    }
+    out
+}
+
+priv fn query_gallery_counts_sql_json1(
+    mut db: SqliteDb,
+) -> Option<(u64, Vec<huiyu_workspace_core.FacetCount>)> needs { Sqlite3Native } {
+    try {
+        let favs: u64 = {
+            let s = db.prepare("SELECT COUNT(*) FROM artworks WHERE deleted_at IS NULL AND (json_extract(body, '$.favorite') = 1 OR json_extract(body, '$.isFavorite') = 1)")?
+            defer SqliteStmt.finalize(move s)
+            let rc = s.step()?
+            if rc == SQLITE_ROW {
+                let v = s.col_i64(0i32)
+                if v > 0i64 { v.to_u64() } else { 0u64 }
+            } else {
+                0u64
+            }
+        }
+        let chars: Vec<huiyu_workspace_core.FacetCount> = []
+        {
+            let s = db.prepare("SELECT TRIM(COALESCE(NULLIF(TRIM(CAST(json_extract(body, '$.characterId') AS TEXT)), ''), NULLIF(TRIM(CAST(json_extract(body, '$.recipe.characterId') AS TEXT)), ''))) AS cid, COUNT(*) AS cnt FROM artworks WHERE deleted_at IS NULL AND cid IS NOT NULL AND cid != '' GROUP BY cid ORDER BY cnt DESC, cid ASC")?
+            defer SqliteStmt.finalize(move s)
+            loop {
+                let rc = s.step()?
+                if rc != SQLITE_ROW { break }
+                let cid = s.col_text(0i32)?
+                let cnt_i = s.col_i64(1i32)
+                let cnt = if cnt_i > 0i64 { cnt_i.to_u64() } else { 0u64 }
+                if !cid.is_empty() && cnt > 0u64 {
+                    chars.push(huiyu_workspace_core.FacetCount { name: cid, count: cnt })
+                }
+            }
+        }
+        .Some((favs, chars))
+    } catch {
+        SqliteError { .. } => .None
+    }
+}
+
+/// Fast SQL-aggregated counts for `gallery/catalog?projection=counts` without hydrating all artwork rows.
+pub fn WorkspaceDb.gallery_counts_fast(
+    mut ws: WorkspaceDb,
+) -> huiyu_workspace_core.GalleryCatalogFacets needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let total_live: u64 = {
+        let s = ws.db.prepare("SELECT COUNT(*) FROM artworks WHERE deleted_at IS NULL") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        let rc = s.step() catch { e => fail map_sql_err(e) }
+        if rc == SQLITE_ROW {
+            let v = s.col_i64(0i32)
+            if v > 0i64 { v.to_u64() } else { 0u64 }
+        } else {
+            0u64
+        }
+    }
+    let total_trash: u64 = {
+        let s = ws.db.prepare("SELECT COUNT(*) FROM artworks WHERE deleted_at IS NOT NULL") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        let rc = s.step() catch { e => fail map_sql_err(e) }
+        if rc == SQLITE_ROW {
+            let v = s.col_i64(0i32)
+            if v > 0i64 { v.to_u64() } else { 0u64 }
+        } else {
+            0u64
+        }
+    }
+    if query_gallery_counts_sql_json1(mut ws.db) is .Some((total_favorites, characters)) {
+        return huiyu_workspace_core.GalleryCatalogFacets {
+            total_live,
+            total_trash,
+            total_favorites,
+            tags: [],
+            models: [],
+            characters,
+        }
+    }
+    let all = ws.list_all_artworks()?
+    huiyu_workspace_core.compute_gallery_facets(all.view_of())
+}
+
+/// SQL-indexed gallery pagination (`artworks_live_idx` / `artworks_deleted_idx` / `artworks_fts` / `project_artworks`).
+/// Avoids full-table hydration in RAM for paginated queries; pushes deleted/project/search predicates into SQLite.
+pub fn WorkspaceDb.query_artworks_indexed(
+    mut ws: WorkspaceDb,
+    f: huiyu_workspace_core.GalleryFilter,
+) -> huiyu_workspace_core.GalleryPageResult needs { Sqlite3Native } fails { WorkspaceDbError } {
+    if ws.legacy_v9 {
+        let all = ws.list_all_artworks()?
+        return huiyu_workspace_core.query_gallery_page(all.view_of(), f)
+    }
+
+    let lim = if f.limit == 0u64 { 60u64 } else if f.limit > 500u64 { 500u64 } else { f.limit }
+    let q_lower = huiyu_workspace_core.ascii_to_lower(f.search.trim())
+    let clean_terms: Vec<str> = []
+    if !q_lower.is_empty() {
+        let raw_terms = q_lower.split(" ")
+        for i in 0u64..raw_terms.len() {
+            let t = raw_terms[i].trim()
+            if !t.is_empty() {
+                clean_terms.push(t)
+            }
+        }
+    }
+    let use_fts = if clean_terms.is_empty() {
+        false
+    } else {
+        for i in 0u64..clean_terms.len() {
+            if clean_terms[i].len() < 3u64 {
+                break false
+            }
+        } else {
+            true
+        }
+    }
+
+    let from_sql = if use_fts {
+        "artworks_fts fts JOIN artworks a ON a.id_key = fts.id_key"
+    } else {
+        "artworks a"
+    }
+    let conds: Vec<str> = []
+    let binds: Vec<str> = []
+
+    if f.deleted_only {
+        conds.push("a.deleted_at IS NOT NULL")
+    } else if !f.include_deleted {
+        conds.push("a.deleted_at IS NULL")
+    }
+
+    if use_fts {
+        let fts_parts: Vec<str> = []
+        for i in 0u64..clean_terms.len() {
+            fts_parts.push(huiyu_workspace_core.fts5_quote_term(clean_terms[i]))
+        }
+        let match_expr = std.text.join(fts_parts, " AND ")
+        let idx = binds.len() + 1u64
+        binds.push(match_expr)
+        conds.push("artworks_fts MATCH ?${idx}")
+    } else if !clean_terms.is_empty() {
+        for i in 0u64..clean_terms.len() {
+            let idx = binds.len() + 1u64
+            binds.push(clean_terms[i].clone())
+            conds.push("instr(a.search_text, ?${idx}) > 0")
+        }
+    }
+
+    if f.project_id is .Some(pid) {
+        let (p1, p2) = resolve_artwork_key_variants(pid)
+        let i1 = binds.len() + 1u64
+        binds.push(p1)
+        let i2 = binds.len() + 1u64
+        binds.push(p2)
+        let i3 = binds.len() + 1u64
+        binds.push(pid.clone())
+        conds.push("EXISTS (SELECT 1 FROM project_artworks pa WHERE pa.artwork_key = a.id_key AND (pa.project_key = ?${i1} OR pa.project_key = ?${i2} OR pa.project_key = ?${i3}))")
+    }
+
+    let where_sql = if conds.is_empty() {
+        ""
+    } else {
+        " WHERE ${std.text.join(conds, " AND ")}"
+    }
+    let order_sql = if f.sort_by == "oldest" || f.sort_by == "asc" {
+        "ORDER BY a.created_at ASC, a.revision ASC"
+    } else if f.sort_by == "revision" {
+        "ORDER BY a.revision DESC"
+    } else {
+        "ORDER BY a.created_at DESC, a.revision DESC"
+    }
+
+    let has_json_predicates = f.favorite_only
+        || f.tag is .Some(_)
+        || !f.tags.is_empty()
+        || f.model is .Some(_)
+        || f.character_id is .Some(_)
+        || f.media_kind is .Some(_)
+
+    if !has_json_predicates {
+        let total: u64 = {
+            let csql = "SELECT COUNT(*) FROM ${from_sql}${where_sql}"
+            let cs = ws.db.prepare(csql) catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move cs)
+            for i in 0u64..binds.len() {
+                cs.bind_text((i + 1u64).to_i32(), binds[i]) catch { e => fail map_sql_err(e) }
+            }
+            let rc = cs.step() catch { e => fail map_sql_err(e) }
+            if rc == SQLITE_ROW {
+                let v = cs.col_i64(0i32)
+                if v > 0i64 { v.to_u64() } else { 0u64 }
+            } else {
+                0u64
+            }
+        }
+        let lim_idx = binds.len() + 1u64
+        let off_idx = binds.len() + 2u64
+        let psql = "SELECT a.id_key, a.id_json, a.body, a.revision, a.created_at, a.deleted_at, a.search_text FROM ${from_sql}${where_sql} ${order_sql} LIMIT ?${lim_idx} OFFSET ?${off_idx}"
+        let raw_items: Vec<huiyu_workspace_core.ArtworkRecord> = []
+        {
+            let ps = ws.db.prepare(psql) catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move ps)
+            for i in 0u64..binds.len() {
+                ps.bind_text((i + 1u64).to_i32(), binds[i]) catch { e => fail map_sql_err(e) }
+            }
+            ps.bind_i64(lim_idx.to_i32(), lim.to_i64()) catch { e => fail map_sql_err(e) }
+            ps.bind_i64(off_idx.to_i32(), f.offset.to_i64()) catch { e => fail map_sql_err(e) }
+            loop {
+                let rc = ps.step() catch { e => fail map_sql_err(e) }
+                if rc != SQLITE_ROW { break }
+                let del_opt: Option<i64> = if ps.col_is_null(5i32) { .None } else { .Some(ps.col_i64(5i32)) }
+                raw_items.push(huiyu_workspace_core.ArtworkRecord {
+                    id_key: ps.col_text(0i32) catch { e => fail map_sql_err(e) },
+                    id_json: ps.col_text(1i32) catch { e => fail map_sql_err(e) },
+                    body_json: ps.col_text(2i32) catch { e => fail map_sql_err(e) },
+                    revision: ps.col_i64(3i32),
+                    created_at: ps.col_i64(4i32),
+                    deleted_at: del_opt,
+                    search_text: ps.col_text(6i32) catch { e => fail map_sql_err(e) },
+                    project_ids: [],
+                })
+            }
+        }
+        let items: Vec<huiyu_workspace_core.ArtworkRecord> = Vec.with_capacity(raw_items.len())
+        for i in 0u64..raw_items.len() {
+            let r = raw_items[i]
+            let pids = load_project_ids_for_artwork(mut ws.db, r.id_key)?
+            items.push(huiyu_workspace_core.ArtworkRecord {
+                id_key: r.id_key.clone(),
+                id_json: r.id_json.clone(),
+                body_json: r.body_json.clone(),
+                revision: r.revision,
+                created_at: r.created_at,
+                deleted_at: r.deleted_at,
+                search_text: r.search_text.clone(),
+                project_ids: pids,
+            })
+        }
+        let end = f.offset + items.len()
+        let next_cursor: Option<str> = if end < total && !items.is_empty() { .Some("${end}") } else { .None }
+        return huiyu_workspace_core.GalleryPageResult {
+            total,
+            items,
+            next_cursor,
+        }
+    }
+
+    // Narrowed SQL candidate scan + exact JSON predicate matching (tags/model/character/favorite/mediaKind).
+    let nsql = "SELECT a.id_key, a.id_json, a.body, a.revision, a.created_at, a.deleted_at, a.search_text FROM ${from_sql}${where_sql} ${order_sql}"
+    let f_check = huiyu_workspace_core.GalleryFilter {
+        search: f.search.clone(),
+        favorite_only: f.favorite_only,
+        include_deleted: f.include_deleted,
+        deleted_only: f.deleted_only,
+        project_id: .None,
+        tag: f.tag.clone(),
+        tags: f.tags.clone(),
+        model: f.model.clone(),
+        character_id: f.character_id.clone(),
+        media_kind: f.media_kind.clone(),
+        sort_by: f.sort_by.clone(),
+        offset: f.offset,
+        limit: lim,
+    }
+    let matched: Vec<huiyu_workspace_core.ArtworkRecord> = []
+    {
+        let ns = ws.db.prepare(nsql) catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move ns)
+        for i in 0u64..binds.len() {
+            ns.bind_text((i + 1u64).to_i32(), binds[i]) catch { e => fail map_sql_err(e) }
+        }
+        loop {
+            let rc = ns.step() catch { e => fail map_sql_err(e) }
+            if rc != SQLITE_ROW { break }
+            let del_opt: Option<i64> = if ns.col_is_null(5i32) { .None } else { .Some(ns.col_i64(5i32)) }
+            let rec = huiyu_workspace_core.ArtworkRecord {
+                id_key: ns.col_text(0i32) catch { e => fail map_sql_err(e) },
+                id_json: ns.col_text(1i32) catch { e => fail map_sql_err(e) },
+                body_json: ns.col_text(2i32) catch { e => fail map_sql_err(e) },
+                revision: ns.col_i64(3i32),
+                created_at: ns.col_i64(4i32),
+                deleted_at: del_opt,
+                search_text: ns.col_text(6i32) catch { e => fail map_sql_err(e) },
+                project_ids: [],
+            }
+            if huiyu_workspace_core.matches_gallery_filter(rec, f_check) {
+                matched.push(rec)
+            }
+        }
+    }
+    let total = matched.len()
+    let start = if f.offset < total { f.offset } else { total }
+    let end = if start + lim < total { start + lim } else { total }
+    let items: Vec<huiyu_workspace_core.ArtworkRecord> = Vec.with_capacity(end - start)
+    for i in start..end {
+        let r = matched[i]
+        let pids = load_project_ids_for_artwork(mut ws.db, r.id_key)?
+        items.push(huiyu_workspace_core.ArtworkRecord {
+            id_key: r.id_key.clone(),
+            id_json: r.id_json.clone(),
+            body_json: r.body_json.clone(),
+            revision: r.revision,
+            created_at: r.created_at,
+            deleted_at: r.deleted_at,
+            search_text: r.search_text.clone(),
+            project_ids: pids,
+        })
+    }
+    let next_cursor: Option<str> = if end < total { .Some("${end}") } else { .None }
+    huiyu_workspace_core.GalleryPageResult {
+        total,
+        items,
+        next_cursor,
+    }
+}
+
+/// Losslessly merges `patch_json` into an artwork record with optimistic concurrency checking.
+pub fn WorkspaceDb.patch_artwork(
+    mut ws: WorkspaceDb,
+    id_str: str,
+    patch_json: str,
+    expected_revision: Option<i64>,
+) -> i64 needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+
+    let .Some(id_key) = find_artwork_id_key(mut ws.db, id_str)? else {
+        fail WorkspaceDbError.not_found("artwork not found: ${id_str}")
+    }
+    let (cur_body, cur_rev) = {
+        let s = ws.db.prepare("SELECT body, revision FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        s.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        let rc = s.step() catch { e => fail map_sql_err(e) }
+        if rc != SQLITE_ROW { fail WorkspaceDbError.not_found("artwork not found") }
+        (s.col_text(0i32) catch { e => fail map_sql_err(e) }, s.col_i64(1i32))
+    }
+    if expected_revision is .Some(exp) {
+        if exp != cur_rev {
+            fail WorkspaceDbError.conflict("artwork ${id_str} revision mismatch: expected ${exp}, actual ${cur_rev}")
+        }
+    }
+
+    let merged = huiyu_workspace_core.merge_json_objects(cur_body, patch_json, false)
+    let search_text = huiyu_workspace_core.build_artwork_search_text(merged)
+    let next_rev = bump_meta_rev(mut ws.db, "revision")?
+
+    if ws.legacy_v9 {
+        let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2 WHERE id_key = ?3") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, merged) catch { e => fail map_sql_err(e) }
+        up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, id_key) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    } else {
+        let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2, search_text = ?3 WHERE id_key = ?4") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, merged) catch { e => fail map_sql_err(e) }
+        up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, search_text) catch { e => fail map_sql_err(e) }
+        up.bind_text(4i32, id_key) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    }
+
+    let _ = bump_meta_rev(mut ws.db, "artworkRevision")?
+    commit_tx(mut ws.db)?
+    committed = true
+    next_rev
+}
+
+pub fn WorkspaceDb.soft_delete_artwork(
+    mut ws: WorkspaceDb,
+    id_str: str,
+    expected_revision: Option<i64>,
+    now_ms: i64,
+) -> i64 needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+
+    let .Some(id_key) = find_artwork_id_key(mut ws.db, id_str)? else {
+        fail WorkspaceDbError.not_found("artwork not found: ${id_str}")
+    }
+    let (cur_body, cur_rev) = {
+        let s = ws.db.prepare("SELECT body, revision FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        s.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        let rc = s.step() catch { e => fail map_sql_err(e) }
+        if rc != SQLITE_ROW { fail WorkspaceDbError.not_found("artwork not found") }
+        (s.col_text(0i32) catch { e => fail map_sql_err(e) }, s.col_i64(1i32))
+    }
+    if expected_revision is .Some(exp) {
+        if exp != cur_rev {
+            fail WorkspaceDbError.conflict("artwork ${id_str} revision mismatch")
+        }
+    }
+    let pids = load_project_ids_for_artwork(mut ws.db, id_key)?
+    let next_rev = bump_meta_rev(mut ws.db, "revision")?
+
+    let up = ws.db.prepare("UPDATE artworks SET deleted_at = ?1, revision = ?2 WHERE id_key = ?3") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move up)
+    up.bind_i64(1i32, now_ms) catch { e => fail map_sql_err(e) }
+    up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+    up.bind_text(3i32, id_key) catch { e => fail map_sql_err(e) }
+    let _ = up.step() catch { e => fail map_sql_err(e) }
+
+    let tr = ws.db.prepare("INSERT INTO trash(artwork_key, deleted_at, snapshot, project_refs) VALUES(?1, ?2, ?3, ?4) ON CONFLICT(artwork_key) DO UPDATE SET deleted_at=excluded.deleted_at, snapshot=excluded.snapshot, project_refs=excluded.project_refs") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move tr)
+    tr.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+    tr.bind_i64(2i32, now_ms) catch { e => fail map_sql_err(e) }
+    tr.bind_text(3i32, cur_body) catch { e => fail map_sql_err(e) }
+    tr.bind_text(4i32, std.json.encode(pids)) catch { e => fail map_sql_err(e) }
+    let _ = tr.step() catch { e => fail map_sql_err(e) }
+
+    let _ = bump_meta_rev(mut ws.db, "artworkRevision")?
+    commit_tx(mut ws.db)?
+    committed = true
+    next_rev
+}
+
+pub fn WorkspaceDb.restore_artwork(
+    mut ws: WorkspaceDb,
+    id_str: str,
+    expected_revision: Option<i64>,
+) -> i64 needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+
+    let .Some(id_key) = find_artwork_id_key(mut ws.db, id_str)? else {
+        fail WorkspaceDbError.not_found("artwork not found: ${id_str}")
+    }
+    if expected_revision is .Some(exp) {
+        let s = ws.db.prepare("SELECT revision FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        s.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        let rc = s.step() catch { e => fail map_sql_err(e) }
+        if rc == SQLITE_ROW && s.col_i64(0i32) != exp {
+            fail WorkspaceDbError.conflict("artwork ${id_str} revision mismatch")
+        }
+    }
+    let next_rev = bump_meta_rev(mut ws.db, "revision")?
+
+    let up = ws.db.prepare("UPDATE artworks SET deleted_at = NULL, revision = ?1 WHERE id_key = ?2") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move up)
+    up.bind_i64(1i32, next_rev) catch { e => fail map_sql_err(e) }
+    up.bind_text(2i32, id_key) catch { e => fail map_sql_err(e) }
+    let _ = up.step() catch { e => fail map_sql_err(e) }
+
+    let dt = ws.db.prepare("DELETE FROM trash WHERE artwork_key = ?1") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move dt)
+    dt.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+    let _ = dt.step() catch { e => fail map_sql_err(e) }
+
+    let _ = bump_meta_rev(mut ws.db, "artworkRevision")?
+    commit_tx(mut ws.db)?
+    committed = true
+    next_rev
+}
+
+pub fn WorkspaceDb.hard_delete_artwork(mut ws: WorkspaceDb, id_str: str) -> i64 needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+
+    let .Some(id_key) = find_artwork_id_key(mut ws.db, id_str)? else {
+        fail WorkspaceDbError.not_found("artwork not found: ${id_str}")
+    }
+    let del = ws.db.prepare("DELETE FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move del)
+    del.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+    let _ = del.step() catch { e => fail map_sql_err(e) }
+
+    let next_rev = bump_meta_rev(mut ws.db, "revision")?
+    commit_tx(mut ws.db)?
+    committed = true
+    next_rev
+}
+
+pub fn WorkspaceDb.purge_trash(mut ws: WorkspaceDb, only_ids: [str]) -> (u64, i64) needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+
+    let removed: u64 = 0u64
+    if only_ids.is_empty() {
+        let cnt = ws.db.prepare("SELECT COUNT(*) FROM artworks WHERE deleted_at IS NOT NULL") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move cnt)
+        if (cnt.step() catch { e => fail map_sql_err(e) }) == SQLITE_ROW {
+            removed = cnt.col_i64(0i32).to_u64()
+        }
+        ws.db.exec("DELETE FROM artworks WHERE deleted_at IS NOT NULL") catch { e => fail map_sql_err(e) }
+    } else {
+        for i in 0u64..only_ids.len() {
+            if find_artwork_id_key(mut ws.db, only_ids[i])? is .Some(id_key) {
+                let d = ws.db.prepare("DELETE FROM artworks WHERE id_key = ?1 AND deleted_at IS NOT NULL") catch { e => fail map_sql_err(e) }
+                defer SqliteStmt.finalize(move d)
+                d.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+                let _ = d.step() catch { e => fail map_sql_err(e) }
+                removed += 1u64
+            }
+        }
+    }
+    let next_rev = bump_meta_rev(mut ws.db, "revision")?
+    commit_tx(mut ws.db)?
+    committed = true
+    (removed, next_rev)
+}

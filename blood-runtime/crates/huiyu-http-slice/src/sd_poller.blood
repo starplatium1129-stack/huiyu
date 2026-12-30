@@ -1,0 +1,900 @@
+namespace huiyu_http_slice
+
+/// O(1) PNG IHDR dimension reader (24 bytes, zero decompression) so completed DGL SR outputs
+/// whose dimensions already match `(target_w, target_h)` skip full 2K/3K PNG decode inside mutex.
+priv fn png_ihdr_dimensions(bytes: [u8]) -> Option<(u32, u32)> {
+    if bytes.len() < 24u64 {
+        return .None
+    }
+    if bytes[0] != 137u8 || bytes[1] != 80u8 || bytes[2] != 78u8 || bytes[3] != 71u8
+        || bytes[4] != 13u8 || bytes[5] != 10u8 || bytes[6] != 26u8 || bytes[7] != 10u8
+        || bytes[12] != 73u8 || bytes[13] != 72u8 || bytes[14] != 68u8 || bytes[15] != 82u8
+    {
+        return .None
+    }
+    let w = (bytes[16].to_u32() << 24u32) | (bytes[17].to_u32() << 16u32) | (bytes[18].to_u32() << 8u32) | bytes[19].to_u32()
+    let h = (bytes[20].to_u32() << 24u32) | (bytes[21].to_u32() << 16u32) | (bytes[22].to_u32() << 8u32) | bytes[23].to_u32()
+    if w == 0u32 || h == 0u32 {
+        return .None
+    }
+    .Some((w, h))
+}
+
+priv linear struct CompletedDglHandover {
+    pub entry: ActiveDglJob
+    pub snap: huiyu_net_ffi.ExecPollSnapshot
+}
+
+priv fn sd_poll_and_collect_events_impl(
+    state: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
+) -> Vec<SseDispatch> needs { std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, OrtService, VoiceService } {
+    let now_ns = std.sys.Clock.now()
+
+    // Phase 1: Check terminal DGL subprocesses under lock, then run file IO + C Kandinsky
+    // color-preservation + SIMD PNG encoding COMPLETELY OUTSIDE `SdRenderStore` mutex so
+    // `/api/sd/jobs/{id}` and `/api/health` never experience mutex contention.
+    let dgl_done: Option<CompletedDglHandover> = std.sync.Shared.with_mutex(state) { mut st =>
+        if st.active_dgl is .Some(_) {
+            let .Some(d_entry) = std.mem.replace(mut st.active_dgl, .None) else {
+                return .None
+            }
+            let snap = huiyu_net_ffi.NetRuntime.exec_poll(d_entry.exec_handle)
+            if !snap.is_terminal() {
+                put_active_dgl(mut st.active_dgl, move d_entry)
+                return .None
+            }
+            // Insert lightweight "running" placeholder so concurrent `get_status` never sees 404 during finalization.
+            let elapsed_ms = if now_ns >= d_entry.started_ns { (now_ns - d_entry.started_ns) / 1_000_000u64 } else { 0u64 }
+            let stats_mid = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            st.finished.insert(d_entry.job_id.clone(), SdJobWire {
+                ok: true,
+                job_id: d_entry.job_id.clone(),
+                lease_id: d_entry.lease_id,
+                state: if d_entry.cancel_requested { "cancelling" } else { "running" },
+                mode: "upscale",
+                model_id: d_entry.model_id.clone(),
+                lora_count: 0u64,
+                current_step: 0u64,
+                total_steps: 1u64,
+                width: d_entry.target_w,
+                height: d_entry.target_h,
+                load_ms: 0u64,
+                sampling_ms: elapsed_ms,
+                vae_decode_ms: 0u64,
+                png_encode_ms: 0u64,
+                png_bytes: 0u64,
+                rcas_strength: 0.0f32,
+                preview_seq: 0u64,
+                preview_width: 0u32,
+                preview_height: 0u32,
+                preview_url: "",
+                cancel_requested: d_entry.cancel_requested,
+                cancel_ack_us: 0u64,
+                lease_released: false,
+                active_leases: stats_mid.active_leases,
+                image_url: "",
+                error: "",
+            })
+            return .Some(CompletedDglHandover { entry: move d_entry, snap })
+        }
+        .None
+    }
+
+    match dgl_done {
+        .Some(done_box) => {
+            let CompletedDglHandover { entry: d_entry, snap } = done_box
+        let ActiveDglJob {
+            job_id, model_id, preset_id: _, lease_id, lease, exec_handle,
+            tmp_in, tmp_out, script_path, target_w, target_h,
+            src_rgb, src_w, src_h, apply_kandinsky_color_fix,
+            started_ns, cancel_requested, cancel_req_ns,
+        } = d_entry
+        huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+        let _ = try { std.sys.Fs.remove(tmp_in)?; true } catch { std.sys.IoError { .. } => false }
+        let _ = try { std.sys.Fs.remove(script_path)?; true } catch { std.sys.IoError { .. } => false }
+
+        let finish_ns = std.sys.Clock.now()
+        let cancel_ack_us = if cancel_requested && cancel_req_ns > 0u64 && finish_ns >= cancel_req_ns {
+            (finish_ns - cancel_req_ns) / 1_000u64
+        } else {
+            0u64
+        }
+        let final_state = "failed"
+        let err_msg = ""
+        let png_ms = 0u64
+        let png_len = 0u64
+        let final_w = target_w
+        let final_h = target_h
+        let final_png: Option<Vec<u8>> = .None
+
+        if cancel_requested || snap.state == 3u64 {
+            final_state = "cancelled"
+            let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+        } else if snap.state == 1u64 {
+            let out_bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(tmp_out)?) } catch { std.sys.IoError { .. } => .None }
+            let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+            match out_bytes_opt {
+                .Some(out_bytes) => {
+                    let t_png0 = std.sys.Clock.now()
+                    let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = if apply_kandinsky_color_fix && !src_rgb.is_empty() {
+                        try {
+                            let out_dec = huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
+                            let fixed = huiyu_sd_cpp_ffi.SdRuntime.kandinsky_color_fix_rgb8(
+                                out_dec.rgb.view_of(),
+                                src_rgb.view_of(),
+                                src_w,
+                                src_h,
+                                out_dec.width,
+                                out_dec.height,
+                            )?
+                            if out_dec.width == target_w && out_dec.height == target_h {
+                                .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(target_w, target_h, fixed.view_of())?)
+                            } else {
+                                let resized = huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(fixed.view_of(), out_dec.width, out_dec.height, target_w, target_h)?
+                                .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(target_w, target_h, resized.view_of())?)
+                            }
+                        } catch {
+                            err => .Err(err)
+                        }
+                    } else {
+                        match png_ihdr_dimensions(out_bytes.view_of()) {
+                            .Some((dw, dh)) => {
+                                if dw == target_w && dh == target_h {
+                                    .Ok(out_bytes)
+                                } else {
+                                    try {
+                                        let out_dec = huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
+                                        let resized = huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(out_dec.rgb.view_of(), out_dec.width, out_dec.height, target_w, target_h)?
+                                        .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(target_w, target_h, resized.view_of())?)
+                                    } catch {
+                                        err => .Err(err)
+                                    }
+                                }
+                            }
+                            .None => {
+                                try {
+                                    let out_dec = huiyu_sd_cpp_ffi.decode_rgb8_png(out_bytes.view_of())?
+                                    if out_dec.width == target_w && out_dec.height == target_h {
+                                        .Ok(out_bytes)
+                                    } else {
+                                        let resized = huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(out_dec.rgb.view_of(), out_dec.width, out_dec.height, target_w, target_h)?
+                                        .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(target_w, target_h, resized.view_of())?)
+                                    }
+                                } catch {
+                                    err => .Err(err)
+                                }
+                            }
+                        }
+                    }
+                    png_ms = (std.sys.Clock.now() - t_png0) / 1_000_000u64
+                    match png_res {
+                        .Ok(png) => {
+                            png_len = png.len()
+                            final_png = .Some(move png)
+                            final_state = "completed"
+                        }
+                        .Err(err) => {
+                            err_msg = err.message
+                        }
+                    }
+                }
+                .None => {
+                    err_msg = "diffusion SR output PNG missing"
+                }
+            }
+        } else {
+            let _ = try { std.sys.Fs.remove(tmp_out)?; true } catch { std.sys.IoError { .. } => false }
+            err_msg = if !snap.output.trim().is_empty() { snap.output.trim() } else { "diffusion SR subprocess failed (state=${snap.state}, rc=${snap.exit_code})" }
+        }
+
+        huiyu_gpu_ffi.VramLease.release(move lease)
+        let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let end_ns = std.sys.Clock.now()
+        let run_ms = if end_ns >= started_ns { (end_ns - started_ns) / 1_000_000u64 } else { snap.elapsed_ms }
+
+        return std.sync.Shared.with_mutex(state) { mut st =>
+            let out: Vec<SseDispatch> = Vec.new<SseDispatch>()
+            if final_png is .Some(png) {
+                cache_png_lru(mut st, job_id.clone(), move png)
+            }
+            st.last_run_ms = .Some(run_ms)
+            st.last_used_ns = end_ns
+            let wire_frame = SdJobWire {
+                ok: final_state == "completed" || final_state == "cancelled",
+                job_id: job_id.clone(),
+                lease_id,
+                state: final_state.clone(),
+                mode: "upscale",
+                model_id,
+                lora_count: 0u64,
+                current_step: if final_state == "completed" { 1u64 } else { 0u64 },
+                total_steps: 1u64,
+                width: if final_state == "completed" { final_w } else { 0u32 },
+                height: if final_state == "completed" { final_h } else { 0u32 },
+                load_ms: 0u64,
+                sampling_ms: run_ms,
+                vae_decode_ms: 0u64,
+                png_encode_ms: png_ms,
+                png_bytes: png_len,
+                rcas_strength: 0.0f32,
+                preview_seq: 0u64,
+                preview_width: 0u32,
+                preview_height: 0u32,
+                preview_url: "",
+                cancel_requested,
+                cancel_ack_us,
+                lease_released: true,
+                active_leases: stats_after.active_leases,
+                image_url: if final_state == "completed" { "/api/sd/jobs/${job_id}/image.png" } else { "" },
+                error: err_msg,
+            }
+            let frame = sd_wire_to_sse(wire_frame)
+            st.finished.insert(job_id.clone(), wire_frame)
+            out.push(SseDispatch { topic: sd_job_topic(job_id), frame })
+            if dispatch_next_queued_locked(mut st, end_ns) is .Some(next_ev) {
+                out.push(next_ev)
+            }
+            out
+        }
+        }
+        .None => {}
+    }
+
+    std.sync.Shared.with_mutex(state) { mut st =>
+        let out: Vec<SseDispatch> = Vec.new<SseDispatch>()
+        if st.active_pixel_up is .Some(_) {
+            let .Some(p_entry) = std.mem.replace(mut st.active_pixel_up, .None) else {
+                return out
+            }
+            let poll = huiyu_sd_cpp_ffi.SdRuntime.poll_upscale_async(p_entry.up_handle)
+            if !poll.is_terminal() {
+                put_active_pixel_up(mut st.active_pixel_up, move p_entry)
+                return out
+            }
+            let ActivePixelUpscaleJob {
+                job_id, model_id, lease_id, lease, up_handle, target_w, target_h, started_ns,
+            } = p_entry
+            let final_state = "failed"
+            let err_msg = ""
+            let png_len = 0u64
+            if poll.state == 1u64 {
+                let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                    .Ok(huiyu_sd_cpp_ffi.SdRuntime.take_upscale_png_async(up_handle, poll)?)
+                } catch {
+                    err => .Err(err)
+                }
+                match png_res {
+                    .Ok(png) => {
+                        png_len = png.len()
+                        cache_png_lru(mut st, job_id.clone(), move png)
+                        final_state = "completed"
+                    }
+                    .Err(err) => {
+                        err_msg = err.message
+                    }
+                }
+            } else {
+                err_msg = if poll.error.is_empty() { "resident CUDA upscaler failed" } else { poll.error }
+            }
+            huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let run_ms = if now_ns >= started_ns { (now_ns - started_ns) / 1_000_000u64 } else { poll.upscale_ms }
+            st.last_run_ms = .Some(run_ms)
+            st.last_used_ns = now_ns
+            let wire_frame = SdJobWire {
+                ok: final_state == "completed",
+                job_id: job_id.clone(),
+                lease_id,
+                state: final_state.clone(),
+                mode: "upscale",
+                model_id,
+                lora_count: 0u64,
+                current_step: if final_state == "completed" { 1u64 } else { 0u64 },
+                total_steps: 1u64,
+                width: if final_state == "completed" { target_w } else { 0u32 },
+                height: if final_state == "completed" { target_h } else { 0u32 },
+                load_ms: 0u64,
+                sampling_ms: poll.upscale_ms,
+                vae_decode_ms: 0u64,
+                png_encode_ms: poll.png_ms,
+                png_bytes: png_len,
+                rcas_strength: 0.0f32,
+                preview_seq: 0u64,
+                preview_width: 0u32,
+                preview_height: 0u32,
+                preview_url: "",
+                cancel_requested: false,
+                cancel_ack_us: 0u64,
+                lease_released: true,
+                active_leases: stats_after.active_leases,
+                image_url: if final_state == "completed" { "/api/sd/jobs/${job_id}/image.png" } else { "" },
+                error: err_msg,
+            }
+            let frame = sd_wire_to_sse(wire_frame)
+            st.finished.insert(job_id.clone(), wire_frame)
+            out.push(SseDispatch { topic: sd_job_topic(job_id), frame })
+            if dispatch_next_queued_locked(mut st, now_ns) is .Some(next_ev) {
+                out.push(next_ev)
+            }
+            return out
+        }
+        if st.active_dgl.is_some() {
+            return out
+        }
+        if st.active is .None {
+            if dispatch_next_queued_locked(mut st, now_ns) is .Some(ev) {
+                out.push(ev)
+                return out
+            }
+            // Idle VRAM hygiene (runs only when completely idle & queue empty):
+            // 1) Auto-release idle upscaler after 90s without touching main diffusion model.
+            if st.upscaler.is_some() && st.last_used_ns > 0u64 && now_ns > st.last_used_ns
+                && (now_ns - st.last_used_ns) >= 90_000_000_000u64
+            {
+                match std.mem.replace(mut st.upscaler, .None) {
+                    .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                    .None => {}
+                }
+                st.loaded_upscaler_path = ""
+            }
+            // 2) Auto-release staged/compact MOSS session after its adaptive idle TTL (45s / 24s).
+            if st.session.is_some() && st.resident_idle_ttl_ns > 0u64 && st.last_used_ns > 0u64
+                && now_ns > st.last_used_ns && (now_ns - st.last_used_ns) >= st.resident_idle_ttl_ns
+            {
+                reset_resident_session_locked(mut st)
+            }
+            // 3) External whole-card VRAM pressure guard (checked every 10s when idle >= 10s):
+            //    if another app drops free VRAM below 1.5 GiB, yield idle session cleanly.
+            if st.session.is_some() && st.last_used_ns > 0u64 && now_ns > st.last_used_ns
+                && (now_ns - st.last_used_ns) >= 10_000_000_000u64
+                && (st.last_pressure_check_ns == 0u64 || (now_ns > st.last_pressure_check_ns && (now_ns - st.last_pressure_check_ns) >= 10_000_000_000u64))
+            {
+                st.last_pressure_check_ns = now_ns
+                let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                if dev.free_vram is .Some(free_b) {
+                    if free_b < 1536u64 * 1024u64 * 1024u64 {
+                        reset_resident_session_locked(mut st)
+                    }
+                }
+            }
+            return out
+        }
+        let .Some(entry) = std.mem.replace(mut st.active, .None) else {
+            return out
+        }
+        let ActiveSdJob {
+            job_id, model_id, family, seq, lease_id, mode, lora_count, lease,
+            last_step, last_state, last_preview_seq, hires_plan, rcas_strength,
+            check_moss, is_prewarm, oom_retried, started_ns, sess_cfg, cmd,
+            init_rgb, mask_gray, composite_ref, composite_mask,
+        } = entry
+
+        let polled: Option<huiyu_sd_cpp_ffi.AsyncJobPoll> = if st.session is .Some(sess) {
+            try {
+                .Some(huiyu_sd_cpp_ffi.SdRuntime.poll_async(sess, seq)?)
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { .. } => .None
+            }
+        } else {
+            .None
+        }
+
+        let .Some(p) = polled else {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            if dispatch_next_queued_locked(mut st, now_ns) is .Some(ev) { out.push(ev) }
+            return out
+        }
+
+        // Prewarm jobs have no PNG output and never emit user SSE frames
+        if is_prewarm {
+            if p.state.is_terminal() {
+                if p.state == .Completed {
+                    let ck = conditioning_cache_key(CondCacheKeyInput {
+                        model_key: st.loaded_base_key.clone(),
+                        loras_wire: cmd.loras_spec.clone(),
+                        prompt: cmd.prompt.clone(),
+                        neg_prompt: cmd.neg_prompt.clone(),
+                        cfg_scale: cmd.cfg,
+                    })
+                    if !ck.is_empty() {
+                        cond_cache_record(mut st, ck)
+                        st.cond_prewarms += 1u64
+                    }
+                }
+                st.last_used_ns = now_ns
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                if dispatch_next_queued_locked(mut st, now_ns) is .Some(ev) { out.push(ev) }
+                return out
+            }
+            put_active(mut st.active, ActiveSdJob {
+                job_id, model_id, family, seq, lease_id, mode, lora_count, lease: move lease,
+                last_step: p.current_step, last_state: p.state, last_preview_seq, hires_plan,
+                rcas_strength, check_moss, is_prewarm: true, oom_retried, started_ns,
+                sess_cfg, cmd, init_rgb, mask_gray, composite_ref, composite_mask,
+            })
+            return out
+        }
+
+        // Capture any fresh mid-sampling preview frame into JPEG (for Vue 3 `?previewFrame=<32hex>`) + PNG cache (< 0.5 ms)
+        let next_prev_seq = last_preview_seq
+        if p.preview_seq > last_preview_seq && p.preview_width > 0u32 && p.preview_height > 0u32 {
+            let pbytes = p.preview_width.to_u64() * p.preview_height.to_u64() * 3u64
+            let prev_rgb: Option<Vec<u8>> = if st.session is .Some(sess) {
+                try {
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.read_preview_async(sess, seq, pbytes)?)
+                } catch {
+                    huiyu_sd_cpp_ffi.SdError { .. } => .None
+                }
+            } else {
+                .None
+            }
+            if prev_rgb is .Some(rgb) {
+                let prev_jpg: Option<Vec<u8>> = try {
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_jpeg(rgb.view_of(), p.preview_width, p.preview_height, 78i32)?)
+                } catch {
+                    huiyu_sd_cpp_ffi.SdError { .. } => .None
+                }
+                if prev_jpg is .Some(jpg) {
+                    let pver = make_hex32_id(p.preview_seq, now_ns, jpg.len())
+                    st.preview_jpegs.insert(job_id.clone(), (pver, move jpg))
+                    next_prev_seq = p.preview_seq
+                }
+                let prev_png: Option<Vec<u8>> = try {
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(p.preview_width, p.preview_height, rgb.view_of())?)
+                } catch {
+                    huiyu_sd_cpp_ffi.SdError { .. } => .None
+                }
+                if prev_png is .Some(png) {
+                    st.previews.insert(job_id.clone(), move png)
+                    next_prev_seq = p.preview_seq
+                }
+            }
+        }
+
+        if p.state.is_terminal() {
+            // OOM / native CUDA abort conservative fallback retry (once per pass: evicts resident worker &
+            // upscaler first, probes live free VRAM, picks safe dynamic cuda0=4..6 disk offload + forced
+            // 512x512@0.25 VAE tiling + preview off; never retries user cancel).
+            if p.state == .Failed && !oom_retried && huiyu_control.is_recoverable_worker_crash(p.message) {
+                reset_resident_session_locked(mut st)
+                // Also reclaim resident CUDA upscaler BEFORE probing live VRAM for fallback budget
+                match std.mem.replace(mut st.upscaler, .None) {
+                    .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                    .None => {}
+                }
+                st.loaded_upscaler_path = ""
+
+                let fb_px = cmd.width.to_u64() * cmd.height.to_u64()
+                let fb_probe = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                let fb_budget_g: u64 = match fb_probe.free_vram {
+                    .Some(free_after_evict) => huiyu_control.compute_safe_disk_budget_gib(free_after_evict, fb_px, true)
+                    .None => if fb_px >= (2048u64 * 1536u64) { 4u64 } else { 6u64 }
+                }
+
+                let fb_cfg = huiyu_sd_cpp_ffi.AsyncSessionConfig {
+                    runtime_dir: sess_cfg.runtime_dir.clone(),
+                    sd_dll_dir: sess_cfg.sd_dll_dir.clone(),
+                    backend: sess_cfg.backend.clone(),
+                    rng_type: sess_cfg.rng_type.clone(),
+                    diffusion_path: sess_cfg.diffusion_path.clone(),
+                    llm_path: sess_cfg.llm_path.clone(),
+                    vae_path: sess_cfg.vae_path.clone(),
+                    tokenizer_path: sess_cfg.tokenizer_path.clone(),
+                    llm_vision_path: sess_cfg.llm_vision_path.clone(),
+                    clip_l_path: sess_cfg.clip_l_path.clone(),
+                    t5xxl_path: sess_cfg.t5xxl_path.clone(),
+                    linear_type: sess_cfg.linear_type.clone(),
+                    wtype: sess_cfg.wtype.clone(),
+                    max_vram: "cuda0=${fb_budget_g}",
+                    params_backend: "disk",
+                    disable_prefetch: true,
+                    eager_load: false,
+                    cond_cache_size: 4i32,
+                    sage_attn: sess_cfg.sage_attn,
+                    model_args: sess_cfg.model_args.clone(),
+                    shm_bytes: sess_cfg.shm_bytes,
+                }
+                let fb_cmd = cmd.clone()
+                fb_cmd.vae_tiling_enabled = true
+                fb_cmd.vae_tile_w = 512i32
+                fb_cmd.vae_tile_h = 512i32
+                fb_cmd.vae_tile_overlap = 0.25f64
+                fb_cmd.enable_preview = false
+
+                let retry_sess_res: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(fb_cfg)?)
+                } catch {
+                    huiyu_sd_cpp_ffi.SdError { .. } => .None
+                }
+                match retry_sess_res {
+                    .Some(rsess) => {
+                        st.loaded_model_key = session_model_key(fb_cfg)
+                        st.loaded_base_key = session_base_model_key(fb_cfg)
+                        st.resident_model_id = .Some(model_id.clone())
+                        st.sd_cpp_loads += 1u64
+                        let rseq_opt: Option<u64> = try {
+                            .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(rsess, fb_cmd, init_rgb.view_of(), mask_gray.view_of())?)
+                        } catch {
+                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                        }
+                        put_session(mut st.session, move rsess)
+                        if rseq_opt is .Some(rseq) {
+                            put_active(mut st.active, ActiveSdJob {
+                                job_id, model_id, family, seq: rseq, lease_id, mode, lora_count, lease: move lease,
+                                last_step: 0u64, last_state: .Queued, last_preview_seq: next_prev_seq, hires_plan,
+                                rcas_strength, check_moss, is_prewarm: false, oom_retried: true, started_ns,
+                                sess_cfg: fb_cfg, cmd: fb_cmd, init_rgb, mask_gray, composite_ref, composite_mask,
+                            })
+                            return out
+                        }
+                    }
+                    .None => {}
+                }
+            }
+
+            let png_encode_ms = 0u64
+            let png_bytes = 0u64
+            let err_override = ""
+            let final_w = p.width
+            let final_h = p.height
+            let applied_rcas = 0.0f32
+
+            if p.state == .Completed {
+                let byte_len = p.width.to_u64() * p.height.to_u64() * 3u64
+                let read_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = if st.session is .Some(sess) {
+                    try {
+                        .Ok(huiyu_sd_cpp_ffi.SdRuntime.read_pixels_async(sess, seq, byte_len)?)
+                    } catch {
+                        err => .Err(err)
+                    }
+                } else {
+                    .Err(huiyu_sd_cpp_ffi.SdError { code: -1i32, message: "missing session" })
+                }
+                match read_res {
+                    .Ok(rgb) => {
+                        // MOSS neon-green corruption guard -> retry once with text encoder on CPU (`cuda0,te=cpu`)
+                        if check_moss && !oom_retried && huiyu_contracts.moss_rgb_corrupted_slice(rgb.view_of(), p.width, p.height) {
+                            let safe_cfg = sess_cfg.clone()
+                            safe_cfg.backend = "cuda0,te=cpu"
+                            safe_cfg.eager_load = false
+                            safe_cfg.max_vram = "cuda0=12"
+                            reset_resident_session_locked(mut st)
+                            let safe_sess: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
+                                .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(safe_cfg)?)
+                            } catch {
+                                huiyu_sd_cpp_ffi.SdError { .. } => .None
+                            }
+                            match safe_sess {
+                                .Some(ss) => {
+                                    st.loaded_model_key = session_model_key(safe_cfg)
+                                    st.loaded_base_key = session_base_model_key(safe_cfg)
+                                    st.resident_model_id = .Some(model_id.clone())
+                                    st.sd_cpp_loads += 1u64
+                                    let sseq_opt: Option<u64> = try {
+                                        .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(ss, cmd, init_rgb.view_of(), mask_gray.view_of())?)
+                                    } catch {
+                                        huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                    }
+                                    put_session(mut st.session, move ss)
+                                    if sseq_opt is .Some(sseq) {
+                                        put_active(mut st.active, ActiveSdJob {
+                                            job_id, model_id, family, seq: sseq, lease_id, mode, lora_count, lease: move lease,
+                                            last_step: 0u64, last_state: .Queued, last_preview_seq: next_prev_seq, hires_plan,
+                                            rcas_strength, check_moss: false, is_prewarm: false, oom_retried: true, started_ns,
+                                            sess_cfg: safe_cfg, cmd, init_rgb, mask_gray, composite_ref, composite_mask,
+                                        })
+                                        return out
+                                    }
+                                }
+                                .None => {}
+                            }
+                        }
+
+                        let final_rgb = rgb
+                        // Exact Rust `anima_inpaint::Composite::paste_pixels`: preserve unmasked reference pixels bit-for-bit!
+                        if !composite_ref.is_empty() && !composite_mask.is_empty() {
+                            let comp_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                                .Ok(huiyu_sd_cpp_ffi.SdRuntime.composite_inpaint_rgb8(
+                                    final_rgb.view_of(), composite_ref.view_of(), composite_mask.view_of(), p.width, p.height,
+                                )?)
+                            } catch {
+                                err => .Err(err)
+                            }
+                            match comp_res {
+                                .Ok(blended) => final_rgb = blended
+                                .Err(err) => err_override = err.message
+                            }
+                        }
+                        if hires_plan is .Some(hp) {
+                            let pixel_only = huiyu_contracts.is_pixel_only_upscaler(hp.upscaler)
+                            let (tw, th) = huiyu_contracts.anima_hires_dimensions_for(
+                                hp.spec_max_size,
+                                p.width,
+                                p.height,
+                                hp.scale,
+                                pixel_only,
+                            )
+                            let upscaled_w = p.width
+                            let upscaled_h = p.height
+                            let upscaled_rgb = final_rgb
+                            if hp.upscaler != "Latent" && hp.upscaler != "Latent (nearest-exact)" {
+                                let up_choice = if hp.upscaler.is_empty() { "Auto" } else { hp.upscaler.clone() }
+                                if resolve_upscaler_model(hp.models_root, up_choice) is .Some((_, up_path)) {
+                                    if run_resident_upscaler_cached(mut st, hp.runtime_dir, up_path, upscaled_rgb.view_of(), p.width, p.height) is .Some(uout) {
+                                        upscaled_w = uout.width
+                                        upscaled_h = uout.height
+                                        upscaled_rgb = uout.rgb
+                                    }
+                                }
+                            }
+                            let resized = try {
+                                huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(upscaled_rgb.view_of(), upscaled_w, upscaled_h, tw, th)?
+                            } catch {
+                                huiyu_sd_cpp_ffi.SdError { .. } => upscaled_rgb
+                            }
+                            if pixel_only {
+                                final_w = tw
+                                final_h = th
+                                final_rgb = resized
+                            } else {
+                                // Reclaim resident CUDA upscaler VRAM immediately before Pass 2 diffusion!
+                                match std.mem.replace(mut st.upscaler, .None) {
+                                    .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                                    .None => {}
+                                }
+                                st.loaded_upscaler_path = ""
+
+                                // For large Pass 2 canvases (>1536x1536), switch eager resident worker to safe
+                                // disk offload proactively when live VRAM headroom is tight (<4 GiB).
+                                let p2_px = tw.to_u64() * th.to_u64()
+                                let p2_sess_cfg = sess_cfg.clone()
+                                if p2_px > (1536u64 * 1536u64) && p2_sess_cfg.eager_load {
+                                    let p2_probe = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                                    let need_p2_disk = match p2_probe.free_vram {
+                                        .Some(f) => f < (4u64 * huiyu_control.GIB)
+                                        .None => true
+                                    }
+                                    if need_p2_disk {
+                                        reset_resident_session_locked(mut st)
+                                        let p2_after = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                                        let p2_bg = match p2_after.free_vram {
+                                            .Some(f) => huiyu_control.compute_safe_disk_budget_gib(f, p2_px, true)
+                                            .None => 5u64
+                                        }
+                                        p2_sess_cfg.eager_load = false
+                                        p2_sess_cfg.params_backend = "disk"
+                                        p2_sess_cfg.disable_prefetch = true
+                                        p2_sess_cfg.max_vram = "cuda0=${p2_bg}"
+                                        p2_sess_cfg.cond_cache_size = 4i32
+                                        let reopened_opt: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
+                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(p2_sess_cfg)?)
+                                        } catch {
+                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                        }
+                                        match reopened_opt {
+                                            .Some(rs) => {
+                                                st.loaded_model_key = session_model_key(p2_sess_cfg)
+                                                st.loaded_base_key = session_base_model_key(p2_sess_cfg)
+                                                st.resident_model_id = .Some(model_id.clone())
+                                                st.sd_cpp_loads += 1u64
+                                                put_session(mut st.session, move rs)
+                                            }
+                                            .None => {}
+                                        }
+                                    }
+                                }
+
+                                if st.session is .Some(sess) {
+                                    let is_ultrasharp = hp.upscaler == "4x-UltraSharp"
+                                    let s2_steps: i32 = if hp.steps > 0i32 {
+                                        if is_ultrasharp {
+                                            huiyu_contracts.forge_hires_total_steps(hp.steps.to_u64(), hp.denoise).to_i32()
+                                        } else {
+                                            hp.steps
+                                        }
+                                    } else {
+                                        hp.base_steps
+                                    }
+                                    let tiling2 = huiyu_contracts.compute_image_vae_tiling(
+                                        "anima",
+                                        tw,
+                                        th,
+                                        p2_sess_cfg.eager_load,
+                                        0.25f64,
+                                    )
+                                    let force_p2_tile = tiling2.enabled || p2_px > (1024u64 * 1024u64) || !p2_sess_cfg.eager_load
+                                    let comp_ref2: Vec<u8> = Vec.new<u8>()
+                                    let comp_mask2: Vec<u8> = Vec.new<u8>()
+                                    if !composite_ref.is_empty() && !composite_mask.is_empty() {
+                                        let r2: Option<Vec<u8>> = try {
+                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(composite_ref.view_of(), p.width, p.height, tw, th)?)
+                                        } catch {
+                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                        }
+                                        let m2: Option<Vec<u8>> = try {
+                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_nearest_gray8(composite_mask.view_of(), p.width, p.height, tw, th)?)
+                                        } catch {
+                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                        }
+                                        if r2 is .Some(rr) && m2 is .Some(mm) {
+                                            comp_ref2 = rr
+                                            comp_mask2 = mm
+                                        }
+                                    }
+                                    let has_comp2 = !comp_ref2.is_empty() && !comp_mask2.is_empty()
+                                    let cmd2 = huiyu_sd_cpp_ffi.WorkerCommand {
+                                        kind: "generate",
+                                        width: tw.to_i32(),
+                                        height: th.to_i32(),
+                                        steps: s2_steps,
+                                        cfg: hp.cfg,
+                                        distilled_guidance: 0.0f64,
+                                        use_flow_shift: is_ultrasharp,
+                                        flow_shift: if is_ultrasharp { 3.0f64 } else { 0.0f64 },
+                                        strength: hp.denoise,
+                                        seed: hp.seed,
+                                        prompt: hp.prompt,
+                                        neg_prompt: hp.neg_prompt,
+                                        sampler: if is_ultrasharp { "euler" } else { hp.sampler },
+                                        scheduler: if is_ultrasharp { "discrete" } else { huiyu_contracts.map_sd_cpp_scheduler(hp.scheduler) },
+                                        custom_sigmas: [],
+                                        has_init_image: true,
+                                        has_mask: has_comp2,
+                                        enable_preview: hp.enable_preview,
+                                        vae_tiling_enabled: force_p2_tile,
+                                        vae_tile_w: if tiling2.tile_size_w > 0i32 { tiling2.tile_size_w } else { 512i32 },
+                                        vae_tile_h: if tiling2.tile_size_h > 0i32 { tiling2.tile_size_h } else { 512i32 },
+                                        vae_tile_overlap: if tiling2.target_overlap > 0.0f64 { tiling2.target_overlap } else { 0.25f64 },
+                                        cache_mode: "",
+                                        tea_cache: false,
+                                        tea_cache_thresh: 0.10f64,
+                                        loras_spec: hp.loras_spec,
+                                    }
+                                    let s2_res: Option<u64> = try {
+                                        .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, cmd2.clone(), resized.view_of(), comp_mask2.view_of())?)
+                                    } catch {
+                                        huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                    }
+                                    if s2_res is .Some(seq2) {
+                                        let s2_rcas = if is_ultrasharp && !has_comp2 { RCAS_HIRES_STRENGTH } else { 0.0f32 }
+                                        put_active(mut st.active, ActiveSdJob {
+                                            job_id, model_id, family, seq: seq2, lease_id, mode: "hires",
+                                            lora_count, lease: move lease, last_step: 0u64, last_state: .Queued,
+                                            last_preview_seq: next_prev_seq, hires_plan: .None,
+                                            rcas_strength: s2_rcas, check_moss: false, is_prewarm: false,
+                                            oom_retried: false, started_ns, sess_cfg: p2_sess_cfg, cmd: cmd2, init_rgb: resized,
+                                            mask_gray: comp_mask2.clone(), composite_ref: comp_ref2, composite_mask: comp_mask2,
+                                        })
+                                        return out
+                                    }
+                                    final_w = tw
+                                    final_h = th
+                                    final_rgb = resized
+                                } else {
+                                    final_w = tw
+                                    final_h = th
+                                    final_rgb = resized
+                                }
+                            }
+                        }
+
+                        // Bit-exact AMD 5-point RCAS sharpening (0.75 pure Anima txt2img, 0.35 4x-UltraSharp hires)
+                        if rcas_strength > 0.0f32 {
+                            let rcas_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                                .Ok(huiyu_sd_cpp_ffi.SdRuntime.rcas_rgb8(final_rgb.view_of(), final_w, final_h, rcas_strength)?)
+                            } catch {
+                                err => .Err(err)
+                            }
+                            match rcas_res {
+                                .Ok(sharpened) => {
+                                    final_rgb = sharpened
+                                    applied_rcas = rcas_strength
+                                }
+                                .Err(err) => {
+                                    err_override = err.message
+                                }
+                            }
+                        }
+
+                        if err_override.is_empty() {
+                            let t0 = std.sys.Clock.now()
+                            let enc_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                                .Ok(huiyu_sd_cpp_ffi.SdRuntime.encode_rgb8_png(final_w, final_h, final_rgb.view_of())?)
+                            } catch {
+                                err => .Err(err)
+                            }
+                            png_encode_ms = (std.sys.Clock.now() - t0) / 1000000u64
+                            match enc_res {
+                                .Ok(png) => {
+                                    png_bytes = png.len()
+                                    cache_png_lru(mut st, job_id.clone(), move png)
+                                }
+                                .Err(err) => {
+                                    err_override = err.message
+                                }
+                            }
+                        }
+                    }
+                    .Err(err) => {
+                        err_override = err.message
+                    }
+                }
+            }
+
+            if p.state == .Completed {
+                let done_ck = conditioning_cache_key(CondCacheKeyInput {
+                    model_key: st.loaded_base_key.clone(),
+                    loras_wire: cmd.loras_spec.clone(),
+                    prompt: cmd.prompt.clone(),
+                    neg_prompt: cmd.neg_prompt.clone(),
+                    cfg_scale: cmd.cfg,
+                })
+                if !done_ck.is_empty() {
+                    cond_cache_record(mut st, done_ck)
+                }
+            }
+            // Release linear VramLease immediately on terminal transition!
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            let run_ms = if now_ns >= started_ns { (now_ns - started_ns) / 1_000_000u64 } else { 0u64 }
+            st.last_run_ms = .Some(run_ms)
+            let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+
+            let p_final = huiyu_sd_cpp_ffi.AsyncJobPoll {
+                state: p.state,
+                current_step: p.current_step,
+                total_steps: p.total_steps,
+                width: final_w,
+                height: final_h,
+                sampling_ms: p.sampling_ms,
+                vae_decode_ms: p.vae_decode_ms,
+                cancel_ack_us: p.cancel_ack_us,
+                load_ms: p.load_ms,
+                cancel_requested: p.cancel_requested,
+                preview_width: p.preview_width,
+                preview_height: p.preview_height,
+                preview_seq: p.preview_seq,
+                message: p.message,
+            }
+            let wire_frame = make_sd_wire(
+                job_id, model_id, lease_id, mode, lora_count,
+                p_final, png_encode_ms, png_bytes, applied_rcas, true, stats_after.active_leases, err_override, oom_retried,
+            )
+            st.last_used_ns = now_ns
+            let _ = st.preview_jpegs.remove(job_id)
+            let frame = sd_wire_to_sse(wire_frame)
+            st.finished.insert(job_id.clone(), wire_frame)
+            out.push(SseDispatch { topic: sd_job_topic(job_id), frame })
+
+            // Immediately dispatch next queued job (if any and not paused)!
+            if dispatch_next_queued_locked(mut st, now_ns) is .Some(next_ev) {
+                out.push(next_ev)
+            }
+            return out
+        }
+
+        // Still running: emit SSE frame whenever step, stage, or preview changes
+        let changed = p.current_step != last_step || p.state != last_state || next_prev_seq != last_preview_seq
+        if changed {
+            let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let wire = make_sd_wire(
+                job_id, model_id, lease_id, mode, lora_count,
+                p, 0u64, 0u64, rcas_strength, false, stats_now.active_leases, "", oom_retried,
+            )
+            if st.preview_jpegs.lookup(job_id) is .Some((pver, _)) {
+                wire.preview_version = pver
+            }
+            out.push(SseDispatch {
+                topic: sd_job_topic(job_id),
+                frame: sd_wire_to_sse(wire),
+            })
+        }
+        put_active(mut st.active, ActiveSdJob {
+            job_id, model_id, family, seq, lease_id, mode, lora_count, lease: move lease,
+            last_step: p.current_step, last_state: p.state, last_preview_seq: next_prev_seq, hires_plan,
+            rcas_strength, check_moss, is_prewarm: false, oom_retried, started_ns,
+            sess_cfg, cmd, init_rgb, mask_gray, composite_ref, composite_mask,
+        })
+        out
+    }
+}

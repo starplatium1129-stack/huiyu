@@ -1,0 +1,665 @@
+namespace huiyu_http_slice
+
+// Real Blood + C++ + CUDA HTTP render endpoints over non-blocking WSAPoll:
+//   POST   /api/sd/generate             -> ModelSpec resolution + real FIFO GPU queue + VRAM lease + async CUDA submit (202)
+//   GET    /api/sd/jobs/{id}            -> live job status / queued position / RCAS strength / finished metadata
+//   GET    /api/sd/jobs/{id}/events     -> live SSE progress / previewUrl / decoding / done / cancelled
+//   DELETE /api/sd/jobs/{id}            -> instant cross-process SHM atomic CUDA cancel (or instant queued cancel)
+//   POST   /api/sd/jobs/{id}/cancel     -> alias for atomic CUDA cancel
+//   GET    /api/sd/jobs/{id}/image.png  -> lossless PNG (with bit-exact RCAS + Lanczos3 3072px MoSR parity)
+//   GET    /api/sd/jobs/{id}/preview.png-> latest mid-sampling latent projection preview PNG
+// Phase B1-1 + B1-2 guarantees:
+// - Zero silent fallback to `default_anima_8step` when weights/models are missing (explicit 503 MODEL_INCOMPLETE)
+// - Zero hardcoded negative prompt (defaults to "") + enforces `spec.negative`
+// - Exact `scheduler: "normal" -> "discrete"`, `use_flow_shift` gating, family-specific sigmas (Anima/MOSS/H3/Qwen)
+// - Exact `anima_rcas` (0.75 pure Anima txt2img, 0.35 4x-UltraSharp hires) via C non-FMA kernel
+// - Exact `anima_hires_dimensions_for` uniform aspect-preserving scaling + 3072px pixel-only MoSR cap + C Lanczos3
+// - `Remacri` retired & explicitly rejected in favor of `4xNomos2_hq_mosr`
+// - Dynamic `vae_tiling` (>1536x1536 or non-resident 512x512@0.25; MOSS always 512x512@0.25) + OOM conservative retry
+// - Real GPU queue (no 409 busy!) powering `GET/PUT /api/generation/gpu-queue` + `/api/{anima,moss}/prewarm`
+
+const ROUTE_SD_GENERATE: u32 = 10101u32
+const ROUTE_SD_JOB_STATUS: u32 = 10102u32
+const ROUTE_SD_JOB_EVENTS: u32 = 10103u32
+const ROUTE_SD_JOB_CANCEL_DEL: u32 = 10104u32
+const ROUTE_SD_JOB_CANCEL_POST: u32 = 10105u32
+const ROUTE_SD_JOB_IMAGE: u32 = 10106u32
+const ROUTE_SD_JOB_PREVIEW: u32 = 10107u32
+
+const MAX_CACHED_PNGS: u64 = 8u64
+const MAX_QUEUED_SD_JOBS: u64 = 16u64
+const RCAS_ANIMA_STRENGTH: f32 = 0.75f32
+const RCAS_HIRES_STRENGTH: f32 = 0.35f32
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InpaintBox {
+    pub x: u32
+    pub y: u32
+    pub w: u32
+    pub h: u32
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdGenerateRequest {
+    pub model_id: str = ""
+    pub models_root: str = ""
+    pub width: i32 = 832i32
+    pub height: i32 = 1216i32
+    // -1 sentinel means "inherit from ModelSpec defaults"
+    pub steps: i32 = -1i32
+    pub cfg: f64 = -1.0f64
+    pub use_flow_shift: bool = false
+    pub flow_shift: f64 = 0.0f64
+    pub denoising_strength: f64 = 0.8f64
+    pub seed: i64 = 20261228i64
+    pub prompt: str = ""
+    pub negative_prompt: str = ""
+    pub sampler: str = ""
+    pub scheduler: str = ""
+    pub loras: Vec<huiyu_sd_cpp_ffi.LoraSpec> = []
+    pub init_job_id: Option<str> = .None
+    pub init_image_path: Option<str> = .None
+    pub inpaint_box: Option<InpaintBox> = .None
+    pub mask_image_path: Option<str> = .None
+    pub mask_mode: str = ""
+    pub mask_prompt: str = ""
+    pub mask_grow: u32 = 8u32
+    pub mask_threshold: f64 = 0.45f64
+    pub preview: bool = false
+    pub tea_cache: bool = false
+    pub tea_cache_thresh: f64 = 0.10f64
+    pub hires_fix: bool = false
+    pub hires_only: bool = false
+    pub ultra_sharp_classic: bool = false
+    pub hires_scale: f64 = 1.5f64
+    pub hires_upscaler: str = "Auto"
+    pub hires_denoise: f64 = 0.8f64
+    pub hires_steps: i32 = 0i32
+    pub hires_cfg: f64 = 0.0f64
+    pub moss_sampler: str = "euler"
+    pub moss_acceleration: str = "off"
+    pub moss_memory_mode: str = "auto"
+    pub moss_spectrum_flex_window: f64 = 0.0f64
+    pub priority: str = "foreground"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdGenerateAcceptedResponse {
+    pub ok: bool
+    pub job_id: str
+    pub lease_id: u64
+    pub state: str
+    pub mode: str
+    pub lora_count: u64
+    pub events_url: str
+    pub image_url: str
+    pub preview_url: str
+    pub evict: Vec<str>
+    pub active_leases: u64
+    pub queue_position: u64 = 0u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdJobWire {
+    pub ok: bool
+    pub job_id: str
+    pub lease_id: u64
+    pub state: str
+    pub mode: str
+    pub model_id: str = ""
+    pub lora_count: u64
+    pub current_step: u64
+    pub total_steps: u64
+    pub width: u32
+    pub height: u32
+    pub load_ms: u64
+    pub sampling_ms: u64
+    pub vae_decode_ms: u64
+    pub png_encode_ms: u64
+    pub png_bytes: u64
+    pub rcas_strength: f32 = 0.0f32
+    pub preview_seq: u64
+    pub preview_width: u32
+    pub preview_height: u32
+    pub preview_url: str
+    pub cancel_requested: bool
+    pub cancel_ack_us: u64
+    pub lease_released: bool
+    pub active_leases: u64
+    pub image_url: str
+    pub error: str
+    pub queue_position: u64 = 0u64
+    pub oom_retried: bool = false
+    pub preview_version: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdCancelResponse {
+    pub ok: bool
+    pub job_id: str
+    pub cancel_requested: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct LiveGpuQueueSnapshot {
+    pub paused: bool
+    pub waiting: u64
+    pub active_model: Option<str>
+    pub resident_model: Option<str>
+    pub blocked: bool
+    pub prewarming: bool
+    pub sd_cpp_loads: u64
+    pub next_model: Option<str>
+    pub next_priority: Option<str>
+    pub oldest_wait_ms: Option<u64>
+    pub last_wait_ms: Option<u64>
+    pub last_run_ms: Option<u64>
+    pub active_run_ms: Option<u64>
+    pub lora_pool_count: u64 = 0u64
+    pub lora_pool_bytes: u64 = 0u64
+    pub lora_pool_hits: u64 = 0u64
+    pub lora_pool_recycles: u64 = 0u64
+    pub cond_cache_count: u64 = 0u64
+    pub cond_cache_hits: u64 = 0u64
+    pub cond_prewarms: u64 = 0u64
+}
+
+@derive(Eq, Show)
+pub struct PrewarmRecipeRequest {
+    pub model_id: str
+    pub models_root: str
+    pub prompt: str = ""
+    pub negative_prompt: str = ""
+    pub cfg: f64 = 0.0f64
+    pub loras: Vec<huiyu_sd_cpp_ffi.LoraSpec> = []
+    pub recipe_warm: bool = false
+    pub model_switch: bool = false
+}
+
+@derive(Eq, Show)
+pub struct PrewarmOutcome {
+    pub state: str
+    pub recipe_warm: bool = false
+    pub recipe_cached: bool = false
+}
+
+const MAX_LORA_POOL_ENTRIES: u64 = 8u64
+const MAX_SINGLE_LORA_BYTES: u64 = 512u64 * 1024u64 * 1024u64
+const MAX_LORA_POOL_BYTES: u64 = 2u64 * 1024u64 * 1024u64 * 1024u64
+const MAX_CONDITIONING_CACHE: u64 = 32u64
+
+@derive(Eq, Show)
+priv struct PooledLoraEntry {
+    pub norm_path: str
+    pub basename: str
+    pub size_bytes: u64
+    pub mtime_ns: i64
+}
+
+priv struct HiresPlan {
+    pub models_root: str
+    pub runtime_dir: str
+    pub spec_max_size: u32
+    pub scale: f64
+    pub upscaler: str
+    pub denoise: f64
+    pub steps: i32
+    pub base_steps: i32
+    pub cfg: f64
+    pub seed: i64
+    pub prompt: str
+    pub neg_prompt: str
+    pub sampler: str
+    pub scheduler: str
+    pub loras_spec: str
+    pub enable_preview: bool
+}
+
+priv struct QueuedSdJob {
+    pub job_id: str
+    pub model_id: str
+    pub family: str
+    pub mode: str
+    pub lora_count: u64
+    pub priority: str
+    pub enqueued_ns: u64
+    pub reserved_vram: u64
+    pub sess_cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig
+    pub model_key: str
+    pub cmd: huiyu_sd_cpp_ffi.WorkerCommand
+    pub init_rgb: Vec<u8>
+    pub mask_gray: Vec<u8>
+    pub composite_ref: Vec<u8>
+    pub composite_mask: Vec<u8>
+    pub hires_plan: Option<HiresPlan>
+    pub rcas_strength: f32
+    pub check_moss: bool
+}
+
+priv linear struct ActiveSdJob {
+    pub job_id: str
+    pub model_id: str
+    pub family: str
+    pub seq: u64
+    pub lease_id: u64
+    pub mode: str
+    pub lora_count: u64
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub last_step: u64
+    pub last_state: huiyu_sd_cpp_ffi.AsyncJobState
+    pub last_preview_seq: u64
+    pub hires_plan: Option<HiresPlan>
+    pub rcas_strength: f32
+    pub check_moss: bool
+    pub is_prewarm: bool
+    pub oom_retried: bool
+    pub started_ns: u64
+    pub sess_cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig
+    pub cmd: huiyu_sd_cpp_ffi.WorkerCommand
+    pub init_rgb: Vec<u8>
+    pub mask_gray: Vec<u8>
+    pub composite_ref: Vec<u8>
+    pub composite_mask: Vec<u8>
+}
+
+priv linear struct ActiveDglJob {
+    pub job_id: str
+    pub model_id: str
+    pub preset_id: str
+    pub lease_id: u64
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub exec_handle: u64
+    pub tmp_in: str
+    pub tmp_out: str
+    pub script_path: str
+    pub target_w: u32
+    pub target_h: u32
+    pub src_rgb: Vec<u8>
+    pub src_w: u32
+    pub src_h: u32
+    pub apply_kandinsky_color_fix: bool
+    pub started_ns: u64
+    pub cancel_requested: bool
+    pub cancel_req_ns: u64
+}
+
+priv linear struct ActivePixelUpscaleJob {
+    pub job_id: str
+    pub model_id: str
+    pub lease_id: u64
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub up_handle: u64
+    pub target_w: u32
+    pub target_h: u32
+    pub started_ns: u64
+}
+
+priv linear struct SdRenderStore {
+    pub session: Option<huiyu_sd_cpp_ffi.SdAsyncSession>
+    pub loaded_model_key: str
+    pub loaded_base_key: str
+    pub resident_model_id: Option<str>
+    pub resident_unpacked_no_wtype_key: str
+    pub lora_pool: Vec<PooledLoraEntry>
+    pub lora_pool_bytes: u64
+    pub lora_pool_hits: u64
+    pub lora_pool_recycles: u64
+    pub cond_cache: Vec<str>
+    pub cond_cache_hits: u64
+    pub cond_prewarms: u64
+    pub upscaler: Option<huiyu_sd_cpp_ffi.SdUpscaler>
+    pub loaded_upscaler_path: str
+    pub active: Option<ActiveSdJob>
+    pub active_dgl: Option<ActiveDglJob>
+    pub active_pixel_up: Option<ActivePixelUpscaleJob>
+    pub pending_queue: Vec<QueuedSdJob>
+    pub queue_paused: bool
+    pub sd_cpp_loads: u64
+    pub last_wait_ms: Option<u64>
+    pub last_run_ms: Option<u64>
+    pub finished: Map<str, SdJobWire>
+    pub images: Map<str, Vec<u8>>
+    pub previews: Map<str, Vec<u8>>
+    pub preview_jpegs: Map<str, (str, Vec<u8>)>
+    pub image_order: Vec<str>
+    pub next_seq: u64
+    pub last_used_ns: u64
+    pub last_pressure_check_ns: u64
+    pub resident_reclaimable_bytes: u64
+    pub resident_idle_ttl_ns: u64
+}
+
+@overflow(wrap)
+priv fn splitmix64_mix(seed: u64) -> u64 {
+    let x = seed ^ (seed >> 30u64)
+    x = x * 0xbf58476d1ce4e5b9u64
+    x = x ^ (x >> 27u64)
+    x = x * 0x94d049bb133111ebu64
+    x ^ (x >> 31u64)
+}
+
+priv fn push_hex16_u64(mut out: std.bytes.Bytes, v: u64) {
+    let digits = std.bytes.of_str("0123456789abcdef")
+    for i in 0u64..16u64 {
+        let shift = (15u64 - i) * 4u64
+        let nib = (v >> shift) & 0xfu64
+        out.push_byte(digits[nib])
+    }
+}
+
+/// Generates a strict 32-character lowercase hex identifier (`/^[0-9a-f]{32}$/`)
+/// matching Rust `Uuid::new_v4().simple()` and frontend `qwenStudioDraft.ts` / `samplerPreview.ts`.
+@overflow(wrap)
+pub fn make_hex32_id(a: u64, b: u64, salt: u64) -> str {
+    let hi = splitmix64_mix(a ^ salt ^ 0x517cc1b727220a95u64)
+    let lo = splitmix64_mix(b ^ (hi * 0x9e3779b97f4a7c15u64) ^ salt)
+    let buf = std.bytes.Bytes.with_capacity(32u64)
+    push_hex16_u64(mut buf, hi)
+    push_hex16_u64(mut buf, lo)
+    buf.to_str() catch { std.Malformed { .. } => "00000000000000000000000000000001" }
+}
+
+pub fn sd_job_topic(job_id: str) -> str {
+    "sd-job:${job_id}"
+}
+
+pub fn sd_wire_to_sse(wire: SdJobWire) -> http.SseFrame {
+    let event = if wire.state == "completed" {
+        "done"
+    } else if wire.state == "cancelled" {
+        "cancelled"
+    } else if wire.state == "failed" {
+        "error"
+    } else if wire.state == "decoding" {
+        "decoding"
+    } else {
+        "progress"
+    }
+    http.SseFrame {
+        event,
+        id: "${wire.job_id}-${wire.state}-${wire.current_step}-${wire.preview_seq}",
+        data: std.json.encode(wire),
+    }
+}
+
+priv fn make_sd_wire(
+    job_id: str,
+    model_id: str,
+    lease_id: u64,
+    mode: str,
+    lora_count: u64,
+    poll: huiyu_sd_cpp_ffi.AsyncJobPoll,
+    png_encode_ms: u64,
+    png_bytes: u64,
+    rcas_strength: f32,
+    lease_released: bool,
+    active_leases: u64,
+    err_override: str,
+    oom_retried: bool,
+) -> SdJobWire {
+    let has_img = png_bytes > 0u64
+    let has_prev = poll.preview_seq > 0u64 && poll.preview_width > 0u32 && poll.preview_height > 0u32
+    let err_msg = if !err_override.is_empty() { err_override.clone() } else { poll.message.clone() }
+    SdJobWire {
+        ok: poll.state != .Failed && err_override.is_empty(),
+        job_id: job_id.clone(),
+        lease_id,
+        state: if !err_override.is_empty() { "failed" } else { poll.state.as_str() },
+        mode: mode.clone(),
+        model_id: model_id.clone(),
+        lora_count,
+        current_step: poll.current_step,
+        total_steps: poll.total_steps,
+        width: poll.width,
+        height: poll.height,
+        load_ms: poll.load_ms,
+        sampling_ms: poll.sampling_ms,
+        vae_decode_ms: poll.vae_decode_ms,
+        png_encode_ms,
+        png_bytes,
+        rcas_strength,
+        preview_seq: poll.preview_seq,
+        preview_width: poll.preview_width,
+        preview_height: poll.preview_height,
+        preview_url: if has_prev { "/api/sd/jobs/${job_id}/preview.png?seq=${poll.preview_seq}" } else { "" },
+        cancel_requested: poll.cancel_requested,
+        cancel_ack_us: poll.cancel_ack_us,
+        lease_released,
+        active_leases,
+        image_url: if has_img { "/api/sd/jobs/${job_id}/image.png" } else { "" },
+        error: err_msg,
+        queue_position: 0u64,
+        oom_retried,
+    }
+}
+
+priv fn make_queued_wire(q: QueuedSdJob, pos: u64, active_leases: u64) -> SdJobWire {
+    SdJobWire {
+        ok: true,
+        job_id: q.job_id.clone(),
+        lease_id: 0u64,
+        state: "queued",
+        mode: q.mode.clone(),
+        model_id: q.model_id.clone(),
+        lora_count: q.lora_count,
+        current_step: 0u64,
+        total_steps: q.cmd.steps.to_u64(),
+        width: q.cmd.width.to_u32(),
+        height: q.cmd.height.to_u32(),
+        load_ms: 0u64,
+        sampling_ms: 0u64,
+        vae_decode_ms: 0u64,
+        png_encode_ms: 0u64,
+        png_bytes: 0u64,
+        rcas_strength: 0.0f32,
+        preview_seq: 0u64,
+        preview_width: 0u32,
+        preview_height: 0u32,
+        preview_url: "",
+        cancel_requested: false,
+        cancel_ack_us: 0u64,
+        lease_released: false,
+        active_leases,
+        image_url: "",
+        error: "",
+        queue_position: pos,
+        oom_retried: false,
+    }
+}
+
+priv fn build_inpaint_mask(width: u32, height: u32, box: InpaintBox) -> Vec<u8> {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let mask = Vec.filled<u8>(w * h, 0u8)
+    let x0 = if box.x < width { box.x.to_u64() } else { w }
+    let y0 = if box.y < height { box.y.to_u64() } else { h }
+    let x1_raw = x0 + box.w.to_u64()
+    let y1_raw = y0 + box.h.to_u64()
+    let x1 = if x1_raw < w { x1_raw } else { w }
+    let y1 = if y1_raw < h { y1_raw } else { h }
+    for y in y0..y1 {
+        let row = y * w
+        for x in x0..x1 {
+            mask[row + x] = 255u8
+        }
+    }
+    mask
+}
+
+// VRAM placement, activation headroom, disk-offload budgeting, warm-reuse eviction,
+// and OOM error classification live in pure `huiyu_control` (`sd_vram_policy.blood`, `caps: []`).
+
+priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime } {
+    let SdRenderStore {
+        session, loaded_model_key: _, loaded_base_key: _, resident_model_id: _, resident_unpacked_no_wtype_key: _,
+        lora_pool: _, lora_pool_bytes: _, lora_pool_hits: _, lora_pool_recycles: _,
+        cond_cache: _, cond_cache_hits: _, cond_prewarms: _,
+        upscaler, loaded_upscaler_path: _,
+        active, active_dgl, active_pixel_up, pending_queue: _, queue_paused: _, sd_cpp_loads: _, last_wait_ms: _, last_run_ms: _,
+        finished: _, images: _, previews: _, preview_jpegs: _, image_order: _, next_seq: _,
+        last_used_ns: _, last_pressure_check_ns: _, resident_reclaimable_bytes: _, resident_idle_ttl_ns: _,
+    } = store
+    match active_pixel_up {
+        .Some(p) => {
+            let ActivePixelUpscaleJob { lease, up_handle, .. } = p
+            huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+    match active_dgl {
+        .Some(d) => {
+            let ActiveDglJob { lease, exec_handle, .. } = d
+            huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+    match active {
+        .Some(a) => {
+            let ActiveSdJob {
+                job_id: _, model_id: _, family: _, seq: _, lease_id: _, mode: _, lora_count: _, lease,
+                last_step: _, last_state: _, last_preview_seq: _, hires_plan: _, rcas_strength: _,
+                check_moss: _, is_prewarm: _, oom_retried: _, started_ns: _, sess_cfg: _, cmd: _,
+                init_rgb: _, mask_gray: _, composite_ref: _, composite_mask: _,
+            } = a
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+    match upscaler {
+        .Some(u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move u)
+        .None => {}
+    }
+    match session {
+        .Some(s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move s)
+        .None => {}
+    }
+}
+
+priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>> {
+    std.sync.Shared.new_mutex(SdRenderStore {
+        session: .None,
+        loaded_model_key: "",
+        loaded_base_key: "",
+        resident_model_id: .None,
+        resident_unpacked_no_wtype_key: "",
+        lora_pool: Vec.new<PooledLoraEntry>(),
+        lora_pool_bytes: 0u64,
+        lora_pool_hits: 0u64,
+        lora_pool_recycles: 0u64,
+        cond_cache: Vec.new<str>(),
+        cond_cache_hits: 0u64,
+        cond_prewarms: 0u64,
+        upscaler: .None,
+        loaded_upscaler_path: "",
+        active: .None,
+        active_dgl: .None,
+        active_pixel_up: .None,
+        pending_queue: Vec.new<QueuedSdJob>(),
+        queue_paused: false,
+        sd_cpp_loads: 0u64,
+        last_wait_ms: .None,
+        last_run_ms: .None,
+        finished: Map.new<str, SdJobWire>(),
+        images: Map.new<str, Vec<u8>>(),
+        previews: Map.new<str, Vec<u8>>(),
+        preview_jpegs: Map.new<str, (str, Vec<u8>)>(),
+        image_order: Vec.new<str>(),
+        next_seq: 1u64,
+        last_used_ns: 0u64,
+        last_pressure_check_ns: 0u64,
+        resident_reclaimable_bytes: 0u64,
+        resident_idle_ttl_ns: 0u64,
+    })
+}
+
+priv fn reset_resident_session_locked(mut st: SdRenderStore) needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    match std.mem.replace(mut st.session, .None) {
+        .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
+        .None => {}
+    }
+    st.loaded_model_key = ""
+    st.loaded_base_key = ""
+    st.resident_model_id = .None
+    st.resident_unpacked_no_wtype_key = ""
+    st.lora_pool = Vec.new<PooledLoraEntry>()
+    st.lora_pool_bytes = 0u64
+    st.cond_cache = Vec.new<str>()
+    st.resident_reclaimable_bytes = 0u64
+    st.resident_idle_ttl_ns = 0u64
+}
+
+priv fn release_sd_render_shared(
+    move shared: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
+) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime } {
+    std.sync.Shared.release_mutex_with(move shared) { move store =>
+        drop_sd_render_store(move store)
+    }
+}
+
+priv fn put_active_dgl(mut slot: Option<ActiveDglJob>, move d: ActiveDglJob) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime } {
+    match std.mem.replace(mut slot, .Some(move d)) {
+        .Some(old) => {
+            let ActiveDglJob { lease, exec_handle, .. } = old
+            huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+}
+
+priv fn put_active_pixel_up(mut slot: Option<ActivePixelUpscaleJob>, move p: ActivePixelUpscaleJob) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+    match std.mem.replace(mut slot, .Some(move p)) {
+        .Some(old) => {
+            let ActivePixelUpscaleJob { lease, up_handle, .. } = old
+            huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+}
+
+priv fn put_session(mut slot: Option<huiyu_sd_cpp_ffi.SdAsyncSession>, move s: huiyu_sd_cpp_ffi.SdAsyncSession) needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    match std.mem.replace(mut slot, .Some(move s)) {
+        .Some(old) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old)
+        .None => {}
+    }
+}
+
+priv fn put_active(mut slot: Option<ActiveSdJob>, move a: ActiveSdJob) needs { huiyu_gpu_ffi.GpuRuntime } {
+    match std.mem.replace(mut slot, .Some(move a)) {
+        .Some(old) => {
+            let ActiveSdJob {
+                job_id: _, model_id: _, family: _, seq: _, lease_id: _, mode: _, lora_count: _, lease,
+                last_step: _, last_state: _, last_preview_seq: _, hires_plan: _, rcas_strength: _,
+                check_moss: _, is_prewarm: _, oom_retried: _, started_ns: _, sess_cfg: _, cmd: _,
+                init_rgb: _, mask_gray: _,
+            } = old
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+}
+
+priv fn cache_png_lru(mut st: SdRenderStore, job_id: str, move png: Vec<u8>) {
+    if st.image_order.len() >= MAX_CACHED_PNGS {
+        let oldest = st.image_order[0].clone()
+        let _ = st.images.remove(oldest)
+        let _ = st.previews.remove(oldest)
+        let _ = st.preview_jpegs.remove(oldest)
+        let kept = Vec.with_capacity<str>(MAX_CACHED_PNGS)
+        for k in 1u64..st.image_order.len() {
+            kept.push(st.image_order[k].clone())
+        }
+        st.image_order = kept
+    }
+    st.image_order.push(job_id.clone())
+    st.images.insert(job_id.clone(), move png)
+}

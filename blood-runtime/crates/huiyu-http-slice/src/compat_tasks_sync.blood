@@ -1,0 +1,803 @@
+namespace huiyu_http_slice
+
+priv fn extract_json_i64_or(raw: str, key: str, fallback: i64) -> i64 {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return fallback }
+    try { std.num.parse_i64(v.trim())? } catch { std.Malformed { .. } => fallback, std.Overflow { .. } => fallback }
+}
+
+priv fn extract_json_f64_or(raw: str, key: str, fallback: f64) -> f64 {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return fallback }
+    try { std.num.parse_f64(v.trim())? } catch { std.Malformed { .. } => fallback }
+}
+
+priv fn build_task_record_json(
+    task_id: str,
+    cfg: WorkspaceConfig,
+    req_key: str,
+    kind: str,
+    provider: str,
+    sd_job_id: Option<str>,
+    status: str,
+    recovery_state: str,
+    delivery_state: str,
+    rev: i64,
+    created_at: i64,
+    updated_at: i64,
+    deadline_ms: i64,
+    input_json: str,
+    metadata_json: str,
+    error_code: Option<str>,
+    result_info: Option<(u64, str)>,
+    parent_batch_id: Option<str>,
+    step_index: Option<u64>,
+    retry_of_task_id: Option<str>,
+) -> str {
+    let settled = status == "succeeded" || status == "failed" || status == "cancelled"
+    let res_state = if result_info is .Some(_) { "available" } else { "none" }
+    let res_refs = match result_info {
+        .Some((nb, sha)) => "[{\"alias\":\"task-${task_id}-0\",\"sha256\":${std.json.encode(sha)},\"bytes\":${nb},\"mime\":\"image/png\",\"index\":0}]"
+        .None => "[]"
+    }
+    let err_json = match error_code { .Some(c) => std.json.encode(c), .None => "null" }
+    let up_id = match sd_job_id { .Some(s) => std.json.encode(s), .None => "null" }
+    let pb_json = match parent_batch_id { .Some(s) => std.json.encode(s), .None => "null" }
+    let si_json = match step_index { .Some(n) => "${n}", .None => "null" }
+    let rot_json = match retry_of_task_id { .Some(s) => std.json.encode(s), .None => "null" }
+    "{\"taskId\":${std.json.encode(task_id)},\"workspaceId\":${std.json.encode(cfg.workspace_id)},\"principalId\":\"atelier\",\"requestKey\":${std.json.encode(req_key)},\"requestFingerprint\":\"blood-p0\",\"kind\":${std.json.encode(kind)},\"provider\":${std.json.encode(provider)},\"providerFingerprint\":\"blood-cuda\",\"upstreamId\":${up_id},\"status\":${std.json.encode(status)},\"recoveryState\":${std.json.encode(recovery_state)},\"revision\":${rev},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"createdAt\":${created_at},\"updatedAt\":${updated_at},\"submissionIntentAt\":${created_at},\"submissionObservedAt\":${created_at},\"cancelRequestedAt\":null,\"upstreamSettled\":${settled},\"executionDeadline\":${deadline_ms},\"input\":${input_json},\"inputMediaRefs\":[],\"resultState\":${std.json.encode(res_state)},\"resultRefs\":${res_refs},\"deliveryState\":${std.json.encode(delivery_state)},\"errorCode\":${err_json},\"metadata\":${metadata_json},\"checkpoint\":null,\"parentBatchId\":${pb_json},\"stepIndex\":${si_json},\"sourceBatchId\":null,\"canConcat\":false,\"retryOfTaskId\":${rot_json},\"retryTaskId\":null}"
+}
+
+priv fn push_task_sse_events(mut st: StudioTaskRuntimeState, task_id: str, rev: i64, record_json: str, cfg: WorkspaceConfig) {
+    let envelope = "{\"ok\":true,\"result\":${record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}"
+    st.pending_events.push(SseDispatch {
+        topic: task_one_topic(task_id),
+        frame: http.SseFrame {
+            event: "task",
+            id: "${rev}",
+            data: envelope.clone(),
+        },
+    })
+    st.pending_events.push(SseDispatch {
+        topic: TASK_LIST_TOPIC,
+        frame: task_list_sse_frame("change", rev, cfg),
+    })
+}
+
+priv fn persist_task_png_at(task_id: str, idx: i64, png: Vec<u8>) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
+    let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    let out_dir = std.path.join(root, "task_outputs")
+    let _ = ws_try_mkdir(out_dir)
+    let rel = "task_outputs/${task_id}-${idx}.png"
+    let abs = std.path.join(root, rel)
+    if !ws_try_write_bytes(abs, png) {
+        return .None
+    }
+    let media_json = "{\"alias\":\"task-${task_id}-${idx}\",\"bytes\":${png.len()},\"mime\":\"image/png\",\"index\":${idx}}"
+    let _ = try {
+        huiyu_sqlite_ffi.WorkspaceStore.save_task_output(task_id, idx, media_json, rel)?
+        true
+    } catch {
+        huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+    }
+    .Some(rel)
+}
+
+priv fn persist_task_png(task_id: str, png: Vec<u8>) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
+    persist_task_png_at(task_id, 0i64, png)
+}
+
+priv fn task_family_for_kind(kind: str) -> str {
+    if kind == "moss" { "moss-image" }
+    else if kind == "creative" || kind == "krea2" { "krea2" }
+    else if kind == "qwen" { "qwen-image" }
+    else if kind == "keyframe" { "keyframe" }
+    else if kind == "manga" || kind == "lineart" { "manga-screen" }
+    else if kind == "video" { "video" }
+    else { "anima" }
+}
+
+priv fn submit_native_task_row(
+    mut st: StudioTaskRuntimeState,
+    cfg: WorkspaceConfig,
+    kind: str,
+    req_key: str,
+    input_raw: str,
+    context_raw: Option<str>,
+    parent_batch_id: Option<str>,
+    step_index: Option<u64>,
+    retry_of_task_id: Option<str>,
+    now_ms: i64,
+) -> Result<huiyu_sqlite_ffi.WsTaskRow, http.Response> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, SdRenderService, MangaJobService } {
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    // 1. Strict `requestKey` idempotency persisted in SQLite across restarts
+    let existing_opt = try {
+        huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", req_key)?
+    } catch {
+        e => return .Err(ws_db_err_response(e))
+    }
+    if existing_opt is .Some(existing) {
+        return .Ok(existing)
+    }
+    // Check pre-submit cancellation fence for this requestKey
+    if dc_file_exists(task_cancel_fence_path(ws_root, req_key)) {
+        return .Err(ws_json_response(409u16, "{\"ok\":false,\"submissionNotAccepted\":true,\"code\":\"TASK_REQUEST_CANCELLED\",\"error\":\"任务请求已取消\"}"))
+    }
+
+    let (tid, rev) = try {
+        huiyu_sqlite_ffi.WorkspaceStore.next_task_id_and_rev()?
+    } catch {
+        e => return .Err(ws_db_err_response(e))
+    }
+    let family_val = task_family_for_kind(kind)
+    let enriched_input = huiyu_workspace_core.merge_json_objects(
+        input_raw,
+        "{\"family\":${std.json.encode(family_val)}}",
+        false,
+    )
+    let ctx_suffix = match context_raw {
+        .Some(c) => if !c.trim().is_empty() && c.trim() != "null" { ",\"context\":${c}" } else { "" }
+        .None => ""
+    }
+    let retry_meta_suffix = match retry_of_task_id {
+        .Some(rid) => ",\"retryOfTaskId\":${std.json.encode(rid)}"
+        .None => ""
+    }
+    let timeout_ms = extract_json_i64_or(input_raw, "timeoutMs", 600_000i64)
+    let deadline_ms = now_ms + (if timeout_ms > 0i64 { timeout_ms } else { 600_000i64 })
+
+    // 2. Manga / Lineart pipeline routed through live `MangaJobService` (levels/finish/panel/lineart)
+    if kind == "lineart" || kind == "manga" {
+        let uploads_dir = std.path.join(ws_root, "uploads")
+        let manga_body = if kind == "lineart" && extract_json_str_field(input_raw, "operation") is .None {
+            huiyu_workspace_core.merge_json_objects(input_raw, "{\"operation\":\"lineart\"}", false)
+        } else {
+            input_raw.clone()
+        }
+        let snap = match MangaJobService.submit(manga_body, uploads_dir, req_key) {
+            .Ok(s) => s
+            .Err((status, code, message)) => {
+                return .Err(ws_json_response(status, "{\"ok\":false,\"submissionNotAccepted\":true,\"code\":${std.json.encode(code)},\"error\":${std.json.encode(message)}}"))
+            }
+        }
+        let op = snap.operation.clone()
+        let init_status = if snap.status == "succeeded" { "succeeded" } else if snap.status == "failed" { "failed" } else if snap.status == "cancelled" { "cancelled" } else { "running" }
+        let settled = init_status == "succeeded" || init_status == "failed" || init_status == "cancelled"
+        let err_c: Option<str> = if init_status == "failed" { .Some("MANGA_JOB_FAILED") } else { Option.None }
+        let rec_json = build_task_record_json(
+            tid, cfg, req_key, kind, "native", .Some(snap.job_id.clone()),
+            init_status, "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+            enriched_input, "{\"family\":\"manga-screen\",\"engine\":\"manga-screen\",\"provider\":\"native\",\"operation\":${std.json.encode(op)}${retry_meta_suffix}${ctx_suffix}}",
+            err_c, .None, parent_batch_id, step_index, retry_of_task_id,
+        )
+        let row = huiyu_sqlite_ffi.WsTaskRow {
+            task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+            upstream_settled: settled, status: init_status, recovery_state: "normal",
+            runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+            record_json: rec_json.clone(),
+        }
+        try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)? } catch { e => return .Err(ws_db_err_response(e)) }
+        if !settled {
+            st.active.push(ActiveTaskBinding {
+                task_id: tid.clone(),
+                sd_job_id: snap.job_id,
+                deadline_ms,
+                last_step: -1i32,
+                last_status: "running",
+                is_manga: true,
+                manga_op: op,
+                created_at: now_ms,
+                last_ping_ms: now_ms,
+            })
+        }
+        push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+        return .Ok(row)
+    }
+
+    // 3. Dry-run / mock task mode (used in automated tests without occupying GPU)
+    if kind == "noop-test" {
+        let sim_status = extract_json_str_field(input_raw, "simulateStatus") ?? "succeeded"
+        let settled = sim_status == "succeeded" || sim_status == "failed" || sim_status == "cancelled"
+        let err_c: Option<str> = if sim_status == "failed" { .Some("SIMULATED_FAILURE") } else { Option.None }
+        let rec_json = build_task_record_json(
+            tid, cfg, req_key, kind, "native", .None,
+            sim_status, "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+            input_raw, "{\"simulated\":true${retry_meta_suffix}}", err_c, .None, parent_batch_id, step_index, retry_of_task_id,
+        )
+        let row = huiyu_sqlite_ffi.WsTaskRow {
+            task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+            upstream_settled: settled, status: sim_status, recovery_state: "normal",
+            runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+            record_json: rec_json.clone(),
+        }
+        try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)? } catch { e => return .Err(ws_db_err_response(e)) }
+        push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+        return .Ok(row)
+    }
+
+    // 4. Default: Anima / Krea 2 / MOSS / Qwen / Keyframe native CUDA generation via live `SdRenderService`
+    match validate_route_family_for_model(family_val, input_raw) {
+        .Ok(_) => ()
+        .Err((status, code, message)) => {
+            return .Err(ws_json_response(status, "{\"ok\":false,\"submissionNotAccepted\":true,\"code\":${std.json.encode(code)},\"error\":${std.json.encode(message)}}"))
+        }
+    }
+    let models_root = resolve_effective_models_root(cfg.models_dir)
+    let loras_root = resolve_effective_loras_root(models_root)
+    let uploads_dir = std.path.join(ws_root, "uploads")
+    let sd_req = match build_sd_request_from_body(input_raw, DirectJobPaths { models_root, loras_root, uploads_dir }, now_ms) {
+        .Ok(r) => r
+        .Err((status, code, message)) => {
+            return .Err(ws_json_response(status, "{\"ok\":false,\"submissionNotAccepted\":true,\"code\":${std.json.encode(code)},\"error\":${std.json.encode(message)}}"))
+        }
+    }
+    let model_id_val = sd_req.model_id.clone()
+    let seed = sd_req.seed
+    let sampler_name = if !sd_req.sampler.is_empty() { sd_req.sampler.clone() } else { "euler" }
+    let sd_resp = try {
+        SdRenderService.submit(sd_req)?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { code, message } => {
+            let http_st: u16 = if code == 400i32 { 400u16 } else if code == 404i32 { 404u16 } else if code == 429i32 { 429u16 } else if code == 501i32 { 501u16 } else { 503u16 }
+            return .Err(ws_json_response(http_st, "{\"ok\":false,\"submissionNotAccepted\":true,\"error\":${std.json.encode(message)}}"))
+        }
+    }
+
+    let rec_json = build_task_record_json(
+        tid, cfg, req_key, kind, "native", .Some(sd_resp.job_id.clone()),
+        "running", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+        enriched_input, "{\"family\":${std.json.encode(family_val)},\"engine\":${std.json.encode(family_val)},\"modelId\":${std.json.encode(model_id_val)},\"seed\":${seed},\"sampler\":${std.json.encode(sampler_name)},\"provider\":\"native\"${retry_meta_suffix}${ctx_suffix}}",
+        .None, .None, parent_batch_id, step_index, retry_of_task_id,
+    )
+    let row = huiyu_sqlite_ffi.WsTaskRow {
+        task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+        upstream_settled: false, status: "running", recovery_state: "normal",
+        runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+        record_json: rec_json.clone(),
+    }
+    try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)? } catch { e => return .Err(ws_db_err_response(e)) }
+    st.active.push(ActiveTaskBinding {
+        task_id: tid.clone(),
+        sd_job_id: sd_resp.job_id,
+        deadline_ms,
+        last_step: -1i32,
+        last_status: "running",
+        created_at: now_ms,
+        last_ping_ms: now_ms,
+    })
+    push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+    .Ok(row)
+}
+
+/// Syncs active SD/Manga tasks & direct browser-mode jobs, enforces timeout-no-retry, persists
+/// completed PNGs + direct receipts, advances running `ImageBatchPlan`s, and pushes live SSE + heartbeats.
+priv fn sync_active_tasks_and_batches(
+    mut st: StudioTaskRuntimeState,
+    cfg: WorkspaceConfig,
+    now_ms: i64,
+) needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, SdRenderService, MangaJobService } {
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+
+    // 0a. Sync active direct SD jobs (emit browser-compatible unnamed SSE frames + 15s ping + persist terminal receipts)
+    let rem_direct_sd: Vec<str> = []
+    for di in 0u64..st.active_direct_sd.len() {
+        let jid = st.active_direct_sd[di].clone()
+        let .Some(m) = st.direct_jobs.lookup(jid) else { continue }
+        let .Some(wire) = SdRenderService.get_status(jid) else { continue }
+        let st_str = if m.cancelled || wire.state == "cancelled" {
+            "cancelled"
+        } else if wire.state == "completed" {
+            "succeeded"
+        } else if wire.state == "failed" {
+            "failed"
+        } else if wire.state == "queued" && wire.queue_position > 0u64 {
+            "queued"
+        } else {
+            "running"
+        }
+        let terminal = st_str == "succeeded" || st_str == "failed" || st_str == "cancelled"
+        let changed = wire.state != m.last_state || wire.current_step != m.last_step || wire.preview_version != m.last_preview_ver || terminal
+        if changed {
+            let next_bytes = m.result_bytes
+            let next_sha = m.result_sha256.clone()
+            let next_fin = m.finished_at
+            if terminal {
+                next_fin = .Some(now_ms)
+                if st_str == "succeeded" {
+                    if SdRenderService.get_image(jid) is .Some(png) {
+                        let nb = png.len()
+                        let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                        save_direct_output_disk(ws_root, jid, false, png)
+                        next_bytes = .Some(nb)
+                        next_sha = sha_opt
+                    }
+                }
+            }
+            let updated_meta = DirectJobMeta {
+                route_family: m.route_family.clone(),
+                canonical_family: m.canonical_family.clone(),
+                job_id: m.job_id.clone(),
+                request_key: m.request_key.clone(),
+                model_id: m.model_id.clone(),
+                seed: m.seed,
+                width: m.width,
+                height: m.height,
+                steps: m.steps,
+                cfg: m.cfg,
+                sampler: m.sampler.clone(),
+                scheduler: m.scheduler.clone(),
+                character: m.character.clone(),
+                lora_id: m.lora_id.clone(),
+                input_json: m.input_json.clone(),
+                created_at: m.created_at,
+                finished_at: next_fin,
+                result_bytes: next_bytes,
+                result_sha256: next_sha.clone(),
+                cancelled: m.cancelled || st_str == "cancelled",
+                last_state: wire.state.clone(),
+                last_step: wire.current_step,
+                last_ping_ms: now_ms,
+                last_preview_ver: wire.preview_version.clone(),
+            }
+            st.direct_jobs.insert(jid.clone(), updated_meta)
+            if format_direct_job_json(m.route_family, jid, st.direct_jobs.lookup(jid)) is .Some(job_json) {
+                st.pending_events.push(SseDispatch {
+                    topic: direct_job_topic(m.route_family, jid),
+                    frame: direct_job_sse_frame(job_json),
+                })
+                if terminal {
+                    let sha_str = next_sha ?? ""
+                    let b_u64 = next_bytes ?? 0u64
+                    save_direct_job_disk(ws_root, DirectJobDisk {
+                        job_id: jid.clone(),
+                        route_family: m.route_family.clone(),
+                        canonical_family: m.canonical_family.clone(),
+                        request_key: m.request_key.clone(),
+                        epoch: cfg.runtime_epoch.clone(),
+                        settled: true,
+                        final_job_json: job_json.clone(),
+                        result_sha256: sha_str,
+                        result_bytes: b_u64,
+                        updated_at: now_ms,
+                    })
+                    if load_direct_receipt_disk(ws_root, m.route_family, m.request_key) is .Some(old_r) {
+                        save_direct_receipt_disk(ws_root, DirectReceiptDisk {
+                            request_key: old_r.request_key,
+                            route_family: old_r.route_family,
+                            canonical_family: old_r.canonical_family,
+                            fingerprint: old_r.fingerprint,
+                            epoch: old_r.epoch,
+                            job_id: .Some(jid.clone()),
+                            cancel_requested: old_r.cancel_requested || st_str == "cancelled",
+                            rejected_status: 0u16,
+                            rejected_code: "",
+                            rejected_message: "",
+                            settled: true,
+                            final_job_json: job_json,
+                            updated_at: now_ms,
+                        })
+                    }
+                }
+            }
+            if !terminal {
+                rem_direct_sd.push(jid)
+            }
+        } else {
+            if now_ms - m.last_ping_ms >= 15_000i64 {
+                st.direct_jobs.insert(jid.clone(), DirectJobMeta {
+                    route_family: m.route_family.clone(),
+                    canonical_family: m.canonical_family.clone(),
+                    job_id: m.job_id.clone(),
+                    request_key: m.request_key.clone(),
+                    model_id: m.model_id.clone(),
+                    seed: m.seed,
+                    width: m.width,
+                    height: m.height,
+                    steps: m.steps,
+                    cfg: m.cfg,
+                    sampler: m.sampler.clone(),
+                    scheduler: m.scheduler.clone(),
+                    character: m.character.clone(),
+                    lora_id: m.lora_id.clone(),
+                    input_json: m.input_json.clone(),
+                    created_at: m.created_at,
+                    finished_at: m.finished_at,
+                    result_bytes: m.result_bytes,
+                    result_sha256: m.result_sha256.clone(),
+                    cancelled: m.cancelled,
+                    last_state: m.last_state.clone(),
+                    last_step: m.last_step,
+                    last_ping_ms: now_ms,
+                })
+                st.pending_events.push(SseDispatch {
+                    topic: direct_job_topic(m.route_family, jid),
+                    frame: direct_ping_sse_frame(),
+                })
+            }
+            rem_direct_sd.push(jid)
+        }
+    }
+    st.active_direct_sd = rem_direct_sd
+
+    // 0b. Sync active direct Manga jobs (15s ping + persist terminal receipts & PNGs to disk)
+    let rem_direct_manga: Vec<DirectMangaTrack> = []
+    for mi in 0u64..st.active_direct_manga.len() {
+        let tr = st.active_direct_manga[mi]
+        let .Some(snap) = MangaJobService.get_by_id(tr.job_id) else { continue }
+        let terminal = snap.status == "succeeded" || snap.status == "failed" || snap.status == "cancelled"
+        if terminal {
+            if snap.status == "succeeded" {
+                if MangaJobService.get_result_png(tr.job_id) is .Some(png0) {
+                    save_direct_output_disk(ws_root, tr.job_id, false, png0)
+                }
+                if MangaJobService.get_lineart_png(tr.job_id) is .Some(png1) {
+                    save_direct_output_disk(ws_root, tr.job_id, true, png1)
+                }
+            }
+            let job_json = format_manga_job_json(snap)
+            let sha_str = snap.result_sha256 ?? ""
+            let b_u64 = snap.result_bytes ?? 0u64
+            save_direct_job_disk(ws_root, DirectJobDisk {
+                job_id: tr.job_id.clone(),
+                route_family: "manga",
+                canonical_family: "manga-screen",
+                request_key: tr.request_key.clone(),
+                epoch: cfg.runtime_epoch.clone(),
+                settled: true,
+                final_job_json: job_json.clone(),
+                result_sha256: sha_str,
+                result_bytes: b_u64,
+                updated_at: now_ms,
+            })
+            if load_direct_receipt_disk(ws_root, "manga", tr.request_key) is .Some(old_r) {
+                save_direct_receipt_disk(ws_root, DirectReceiptDisk {
+                    request_key: old_r.request_key,
+                    route_family: old_r.route_family,
+                    canonical_family: old_r.canonical_family,
+                    fingerprint: old_r.fingerprint,
+                    epoch: old_r.epoch,
+                    job_id: .Some(tr.job_id.clone()),
+                    cancel_requested: old_r.cancel_requested || snap.status == "cancelled",
+                    rejected_status: 0u16,
+                    rejected_code: "",
+                    rejected_message: "",
+                    settled: true,
+                    final_job_json: job_json,
+                    updated_at: now_ms,
+                })
+            }
+        } else {
+            let next_ping = tr.last_ping_ms
+            if now_ms - tr.last_ping_ms >= 15_000i64 {
+                next_ping = now_ms
+                st.pending_events.push(SseDispatch {
+                    topic: manga_job_topic(tr.job_id),
+                    frame: direct_ping_sse_frame(),
+                })
+            }
+            rem_direct_manga.push(DirectMangaTrack {
+                job_id: tr.job_id.clone(),
+                request_key: tr.request_key.clone(),
+                last_ping_ms: next_ping,
+            })
+        }
+    }
+    st.active_direct_manga = rem_direct_manga
+
+    // 1. Poll active SD & Manga task bindings
+    let remaining: Vec<ActiveTaskBinding> = []
+    for i in 0u64..st.active.len() {
+        let b = st.active[i]
+        let timed_out = now_ms > b.deadline_ms
+        if b.is_manga {
+            let snap_opt = MangaJobService.get_by_id(b.sd_job_id)
+            let next_status = if timed_out {
+                let _ = MangaJobService.cancel_by_id(b.sd_job_id)
+                "failed"
+            } else {
+                match snap_opt {
+                    .Some(s) => if s.status == "succeeded" { "succeeded" } else if s.status == "cancelled" { "cancelled" } else if s.status == "failed" { "failed" } else { "running" }
+                    .None => b.last_status.clone()
+                }
+            }
+            let cur_pct: i32 = match snap_opt { .Some(s) => (s.progress * 100.0).to_i32(), .None => b.last_step }
+            let changed = next_status != b.last_status || cur_pct != b.last_step
+            let next_ping_ms = b.last_ping_ms
+            if changed {
+                let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(b.task_id)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+                if row_opt is .Some(row) {
+                    let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => row.revision + 1i64 }
+                    let settled = next_status == "succeeded" || next_status == "failed" || next_status == "cancelled"
+                    let elapsed_s = if b.created_at > 0i64 && now_ms > b.created_at { (now_ms - b.created_at) / 1000i64 } else { 0i64 }
+                    let extra_patch = if next_status == "succeeded" {
+                        let refs = std.bytes.Bytes.with_capacity(256u64)
+                        refs.push_byte('[')
+                        let ref_cnt: u64 = 0u64
+                        let primary_png: Option<Vec<u8>> = if b.manga_op == "lineart" {
+                            match MangaJobService.get_lineart_png(b.sd_job_id) {
+                                .Some(p) => .Some(p)
+                                .None => MangaJobService.get_result_png(b.sd_job_id)
+                            }
+                        } else {
+                            MangaJobService.get_result_png(b.sd_job_id)
+                        }
+                        if primary_png is .Some(png0) {
+                            let n0 = png0.len()
+                            let sha0 = try { huiyu_net_ffi.NetRuntime.sha256_hex(png0.view_of())? } catch { huiyu_net_ffi.NetError { .. } => "0000000000000000000000000000000000000000000000000000000000000000" }
+                            let _ = persist_task_png_at(b.task_id, 0i64, png0)
+                            refs.push_str("{\"alias\":\"task-${b.task_id}-0\",\"sha256\":${std.json.encode(sha0)},\"bytes\":${n0},\"mime\":\"image/png\",\"index\":0}")
+                            ref_cnt += 1u64
+                        }
+                        let has_lineart_aux = false
+                        if b.manga_op != "lineart" {
+                            if MangaJobService.get_lineart_png(b.sd_job_id) is .Some(png1) {
+                                let n1 = png1.len()
+                                let sha1 = try { huiyu_net_ffi.NetRuntime.sha256_hex(png1.view_of())? } catch { huiyu_net_ffi.NetError { .. } => "0000000000000000000000000000000000000000000000000000000000000000" }
+                                let _ = persist_task_png_at(b.task_id, 1i64, png1)
+                                if ref_cnt > 0u64 { refs.push_byte(',') }
+                                refs.push_str("{\"alias\":\"task-${b.task_id}-1\",\"sha256\":${std.json.encode(sha1)},\"bytes\":${n1},\"mime\":\"image/png\",\"index\":1}")
+                                has_lineart_aux = true
+                            }
+                        }
+                        refs.push_byte(']')
+                        let refs_s = refs.to_str() catch { std.Malformed { .. } => "[]" }
+                        let (mw, mh) = match snap_opt {
+                            .Some(s) => (
+                                if s.lineart_width >= 128u32 { s.lineart_width } else { s.width },
+                                if s.lineart_height >= 128u32 { s.lineart_height } else { s.height },
+                            )
+                            .None => (0u32, 0u32)
+                        }
+                        let lr_part = if (b.manga_op == "lineart" || has_lineart_aux) && mw >= 128u32 && mh >= 128u32 {
+                            let stg = if b.manga_op == "lineart" { "extracted" } else { "before-panel" }
+                            ",\"metadata\":{\"family\":\"manga-screen\",\"operation\":${std.json.encode(b.manga_op)},\"lineartResult\":{\"polarity\":\"black-on-white\",\"stage\":${std.json.encode(stg)},\"width\":${mw},\"height\":${mh}}}"
+                        } else {
+                            ""
+                        }
+                        "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":${refs_s},\"liveProgress\":null${lr_part}}"
+                    } else if timed_out {
+                        "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"TASK_TIMED_OUT\",\"liveProgress\":null}"
+                    } else if next_status == "failed" {
+                        let emsg = match snap_opt { .Some(s) => s.error, .None => "manga processing failed" }
+                        "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"MANGA_FAILED\",\"liveProgress\":null,\"metadata\":{\"family\":\"manga-screen\",\"operation\":${std.json.encode(b.manga_op)},\"error\":${std.json.encode(emsg)}}}"
+                    } else if next_status == "cancelled" {
+                        "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":null}"
+                    } else {
+                        let pv = match snap_opt { .Some(s) => s.progress, .None => 0.0 }
+                        let node_s = match snap_opt { .Some(s) => s.current_node, .None => "screentone" }
+                        let msg_s = if node_s == "lineart" { "正在提取漫画线稿…" } else { "正在进行漫画网点处理…" }
+                        "{\"status\":\"running\",\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":{\"value\":${pv},\"message\":${std.json.encode(msg_s)},\"currentNode\":${std.json.encode(node_s)},\"elapsedSeconds\":${elapsed_s},\"previewDataUrl\":null}}"
+                    }
+                    let updated_json = huiyu_workspace_core.merge_json_objects(row.record_json, extra_patch, false)
+                    let _ = try {
+                        huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                            task_id: row.task_id.clone(),
+                            principal_id: row.principal_id.clone(),
+                            request_key: row.request_key.clone(),
+                            kind: row.kind.clone(),
+                            provider: row.provider.clone(),
+                            upstream_settled: settled,
+                            status: next_status.clone(),
+                            recovery_state: row.recovery_state.clone(),
+                            runtime_epoch: row.runtime_epoch.clone(),
+                            revision: rev,
+                            created_at: row.created_at,
+                            updated_at: now_ms,
+                            record_json: updated_json.clone(),
+                        })?
+                        true
+                    } catch {
+                        huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+                    }
+                    next_ping_ms = now_ms
+                    push_task_sse_events(mut st, b.task_id, rev, updated_json, cfg)
+                }
+            } else if next_status == "running" && now_ms - b.last_ping_ms >= 15_000i64 {
+                next_ping_ms = now_ms
+                let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(b.task_id)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+                if row_opt is .Some(row) {
+                    let envelope = "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}"
+                    st.pending_events.push(SseDispatch {
+                        topic: task_one_topic(b.task_id),
+                        frame: http.SseFrame { event: "task", id: "${row.revision}", data: envelope },
+                    })
+                }
+            }
+            if next_status == "running" {
+                remaining.push(ActiveTaskBinding {
+                    task_id: b.task_id.clone(),
+                    sd_job_id: b.sd_job_id.clone(),
+                    deadline_ms: b.deadline_ms,
+                    last_step: cur_pct,
+                    last_status: next_status,
+                    is_manga: true,
+                    manga_op: b.manga_op.clone(),
+                    created_at: b.created_at,
+                    last_ping_ms: next_ping_ms,
+                })
+            }
+            continue
+        }
+        let wire_opt = SdRenderService.get_status(b.sd_job_id)
+        let next_status = if timed_out {
+            let _ = SdRenderService.cancel(b.sd_job_id)
+            "failed"
+        } else {
+            match wire_opt {
+                .Some(w) => if w.state == "completed" { "succeeded" } else if w.state == "cancelled" { "cancelled" } else if w.state == "failed" { "failed" } else { "running" }
+                .None => b.last_status.clone()
+            }
+        }
+        let cur_step: i32 = match wire_opt { .Some(w) => w.current_step.to_i32(), .None => b.last_step }
+        let cur_pver: str = match wire_opt { .Some(w) => w.preview_version.clone(), .None => b.last_preview_ver.clone() }
+        let changed = next_status != b.last_status || cur_step != b.last_step || cur_pver != b.last_preview_ver
+        let next_ping_ms = b.last_ping_ms
+
+        if changed {
+            let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(b.task_id)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+            if row_opt is .Some(row) {
+                let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => row.revision + 1i64 }
+                let settled = next_status == "succeeded" || next_status == "failed" || next_status == "cancelled"
+                let elapsed_s = if b.created_at > 0i64 && now_ms > b.created_at { (now_ms - b.created_at) / 1000i64 } else { 0i64 }
+                let extra_patch = if next_status == "succeeded" {
+                    let (bytes_len, sha_hex): (u64, str) = match SdRenderService.get_image(b.sd_job_id) {
+                        .Some(png) => {
+                            let n = png.len()
+                            let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                            let sha = sha_opt ?? "0000000000000000000000000000000000000000000000000000000000000000"
+                            let _ = persist_task_png(b.task_id, png)
+                            (n, sha)
+                        }
+                        .None => (0u64, "")
+                    }
+                    "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":[{\"alias\":\"task-${b.task_id}-0\",\"sha256\":${std.json.encode(sha_hex)},\"bytes\":${bytes_len},\"mime\":\"image/png\",\"index\":0}],\"liveProgress\":null}"
+                } else if timed_out {
+                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"TASK_TIMED_OUT\",\"liveProgress\":null}"
+                } else if next_status == "failed" {
+                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"GENERATION_FAILED\",\"liveProgress\":null}"
+                } else if next_status == "cancelled" {
+                    "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":null}"
+                } else {
+                    let total_s: i32 = match wire_opt { .Some(w) => w.total_steps.to_i32(), .None => 0i32 }
+                    let prog_v: f64 = if total_s > 0i32 && cur_step >= 0i32 {
+                        let raw_p = cur_step.to_f64() / total_s.to_f64()
+                        if raw_p > 0.99f64 { 0.99f64 } else { raw_p }
+                    } else { 0.0f64 }
+                    let node_s = match wire_opt {
+                        .Some(w) => if w.state == "decoding" { "decoding" } else if w.current_step > 0u64 { "sampling" } else if w.state == "queued" { "queued" } else { "loading" }
+                        .None => "loading"
+                    }
+                    let msg_s = if node_s == "decoding" {
+                        "正在解码图像…"
+                    } else if cur_step > 0i32 && total_s > 0i32 {
+                        "采样中 ${cur_step}/${total_s}…"
+                    } else if node_s == "queued" {
+                        "排队等待独立推理…"
+                    } else {
+                        "正在加载模型…"
+                    }
+                    let pver_part = if !cur_pver.is_empty() {
+                        ",\"previewVersion\":${std.json.encode(cur_pver)}"
+                    } else {
+                        ""
+                    }
+                    "{\"status\":\"running\",\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":{\"value\":${prog_v},\"message\":${std.json.encode(msg_s)},\"currentNode\":${std.json.encode(node_s)},\"elapsedSeconds\":${elapsed_s},\"previewDataUrl\":null${pver_part}}}"
+                }
+                let updated_json = huiyu_workspace_core.merge_json_objects(row.record_json, extra_patch, false)
+                let _ = try {
+                    huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                        task_id: row.task_id.clone(),
+                        principal_id: row.principal_id.clone(),
+                        request_key: row.request_key.clone(),
+                        kind: row.kind.clone(),
+                        provider: row.provider.clone(),
+                        upstream_settled: settled,
+                        status: next_status.clone(),
+                        recovery_state: row.recovery_state.clone(),
+                        runtime_epoch: row.runtime_epoch.clone(),
+                        revision: rev,
+                        created_at: row.created_at,
+                        updated_at: now_ms,
+                        record_json: updated_json.clone(),
+                    })?
+                    true
+                } catch {
+                    huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+                }
+                next_ping_ms = now_ms
+                push_task_sse_events(mut st, b.task_id, rev, updated_json, cfg)
+            }
+        } else if next_status == "running" && now_ms - b.last_ping_ms >= 15_000i64 {
+            next_ping_ms = now_ms
+            let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(b.task_id)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+            if row_opt is .Some(row) {
+                let envelope = "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}"
+                st.pending_events.push(SseDispatch {
+                    topic: task_one_topic(b.task_id),
+                    frame: http.SseFrame { event: "task", id: "${row.revision}", data: envelope },
+                })
+            }
+        }
+        if next_status == "running" {
+            remaining.push(ActiveTaskBinding {
+                task_id: b.task_id.clone(),
+                sd_job_id: b.sd_job_id.clone(),
+                deadline_ms: b.deadline_ms,
+                last_step: cur_step,
+                last_status: next_status,
+                created_at: b.created_at,
+                last_ping_ms: next_ping_ms,
+                last_preview_ver: cur_pver,
+            })
+        }
+    }
+    st.active = remaining
+
+    // 2. Advance active persisted `image_batch_plans` (sync step states & submit next runnable step)
+    let batches = try { huiyu_sqlite_ffi.WorkspaceStore.list_active_image_batches()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for bi in 0u64..batches.len() {
+        let plan = batches[bi]
+        if plan.state != "running" { continue }
+        let dirty = false
+        for si in 0u64..plan.steps.len() {
+            if plan.steps[si].state == "running" {
+                if plan.steps[si].task_id is .Some(tid) {
+                    let trow = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(tid)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+                    if trow is .Some(r) {
+                        if r.status == "succeeded" || r.status == "failed" || r.status == "cancelled" {
+                            plan.steps[si].state = r.status.clone()
+                            plan.steps[si].error_code = huiyu_workspace_core.extract_str_field(r.record_json, "errorCode")
+                            dirty = true
+                        }
+                    }
+                }
+            }
+        }
+        if huiyu_workspace_core.next_runnable_batch_step(plan) is .Some(next_idx) {
+            let step = plan.steps[next_idx]
+            match submit_native_task_row(
+                mut st, cfg, plan.kind, step.request_key, step.input_json,
+                .None, .Some(plan.id.clone()), .Some(next_idx), .None, now_ms,
+            ) {
+                .Ok(row) => {
+                    plan.steps[next_idx].task_id = .Some(row.task_id.clone())
+                    plan.steps[next_idx].state = row.status.clone()
+                    dirty = true
+                }
+                .Err(_) => {
+                    plan.steps[next_idx].state = "failed"
+                    plan.steps[next_idx].error_code = .Some("STEP_SUBMIT_FAILED")
+                    dirty = true
+                }
+            }
+        }
+        if dirty {
+            plan.revision += 1u64
+            huiyu_workspace_core.recompute_batch_summary(mut plan, now_ms)
+            let _ = try { huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(plan)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+            let cur_rev = try {
+                let (tr, _) = huiyu_sqlite_ffi.WorkspaceStore.list_tasks("atelier", 0i64, 1u64)?
+                tr
+            } catch {
+                huiyu_sqlite_ffi.WorkspaceDbError { .. } => plan.revision.to_i64()
+            }
+            st.pending_events.push(SseDispatch {
+                topic: TASK_LIST_TOPIC,
+                frame: task_list_sse_frame("change", cur_rev, cfg),
+            })
+        }
+    }
+
+    // 3. Periodic 15s `task-list` heartbeat for `/api/tasks/v1/events`
+    if now_ms - st.last_task_list_ping_ms >= 15_000i64 {
+        st.last_task_list_ping_ms = now_ms
+        let cur_rev = try {
+            let (tr, _) = huiyu_sqlite_ffi.WorkspaceStore.list_tasks("atelier", 0i64, 1u64)?
+            tr
+        } catch {
+            huiyu_sqlite_ffi.WorkspaceDbError { .. } => 0i64
+        }
+        st.pending_events.push(SseDispatch {
+            topic: TASK_LIST_TOPIC,
+            frame: task_list_sse_frame("heartbeat", cur_rev, cfg),
+        })
+    }
+}

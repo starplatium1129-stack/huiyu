@@ -1,0 +1,662 @@
+namespace huiyu_http_slice
+
+priv fn start_queued_job_locked(
+    mut st: SdRenderStore,
+    move job: QueuedSdJob,
+    now_ns: u64,
+) -> Option<SseDispatch> needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    let wait_ms = if now_ns >= job.enqueued_ns { (now_ns - job.enqueued_ns) / 1_000_000u64 } else { 0u64 }
+    st.last_wait_ms = .Some(wait_ms)
+    st.last_used_ns = now_ns
+
+    // Check if the resident Anima session can hot-switch LoRAs via the bounded 8-LoRA / 2 GiB LRU pool.
+    // For Anima, compare the VRAM-placement-independent base model key so already-resident VRAM occupancy
+    // never triggers false worker reloads on subsequent requests for the same checkpoint!
+    let job_base_key = session_base_model_key(job.sess_cfg)
+    let job_no_wtype_key = session_model_key_without_wtype(job.sess_cfg)
+    let can_reuse_same_model = st.session.is_some() && (
+        if job.family == "anima" {
+            st.loaded_base_key == job_base_key
+            || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
+        } else {
+            st.loaded_model_key == job.model_key
+        }
+    )
+    if can_reuse_same_model && job.family == "anima" {
+        let has_hf_now = job.hires_plan.is_some()
+        let hf_sc_now = match job.hires_plan { .Some(hp) => hp.scale, .None => 1.0f64 }
+        let act_res = huiyu_control.anima_activation_reserve_bytes(job.cmd.width.to_u32(), job.cmd.height.to_u32(), has_hf_now, hf_sc_now)
+        if !try_admit_anima_loras_locked(mut st, job.cmd.loras_spec, act_res) {
+            st.lora_pool_recycles += 1u64
+            reset_resident_session_locked(mut st)
+        }
+    } else if !can_reuse_same_model && st.session.is_some() {
+        // Release old model BEFORE probing VRAM when switching families/models so planner sees real free headroom
+        reset_resident_session_locked(mut st)
+    }
+
+    let residents = collect_vram_residents_locked(st)
+    let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
+        .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
+            0i32,
+            .Comfy,
+            job.reserved_vram,
+            residents,
+            huiyu_control.VramDemand {
+                required_free_bytes: job.reserved_vram,
+                allow_voice_coexist: !job.check_moss,
+                native_only: true,
+                is_foreground: job.priority == "foreground",
+            },
+        )?)
+    } catch {
+        err => .Err(err)
+    }
+    let planned = match planned_res {
+        .Ok(p) => move p
+        .Err(err) => {
+            let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let wire = SdJobWire {
+                ok: false,
+                job_id: job.job_id.clone(),
+                lease_id: 0u64,
+                state: "failed",
+                mode: job.mode.clone(),
+                model_id: job.model_id.clone(),
+                lora_count: job.lora_count,
+                current_step: 0u64,
+                total_steps: job.cmd.steps.to_u64(),
+                width: 0u32,
+                height: 0u32,
+                load_ms: 0u64,
+                sampling_ms: 0u64,
+                vae_decode_ms: 0u64,
+                png_encode_ms: 0u64,
+                png_bytes: 0u64,
+                rcas_strength: 0.0f32,
+                preview_seq: 0u64,
+                preview_width: 0u32,
+                preview_height: 0u32,
+                preview_url: "",
+                cancel_requested: false,
+                cancel_ack_us: 0u64,
+                lease_released: true,
+                active_leases: stats_now.active_leases,
+                image_url: "",
+                error: err.message,
+            }
+            let frame = sd_wire_to_sse(wire.clone())
+            st.finished.insert(job.job_id.clone(), wire)
+            return .Some(SseDispatch { topic: sd_job_topic(job.job_id), frame })
+        }
+    }
+    let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+    execute_reclamation_plan_locked(mut st, plan)
+    let lease_id = lease.id()
+
+    let still_compatible = st.session.is_some() && (
+        if job.family == "anima" {
+            st.loaded_base_key == job_base_key
+            || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
+        } else {
+            st.loaded_model_key == job.model_key
+        }
+    )
+    if !still_compatible && st.session.is_some() {
+        reset_resident_session_locked(mut st)
+    }
+    // Live post-eviction VRAM re-check before launching a new Anima session (prevents
+    // MOSS -> Anima or cold large-canvas OOM aborts when desktop/Live2D occupies 2-3+ GiB).
+    let eff_sess_cfg = job.sess_cfg.clone()
+    let eff_cmd = job.cmd.clone()
+    let eff_model_key = job.model_key.clone()
+    let eff_px = eff_cmd.width.to_u64() * eff_cmd.height.to_u64()
+    if st.session.is_some() && job.family == "anima" && st.loaded_model_key.contains("|true|") {
+        // Reusing an already-resident eager Anima worker: delegate large-canvas tiling/eviction check to pure `huiyu_control`.
+        let warm_free: Option<u64> = if eff_px > (1536u64 * 1536u64) || eff_cmd.width > 1536i32 || eff_cmd.height > 1536i32 {
+            huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32).free_vram
+        } else {
+            .None
+        }
+        let reuse_plan = huiyu_control.decide_warm_anima_reuse(
+            eff_cmd.width.to_u32(),
+            eff_cmd.height.to_u32(),
+            warm_free,
+            eff_sess_cfg.eager_load,
+        )
+        if reuse_plan.enable_vae_tiling {
+            eff_cmd.vae_tiling_enabled = true
+            eff_cmd.vae_tile_w = 512i32
+            eff_cmd.vae_tile_h = 512i32
+            eff_cmd.vae_tile_overlap = 0.25f64
+        } else if reuse_plan.clear_stale_vae_tiling {
+            eff_cmd.vae_tiling_enabled = false
+        }
+        if reuse_plan.evict_resident_worker {
+            reset_resident_session_locked(mut st)
+        }
+    }
+    if st.session.is_none() && job.family == "anima" {
+        let live_dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        if live_dev.free_vram is .Some(free_now) {
+            let diff_b = sd_file_size_or_zero(eff_sess_cfg.diffusion_path)
+            let is_int8 = eff_sess_cfg.linear_type == "dit=i8"
+            let min_b = huiyu_control.anima_minimum_vram_bytes(job.model_id, "", diff_b, is_int8)
+            let has_hf = job.hires_plan.is_some()
+            let hf_sc = match job.hires_plan { .Some(hp) => hp.scale, .None => 1.0f64 }
+            let res_b = huiyu_control.anima_activation_reserve_bytes(eff_cmd.width.to_u32(), eff_cmd.height.to_u32(), has_hf, hf_sc)
+            if !eff_sess_cfg.eager_load && free_now >= (min_b + res_b) && eff_px <= (1536u64 * 1536u64) {
+                // Old worker was released and GPU now has ample headroom: restore full resident eager_load!
+                eff_sess_cfg.eager_load = true
+                eff_sess_cfg.params_backend = ""
+                eff_sess_cfg.disable_prefetch = false
+                eff_sess_cfg.max_vram = ""
+                eff_model_key = session_model_key(eff_sess_cfg)
+                if eff_cmd.width <= 1536i32 && eff_cmd.height <= 1536i32 {
+                    eff_cmd.vae_tiling_enabled = false
+                }
+            } else if eff_sess_cfg.eager_load && (free_now < (min_b + res_b) || eff_px >= (2048u64 * 1536u64)) {
+                let clamped_g = huiyu_control.compute_safe_disk_budget_gib(free_now, eff_px, false)
+                eff_sess_cfg.eager_load = false
+                eff_sess_cfg.params_backend = "disk"
+                eff_sess_cfg.disable_prefetch = true
+                eff_sess_cfg.max_vram = "cuda0=${clamped_g}"
+                eff_cmd.vae_tiling_enabled = true
+                eff_cmd.vae_tile_w = 512i32
+                eff_cmd.vae_tile_h = 512i32
+                eff_cmd.vae_tile_overlap = 0.25f64
+                eff_model_key = session_model_key(eff_sess_cfg)
+            } else if !eff_cmd.vae_tiling_enabled
+                && eff_px > (1024u64 * 1024u64)
+                && free_now < (5u64 * huiyu_control.GIB + min_b)
+            {
+                // Large canvas with tight headroom: enable 512x512 VAE tiling to save ~1.5-1.85 GiB peak VRAM.
+                eff_cmd.vae_tiling_enabled = true
+                eff_cmd.vae_tile_w = 512i32
+                eff_cmd.vae_tile_h = 512i32
+                eff_cmd.vae_tile_overlap = 0.25f64
+            }
+        }
+    }
+    let sess_opt = std.mem.replace(mut st.session, .None)
+    let sess_res: Result<huiyu_sd_cpp_ffi.SdAsyncSession, huiyu_sd_cpp_ffi.SdError> = match sess_opt {
+        .Some(existing) => .Ok(move existing)
+        .None => {
+            try {
+                let opened = huiyu_sd_cpp_ffi.SdRuntime.open_async(eff_sess_cfg)?
+                let (reclaim_b, ttl_ns) = compute_resident_vram_policy(job.model_id, eff_sess_cfg)
+                st.loaded_model_key = eff_model_key.clone()
+                st.loaded_base_key = session_base_model_key(eff_sess_cfg)
+                st.resident_model_id = .Some(job.model_id.clone())
+                st.resident_unpacked_no_wtype_key = if job.family == "anima" && eff_sess_cfg.wtype.is_empty() {
+                    session_model_key_without_wtype(eff_sess_cfg)
+                } else {
+                    ""
+                }
+                st.resident_reclaimable_bytes = reclaim_b
+                st.resident_idle_ttl_ns = ttl_ns
+                st.sd_cpp_loads += 1u64
+                if job.family == "anima" && !eff_cmd.loras_spec.is_empty() {
+                    record_initial_loras_in_pool_locked(mut st, eff_cmd.loras_spec)
+                }
+                .Ok(move opened)
+            } catch {
+                err => .Err(err)
+            }
+        }
+    }
+    let sess = match sess_res {
+        .Ok(s) => move s
+        .Err(err) => {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let wire = SdJobWire {
+                ok: false,
+                job_id: job.job_id.clone(),
+                lease_id,
+                state: "failed",
+                mode: job.mode.clone(),
+                model_id: job.model_id.clone(),
+                lora_count: job.lora_count,
+                current_step: 0u64,
+                total_steps: job.cmd.steps.to_u64(),
+                width: 0u32,
+                height: 0u32,
+                load_ms: 0u64,
+                sampling_ms: 0u64,
+                vae_decode_ms: 0u64,
+                png_encode_ms: 0u64,
+                png_bytes: 0u64,
+                rcas_strength: 0.0f32,
+                preview_seq: 0u64,
+                preview_width: 0u32,
+                preview_height: 0u32,
+                preview_url: "",
+                cancel_requested: false,
+                cancel_ack_us: 0u64,
+                lease_released: true,
+                active_leases: stats_now.active_leases,
+                image_url: "",
+                error: err.message,
+            }
+            let frame = sd_wire_to_sse(wire.clone())
+            st.finished.insert(job.job_id.clone(), wire)
+            return .Some(SseDispatch { topic: sd_job_topic(job.job_id), frame })
+        }
+    }
+
+    let submit_ck = conditioning_cache_key(CondCacheKeyInput {
+        model_key: st.loaded_base_key.clone(),
+        loras_wire: eff_cmd.loras_spec.clone(),
+        prompt: eff_cmd.prompt.clone(),
+        neg_prompt: eff_cmd.neg_prompt.clone(),
+        cfg_scale: eff_cmd.cfg,
+    })
+    if cond_cache_contains(st, submit_ck) {
+        st.cond_cache_hits += 1u64
+    }
+    let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
+        .Ok(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, eff_cmd, job.init_rgb.view_of(), job.mask_gray.view_of())?)
+    } catch {
+        err => .Err(err)
+    }
+    put_session(mut st.session, move sess)
+    match seq_res {
+        .Ok(seq) => {
+            put_active(mut st.active, ActiveSdJob {
+                job_id: job.job_id,
+                model_id: job.model_id,
+                family: job.family,
+                seq,
+                lease_id,
+                mode: job.mode,
+                lora_count: job.lora_count,
+                lease: move lease,
+                last_step: 0u64,
+                last_state: .Queued,
+                last_preview_seq: 0u64,
+                hires_plan: job.hires_plan,
+                rcas_strength: job.rcas_strength,
+                check_moss: job.check_moss,
+                is_prewarm: false,
+                oom_retried: false,
+                started_ns: now_ns,
+                sess_cfg: eff_sess_cfg,
+                cmd: eff_cmd,
+                init_rgb: job.init_rgb,
+                mask_gray: job.mask_gray,
+                composite_ref: job.composite_ref,
+                composite_mask: job.composite_mask,
+            })
+            .None
+        }
+        .Err(err) => {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let wire = SdJobWire {
+                ok: false,
+                job_id: job.job_id.clone(),
+                lease_id,
+                state: "failed",
+                mode: job.mode.clone(),
+                model_id: job.model_id.clone(),
+                lora_count: job.lora_count,
+                current_step: 0u64,
+                total_steps: job.cmd.steps.to_u64(),
+                width: 0u32,
+                height: 0u32,
+                load_ms: 0u64,
+                sampling_ms: 0u64,
+                vae_decode_ms: 0u64,
+                png_encode_ms: 0u64,
+                png_bytes: 0u64,
+                rcas_strength: 0.0f32,
+                preview_seq: 0u64,
+                preview_width: 0u32,
+                preview_height: 0u32,
+                preview_url: "",
+                cancel_requested: false,
+                cancel_ack_us: 0u64,
+                lease_released: true,
+                active_leases: stats_now.active_leases,
+                image_url: "",
+                error: err.message,
+            }
+            let frame = sd_wire_to_sse(wire.clone())
+            st.finished.insert(job.job_id.clone(), wire)
+            .Some(SseDispatch { topic: sd_job_topic(job.job_id), frame })
+        }
+    }
+}
+
+priv fn dispatch_next_queued_locked(
+    mut st: SdRenderStore,
+    now_ns: u64,
+) -> Option<SseDispatch> needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    if st.active.is_some() || st.active_dgl.is_some() || st.active_pixel_up.is_some() || st.queue_paused || st.pending_queue.is_empty() {
+        return .None
+    }
+    let next_job = st.pending_queue[0].clone()
+    let rest = Vec.with_capacity<QueuedSdJob>(st.pending_queue.len())
+    for i in 1u64..st.pending_queue.len() {
+        rest.push(st.pending_queue[i].clone())
+    }
+    st.pending_queue = rest
+    start_queued_job_locked(mut st, move next_job, now_ns)
+}
+
+priv fn build_queue_snapshot_locked(st: view SdRenderStore, now_ns: u64) -> LiveGpuQueueSnapshot {
+    let active_model: Option<str> = match st.active {
+        .Some(a) => if a.is_prewarm { .None } else { .Some(a.model_id.clone()) }
+        .None => match st.active_dgl {
+            .Some(d) => .Some(d.preset_id.clone())
+            .None => .None
+        }
+    }
+    let prewarming = match st.active {
+        .Some(a) => a.is_prewarm
+        .None => false
+    }
+    let active_run_ms: Option<u64> = match st.active {
+        .Some(a) => if now_ns >= a.started_ns { .Some((now_ns - a.started_ns) / 1_000_000u64) } else { .Some(0u64) }
+        .None => match st.active_dgl {
+            .Some(d) => if now_ns >= d.started_ns { .Some((now_ns - d.started_ns) / 1_000_000u64) } else { .Some(0u64) }
+            .None => .None
+        }
+    }
+    let next_model: Option<str> = if !st.pending_queue.is_empty() { .Some(st.pending_queue[0].model_id.clone()) } else { .None }
+    let next_prio: Option<str> = if !st.pending_queue.is_empty() { .Some(st.pending_queue[0].priority.clone()) } else { .None }
+    let oldest_wait_ms: Option<u64> = if !st.pending_queue.is_empty() && now_ns >= st.pending_queue[0].enqueued_ns {
+        .Some((now_ns - st.pending_queue[0].enqueued_ns) / 1_000_000u64)
+    } else {
+        .None
+    }
+    LiveGpuQueueSnapshot {
+        paused: st.queue_paused,
+        waiting: st.pending_queue.len(),
+        active_model,
+        resident_model: st.resident_model_id.clone(),
+        blocked: st.queue_paused && !st.pending_queue.is_empty(),
+        prewarming,
+        sd_cpp_loads: st.sd_cpp_loads,
+        next_model,
+        next_priority: next_prio,
+        oldest_wait_ms,
+        last_wait_ms: st.last_wait_ms,
+        last_run_ms: st.last_run_ms,
+        active_run_ms,
+        lora_pool_count: st.lora_pool.len(),
+        lora_pool_bytes: st.lora_pool_bytes,
+        lora_pool_hits: st.lora_pool_hits,
+        lora_pool_recycles: st.lora_pool_recycles,
+        cond_cache_count: st.cond_cache.len(),
+        cond_cache_hits: st.cond_cache_hits,
+        cond_prewarms: st.cond_prewarms,
+    }
+}
+
+priv fn prewarm_recipe_impl(
+    state: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
+    req: PrewarmRecipeRequest,
+) -> PrewarmOutcome needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let loras_wire_res: Result<str, huiyu_sd_cpp_ffi.SdError> = try {
+        .Ok(huiyu_sd_cpp_ffi.encode_loras_wire(req.loras.view_of())?)
+    } catch {
+        err => .Err(err)
+    }
+    let .Ok(loras_wire) = loras_wire_res else {
+        return PrewarmOutcome { state: "unsupported" }
+    }
+    let has_loras = !loras_wire.is_empty()
+    let (sess_cfg, spec) = match resolve_session_config_strict(req.models_root, req.model_id, has_loras, "auto", dev.total_vram, dev.free_vram, huiyu_control.GIB) {
+        .Ok(pair) => pair
+        .Err(_) => return PrewarmOutcome { state: "unsupported" }
+    }
+    let target_key = session_model_key(sess_cfg)
+    let target_base_key = session_base_model_key(sess_cfg)
+    let target_no_wtype = session_model_key_without_wtype(sess_cfg)
+    let is_moss = spec.family == "moss-image"
+    let default_cfg = if is_moss {
+        if spec.cfg > 0.0f64 { spec.cfg } else { 1.0f64 }
+    } else if spec.cfg > 1.0f64 {
+        spec.cfg
+    } else {
+        4.5f64
+    }
+    let prime_cfg = if req.cfg > 0.0f64 && req.cfg <= 20.0f64 { req.cfg } else { default_cfg }
+    let warm_prompt = req.prompt.trim()
+    let warm_neg = if req.recipe_warm { req.negative_prompt.trim() } else { "" }
+    let has_recipe = req.recipe_warm && !warm_prompt.is_empty()
+    let prime_prompt = if !warm_prompt.is_empty() { warm_prompt.clone() } else { "1girl, solo" }
+    let now_ns = std.sys.Clock.now()
+
+    std.sync.Shared.with_mutex(state) { mut st =>
+        if st.active.is_some() || !st.pending_queue.is_empty() || st.queue_paused {
+            return PrewarmOutcome { state: "busy" }
+        }
+
+        let same_model = st.session.is_some() && (
+            if spec.family == "anima" {
+                st.loaded_base_key == target_base_key
+                || (!has_loras && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == target_no_wtype)
+            } else {
+                st.loaded_model_key == target_key
+            }
+        )
+        let eff_base_key = if same_model { st.loaded_base_key.clone() } else { target_base_key.clone() }
+        let cond_key = if has_recipe {
+            conditioning_cache_key(CondCacheKeyInput {
+                model_key: eff_base_key.clone(),
+                loras_wire: loras_wire.clone(),
+                prompt: warm_prompt.clone(),
+                neg_prompt: warm_neg.clone(),
+                cfg_scale: prime_cfg,
+            })
+        } else {
+            ""
+        }
+
+        if same_model {
+            if !has_recipe {
+                return PrewarmOutcome { state: "ready" }
+            }
+            if cond_cache_contains(st, cond_key) {
+                st.cond_cache_hits += 1u64
+                return PrewarmOutcome { state: "ready", recipe_warm: true, recipe_cached: true }
+            }
+            if spec.family == "anima" && !try_admit_anima_loras_locked(mut st, loras_wire, huiyu_control.GIB) {
+                return PrewarmOutcome { state: "skipped" }
+            }
+            let residents = collect_vram_residents_locked(st)
+            let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
+                .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
+                    0i32,
+                    .SpeculativePrewarm,
+                    2u64 * huiyu_control.GIB,
+                    residents,
+                    huiyu_control.VramDemand {
+                        required_free_bytes: 2u64 * huiyu_control.GIB,
+                        allow_voice_coexist: true,
+                        native_only: true,
+                        is_foreground: false,
+                    },
+                )?)
+            } catch {
+                e => .Err(e)
+            }
+            let .Ok(planned) = planned_res else { return PrewarmOutcome { state: "busy" } }
+            let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+            if !plan.allow_background {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                return PrewarmOutcome { state: "busy" }
+            }
+            let lease_id = lease.id()
+            let prime_cmd = huiyu_sd_cpp_ffi.WorkerCommand {
+                kind: "generate",
+                width: 512i32,
+                height: 512i32,
+                steps: 1i32,
+                cfg: prime_cfg,
+                seed: 1i64,
+                prompt: warm_prompt,
+                neg_prompt: warm_neg,
+                sampler: "euler",
+                scheduler: "simple",
+                loras_spec: loras_wire,
+                enable_preview: false,
+            }
+            let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = match st.session {
+                .Some(sess) => try {
+                    .Ok(huiyu_sd_cpp_ffi.SdRuntime.prewarm_with_cmd_async(sess, prime_cmd.clone())?)
+                } catch {
+                    e => .Err(e)
+                }
+                .None => .Err(huiyu_sd_cpp_ffi.SdError { code: -1i32, message: "missing session" })
+            }
+            match seq_res {
+                .Ok(seq) => {
+                    st.last_used_ns = now_ns
+                    put_active(mut st.active, ActiveSdJob {
+                        job_id: "prewarm-${seq}",
+                        model_id: spec.id,
+                        family: spec.family,
+                        seq,
+                        lease_id,
+                        mode: "prewarm",
+                        lora_count: req.loras.len(),
+                        lease: move lease,
+                        last_step: 0u64,
+                        last_state: .Queued,
+                        last_preview_seq: 0u64,
+                        hires_plan: .None,
+                        rcas_strength: 0.0f32,
+                        check_moss: false,
+                        is_prewarm: true,
+                        oom_retried: false,
+                        started_ns: now_ns,
+                        sess_cfg,
+                        cmd: prime_cmd,
+                        init_rgb: [],
+                        mask_gray: [],
+                        composite_ref: [],
+                        composite_mask: [],
+                    })
+                    return PrewarmOutcome { state: "warming", recipe_warm: true }
+                }
+                .Err(_) => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    return PrewarmOutcome { state: "busy" }
+                }
+            }
+        }
+
+        let residents = collect_vram_residents_locked(st)
+        let planned_res: Result<huiyu_gpu_ffi.PlannedVramLease, huiyu_gpu_ffi.GpuError> = try {
+            .Ok(huiyu_gpu_ffi.plan_and_acquire_lease(
+                0i32,
+                .SpeculativePrewarm,
+                2u64 * huiyu_control.GIB,
+                residents,
+                huiyu_control.VramDemand {
+                    required_free_bytes: 2u64 * huiyu_control.GIB,
+                    allow_voice_coexist: true,
+                    native_only: true,
+                    is_foreground: false,
+                },
+            )?)
+        } catch {
+            e => .Err(e)
+        }
+        let .Ok(planned) = planned_res else { return PrewarmOutcome { state: "busy" } }
+        let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+        if !plan.allow_background {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            return PrewarmOutcome { state: "busy" }
+        }
+        let lease_id = lease.id()
+
+        reset_resident_session_locked(mut st)
+
+        let sess_res: Result<huiyu_sd_cpp_ffi.SdAsyncSession, huiyu_sd_cpp_ffi.SdError> = try {
+            .Ok(huiyu_sd_cpp_ffi.SdRuntime.open_async(sess_cfg.clone())?)
+        } catch {
+            e => .Err(e)
+        }
+        let .Ok(sess) = sess_res else {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            return PrewarmOutcome { state: "unsupported" }
+        }
+        let (reclaim_b, ttl_ns) = compute_resident_vram_policy(spec.id, sess_cfg)
+        st.loaded_model_key = target_key
+        st.loaded_base_key = target_base_key
+        st.resident_model_id = .Some(spec.id.clone())
+        st.resident_unpacked_no_wtype_key = if spec.family == "anima" && sess_cfg.wtype.is_empty() {
+            target_no_wtype
+        } else {
+            ""
+        }
+        st.resident_reclaimable_bytes = reclaim_b
+        st.resident_idle_ttl_ns = ttl_ns
+        st.last_used_ns = now_ns
+        st.sd_cpp_loads += 1u64
+        if spec.family == "anima" && has_loras {
+            record_initial_loras_in_pool_locked(mut st, loras_wire)
+        }
+
+        let prime_cmd = huiyu_sd_cpp_ffi.WorkerCommand {
+            kind: "generate",
+            width: 512i32,
+            height: 512i32,
+            steps: 1i32,
+            cfg: prime_cfg,
+            seed: 1i64,
+            prompt: if has_recipe { warm_prompt } else { prime_prompt },
+            neg_prompt: warm_neg,
+            sampler: "euler",
+            scheduler: "simple",
+            loras_spec: loras_wire,
+            enable_preview: false,
+        }
+        let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
+            .Ok(huiyu_sd_cpp_ffi.SdRuntime.prewarm_with_cmd_async(sess, prime_cmd.clone())?)
+        } catch {
+            e => .Err(e)
+        }
+        put_session(mut st.session, move sess)
+        match seq_res {
+            .Ok(seq) => {
+                put_active(mut st.active, ActiveSdJob {
+                    job_id: "prewarm-${seq}",
+                    model_id: spec.id,
+                    family: spec.family,
+                    seq,
+                    lease_id,
+                    mode: "prewarm",
+                    lora_count: req.loras.len(),
+                    lease: move lease,
+                    last_step: 0u64,
+                    last_state: .Queued,
+                    last_preview_seq: 0u64,
+                    hires_plan: .None,
+                    rcas_strength: 0.0f32,
+                    check_moss: false,
+                    is_prewarm: true,
+                    oom_retried: false,
+                    started_ns: now_ns,
+                    sess_cfg,
+                    cmd: prime_cmd,
+                    init_rgb: [],
+                    mask_gray: [],
+                    composite_ref: [],
+                    composite_mask: [],
+                })
+                PrewarmOutcome { state: "warming", recipe_warm: has_recipe }
+            }
+            .Err(_) => {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                PrewarmOutcome { state: "busy" }
+            }
+        }
+    }
+}

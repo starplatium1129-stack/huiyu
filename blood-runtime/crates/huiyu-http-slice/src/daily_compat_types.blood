@@ -1,0 +1,583 @@
+namespace huiyu_http_slice
+
+// Goal A Daily-Driver Frontend Compatibility Routes (route IDs 11401..11433):
+// Aligns all core Vue 3 frontend settings, inference status/diagnostics, GPU queue,
+// MOSS/Qwen/Keyframe status, control preferences/diagnostics, voice streaming/profiles,
+// and workspace media/interrogate/storage-diagnostics routes with exact frontend validators.
+// Zero `ffi` declarations here.
+
+const ROUTE_INF_STATUS: u32 = 11401u32
+const ROUTE_INF_SETTINGS: u32 = 11402u32
+const ROUTE_INF_DIAG: u32 = 11403u32
+const ROUTE_INF_SETUP_PLAN: u32 = 11404u32
+const ROUTE_INF_SETUP_ACTIVATE: u32 = 11405u32
+const ROUTE_GPU_QUEUE_GET: u32 = 11406u32
+const ROUTE_GPU_QUEUE_PUT: u32 = 11407u32
+const ROUTE_SPECULATIVE_CANCEL: u32 = 11408u32
+const ROUTE_MOSS_STATUS: u32 = 11409u32
+const ROUTE_MOSS_RELEASE_VOICE: u32 = 11410u32
+const ROUTE_QWEN_STATUS: u32 = 11411u32
+const ROUTE_QWEN_UPLOAD_RAW: u32 = 11412u32
+const ROUTE_KEYFRAME_STATUS: u32 = 11413u32
+const ROUTE_KEYFRAME_UPLOAD_RAW: u32 = 11414u32
+const ROUTE_DIAGNOSTICS: u32 = 11415u32
+const ROUTE_CONTROL_CONFIG_POST: u32 = 11416u32
+const ROUTE_CONTROL_PREF: u32 = 11417u32
+const ROUTE_CONTROL_DISMISS_OP: u32 = 11418u32
+const ROUTE_CONTROL_MODE: u32 = 11419u32
+const ROUTE_CONTROL_SERVICE: u32 = 11420u32
+const ROUTE_CONTROL_START: u32 = 11421u32
+const ROUTE_CONTROL_STOP: u32 = 11422u32
+const ROUTE_VOICE_EXISTING_PROFILES: u32 = 11423u32
+const ROUTE_VOICE_PROFILES_LIST: u32 = 11424u32
+const ROUTE_VOICE_TTS_STREAM: u32 = 11425u32
+const ROUTE_VOICE_TRANSLATE: u32 = 11426u32
+const ROUTE_SPEECH_INPUT_PROBE: u32 = 11427u32
+const ROUTE_INTERROGATE_SETUP_PLAN: u32 = 11428u32
+const ROUTE_MEDIA_PACKS_STATUS: u32 = 11429u32
+const ROUTE_WS_MEDIA_CAPS: u32 = 11430u32
+const ROUTE_WS_VIDEO_IMAGES: u32 = 11431u32
+const ROUTE_WS_STORAGE_DIAG_SUMMARY: u32 = 11432u32
+const ROUTE_WS_INTERROGATE: u32 = 11433u32
+const ROUTE_MEDIA_PACKS_SETTINGS: u32 = 11434u32
+const ROUTE_MEDIA_PACKS_INSTALL: u32 = 11435u32
+const ROUTE_MEDIA_PACKS_CANCEL: u32 = 11436u32
+const ROUTE_MEDIA_PACKS_UNINSTALL: u32 = 11437u32
+const ROUTE_CONTROL_STATUS_LIVE: u32 = 11438u32
+const ROUTE_CONTROL_STATUS_ALIAS: u32 = 11439u32
+const ROUTE_CONTROL_LOGS_LIVE: u32 = 11440u32
+const ROUTE_CONTROL_SERVICE_BODY: u32 = 11441u32
+const ROUTE_WS_STORAGE_DIAG_OVERVIEW: u32 = 11442u32
+const ROUTE_WS_STORAGE_DIAG_CLEANUP: u32 = 11443u32
+const ROUTE_WS_STORAGE_DIAG_CONVERT: u32 = 11444u32
+
+const DEFAULT_MEDIA_PACKS_MANIFEST_URL: str = "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/media-packs.json"
+
+// Exact upstream license URLs verified against `tools/inference/adapter-models.json`
+const LICENSE_MOSS_BASE: str = "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/blob/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/LICENSE"
+const LICENSE_MOSS_MM11: str = "https://civitai.com/models/3015023?modelVersionId=3434952"
+const LICENSE_MOSS_REAL: str = "https://civitai.com/models/2026594?modelVersionId=3433017"
+const LICENSE_MOSS_MM10: str = "https://civitai.com/models/3015023?modelVersionId=3422319"
+const LICENSE_QWEN_21: str = "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE"
+const LICENSE_QWEN_TURBO: str = "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE"
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceSettingsWire {
+    pub engine: str
+    pub video_engine: str
+    pub acceleration: str
+    pub memory_policy: str
+    pub adapter_memory_policy: str
+    pub python: str
+    pub worker: str
+    pub models_root: str
+    pub loras_root: str
+    pub remote_url: str
+    pub remote_key: str
+    pub remote_serve: bool
+    pub remote_port: u64
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceFileChecksWire {
+    pub python: bool
+    pub worker: bool
+    pub models_root: bool
+    pub loras_root: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceDiagnosticsWire {
+    pub basis: str
+    pub configuration: str
+    pub files: InferenceFileChecksWire
+    pub dependencies: str
+    pub runtime: str
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceDiscoveryWire {
+    pub suggested: InferenceSettingsWire
+    pub can_adopt: bool
+    pub model_count: u64
+    pub lora_count: u64
+    pub missing: Vec<str>
+    pub runtime_receipt: Option<str>
+    pub preserves_saved_settings: bool
+    pub python_candidates: Vec<str>
+    pub scope: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceStatusWireResp {
+    pub ok: bool
+    pub restart_required: bool
+    pub active: InferenceSettingsWire
+    pub configured: InferenceSettingsWire
+    pub environment_overrides: Vec<str>
+    pub remote_listening: bool
+    pub diagnostics: InferenceDiagnosticsWire
+    pub discovery: InferenceDiscoveryWire
+    pub remote_address: Option<str>
+    pub muse_relay_url: Option<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceSettingsSaveResp {
+    pub ok: bool
+    pub restart_required: bool
+    pub active: InferenceSettingsWire
+    pub configured: InferenceSettingsWire
+    pub environment_overrides: Vec<str>
+    pub remote_listening: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceSettingsPatchInput {
+    pub engine: str = "native"
+    pub video_engine: str = "native"
+    pub acceleration: str = "auto"
+    pub memory_policy: str = "auto"
+    pub adapter_memory_policy: str = "offload"
+    pub models_root: str = ""
+    pub loras_root: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceProbeDetailWire {
+    pub cuda: bool
+    pub device_name: str
+    pub total_vram_bytes: Option<u64>
+    pub free_vram_bytes: Option<u64>
+    pub model_count: u64
+    pub lora_count: u64
+    pub sd_cpp_ready: bool
+    pub ort_ready: bool
+    pub runtime: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceProbeResp {
+    pub ok: bool
+    pub probe: InferenceProbeDetailWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct GpuQueueWireResp {
+    pub ok: bool
+    pub paused: bool
+    pub waiting: u64
+    pub active_model: Option<str>
+    pub resident_model: Option<str>
+    pub blocked: bool
+    pub concurrency: u64
+    pub prewarming: bool
+    pub comfy_leased: bool
+    pub sd_cpp_loads: u64
+    pub next_model: Option<str>
+    pub next_priority: Option<str>
+    pub oldest_wait_ms: Option<u64>
+    pub last_wait_ms: Option<u64>
+    pub last_run_ms: Option<u64>
+    pub active_run_ms: Option<u64>
+    pub lora_pool_count: u64 = 0u64
+    pub lora_pool_bytes: u64 = 0u64
+    pub lora_pool_hits: u64 = 0u64
+    pub lora_pool_recycles: u64 = 0u64
+    pub cond_cache_count: u64 = 0u64
+    pub cond_cache_hits: u64 = 0u64
+    pub cond_prewarms: u64 = 0u64
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct GpuQueuePutReq {
+    pub paused: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossTierWire {
+    pub tier: str
+    @std.Json(rename: "budgetGiB")
+    pub budget_gib: u64
+    pub ada_kernels: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossTierMapWire {
+    pub auto: MossTierWire
+    pub max: MossTierWire
+    pub eco: MossTierWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossRuntimeWire {
+    @std.Json(rename: "totalVramMiB")
+    pub total_vram_mib: Option<u64>
+    @std.Json(rename: "freeVramMiB")
+    pub free_vram_mib: Option<u64>
+    @std.Json(rename: "effectiveFreeVramMiB")
+    pub effective_free_vram_mib: Option<u64>
+    pub gpu_busy: bool
+    pub moss_warm: bool
+    pub memory_policy: str
+    pub voice_active: bool
+    pub tiers: MossTierMapWire
+    pub large_tiers: MossTierMapWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossModelWire {
+    pub id: str
+    pub family: str
+    pub available: bool
+    pub unavailable_reason: Option<str>
+    pub license_url: str
+    pub zero_python: bool
+    pub moss_acceleration: Vec<str>
+    pub moss_text_precision: Vec<str>
+    pub moss_adaptive_spectrum: bool
+    pub moss_er_sde: bool
+    pub moss_remacri: bool
+    pub moss_upscalers: Vec<str> = []
+    pub moss_spectrum_flex_window: bool
+    pub moss_compile: bool
+    pub moss_fp16_ready: bool
+    pub moss_int8_ready: bool
+    pub moss_text_int8_ready: bool
+    pub moss_text_bf16_ready: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossStatusWireResp {
+    pub ok: bool
+    pub provider: str
+    pub models: Vec<MossModelWire>
+    pub moss_runtime: MossRuntimeWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossReleaseVoiceResp {
+    pub ok: bool
+    pub moss_runtime: MossRuntimeWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct QwenModelWire {
+    pub id: str
+    pub family: str
+    pub available: bool
+    pub unavailable_reason: Option<str>
+    pub license_url: str
+    pub zero_python: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct QwenStatusWireResp {
+    pub ok: bool
+    pub provider: str
+    pub models: Vec<QwenModelWire>
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeCapsWire {
+    pub max_reference_images: u64
+    pub min_size: u64
+    pub max_size: u64
+    pub alignment: u64
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeDefaultsWire {
+    pub steps: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeModelWire {
+    pub id: str
+    pub label: str
+    pub family: str
+    pub available: bool
+    pub unavailable_reason: Option<str>
+    pub capabilities: KeyframeCapsWire
+    pub defaults: KeyframeDefaultsWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeStatusWireResp {
+    pub ok: bool
+    pub provider: str
+    pub models: Vec<KeyframeModelWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ImageRawUploadWire {
+    pub ok: bool
+    pub name: str
+    pub bytes: u64
+    pub sha256: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlDiagnosticsWire {
+    pub ok: bool
+    pub timestamp: str
+    pub uptime: u64
+    pub port: u64
+    pub node_version: str
+    pub platform: str
+    pub runtime: str
+    pub vram_free_bytes: Option<u64>
+    pub vram_total_bytes: Option<u64>
+    pub active_leases: u64
+    pub workspace_dir: str
+    pub models_dir: str
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlPrefReqWire {
+    pub auto_start_voice: bool = false
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlPrefRespWire {
+    pub ok: bool
+    pub auto_start_voice: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlActionOkWire {
+    pub ok: bool
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlModeReqWire {
+    pub mode: str = "draw"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlServiceReqWire {
+    pub action: str = "status"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceProfileMapEntryWire {
+    pub ref_audio_path: str
+    pub prompt_text: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceProfilesMapResp {
+    pub ok: bool
+    pub voices: Map<str, VoiceProfileMapEntryWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SpeechProbeReqWire {
+    pub endpoint: str = ""
+    pub model: str = ""
+    pub api_key: str = ""
+    pub language: str = "ja"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SpeechProbeRespWire {
+    pub ok: bool
+    pub state: str
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaCapabilityReqWire {
+    pub alias: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaCapabilityRespWire {
+    pub ok: bool
+    pub alias: str
+    pub url: str
+    pub expires_at: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct WorkspaceVideoImageReqWire {
+    pub alias: str = ""
+    pub source: str = "workspace"
+    pub task_id: str = ""
+    pub index: u64 = 0u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StorageDiagSummaryResp {
+    pub ok: bool
+    pub engine: str
+    pub workspace_dir: str
+    pub artworks_count: u64
+    pub media_files_count: u64
+    pub backups_count: u64
+    pub free_vram_bytes: Option<u64>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPackRemoteWire {
+    pub available: bool
+    pub version: Option<str>
+    pub label: str
+    pub description: str
+    pub bytes: u64
+    pub file_count: u64
+    pub update_available: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPackItemWire {
+    pub id: str
+    pub label: str
+    pub description: str
+    pub installed: bool
+    pub source: str
+    pub can_uninstall: bool
+    pub installed_version: Option<str>
+    pub installed_files: u64
+    pub installed_bytes: u64
+    pub partial_bytes: u64
+    pub remote: MediaPackRemoteWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksSettingsWire {
+    pub mirror_origin: str
+    pub manifest_url: str
+    pub default_manifest_url: str
+    pub onboarding_dismissed: bool
+    pub auto_update: bool
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksOnboardingWire {
+    pub should_prompt: bool
+    pub dismissed: bool
+    pub missing_portraits: bool
+    pub missing_showcase: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksStatusResp {
+    pub ok: bool
+    pub busy: bool
+    pub storage_root: str
+    pub remote_ready: bool
+    pub remote_updated_at: Option<str>
+    pub remote_error: Option<str>
+    pub settings: MediaPacksSettingsWire
+    pub onboarding: MediaPacksOnboardingWire
+    pub packs: Vec<MediaPackItemWire>
+    pub task: Option<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksSettingsSaveResp {
+    pub ok: bool
+    pub settings: MediaPacksSettingsWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InterrogateSetupPlanResp {
+    pub ok: bool
+    pub ready: bool
+    pub model: str
+    pub backend: str
+    pub model_dir: str
+    pub model_exists: bool
+    pub tags_exists: bool
+    pub ort_ready: bool
+    pub missing: Vec<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct WorkspaceInterrogateReqWire {
+    pub alias: str = ""
+    pub mode: str = "tag"
+    pub threshold: f64 = 0.17f64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct TranslateReqWire {
+    pub text: str = ""
+    pub target_language: str = "ja"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct TranslateRespWire {
+    pub ok: bool
+    pub translation: str
+    pub engine: str
+}
+
+pub struct DailyCompatState {
+    pub started_ns: u64
+    pub queue_paused: bool
+    pub auto_start_voice: bool
+    pub active_mode: str
+    pub memory_policy: str
+    pub adapter_memory_policy: str
+    pub acceleration: str
+    pub models_root_override: str
+    pub loras_root_override: str
+    pub sd_cpp_loads: u64
+    pub config_loaded: bool
+    pub media_pack_task_id: Option<str>
+    pub media_pack_net_job: Option<str>
+    pub media_pack_target: Option<str>
+    pub media_pack_state: str
+}

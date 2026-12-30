@@ -1,0 +1,339 @@
+namespace huiyu_control
+
+// Pure SD / Anima / MOSS VRAM placement, activation headroom, disk-offload budgeting,
+// and warm-worker eviction policy (`caps: []`, zero IO/FFI).
+
+priv fn ascii_lower_str(s: str) -> str {
+    let raw = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(raw.len())
+    for i in 0u64..raw.len() {
+        let b = raw[i]
+        if b >= 65u8 && b <= 90u8 {
+            out.push_byte(b + 32u8)
+        } else {
+            out.push_byte(b)
+        }
+    }
+    out.to_str() catch { std.Malformed { .. } => s.clone() }
+}
+
+pub fn is_oom_error(msg: str) -> bool {
+    let low = ascii_lower_str(msg)
+    low.contains("out of memory")
+        || low.contains("out of device memory")
+        || low.contains("cudaerrormemoryallocation")
+        || low.contains("failed to allocate")
+        || low.contains("bad_alloc")
+        || low.contains("graph allocation failed")
+        || low.contains("paging file is too small")
+        || low.contains("out of memory (6)")
+}
+
+pub fn is_recoverable_worker_crash(msg: str) -> bool {
+    let low = ascii_lower_str(msg)
+    is_oom_error(msg) || low.contains("worker pipe disconnected mid-render")
+}
+
+pub fn anima_minimum_vram_bytes(model_id: str, arch: str, diff_bytes: u64, int8_fused: bool) -> u64 {
+    let large = arch == "anima-2.9b" || model_id.contains("2.9b") || diff_bytes > 5_000_000_000u64
+    let min_gib: u64 = if int8_fused {
+        if large { 12u64 } else { 10u64 }
+    } else {
+        if large { 14u64 } else { 12u64 }
+    }
+    min_gib * GIB
+}
+
+pub fn anima_activation_reserve_bytes(w: u32, h: u32, hires_fix: bool, hires_scale: f64) -> u64 {
+    let px = w.to_u64() * h.to_u64()
+    let max_side = if w >= h { w.to_f64() } else { h.to_f64() }
+    let eff_side = if hires_fix && hires_scale > 1.0f64 { max_side * hires_scale } else { max_side }
+    if px > (1536u64 * 1536u64) || eff_side > 1536.0f64 {
+        4u64 * GIB
+    } else if hires_fix || px >= (1152u64 * 1536u64) {
+        2560u64 * 1024u64 * 1024u64
+    } else {
+        GIB
+    }
+}
+
+pub fn compute_safe_disk_budget_gib(free_bytes: u64, canvas_px: u64, conservative: bool) -> u64 {
+    let reserve_g: u64 = if canvas_px > (1536u64 * 1536u64) {
+        4u64
+    } else if conservative {
+        3u64
+    } else {
+        2u64
+    }
+    let free_g = free_bytes / GIB
+    let raw_g = if free_g > reserve_g { free_g - reserve_g } else { 4u64 }
+    let max_g: u64 = if conservative {
+        if canvas_px >= (2048u64 * 1536u64) { 5u64 } else { 6u64 }
+    } else if canvas_px > (1536u64 * 1536u64) {
+        6u64
+    } else {
+        10u64
+    }
+    if raw_g < 4u64 { 4u64 } else if raw_g > max_g { max_g } else { raw_g }
+}
+
+/// Parses GiB budgets formatted as `"cuda0=12"`, `"12G"`, `"12g"`, or `"12"`.
+pub fn parse_max_vram_gib(raw: str, fallback: u64) -> u64 {
+    let trimmed = raw.trim()
+    if trimmed.is_empty() {
+        return fallback
+    }
+    let rhs = try {
+        let eq_idx = trimmed.find("=")?
+        trimmed[(eq_idx + 1u64)..trimmed.len()].trim()
+    } catch {
+        NotFound { .. } => trimmed
+    }
+    let clean = rhs.replace("GiB", "").replace("gib", "").replace("G", "").replace("g", "").trim()
+    std.num.parse_u64(clean) catch {
+        std.Malformed { .. } => fallback
+        std.Overflow { .. } => fallback
+    }
+}
+
+/// Computes `(reclaimable_vram_bytes, adaptive_idle_ttl_ns)` for a resident SD/MOSS worker.
+pub fn compute_resident_vram_policy(model_id: str, max_vram: str, params_backend: str) -> (u64, u64) {
+    if model_id.starts_with("moss-") {
+        if max_vram.is_empty() && params_backend != "cpu" {
+            // Full resident MOSS (14 GiB reclaimable, stays hot while card has headroom)
+            return (14u64 * GIB, 0u64)
+        }
+        let parsed_gib = parse_max_vram_gib(max_vram, 8u64)
+        let reclaim = (if parsed_gib < 6u64 { 6u64 } else { parsed_gib }) * GIB
+        // Adaptive idle TTL matching Rust `moss_memory.rs`: 45s for staged (>=8G), 24s for compact (6G)
+        let ttl_ns = if parsed_gib <= 6u64 { 24_000_000_000u64 } else { 45_000_000_000u64 }
+        return (reclaim, ttl_ns)
+    }
+    (0u64, 0u64)
+}
+
+@derive(Eq, Show)
+pub struct SdPlacementRequest {
+    pub family: str
+    pub model_id: str
+    pub architecture: str
+    pub diff_bytes: u64
+    pub int8_fused: bool
+    pub spec_vram_budget_gib: u64
+    pub moss_memory_mode: str
+    pub total_vram_bytes: Option<u64>
+    pub available_vram_bytes: Option<u64>
+    pub reserve_bytes: u64
+}
+
+@derive(Eq, Show)
+pub struct SdPlacementPlan {
+    pub eager_load: bool
+    pub max_vram: str
+    pub params_backend: str
+    pub disable_prefetch: bool
+}
+
+pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
+    let total_vram = req.total_vram_bytes ?? 0u64
+    let avail_vram = req.available_vram_bytes ?? total_vram
+    let vram_gib = total_vram / GIB
+
+    if req.family == "anima" {
+        let min_bytes = anima_minimum_vram_bytes(req.model_id, req.architecture, req.diff_bytes, req.int8_fused)
+        let needed_bytes = min_bytes + req.reserve_bytes
+        if total_vram >= min_bytes && avail_vram >= needed_bytes {
+            return SdPlacementPlan {
+                eager_load: true,
+                max_vram: "",
+                params_backend: "",
+                disable_prefetch: false,
+            }
+        }
+        let avail_after = if avail_vram > req.reserve_bytes { (avail_vram - req.reserve_bytes) / GIB } else { 1u64 }
+        let clamped = if avail_after < 1u64 {
+            1u64
+        } else if avail_after < req.spec_vram_budget_gib {
+            avail_after
+        } else {
+            req.spec_vram_budget_gib
+        }
+        return SdPlacementPlan {
+            eager_load: false,
+            max_vram: "cuda0=${clamped}",
+            params_backend: "disk",
+            disable_prefetch: true,
+        }
+    }
+
+    if req.family == "moss-image" {
+        if req.moss_memory_mode == "max" && vram_gib >= 16u64 {
+            return SdPlacementPlan {
+                eager_load: true,
+                max_vram: "",
+                params_backend: "",
+                disable_prefetch: false,
+            }
+        }
+        if req.moss_memory_mode == "eco" {
+            return SdPlacementPlan {
+                eager_load: false,
+                max_vram: "cuda0=8",
+                params_backend: "disk",
+                disable_prefetch: true,
+            }
+        }
+        return SdPlacementPlan {
+            eager_load: false,
+            max_vram: "cuda0=12",
+            params_backend: "",
+            disable_prefetch: false,
+        }
+    }
+
+    SdPlacementPlan {
+        eager_load: false,
+        max_vram: "cuda0=${req.spec_vram_budget_gib}",
+        params_backend: "disk",
+        disable_prefetch: true,
+    }
+}
+
+@derive(Copy, Eq, Show)
+pub struct WarmAnimaReusePlan {
+    pub enable_vae_tiling: bool
+    pub clear_stale_vae_tiling: bool
+    pub evict_resident_worker: bool
+}
+
+/// Decides whether an already-resident eager Anima worker can safely serve the next canvas
+/// without triggering a `0xC0000409` VRAM abort on large canvases (`>1536x1536`).
+pub fn decide_warm_anima_reuse(
+    width: u32,
+    height: u32,
+    free_vram: Option<u64>,
+    eager_load_requested: bool,
+) -> WarmAnimaReusePlan {
+    let eff_px = width.to_u64() * height.to_u64()
+    if eff_px > (1536u64 * 1536u64) || width > 1536u32 || height > 1536u32 {
+        let need_evict = match free_vram {
+            .Some(f) => f < (4u64 * GIB)
+            .None => eff_px >= (2048u64 * 1536u64)
+        }
+        return WarmAnimaReusePlan {
+            enable_vae_tiling: true,
+            clear_stale_vae_tiling: false,
+            evict_resident_worker: need_evict,
+        }
+    }
+    WarmAnimaReusePlan {
+        enable_vae_tiling: false,
+        clear_stale_vae_tiling: !eager_load_requested,
+        evict_resident_worker: false,
+    }
+}
+
+// --- Pure unit tests (zero IO / zero mocks) ---
+
+test "anima_vram_minimum_and_activation_reserves_cover_standard_and_large_canvases" {
+    assert anima_minimum_vram_bytes("anima-miaomiao-v1.6", "anima-2b", 4_000_000_000u64, false) == 12u64 * GIB
+    assert anima_minimum_vram_bytes("anima-miaomiao-v1.6", "anima-2b", 4_000_000_000u64, true) == 10u64 * GIB
+    assert anima_minimum_vram_bytes("anima-2.9b-preview", "anima-2.9b", 5_800_000_000u64, false) == 14u64 * GIB
+    assert anima_minimum_vram_bytes("anima-2.9b-preview", "anima-2.9b", 5_800_000_000u64, true) == 12u64 * GIB
+
+    assert anima_activation_reserve_bytes(832u32, 1216u32, false, 1.0f64) == GIB
+    assert anima_activation_reserve_bytes(1152u32, 1536u32, false, 1.0f64) == 2560u64 * 1024u64 * 1024u64
+    assert anima_activation_reserve_bytes(832u32, 1216u32, true, 1.5f64) == 4u64 * GIB
+    assert anima_activation_reserve_bytes(1536u32, 2048u32, false, 1.0f64) == 4u64 * GIB
+}
+
+test "disk_budget_and_warm_anima_reuse_guard_against_large_canvas_abort" {
+    // 16 GiB card with 14 GiB free on 832x1216 stays capped at 10 GiB (standard) or 6 GiB (conservative)
+    assert compute_safe_disk_budget_gib(14u64 * GIB, 832u64 * 1216u64, false) == 10u64
+    assert compute_safe_disk_budget_gib(14u64 * GIB, 832u64 * 1216u64, true) == 6u64
+    // Huge 2048x1536 conservative fallback caps at 5 GiB
+    assert compute_safe_disk_budget_gib(14u64 * GIB, 2048u64 * 1536u64, true) == 5u64
+    // Low 6 GiB free floors safely at 4 GiB
+    assert compute_safe_disk_budget_gib(6u64 * GIB, 1536u64 * 2048u64, false) == 4u64
+
+    // Warm resident worker with tight free VRAM on 1536x2048 must evict + tile
+    let tight = decide_warm_anima_reuse(1536u32, 2048u32, .Some(3u64 * GIB), true)
+    assert tight.enable_vae_tiling
+    assert tight.evict_resident_worker
+    assert !tight.clear_stale_vae_tiling
+
+    // Warm resident worker with >=4 GiB free on 1536x2048 tiles without evicting
+    let roomy = decide_warm_anima_reuse(1536u32, 2048u32, .Some(5u64 * GIB), true)
+    assert roomy.enable_vae_tiling
+    assert !roomy.evict_resident_worker
+
+    // Standard 832x1216 clears stale disk-offload tiling when reusing warm eager worker
+    let std_reuse = decide_warm_anima_reuse(832u32, 1216u32, .Some(2u64 * GIB), false)
+    assert !std_reuse.enable_vae_tiling
+    assert std_reuse.clear_stale_vae_tiling
+    assert !std_reuse.evict_resident_worker
+}
+
+test "resident_vram_policy_parses_cuda0_and_g_suffix_accurately" {
+    assert parse_max_vram_gib("cuda0=12", 8u64) == 12u64
+    assert parse_max_vram_gib("cuda0=6", 8u64) == 6u64
+    assert parse_max_vram_gib("10G", 8u64) == 10u64
+    assert parse_max_vram_gib("bad", 8u64) == 8u64
+
+    let (full_b, full_ttl) = compute_resident_vram_policy("moss-v4", "", "")
+    assert full_b == 14u64 * GIB
+    assert full_ttl == 0u64
+
+    let (staged_b, staged_ttl) = compute_resident_vram_policy("moss-v4", "cuda0=12", "")
+    assert staged_b == 12u64 * GIB
+    assert staged_ttl == 45_000_000_000u64
+
+    let (compact_b, compact_ttl) = compute_resident_vram_policy("moss-v4", "cuda0=6", "disk")
+    assert compact_b == 6u64 * GIB
+    assert compact_ttl == 24_000_000_000u64
+
+    let (anima_b, anima_ttl) = compute_resident_vram_policy("anima-miaomiao-v1.6", "", "")
+    assert anima_b == 0u64
+    assert anima_ttl == 0u64
+}
+
+test "sd_memory_placement_covers_8gb_and_16gb_cards" {
+    // 16 GiB card with 14.5 GiB free -> Anima eager resident
+    let p16 = plan_sd_memory_placement(SdPlacementRequest {
+        family: "anima",
+        model_id: "anima-miaomiao-v1.6",
+        architecture: "anima-2b",
+        diff_bytes: 4_000_000_000u64,
+        int8_fused: false,
+        spec_vram_budget_gib: 10u64,
+        moss_memory_mode: "auto",
+        total_vram_bytes: .Some(16u64 * GIB),
+        available_vram_bytes: .Some(14u64 * GIB),
+        reserve_bytes: GIB,
+    })
+    assert p16.eager_load
+    assert p16.params_backend == ""
+
+    // 8 GiB card -> Anima disk offload clamped cleanly
+    let p8 = plan_sd_memory_placement(SdPlacementRequest {
+        family: "anima",
+        model_id: "anima-miaomiao-v1.6",
+        architecture: "anima-2b",
+        diff_bytes: 4_000_000_000u64,
+        int8_fused: false,
+        spec_vram_budget_gib: 10u64,
+        moss_memory_mode: "auto",
+        total_vram_bytes: .Some(8u64 * GIB),
+        available_vram_bytes: .Some(7u64 * GIB),
+        reserve_bytes: GIB,
+    })
+    assert !p8.eager_load
+    assert p8.params_backend == "disk"
+    assert p8.disable_prefetch
+    assert p8.max_vram == "cuda0=6"
+
+    // OOM & pipe disconnect classification
+    assert is_oom_error("CUDA failed: cudaErrorMemoryAllocation")
+    assert is_recoverable_worker_crash("worker pipe disconnected mid-render")
+    assert !is_recoverable_worker_crash("invalid sampler name")
+}

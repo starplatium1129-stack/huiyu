@@ -1,0 +1,719 @@
+namespace huiyu_http_slice
+
+priv fn sd_file_size_or_zero(p: str) -> u64 needs { std.sys.Fs } {
+    if p.is_empty() { return 0u64 }
+    try {
+        let st = std.sys.Fs.lstat(p)?
+        st.len
+    } catch {
+        std.sys.IoError { .. } => 0u64
+    }
+}
+
+/// Resolves models root dynamically without hardcoded developer machine paths:
+/// explicit arg -> WorkspaceEnv.models_dir -> <runtime_root>/config.json -> ai_workspace_dir -> HUIYU_MODELS_DIR env.
+pub fn resolve_effective_models_root(explicit: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    if !explicit.trim().is_empty() {
+        return explicit.trim()
+    }
+    let cfg = WorkspaceEnv.config()
+    if !cfg.models_dir.is_empty() {
+        return cfg.models_dir.clone()
+    }
+    if !cfg.runtime_root.is_empty() {
+        let gw = mp_read_gateway_config_text(cfg.runtime_root)
+        if extract_raw_json_field(gw, "inference") is .Some(inf) {
+            let m = extract_json_str_field(inf, "modelsRoot") ?? ""
+            if !m.is_empty() { return m }
+        }
+    }
+    if !cfg.ai_workspace_dir.is_empty() {
+        return std.path.join(std.path.join(cfg.ai_workspace_dir, "inference"), "models")
+    }
+    std.sys.Env.var("HUIYU_MODELS_DIR") ?? ""
+}
+
+/// Resolves LoRAs root dynamically without hardcoded machine paths.
+pub fn resolve_effective_loras_root(models_root: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    let cfg = WorkspaceEnv.config()
+    if !cfg.runtime_root.is_empty() {
+        let gw = mp_read_gateway_config_text(cfg.runtime_root)
+        if extract_raw_json_field(gw, "inference") is .Some(inf) {
+            let l = extract_json_str_field(inf, "lorasRoot") ?? ""
+            if !l.is_empty() { return l }
+        }
+    }
+    if std.sys.Env.var("HUIYU_LORAS_DIR") is .Some(env_l) {
+        if !env_l.trim().is_empty() { return env_l.trim() }
+    }
+    if !models_root.is_empty() {
+        if parent_dir_any(models_root) is .Some(p) {
+            return std.path.join(p, "loras")
+        }
+    }
+    ""
+}
+
+priv fn norm_lora_path_key(raw: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(raw.len())
+    for i in 0u64..raw.len() {
+        let b = raw.byte(i)
+        if b == 47u8 {
+            out.push_byte(92u8)
+        } else if b >= 65u8 && b <= 90u8 {
+            out.push_byte(b + 32u8)
+        } else {
+            out.push_byte(b)
+        }
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => raw.clone() }
+}
+
+priv fn norm_lora_basename(norm_p: str) -> str {
+    let last_sep = 0u64
+    let found = false
+    for i in 0u64..norm_p.len() {
+        if norm_p.byte(i) == 92u8 {
+            last_sep = i
+            found = true
+        }
+    }
+    if found { norm_p[(last_sep + 1u64)..norm_p.len()].clone() } else { norm_p.clone() }
+}
+
+priv fn parse_lora_wire_paths(wire: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    if wire.is_empty() {
+        return out
+    }
+    let n = wire.len()
+    let i = 0u64
+    while i < n {
+        let start = i
+        while i < n && wire.byte(i) != 59u8 {
+            i += 1u64
+        }
+        let seg = wire[start..i].clone()
+        let bar_opt: Option<u64> = for j in 0u64..seg.len() {
+            if seg.byte(j) == 124u8 {
+                break .Some(j)
+            }
+        } else {
+            .None
+        }
+        if bar_opt is .Some(bar) {
+            if bar > 0u64 {
+                out.push(seg[0u64..bar].clone())
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+priv fn stat_lora_identity(path: str) -> Option<(u64, i64)> needs { std.sys.Fs } {
+    try {
+        let st = std.sys.Fs.stat(path)?
+        if st.len == 0u64 { .None } else { .Some((st.len, st.modified.ns)) }
+    } catch {
+        std.sys.IoError { .. } => .None
+    }
+}
+
+priv fn session_base_model_key(cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig) -> str {
+    "${cfg.diffusion_path}|${cfg.llm_path}|${cfg.vae_path}|${cfg.tokenizer_path}|${cfg.sd_dll_dir}|${cfg.backend}|${cfg.linear_type}|${cfg.wtype}|${cfg.sage_attn}|${cfg.model_args}"
+}
+
+priv fn session_model_key_without_wtype(cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig) -> str {
+    "${cfg.diffusion_path}|${cfg.llm_path}|${cfg.vae_path}|${cfg.tokenizer_path}|${cfg.sd_dll_dir}|${cfg.backend}|${cfg.linear_type}||${cfg.sage_attn}|${cfg.model_args}"
+}
+
+priv struct CondCacheKeyInput {
+    pub model_key: str
+    pub loras_wire: str
+    pub prompt: str
+    pub neg_prompt: str
+    pub cfg_scale: f64
+}
+
+priv fn conditioning_cache_key(k: CondCacheKeyInput) -> str {
+    let p_trim = k.prompt.trim()
+    if p_trim.is_empty() {
+        return ""
+    }
+    let has_neg = if k.cfg_scale > 1.0f64 { "1" } else { "0" }
+    "${k.model_key}|${k.loras_wire}|${has_neg}|${p_trim}|${k.neg_prompt.trim()}"
+}
+
+priv fn cond_cache_contains(st: SdRenderStore, key: str) -> bool {
+    if key.is_empty() { return false }
+    for i in 0u64..st.cond_cache.len() {
+        if st.cond_cache[i] == key {
+            return true
+        }
+    }
+    false
+}
+
+priv fn cond_cache_record(mut st: SdRenderStore, key: str) {
+    if key.is_empty() { return }
+    let next = Vec.with_capacity<str>(MAX_CONDITIONING_CACHE)
+    for i in 0u64..st.cond_cache.len() {
+        if st.cond_cache[i] != key {
+            next.push(st.cond_cache[i].clone())
+        }
+    }
+    if next.len() >= MAX_CONDITIONING_CACHE {
+        let trimmed = Vec.with_capacity<str>(MAX_CONDITIONING_CACHE)
+        for i in 1u64..next.len() {
+            trimmed.push(next[i].clone())
+        }
+        trimmed.push(key.clone())
+        st.cond_cache = trimmed
+    } else {
+        next.push(key.clone())
+        st.cond_cache = next
+    }
+}
+
+priv fn lora_pool_touch(mut st: SdRenderStore, norm_path: str) {
+    let next = Vec.with_capacity<PooledLoraEntry>(st.lora_pool.len())
+    let found: Option<PooledLoraEntry> = .None
+    for i in 0u64..st.lora_pool.len() {
+        if st.lora_pool[i].norm_path == norm_path {
+            found = .Some(st.lora_pool[i].clone())
+        } else {
+            next.push(st.lora_pool[i].clone())
+        }
+    }
+    if found is .Some(e) {
+        next.push(e)
+        st.lora_pool = next
+    }
+}
+
+/// Validates and admits LoRAs into the bounded CPU main-memory LRU pool (<= 8 LoRAs, <= 2 GiB RAM)
+/// for hot-switching on a resident Anima worker. Returns true if the resident worker can hot-switch
+/// in place; false if the caller must cleanly recycle the worker context (e.g. pool full, file
+/// edited on disk, filename collision, or insufficient host RAM / VRAM headroom).
+priv fn try_admit_anima_loras_locked(
+    mut st: SdRenderStore,
+    loras_wire: str,
+    reserve_vram_bytes: u64,
+) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    let req_paths = parse_lora_wire_paths(loras_wire)
+    if req_paths.is_empty() {
+        // Clearing attached LoRAs on a warm Anima worker is always safe (`sd_opt_set_loras(0)`).
+        if !st.lora_pool.is_empty() {
+            st.lora_pool_hits += 1u64
+        }
+        return true
+    }
+
+    // Require >= 2 GiB host RAM headroom before hot-switching adapters.
+    let host_ok = match huiyu_gpu_ffi.GpuRuntime.host_memory() {
+        .Some(hm) => {
+            let min_host = if hm.avail_phys < hm.avail_commit { hm.avail_phys } else { hm.avail_commit }
+            min_host >= 2u64 * huiyu_control.GIB
+        }
+        .None => false
+    }
+    if !host_ok {
+        return false
+    }
+
+    let pending = Vec.new<PooledLoraEntry>()
+    let pending_bytes: u64 = 0u64
+    let hit_paths = Vec.new<str>()
+
+    for i in 0u64..req_paths.len() {
+        let raw_p = req_paths[i]
+        let norm_p = norm_lora_path_key(raw_p)
+        let base_n = norm_lora_basename(norm_p)
+        let .Some((sz, mtime)) = stat_lora_identity(raw_p) else {
+            return false
+        }
+        let existing_idx: Option<u64> = .None
+        for k in 0u64..st.lora_pool.len() {
+            if st.lora_pool[k].norm_path == norm_p {
+                existing_idx = .Some(k)
+                break
+            }
+        }
+        if existing_idx is .Some(idx) {
+            if st.lora_pool[idx].size_bytes != sz || st.lora_pool[idx].mtime_ns != mtime {
+                // File changed on disk -> recycle worker cleanly to avoid stale adapter tensors.
+                return false
+            }
+            hit_paths.push(norm_p)
+        } else {
+            if sz == 0u64 || sz > MAX_SINGLE_LORA_BYTES {
+                return false
+            }
+            // Enforce filename immutability (matches `c_allow_file_access` basename guard).
+            for k in 0u64..st.lora_pool.len() {
+                if st.lora_pool[k].basename == base_n {
+                    return false
+                }
+            }
+            let dup = for k in 0u64..pending.len() {
+                if pending[k].norm_path == norm_p {
+                    break true
+                }
+                if pending[k].basename == base_n {
+                    return false
+                }
+            } else {
+                false
+            }
+            if !dup {
+                pending_bytes += sz
+                pending.push(PooledLoraEntry {
+                    norm_path: norm_p,
+                    basename: base_n,
+                    size_bytes: sz,
+                    mtime_ns: mtime,
+                })
+            }
+        }
+    }
+
+    // Bounded 8-LoRA / 2 GiB CPU RAM pool check: recycle worker cleanly instead of failing C allowlist.
+    if st.lora_pool.len() + pending.len() > MAX_LORA_POOL_ENTRIES {
+        return false
+    }
+    if st.lora_pool_bytes + pending_bytes > MAX_LORA_POOL_BYTES {
+        return false
+    }
+
+    // Verify VRAM headroom (+1 GiB for pool hit, +2 GiB for new LoRA admission),
+    // reclaiming lower-priority residents (upscaler / ORT / voice) first.
+    let headroom = if pending.is_empty() { huiyu_control.GIB } else { 2u64 * huiyu_control.GIB }
+    let needed = reserve_vram_bytes + headroom
+    let dev0 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let free0 = dev0.free_vram ?? 0u64
+    if free0 < needed {
+        if st.upscaler.is_some() {
+            match std.mem.replace(mut st.upscaler, .None) {
+                .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                .None => {}
+            }
+            st.loaded_upscaler_path = ""
+        }
+        let dev1 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        if (dev1.free_vram ?? 0u64) < needed {
+            let _ = OrtService.unload_all()
+            let _ = VoiceService.unload()
+        }
+        let dev2 = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        if (dev2.free_vram ?? 0u64) < needed {
+            return false
+        }
+    }
+
+    for i in 0u64..pending.len() {
+        st.lora_pool_bytes += pending[i].size_bytes
+        st.lora_pool.push(pending[i].clone())
+    }
+    for i in 0u64..hit_paths.len() {
+        lora_pool_touch(mut st, hit_paths[i])
+    }
+    if pending.is_empty() && !hit_paths.is_empty() {
+        st.lora_pool_hits += 1u64
+    }
+    true
+}
+
+priv fn record_initial_loras_in_pool_locked(mut st: SdRenderStore, loras_wire: str) needs { std.sys.Fs } {
+    let req_paths = parse_lora_wire_paths(loras_wire)
+    for i in 0u64..req_paths.len() {
+        let raw_p = req_paths[i]
+        let norm_p = norm_lora_path_key(raw_p)
+        let base_n = norm_lora_basename(norm_p)
+        if stat_lora_identity(raw_p) is .Some((sz, mtime)) {
+            let exists = for k in 0u64..st.lora_pool.len() {
+                if st.lora_pool[k].norm_path == norm_p {
+                    break true
+                }
+            } else {
+                false
+            }
+            if !exists && st.lora_pool.len() < MAX_LORA_POOL_ENTRIES {
+                st.lora_pool_bytes += sz
+                st.lora_pool.push(PooledLoraEntry {
+                    norm_path: norm_p,
+                    basename: base_n,
+                    size_bytes: sz,
+                    mtime_ns: mtime,
+                })
+            }
+        }
+    }
+}
+
+priv fn run_resident_upscaler_cached(
+    mut st: SdRenderStore,
+    runtime_dir: str,
+    model_path: str,
+    rgb_in: [u8],
+    width: u32,
+    height: u32,
+) -> Option<huiyu_sd_cpp_ffi.UpscaleRgbOutput> needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    if st.loaded_upscaler_path != model_path {
+        match std.mem.replace(mut st.upscaler, .None) {
+            .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+            .None => {}
+        }
+        st.loaded_upscaler_path = ""
+    }
+    let up_opt = std.mem.replace(mut st.upscaler, .None)
+    let up_res: Option<huiyu_sd_cpp_ffi.SdUpscaler> = match up_opt {
+        .Some(existing) => .Some(move existing)
+        .None => {
+            try {
+                let opened = huiyu_sd_cpp_ffi.SdRuntime.open_upscaler(huiyu_sd_cpp_ffi.UpscaleConfig {
+                    runtime_dir: runtime_dir.clone(),
+                    backend: "cuda0",
+                    model_path: model_path.clone(),
+                    tile_size: 256i32,
+                    conv_direct: true,
+                })?
+                st.loaded_upscaler_path = model_path.clone()
+                .Some(move opened)
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { .. } => .None
+            }
+        }
+    }
+    let .Some(up) = up_res else { return .None }
+    let out: Option<huiyu_sd_cpp_ffi.UpscaleRgbOutput> = try {
+        .Some(huiyu_sd_cpp_ffi.SdRuntime.run_upscaler(up, rgb_in, width, height)?)
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { .. } => .None
+    }
+    match std.mem.replace(mut st.upscaler, .Some(move up)) {
+        .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+        .None => {}
+    }
+    out
+}
+
+priv fn resolve_sm89_sd_dll_dir(models_root: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    // Priority 1: Verified split-kernel `cache/sd-cpp-cuda-ext-v1` matching Rust `ada.rs::verified_runner`
+    if std.sys.Env.var("AICS_CACHE_ROOT") is .Some(env_cache) {
+        if !env_cache.trim().is_empty() {
+            let ext_dir = std.path.join(env_cache.trim(), "sd-cpp-cuda-ext-v1")
+            if dc_file_exists(std.path.join(ext_dir, "stable-diffusion.dll"))
+                && dc_file_exists(std.path.join(ext_dir, "huiyu-cuda-ext.dll"))
+            {
+                return ext_dir
+            }
+        }
+    }
+    let cfg = WorkspaceEnv.config()
+    if !cfg.ai_workspace_dir.is_empty() {
+        let ext_dir = std.path.join(std.path.join(cfg.ai_workspace_dir, "cache"), "sd-cpp-cuda-ext-v1")
+        if dc_file_exists(std.path.join(ext_dir, "stable-diffusion.dll"))
+            && dc_file_exists(std.path.join(ext_dir, "huiyu-cuda-ext.dll"))
+        {
+            return ext_dir
+        }
+    }
+    // Derive `<ai_workspace>/cache/sd-cpp-cuda-ext-v1` from `<ai_workspace>/inference/models`
+    if parent_dir_any(models_root) is .Some(inf_dir) {
+        if parent_dir_any(inf_dir) is .Some(ai_root) {
+            let ext_dir = std.path.join(std.path.join(ai_root, "cache"), "sd-cpp-cuda-ext-v1")
+            if dc_file_exists(std.path.join(ext_dir, "stable-diffusion.dll"))
+                && dc_file_exists(std.path.join(ext_dir, "huiyu-cuda-ext.dll"))
+            {
+                return ext_dir
+            }
+        }
+    }
+    // Priority 2: Downloaded `_runners/sd-cpp-acceleration/sm89/<hash>` accelerator overlay
+    let sm89_root = std.path.join(std.path.join(std.path.join(models_root, "_runners"), "sd-cpp-acceleration"), "sm89")
+    let entries = dc_list_dir(sm89_root)
+    for i in 0u64..entries.len() {
+        let sub = std.path.join(sm89_root, entries[i].name)
+        if dc_file_exists(std.path.join(sub, "stable-diffusion.dll")) {
+            return sub
+        }
+    }
+    ""
+}
+
+pub fn resolve_sd_runner_dir_strict(models_root: str) -> Result<str, huiyu_sd_cpp_ffi.SdError> needs { std.sys.Fs } {
+    if models_root.is_empty() {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "未配置 modelsRoot（请设置 --models-dir 或 HUIYU_MODELS_DIR）" })
+    }
+    let runner_dir = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
+    if dc_file_exists(std.path.join(runner_dir, "stable-diffusion.dll")) {
+        return .Ok(runner_dir)
+    }
+    .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少原生 sd.cpp 执行器组件（_runners/sd-cpp/stable-diffusion.dll），请先准备原生核心" })
+}
+
+priv fn first_weight_in_dir(dir: str) -> str needs { std.sys.Fs } {
+    let entries = dc_list_dir(dir)
+    for i in 0u64..entries.len() {
+        let n = entries[i].name
+        if n.ends_with(".safetensors") || n.ends_with(".gguf") {
+            return std.path.join(dir, n)
+        }
+    }
+    ""
+}
+
+priv fn resolve_session_config_strict(
+    models_root: str,
+    model_id: str,
+    has_loras: bool,
+    moss_memory_mode: str,
+    total_vram_bytes: Option<u64>,
+    available_vram_bytes: Option<u64>,
+    reserve_bytes: u64,
+) -> Result<(huiyu_sd_cpp_ffi.AsyncSessionConfig, huiyu_contracts.ImageModelSpec), huiyu_sd_cpp_ffi.SdError> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    if model_id.is_empty() {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "缺少模型 ID（modelId）" })
+    }
+    if model_id.contains("..") || model_id.contains("/") || model_id.contains("\\") {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "非法的模型 ID: ${model_id}" })
+    }
+    let runtime_dir = match resolve_sd_runner_dir_strict(models_root) {
+        .Ok(r) => r
+        .Err(e) => return .Err(e)
+    }
+    let sd_dll_dir = resolve_sm89_sd_dll_dir(models_root)
+
+    // Lookup official spec OR registered custom Anima model; never silently fall back to 8-step!
+    let custom_opt = lookup_custom_anima_model(model_id)
+    let spec: huiyu_contracts.ImageModelSpec = match huiyu_contracts.lookup_image_model_spec(model_id) {
+        .Some(s) => s
+        .None => match custom_opt {
+            .Some(c) => {
+                let is_29b = c.architecture == "anima-2.9b"
+                huiyu_contracts.ImageModelSpec {
+                    id: c.id.clone(),
+                    label: if c.label.is_empty() { c.id.clone() } else { c.label.clone() },
+                    family: "anima",
+                    architecture: c.architecture.clone(),
+                    profile_id: c.id.clone(),
+                    runner: "sd-cpp",
+                    checkpoint_filename: c.file.clone(),
+                    llm_rel: huiyu_contracts.ANIMA_SHARED_LLM,
+                    vae_rel: huiyu_contracts.ANIMA_SHARED_VAE,
+                    tokenizer_rel: "",
+                    clip_l_rel: "",
+                    t5xxl_rel: "",
+                    model_args: "",
+                    vram_budget_gib: if is_29b { 10u64 } else { 8u64 },
+                    steps: 30u64,
+                    cfg: 4.5f64,
+                    sampler: "euler",
+                    scheduler: if is_29b { "sgm_uniform" } else { "normal" },
+                    shift: 0.0f64,
+                    distilled_guidance: 0.0f64,
+                    min_size: 512u32,
+                    max_size: 2048u32,
+                    alignment: 16u32,
+                    edit: true,
+                    negative: true,
+                    lora: !is_29b,
+                    distilled: false,
+                    default_lora_strength: 0.8f64,
+                    sigmas_kind: "anima-flowmatch",
+                    sizes: ["832x1216", "1024x1024", "1216x832"],
+                }
+            }
+            .None => return .Err(huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "未知的原生图像模型: ${model_id}" })
+        }
+    }
+
+    let model_dir = std.path.join(models_root, model_id)
+    let diff_path = ""
+    let linear_type = ""
+    let wtype = ""
+    let packed = false
+
+    // 1. Custom registered model path takes precedence if present
+    if custom_opt is .Some(c) {
+        if !c.managed_path.is_empty() && dc_file_exists(c.managed_path) {
+            diff_path = c.managed_path.clone()
+        }
+    }
+
+    // 2. For Anima CUDA, prefer prepacked ConvRot H256 INT8 cache + linear_type="dit=i8"
+    if diff_path.is_empty() && spec.family == "anima" {
+        let convrot_dir = std.path.join(model_dir, ".convrot-cache")
+        let conv_entries = dc_list_dir(convrot_dir)
+        for i in 0u64..conv_entries.len() {
+            let n = conv_entries[i].name
+            if n.starts_with("sd-anima-q8-h256-v1-") && n.ends_with(".safetensors") {
+                diff_path = std.path.join(convrot_dir, n)
+                linear_type = "dit=i8"
+                packed = true
+                break
+            }
+        }
+    }
+
+    // 3. Official checkpoint filename inside `<models_root>/<model_id>/`
+    if diff_path.is_empty() && !spec.checkpoint_filename.is_empty() {
+        let p = std.path.join(model_dir, spec.checkpoint_filename)
+        if dc_file_exists(p) {
+            diff_path = p
+        }
+    }
+
+    // 4. MOSS legacy Python layout reuse (`<base>/transformer/<ckpt>` matching adapters.rs:116-135)
+    if diff_path.is_empty() && spec.family == "moss-image" && model_id.ends_with("-sdcpp") && !spec.checkpoint_filename.is_empty() {
+        let base_id = model_id[0u64..(model_id.len() - 6u64)].clone()
+        let legacy_p = std.path.join(std.path.join(std.path.join(models_root, base_id), "transformer"), spec.checkpoint_filename)
+        if dc_file_exists(legacy_p) {
+            diff_path = legacy_p
+        }
+    }
+
+    // 5. Fallback scan inside `<models_root>/<model_id>` ONLY (never another model's directory!)
+    if diff_path.is_empty() && dc_dir_exists(model_dir) {
+        diff_path = first_weight_in_dir(model_dir)
+    }
+
+    if diff_path.is_empty() || !dc_file_exists(diff_path) {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少模型主权重文件（${model_id}），请先下载或导入完整权重" })
+    }
+
+    // Anima unpacked INT8 linear_type parity (`worker.rs:64-67`): never set global wtype=q8_0 when LoRAs attached!
+    if spec.family == "anima" && !packed {
+        linear_type = "dit=i8"
+        if !has_loras {
+            wtype = "q8_0"
+        }
+    }
+
+    // Resolve family-specific shared components strictly (no cross-family Anima Qwen/VAE leak!)
+    let llm_path = if !spec.llm_rel.is_empty() { std.path.join(models_root, spec.llm_rel) } else { "" }
+    let vae_path = if !spec.vae_rel.is_empty() { std.path.join(models_root, spec.vae_rel) } else { "" }
+    let tok_path = if !spec.tokenizer_rel.is_empty() { std.path.join(models_root, spec.tokenizer_rel) } else { "" }
+    let clip_l_path = if !spec.clip_l_rel.is_empty() { std.path.join(models_root, spec.clip_l_rel) } else { "" }
+    let t5_path = if !spec.t5xxl_rel.is_empty() { std.path.join(models_root, spec.t5xxl_rel) } else { "" }
+
+    // MOSS tokenizer fallback to `<base>/tokenizer/tokenizer.json`
+    if !tok_path.is_empty() && !dc_file_exists(tok_path) && spec.family == "moss-image" && model_id.ends_with("-sdcpp") {
+        let base_id = model_id[0u64..(model_id.len() - 6u64)].clone()
+        let alt_tok = std.path.join(std.path.join(std.path.join(models_root, base_id), "tokenizer"), "tokenizer.json")
+        if dc_file_exists(alt_tok) {
+            tok_path = alt_tok
+        }
+    }
+
+    if vae_path.is_empty() || !dc_file_exists(vae_path) {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少模型 VAE 权重: ${spec.vae_rel}" })
+    }
+    if !spec.llm_rel.is_empty() && !dc_file_exists(llm_path) {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少模型文本编码器权重: ${spec.llm_rel}" })
+    }
+    if !spec.tokenizer_rel.is_empty() && !dc_file_exists(tok_path) {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少模型分词器文件: ${spec.tokenizer_rel}" })
+    }
+    if !spec.clip_l_rel.is_empty() && !dc_file_exists(clip_l_path) {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少 CLIP-L 权重: ${spec.clip_l_rel}" })
+    }
+    if !spec.t5xxl_rel.is_empty() && !dc_file_exists(t5_path) {
+        return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少 T5-XXL 权重: ${spec.t5xxl_rel}" })
+    }
+
+    // Placement policy delegated to pure `huiyu_control.plan_sd_memory_placement` (`caps: []`)
+    let diff_bytes = if spec.family == "anima" { sd_file_size_or_zero(diff_path) } else { 0u64 }
+    let placement = huiyu_control.plan_sd_memory_placement(huiyu_control.SdPlacementRequest {
+        family: spec.family.clone(),
+        model_id: spec.id.clone(),
+        architecture: spec.architecture.clone(),
+        diff_bytes,
+        int8_fused: linear_type == "dit=i8",
+        spec_vram_budget_gib: spec.vram_budget_gib,
+        moss_memory_mode: moss_memory_mode.clone(),
+        total_vram_bytes,
+        available_vram_bytes,
+        reserve_bytes,
+    })
+    let eager_load = placement.eager_load
+    let max_vram = placement.max_vram
+    let params_backend = placement.params_backend
+    let disable_prefetch = placement.disable_prefetch
+
+    let cfg = huiyu_sd_cpp_ffi.AsyncSessionConfig {
+        runtime_dir,
+        sd_dll_dir,
+        backend: "cuda0",
+        rng_type: "cpu",
+        diffusion_path: diff_path,
+        llm_path,
+        vae_path,
+        tokenizer_path: tok_path,
+        llm_vision_path: "",
+        clip_l_path,
+        t5xxl_path: t5_path,
+        linear_type,
+        wtype,
+        max_vram,
+        params_backend,
+        disable_prefetch,
+        eager_load,
+        cond_cache_size: 32i32,
+        sage_attn: huiyu_contracts.should_use_sage_attn(model_id),
+        model_args: spec.model_args.clone(),
+        shm_bytes: 3072u64 * 3072u64 * 3u64,
+    }
+    .Ok((cfg, spec))
+}
+
+priv fn session_model_key(cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig) -> str {
+    "${cfg.diffusion_path}|${cfg.llm_path}|${cfg.vae_path}|${cfg.tokenizer_path}|${cfg.sd_dll_dir}|${cfg.backend}|${cfg.linear_type}|${cfg.wtype}|${cfg.max_vram}|${cfg.params_backend}|${cfg.eager_load}|${cfg.sage_attn}|${cfg.model_args}"
+}
+
+priv fn collect_vram_residents_locked(st: SdRenderStore) -> huiyu_control.VramResidentState needs { OrtService, VoiceService } {
+    let ort = OrtService.status()
+    let ort_loaded = ort.manga_line_loaded || ort.pixai_loaded || ort.clipseg_loaded
+    let voice_res: Option<huiyu_control.VoiceCoexistKind> = if VoiceService.is_vram_resident() {
+        .Some(.Irodori)
+    } else {
+        .None
+    }
+    huiyu_control.VramResidentState {
+        upscaler_resident: st.upscaler.is_some(),
+        standby_worker_resident: false,
+        interrogate_gpu_resident: ort_loaded,
+        voice_resident: voice_res,
+        llama_active: false,
+        comfy_active: false,
+    }
+}
+
+priv fn execute_reclamation_plan_locked(
+    mut st: SdRenderStore,
+    plan: huiyu_control.ReclamationPlan,
+) needs { huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+    for i in 0u64..plan.evict.len() {
+        match plan.evict[i] {
+            .Upscaler => {
+                match std.mem.replace(mut st.upscaler, .None) {
+                    .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                    .None => {}
+                }
+                st.loaded_upscaler_path = ""
+            }
+            .Interrogate => {
+                let _ = OrtService.unload_all()
+            }
+            .Voice(_) => {
+                let _ = VoiceService.unload()
+            }
+            .SpeculativePrewarm | .StandbyWorker | .Llama | .Comfy => {}
+        }
+    }
+}
+
+priv fn compute_resident_vram_policy(model_id: str, cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig) -> (u64, u64) {
+    huiyu_control.compute_resident_vram_policy(model_id, cfg.max_vram, cfg.params_backend)
+}

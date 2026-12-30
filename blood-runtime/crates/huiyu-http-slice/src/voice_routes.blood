@@ -1279,13 +1279,13 @@ pub fn register_voice_routes(mut b: http.RouterBuilder) fails { http.RouteConfli
     b.add(.Get, "/api/tts-status", ROUTE_TTS_STATUS)?
     b.add(.Get, "/api/voice/setup-status", ROUTE_VOICE_SETUP_STATUS)?
     b.add(.Get, "/api/voice/voices", ROUTE_VOICE_VOICES)?
-    b.add(.Post, "/api/voice/prepare", ROUTE_VOICE_PREPARE)?
-    b.add(.Post, "/api/voice/irodori/probe", ROUTE_VOICE_IRODORI_PROBE)?
+    b.add_with_plan(.Post, "/api/voice/prepare", ROUTE_VOICE_PREPARE, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Post, "/api/voice/irodori/probe", ROUTE_VOICE_IRODORI_PROBE, http.BodyPlan.Worker {})?
     b.add_with_plan(.Post, "/api/tts", ROUTE_VOICE_TTS, http.BodyPlan.Worker {})?
     b.add_with_plan(.Get, "/api/tts", ROUTE_VOICE_TTS_GET, http.BodyPlan.Worker {})?
     b.add_with_plan(.Get, "/api/tts-stream", ROUTE_VOICE_TTS_STREAM_GET, http.BodyPlan.Worker {})?
     b.add_with_plan(.Post, "/api/tts-stream", ROUTE_VOICE_TTS_STREAM_POST, http.BodyPlan.Worker {})?
-    b.add(.Post, "/api/voice/test-api", ROUTE_VOICE_TEST_API)?
+    b.add_with_plan(.Post, "/api/voice/test-api", ROUTE_VOICE_TEST_API, http.BodyPlan.Worker {})?
     b.add(.Post, "/api/voice/unload", ROUTE_VOICE_UNLOAD)?
     b.add(.Get, "/api/voice/setup/irodori/plan", ROUTE_VOICE_IRODORI_PLAN)?
 }
