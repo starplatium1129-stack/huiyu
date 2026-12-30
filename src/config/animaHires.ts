@@ -1,9 +1,9 @@
 import { tConfigCatalog } from '../i18n/configCatalog.ts'
-export type AnimaPixelUpscaler = '4xNomos2_hq_mosr' | '4x-UltraSharp' | 'Remacri'
+export type AnimaPixelUpscaler = '2x-AnimeSharpV2_MoSR_Sharp' | '4xNomos2_hq_mosr' | '4x-UltraSharp'
 export const ANIMA_PIXEL_UPSCALERS = {
-  '4xNomos2_hq_mosr': { get label() { return tConfigCatalog('hiresMosr') }, resource: 'mosr-4x' },
+  '2x-AnimeSharpV2_MoSR_Sharp': { get label() { return tConfigCatalog('hiresAnimeSharp') }, resource: 'mosr-anime-2x' },
+  '4xNomos2_hq_mosr': { get label() { return tConfigCatalog('hiresMosr') }, resource: 'mosr-photo-4x' },
   '4x-UltraSharp': { get label() { return tConfigCatalog('hiresUltraSharp') }, resource: 'ultrasharp-4x' },
-  Remacri: { get label() { return tConfigCatalog('hiresRemacri') }, resource: 'remacri-4x' },
 } as const
 
 /** UltraSharp refinement settings. The first pass uses the selected model's sampling settings. */
@@ -13,12 +13,15 @@ export const ANIMA_HIRES_PRESET = {
 } as const
 
 export function animaUpscaleResourceId(query: string): string {
-  return query === 'ultrasharp' ? ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource : query
+  if (query === 'animesharp' || query === 'animesharp-2x' || query === 'upscaler-animesharp') return ANIMA_PIXEL_UPSCALERS['2x-AnimeSharpV2_MoSR_Sharp'].resource
+  if (query === 'mosr' || query === 'mosr-4x' || query === 'upscaler-mosr') return ANIMA_PIXEL_UPSCALERS['4xNomos2_hq_mosr'].resource
+  if (query === 'ultrasharp' || query === 'upscaler-ultrasharp') return ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource
+  return query
 }
 
 export function animaResultUpscaleSettings(method: AnimaPixelUpscaler, classic = false) {
   const base = { hiresFix: true, hiresOnly: true, hiresScale: ANIMA_HIRES_PRESET.hiresScale, teaCache: false } as const
-  return method === 'Remacri' || method === '4xNomos2_hq_mosr'
+  return method === '2x-AnimeSharpV2_MoSR_Sharp' || method === '4xNomos2_hq_mosr'
     ? { ...base, hiresUpscaler: method }
     : { ...ANIMA_HIRES_PRESET, ...base, ...(classic ? { ultraSharpClassic: true } : {}) }
 }

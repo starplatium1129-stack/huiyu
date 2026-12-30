@@ -204,8 +204,10 @@ priv fn multi_model_dispatch(
 
     if route_id == ROUTE_SD_CAPABILITIES {
         let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(active_runner_dir)
-        let mosr_anime = ws_path_exists(std.path.join(models_root, "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
+        let mosr_anime = ws_path_exists(std.path.join(models_root, "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.pth"))
+            || ws_path_exists(std.path.join(models_root, "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
         let mosr_photo = ws_path_exists(std.path.join(models_root, "upscale_models/4xNomos2_hq_mosr.safetensors"))
+            || ws_path_exists(std.path.join(models_root, "upscale_models/4xNomos2_hq_mosr.pth"))
         let seedvr2_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors"))
             || ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf"))
         let seedvr2_vae_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_vae_fp16.safetensors"))

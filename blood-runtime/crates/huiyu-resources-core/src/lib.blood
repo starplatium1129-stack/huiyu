@@ -50,12 +50,12 @@ pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
             label: "2x-AnimeSharpV2_MoSR_Sharp (Anime Fast Upscaler)",
             category: "upscaler",
             family: "mosr",
-            relative_path: "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.safetensors",
-            url: "https://huggingface.co/Kim2091/AnimeSharpV2/resolve/main/2x-AnimeSharpV2_MoSR_Sharp.safetensors",
-            mirror_url: "https://hf-mirror.com/Kim2091/AnimeSharpV2/resolve/main/2x-AnimeSharpV2_MoSR_Sharp.safetensors",
+            relative_path: "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.pth",
+            url: "https://huggingface.co/Kim2091/AnimeSharpV2/resolve/main/2x-AnimeSharpV2_MoSR_Sharp.pth",
+            mirror_url: "https://hf-mirror.com/Kim2091/AnimeSharpV2/resolve/main/2x-AnimeSharpV2_MoSR_Sharp.pth",
             model_card_url: "https://huggingface.co/Kim2091/AnimeSharpV2",
             license_url: "https://huggingface.co/Kim2091/AnimeSharpV2",
-            expected_bytes: 0u64,
+            expected_bytes: 17324914u64,
             sha256: "",
             required: false,
             blood_exclusive: true,
@@ -66,14 +66,29 @@ pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
             category: "upscaler",
             family: "mosr",
             relative_path: "upscale_models/4xNomos2_hq_mosr.safetensors",
-            url: "https://huggingface.co/Phhofm/4xNomos2_hq_mosr/resolve/main/4xNomos2_hq_mosr.safetensors",
-            mirror_url: "https://hf-mirror.com/Phhofm/4xNomos2_hq_mosr/resolve/main/4xNomos2_hq_mosr.safetensors",
-            model_card_url: "https://huggingface.co/Phhofm/4xNomos2_hq_mosr",
-            license_url: "https://huggingface.co/Phhofm/4xNomos2_hq_mosr",
-            expected_bytes: 0u64,
+            url: "https://huggingface.co/Phips/4xNomos2_hq_mosr/resolve/main/4xNomos2_hq_mosr.safetensors",
+            mirror_url: "https://hf-mirror.com/Phips/4xNomos2_hq_mosr/resolve/main/4xNomos2_hq_mosr.safetensors",
+            model_card_url: "https://huggingface.co/Phips/4xNomos2_hq_mosr",
+            license_url: "https://huggingface.co/Phips/4xNomos2_hq_mosr",
+            expected_bytes: 8593400u64,
             sha256: "",
             required: false,
             blood_exclusive: true,
+        },
+        ResourceArtifact {
+            id: "ultrasharp-4x",
+            label: "4x-UltraSharp (High-Detail Upscale & Refine)",
+            category: "upscaler",
+            family: "esrgan",
+            relative_path: "upscale_models/4x-UltraSharp.pth",
+            url: "https://huggingface.co/Kim2091/UltraSharp/resolve/main/4x-UltraSharp.pth",
+            mirror_url: "https://hf-mirror.com/Kim2091/UltraSharp/resolve/main/4x-UltraSharp.pth",
+            model_card_url: "https://huggingface.co/Kim2091/UltraSharp",
+            license_url: "https://openmodeldb.info/models/4x-UltraSharp",
+            expected_bytes: 66961958u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: false,
         },
         ResourceArtifact {
             id: "seedvr2-7b-int8",
@@ -195,9 +210,18 @@ pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
 }
 
 pub fn find_resource_by_id(id: str) -> Option<ResourceArtifact> {
+    let canonical = if id == "mosr-4x" || id == "upscaler-mosr" || id == "4xNomos2_hq_mosr" {
+        "mosr-photo-4x"
+    } else if id == "animesharp-2x" || id == "upscaler-animesharp" || id == "2x-AnimeSharpV2_MoSR_Sharp" {
+        "mosr-anime-2x"
+    } else if id == "ultrasharp" || id == "upscaler-ultrasharp" || id == "4x-UltraSharp" {
+        "ultrasharp-4x"
+    } else {
+        id.clone()
+    }
     let all = builtin_resource_catalog()
     for i in 0u64..all.len() {
-        if all[i].id == id {
+        if all[i].id == canonical {
             return .Some(all[i].clone())
         }
     }

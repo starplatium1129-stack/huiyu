@@ -2221,7 +2221,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 req.hires_scale,
                 true,
             )
-            let up_name = if eff_upscaler.is_empty() || eff_upscaler == "Auto" { "4xNomos2_hq_mosr" } else { eff_upscaler.clone() }
+            let up_name = if eff_upscaler.is_empty() { "Auto" } else { eff_upscaler.clone() }
             let .Some((_, up_path)) = resolve_upscaler_model(eff_models_root, up_name) else {
                 fail huiyu_sd_cpp_ffi.SdError { code: 404i32, message: "upscaler weights not found: ${up_name}" }
             }
@@ -3188,7 +3188,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                 let upscaled_h = p.height
                                 let upscaled_rgb = final_rgb
                                 if hp.upscaler != "Latent" && hp.upscaler != "Latent (nearest-exact)" {
-                                    let up_choice = if hp.upscaler == "Auto" { "4xNomos2_hq_mosr" } else { hp.upscaler.clone() }
+                                    let up_choice = if hp.upscaler.is_empty() { "Auto" } else { hp.upscaler.clone() }
                                     if resolve_upscaler_model(hp.models_root, up_choice) is .Some((_, up_path)) {
                                         if run_resident_upscaler_cached(mut st, hp.runtime_dir, up_path, upscaled_rgb.view_of(), p.width, p.height) is .Some(uout) {
                                             upscaled_w = uout.width

@@ -1298,7 +1298,7 @@ pub fn build_generation_status_json(models_root: str, loras_root: str) -> str ne
         preferred = models[0].clone()
     }
     let upscalers = st_scan_hires_upscalers(models_root)
-    let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
+    let super_res = match resolve_upscaler_model(models_root, "Auto") {
         .Some((fname, _)) => std.json.encode(fname)
         .None => "null"
     }
@@ -1322,18 +1322,22 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
         return .None
     }
     let up_dir = std.path.join(models_root, "upscale_models")
+    let strict_named = false
     let candidates: Vec<str> = []
     if requested == "2x-AnimeSharpV2_MoSR_Sharp" || requested == "mosr-anime" {
+        strict_named = true
         candidates.push("2x-AnimeSharpV2_MoSR_Sharp.safetensors")
         candidates.push("2x-AnimeSharpV2_MoSR_Sharp.pth")
         candidates.push("2x-AnimeSharpV2_MoSR_Sharp.onnx")
     } else if requested == "4xNomos2_hq_mosr" || requested == "mosr-photo" {
+        strict_named = true
         candidates.push("4xNomos2_hq_mosr.safetensors")
         candidates.push("4xNomos2_hq_mosr.pth")
     } else if requested == "4x-UltraSharp" || requested == "ultrasharp-4x" {
+        strict_named = true
         candidates.push("4x-UltraSharp.safetensors")
         candidates.push("4x-UltraSharp.pth")
-    } else if !requested.is_empty() && !requested.contains("..") && !requested.contains("/") && !requested.contains("\\") {
+    } else if !requested.is_empty() && requested != "Auto" && !requested.contains("..") && !requested.contains("/") && !requested.contains("\\") {
         candidates.push(requested.clone())
     }
     for i in 0u64..candidates.len() {
@@ -1342,11 +1346,14 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
             return .Some((candidates[i].clone(), p))
         }
     }
+    if strict_named {
+        return .None
+    }
     let fallbacks: Vec<str> = [
-        "4xNomos2_hq_mosr.safetensors",
-        "4xNomos2_hq_mosr.pth",
         "2x-AnimeSharpV2_MoSR_Sharp.safetensors",
         "2x-AnimeSharpV2_MoSR_Sharp.pth",
+        "4xNomos2_hq_mosr.safetensors",
+        "4xNomos2_hq_mosr.pth",
         "4x-UltraSharp.pth",
     ]
     for i in 0u64..fallbacks.len() {
@@ -1416,7 +1423,7 @@ priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs 
     let ort_rt_ok = dc_file_exists(std.path.join(resolve_ort_runtime_dir(""), "onnxruntime.dll"))
     let cs_paths = resolve_clipseg_paths(ClipsegPathQuery { models_root: models_root.clone() })
     let clipseg_ok = ort_rt_ok && dc_file_exists(cs_paths.onnx_path)
-    let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
+    let super_res = match resolve_upscaler_model(models_root, "Auto") {
         .Some((fname, _)) => std.json.encode(fname)
         .None => "null"
     }

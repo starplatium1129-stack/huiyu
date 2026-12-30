@@ -129,6 +129,10 @@ function toggleHiresSwitch(enabled: boolean) {
     return
   }
   const list = selectedModel.value?.capabilities?.hiresUpscalers
+  if (native.value && list?.includes('2x-AnimeSharpV2_MoSR_Sharp')) {
+    patch({ hiresFix: true, hiresScale: 1.5, hiresUpscaler: '2x-AnimeSharpV2_MoSR_Sharp' })
+    return
+  }
   if (native.value && list?.includes('4xNomos2_hq_mosr')) {
     patch({ hiresFix: true, hiresScale: 1.5, hiresUpscaler: '4xNomos2_hq_mosr' })
     return
@@ -140,15 +144,15 @@ function toggleHiresSwitch(enabled: boolean) {
 const comfyHiresPath = computed(() => {
   if (hiresUpscaler.value === '4x-UltraSharp') return 'refine'
   if (hiresUpscaler.value === 'Latent') return 'latent'
-  if (hiresUpscaler.value === 'Remacri' || hiresUpscaler.value === '4xNomos2_hq_mosr') return 'pixel'
+  if (hiresUpscaler.value === 'Remacri' || hiresUpscaler.value === '2x-AnimeSharpV2_MoSR_Sharp' || hiresUpscaler.value === '4xNomos2_hq_mosr') return 'pixel'
   if (props.state.autoHiresModel === undefined) return 'unknown'
   return props.state.autoHiresModel ? 'pixel' : 'latent'
 })
 const hiresModes = computed(() => [
   { value: '', label: t('offLevel') },
+  { value: '2x-AnimeSharpV2_MoSR_Sharp', label: t('animeSharpFast'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('2x-AnimeSharpV2_MoSR_Sharp') },
   { value: '4xNomos2_hq_mosr', label: t('mosrFast'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4xNomos2_hq_mosr') },
   { value: '4x-UltraSharp', label: t('ultraSharp'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp') },
-  { value: 'Remacri', label: t('remacri'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('Remacri') },
   { value: 'Auto', label: t('auto') }, { value: 'Latent', label: t('latent') },
 ])
 const busy = computed(() => props.state.phase === 'submitting' || props.state.phase === 'running')
@@ -272,7 +276,7 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
           <label :for="idOf('upscaler')">{{ t('upscale') }}</label>
           <StudioSelect :id="idOf('upscaler')" v-model="hiresMode" :label="t('upscale')" :disabled="busy || (!canEnableHires && !hiresFix)" :options="hiresModes" />
         </div>
-        <template v-if="hiresUpscaler !== 'Remacri' && hiresUpscaler !== '4xNomos2_hq_mosr'">
+        <template v-if="hiresUpscaler !== 'Remacri' && hiresUpscaler !== '2x-AnimeSharpV2_MoSR_Sharp' && hiresUpscaler !== '4xNomos2_hq_mosr'">
           <div class="anima-field anima-field--slider">
             <label :for="idOf('denoise')">{{ t('redrawStrength') }}</label>
             <StudioSlider v-model="hiresDenoise" :min="0.1" :max="1" :step="0.05" compact :show-value="false"
@@ -298,8 +302,9 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         </p>
         <p v-if="native && hiresUpscaler === '4x-UltraSharp'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">{{ t('upscaleRefine') }}</p>
         <p v-if="native && hiresUpscaler === 'Auto'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">{{ t('autoUpscale') }}</p>
+        <RouterLink v-if="native && hiresUpscaler === '2x-AnimeSharpV2_MoSR_Sharp' && !selectedModel?.capabilities?.hiresUpscalers?.includes('2x-AnimeSharpV2_MoSR_Sharp')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['2x-AnimeSharpV2_MoSR_Sharp'].resource }, hash: '#control-image-resources' }">{{ t('setupAnimeSharp') }}</RouterLink>
+        <RouterLink v-if="native && hiresUpscaler === '4xNomos2_hq_mosr' && !selectedModel?.capabilities?.hiresUpscalers?.includes('4xNomos2_hq_mosr')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['4xNomos2_hq_mosr'].resource }, hash: '#control-image-resources' }">{{ t('setupMosr') }}</RouterLink>
         <RouterLink v-if="hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource }, hash: '#control-image-resources' }">{{ t('setupUltra') }}</RouterLink>
-        <RouterLink v-if="native && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">{{ t('setupRemacri') }}</RouterLink>
       </div>
 
       <!-- Tier 3: Core Parameter Card (LoRA + Steps / CFG + Seed) -->

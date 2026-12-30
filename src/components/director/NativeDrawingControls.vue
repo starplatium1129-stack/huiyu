@@ -15,7 +15,6 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { NativeDrawing } from '@/composables/prompt/useNativeDrawing'
 import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useRoute, useRouter } from 'vue-router'
-import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
 import type { MossMemoryMode, MossMemoryTierId, MossRuntimeStatus } from '@/config/directImageModels'
 import { isSdCppModelId, setNativeRunnerMode, stripSdCppLabelSuffix, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
 
@@ -337,14 +336,13 @@ function editOriginal() {
 
       <slot v-if="isMoss" name="style" />
 
-      <section v-if="isMoss && state.result.value" class="native-upscale-card" :aria-label="t('upscaleRegion')">
+      <section v-if="isMoss && state.result.value && (state.selected.value?.mossRemacri || state.result.value.input.mossUpscaleScale)" class="native-upscale-card" :aria-label="t('upscaleRegion')">
         <div class="native-upscale-head">
           <strong>{{ t('upscale') }}</strong>
-          <span class="native-micro-badge">{{ state.result.value.input.mossUpscaleScale ? t('scaledCopy', { mossUpscaleScale: String(state.result.value.input.mossUpscaleScale) }) : !state.selected.value?.mossRemacri ? t('missingWeights') : t('keepOriginal') }}</span>
+          <span class="native-micro-badge">{{ state.result.value.input.mossUpscaleScale ? t('scaledCopy', { mossUpscaleScale: String(state.result.value.input.mossUpscaleScale) }) : t('keepOriginal') }}</span>
         </div>
         <div class="native-buttons">
-          <RouterLink v-if="!state.selected.value?.mossRemacri && !state.result.value.input.mossUpscaleScale" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">{{ t('prepareWeights') }}</RouterLink>
-          <template v-else-if="!state.result.value.input.mossUpscaleScale">
+          <template v-if="state.selected.value?.mossRemacri && !state.result.value.input.mossUpscaleScale">
             <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(1.5)">{{ t('upscaleHalf') }}</button>
             <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(2)">{{ t('upscaleDouble') }}</button>
           </template>

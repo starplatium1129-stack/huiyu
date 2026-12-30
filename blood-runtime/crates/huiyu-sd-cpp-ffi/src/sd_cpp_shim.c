@@ -4445,6 +4445,496 @@ static int ensure_upscaler_dll(const char *runtime_dir, const char *backend, uin
     return 0;
 }
 
+/* =========================================================================
+ * Pure-C MoSR GPS ("upsampler.in_to_k") -> PixelShuffle ("upsampler.0")
+ * exact linear folding for upstream PyTorch .pth archives (e.g.
+ * 2x-AnimeSharpV2_MoSR_Sharp.pth).
+ *
+ * In MoSR GPS, `upsampler.in_to_k` is a linear Conv2d producing 8*C channels,
+ * immediately reshaped to [N, 8, C, H, W] and averaged over the 8 groups
+ * before DepthToSpace(scale). Because mean over linear conv outputs is
+ * strictly linear, averaging the 8 channel groups of weight & bias produces
+ * a standard MoSR PS upsampler (`upsampler.0`) mathematically equivalent to
+ * FP32 precision and directly supported by stable-diffusion.dll.
+ * ========================================================================= */
+typedef struct {
+    char name[128];
+    uint32_t comp_method;
+    uint32_t uncomp_size;
+    uint32_t local_off;
+} HuiyuZipEntry;
+
+typedef struct {
+    char name[96];
+    char storage_id[32];
+    int is_fp16;
+    int ndims;
+    int64_t shape[6];
+} HuiyuPthTensor;
+
+static inline uint16_t rd_u16_le(const uint8_t *p) {
+    return (uint16_t)p[0] | ((uint16_t)p[1] << 8);
+}
+
+static inline uint32_t rd_u32_le(const uint8_t *p) {
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+static int pth_ends_with_ci(const char *s, const char *suf) {
+    size_t ls = strlen(s), lf = strlen(suf);
+    if (ls < lf) return 0;
+    for (size_t i = 0; i < lf; i++) {
+        char a = s[ls - lf + i], b = suf[i];
+        if (a >= 'A' && a <= 'Z') a = (char)(a - 'A' + 'a');
+        if (b >= 'A' && b <= 'Z') b = (char)(b - 'A' + 'a');
+        if (a != b) return 0;
+    }
+    return 1;
+}
+
+static int pth_is_digits(const char *s, size_t n) {
+    if (n == 0 || n >= 30) return 0;
+    for (size_t i = 0; i < n; i++) {
+        if (s[i] < '0' || s[i] > '9') return 0;
+    }
+    return 1;
+}
+
+static int pth_mem_contains(const uint8_t *hay, size_t hlen, const char *needle) {
+    size_t nlen = strlen(needle);
+    if (nlen == 0 || hlen < nlen) return 0;
+    for (size_t i = 0; i + nlen <= hlen; i++) {
+        if (hay[i] == (uint8_t)needle[0] && memcmp(hay + i, needle, nlen) == 0) return 1;
+    }
+    return 0;
+}
+
+static float fp16_to_fp32(uint16_t h) {
+    uint32_t s = ((uint32_t)(h & 0x8000u)) << 16;
+    uint32_t e = (h >> 10) & 0x1fu;
+    uint32_t m = h & 0x03ffu;
+    uint32_t f;
+    if (e == 0) {
+        if (m == 0) {
+            f = s;
+        } else {
+            e = 1;
+            while ((m & 0x0400u) == 0) { m <<= 1; e--; }
+            m &= 0x03ffu;
+            f = s | ((e + (127 - 15)) << 23) | (m << 13);
+        }
+    } else if (e == 31) {
+        f = s | 0x7f800000u | (m << 13);
+    } else {
+        f = s | ((e + (127 - 15)) << 23) | (m << 13);
+    }
+    float out;
+    memcpy(&out, &f, 4);
+    return out;
+}
+
+static uint16_t fp32_to_fp16(float v) {
+    uint32_t f;
+    memcpy(&f, &v, 4);
+    uint32_t s = (f >> 16) & 0x8000u;
+    int32_t e = (int32_t)((f >> 23) & 0xffu) - 127 + 15;
+    uint32_t m = f & 0x007fffffu;
+    if (e <= 0) return (uint16_t)s;
+    if (e >= 31) return (uint16_t)(s | 0x7c00u);
+    return (uint16_t)(s | ((uint32_t)e << 10) | ((m + 0x00001000u) >> 13));
+}
+
+static int pth_parse_pickle_tensors(const uint8_t *pkl, size_t plen, HuiyuPthTensor *out, int max_out) {
+    int count = 0;
+    int in_tensor = 0;
+    int after_persid = 0;
+    int skipped_offset = 0;
+    int reading_shape = 0;
+    HuiyuPthTensor cur;
+    memset(&cur, 0, sizeof(cur));
+
+    size_t i = 0;
+    while (i < plen) {
+        uint8_t op = pkl[i++];
+        const char *str_ptr = NULL;
+        size_t str_len = 0;
+        int has_int = 0;
+        int64_t int_val = 0;
+
+        if (op == 0x80) { if (i + 1 > plen) break; i += 1; continue; } /* PROTO */
+        if (op == 0x95) { if (i + 8 > plen) break; i += 8; continue; } /* FRAME */
+        if (op == 0x8c) { /* SHORT_BINUNICODE */
+            if (i + 1 > plen) break;
+            str_len = pkl[i++];
+            if (i + str_len > plen) break;
+            str_ptr = (const char *)(pkl + i);
+            i += str_len;
+        } else if (op == 0x58) { /* BINUNICODE */
+            if (i + 4 > plen) break;
+            str_len = rd_u32_le(pkl + i);
+            i += 4;
+            if (i + str_len > plen) break;
+            str_ptr = (const char *)(pkl + i);
+            i += str_len;
+        } else if (op == 0x55) { /* SHORT_BINSTRING */
+            if (i + 1 > plen) break;
+            str_len = pkl[i++];
+            if (i + str_len > plen) break;
+            str_ptr = (const char *)(pkl + i);
+            i += str_len;
+        } else if (op == 0x54) { /* BINSTRING */
+            if (i + 4 > plen) break;
+            str_len = rd_u32_le(pkl + i);
+            i += 4;
+            if (i + str_len > plen) break;
+            str_ptr = (const char *)(pkl + i);
+            i += str_len;
+        } else if (op == 0x4b) { /* BININT1 */
+            if (i + 1 > plen) break;
+            has_int = 1; int_val = (int64_t)pkl[i++];
+        } else if (op == 0x4d) { /* BININT2 */
+            if (i + 2 > plen) break;
+            has_int = 1; int_val = (int64_t)rd_u16_le(pkl + i); i += 2;
+        } else if (op == 0x4a) { /* BININT */
+            if (i + 4 > plen) break;
+            has_int = 1; int_val = (int64_t)(int32_t)rd_u32_le(pkl + i); i += 4;
+        } else if (op == 0x71 || op == 0x68) { /* BINPUT / BINGET */
+            if (i + 1 > plen) break; i += 1; continue;
+        } else if (op == 0x72 || op == 0x6a) { /* LONG_BINPUT / LONG_BINGET */
+            if (i + 4 > plen) break; i += 4; continue;
+        } else if (op == 0x47) { /* BINFLOAT */
+            if (i + 8 > plen) break; i += 8; continue;
+        } else if (op == 0x8a) { /* LONG1 */
+            if (i + 1 > plen) break;
+            uint8_t n = pkl[i++];
+            if (i + n > plen) break; i += n; continue;
+        } else if (op == 0x8b) { /* LONG4 */
+            if (i + 4 > plen) break;
+            uint32_t n = rd_u32_le(pkl + i); i += 4;
+            if (i + n > plen) break; i += n; continue;
+        } else if (op == 0x42) { /* BINBYTES */
+            if (i + 4 > plen) break;
+            uint32_t n = rd_u32_le(pkl + i); i += 4;
+            if (i + n > plen) break; i += n; continue;
+        } else if (op == 0x43) { /* SHORT_BINBYTES */
+            if (i + 1 > plen) break;
+            uint8_t n = pkl[i++];
+            if (i + n > plen) break; i += n; continue;
+        } else if (op == 0x63) { /* GLOBAL (2 newline-terminated strings) */
+            int nl = 0;
+            while (i < plen && nl < 2) { if (pkl[i++] == '\n') nl++; }
+            continue;
+        } else if (op == 0x51) { /* BINPERSID */
+            if (in_tensor) { after_persid = 1; skipped_offset = 0; reading_shape = 0; }
+            continue;
+        } else if (op == 0x28) { /* MARK */
+            if (in_tensor && after_persid && skipped_offset && !reading_shape && cur.ndims == 0) {
+                reading_shape = 1;
+            }
+            continue;
+        } else if (op == 0x74 || op == 0x85 || op == 0x86 || op == 0x87) { /* TUPLE / TUPLE1..3 */
+            if (in_tensor && reading_shape) {
+                reading_shape = 0;
+                after_persid = 0;
+            }
+            continue;
+        } else if (op == 0x52) { /* REDUCE */
+            if (in_tensor && cur.storage_id[0] != '\0' && cur.ndims > 0) {
+                if (count < max_out) out[count++] = cur;
+                in_tensor = 0;
+                after_persid = 0;
+                reading_shape = 0;
+            }
+            continue;
+        } else if (op == 0x2e) { /* STOP */
+            break;
+        } else {
+            continue;
+        }
+
+        if (str_ptr != NULL) {
+            int is_tname =
+                (str_len > 8 && memcmp(str_ptr, "gblocks.", 8) == 0) ||
+                (str_len > 9 && memcmp(str_ptr, "shortcut.", 9) == 0) ||
+                (str_len > 10 && memcmp(str_ptr, "upsampler.", 10) == 0);
+            if (is_tname && str_len < sizeof(cur.name)) {
+                memset(&cur, 0, sizeof(cur));
+                memcpy(cur.name, str_ptr, str_len);
+                cur.name[str_len] = '\0';
+                in_tensor = 1;
+                after_persid = 0;
+                skipped_offset = 0;
+                reading_shape = 0;
+            } else if (in_tensor && !after_persid) {
+                if (str_len == 11 && memcmp(str_ptr, "HalfStorage", 11) == 0) {
+                    cur.is_fp16 = 1;
+                } else if (cur.storage_id[0] == '\0' && pth_is_digits(str_ptr, str_len)) {
+                    memcpy(cur.storage_id, str_ptr, str_len);
+                    cur.storage_id[str_len] = '\0';
+                }
+            }
+        } else if (has_int && in_tensor && after_persid) {
+            if (!skipped_offset) {
+                skipped_offset = 1;
+            } else {
+                reading_shape = 1;
+                if (cur.ndims < 6) {
+                    cur.shape[cur.ndims++] = int_val;
+                }
+            }
+        }
+    }
+    return count;
+}
+
+static int maybe_fold_mosr_gps_pth(const char *src_path, char *out_path, size_t out_cap) {
+    if (!pth_ends_with_ci(src_path, ".pth")) return 0;
+
+    FILE *fp = fopen(src_path, "rb");
+    if (!fp) return 0;
+    uint8_t magic[4];
+    if (fread(magic, 1, 4, fp) != 4 || memcmp(magic, "PK\x03\x04", 4) != 0) {
+        fclose(fp);
+        return 0;
+    }
+    if (fseek(fp, 0, SEEK_END) != 0) { fclose(fp); return 0; }
+    long fsize_l = ftell(fp);
+    if (fsize_l < 64 || fsize_l > 512L * 1024L * 1024L) { fclose(fp); return 0; }
+    size_t fsize = (size_t)fsize_l;
+
+    size_t tail_len = fsize < 65560 ? fsize : 65560;
+    uint8_t *tail = (uint8_t *)malloc(tail_len);
+    if (!tail) { fclose(fp); return 0; }
+    fseek(fp, (long)(fsize - tail_len), SEEK_SET);
+    if (fread(tail, 1, tail_len, fp) != tail_len) { free(tail); fclose(fp); return 0; }
+
+    int eocd_idx = -1;
+    for (int k = (int)tail_len - 22; k >= 0; k--) {
+        if (rd_u32_le(tail + k) == 0x06054b50u) { eocd_idx = k; break; }
+    }
+    if (eocd_idx < 0) { free(tail); fclose(fp); return 0; }
+    uint16_t num_entries = rd_u16_le(tail + eocd_idx + 10);
+    uint32_t cd_size = rd_u32_le(tail + eocd_idx + 12);
+    uint32_t cd_off = rd_u32_le(tail + eocd_idx + 16);
+    free(tail);
+    if (num_entries == 0 || num_entries > 4096 || (size_t)cd_off + cd_size > fsize) { fclose(fp); return 0; }
+
+    uint8_t *cd = (uint8_t *)malloc(cd_size);
+    HuiyuZipEntry *entries = (HuiyuZipEntry *)calloc(num_entries, sizeof(HuiyuZipEntry));
+    if (!cd || !entries) { free(cd); free(entries); fclose(fp); return 0; }
+    fseek(fp, (long)cd_off, SEEK_SET);
+    if (fread(cd, 1, cd_size, fp) != cd_size) { free(cd); free(entries); fclose(fp); return 0; }
+
+    int pkl_idx = -1;
+    char prefix[96];
+    prefix[0] = '\0';
+    size_t pos = 0;
+    int ecount = 0;
+    for (uint16_t e = 0; e < num_entries && pos + 46 <= cd_size; e++) {
+        if (rd_u32_le(cd + pos) != 0x02014b50u) break;
+        uint16_t method = rd_u16_le(cd + pos + 10);
+        uint32_t usize = rd_u32_le(cd + pos + 24);
+        uint16_t nlen = rd_u16_le(cd + pos + 28);
+        uint16_t elen = rd_u16_le(cd + pos + 30);
+        uint16_t clen = rd_u16_le(cd + pos + 32);
+        uint32_t loff = rd_u32_le(cd + pos + 42);
+        if (pos + 46 + nlen + elen + clen > cd_size) break;
+        HuiyuZipEntry *ze = &entries[ecount];
+        size_t copy_n = nlen < sizeof(ze->name) - 1 ? nlen : sizeof(ze->name) - 1;
+        memcpy(ze->name, cd + pos + 46, copy_n);
+        ze->name[copy_n] = '\0';
+        ze->comp_method = method;
+        ze->uncomp_size = usize;
+        ze->local_off = loff;
+        if (pkl_idx < 0 && method == 0 && pth_ends_with_ci(ze->name, "/data.pkl")) {
+            pkl_idx = ecount;
+            size_t plen_dir = copy_n - 9;
+            if (plen_dir < sizeof(prefix)) {
+                memcpy(prefix, ze->name, plen_dir);
+                prefix[plen_dir] = '\0';
+            }
+        }
+        ecount++;
+        pos += 46 + nlen + elen + clen;
+    }
+    free(cd);
+    if (pkl_idx < 0 || entries[pkl_idx].uncomp_size == 0 || entries[pkl_idx].uncomp_size > 4u * 1024u * 1024u) {
+        free(entries);
+        fclose(fp);
+        return 0;
+    }
+
+    uint8_t lhdr[30];
+    fseek(fp, (long)entries[pkl_idx].local_off, SEEK_SET);
+    if (fread(lhdr, 1, 30, fp) != 30 || rd_u32_le(lhdr) != 0x04034b50u) {
+        free(entries); fclose(fp); return 0;
+    }
+    uint32_t pkl_data_off = entries[pkl_idx].local_off + 30u + rd_u16_le(lhdr + 26) + rd_u16_le(lhdr + 28);
+    uint8_t *pkl = (uint8_t *)malloc(entries[pkl_idx].uncomp_size);
+    if (!pkl) { free(entries); fclose(fp); return 0; }
+    fseek(fp, (long)pkl_data_off, SEEK_SET);
+    if (fread(pkl, 1, entries[pkl_idx].uncomp_size, fp) != entries[pkl_idx].uncomp_size) {
+        free(pkl); free(entries); fclose(fp); return 0;
+    }
+    if (!pth_mem_contains(pkl, entries[pkl_idx].uncomp_size, "upsampler.in_to_k.weight")) {
+        free(pkl); free(entries); fclose(fp); return 0;
+    }
+
+    char cache_path[MAX_PATH];
+    if (snprintf(cache_path, sizeof(cache_path), "%s.ps.safetensors", src_path) >= (int)sizeof(cache_path) - 5) {
+        free(pkl); free(entries); fclose(fp); return 0;
+    }
+    WIN32_FILE_ATTRIBUTE_DATA src_attr, dst_attr;
+    if (GetFileAttributesExA(src_path, GetFileExInfoStandard, &src_attr) &&
+        GetFileAttributesExA(cache_path, GetFileExInfoStandard, &dst_attr) &&
+        dst_attr.nFileSizeLow > 1024 &&
+        CompareFileTime(&dst_attr.ftLastWriteTime, &src_attr.ftLastWriteTime) >= 0) {
+        free(pkl); free(entries); fclose(fp);
+        snprintf(out_path, out_cap, "%s", cache_path);
+        return 1;
+    }
+
+    HuiyuPthTensor *tensors = (HuiyuPthTensor *)calloc(1024, sizeof(HuiyuPthTensor));
+    if (!tensors) { free(pkl); free(entries); fclose(fp); return 0; }
+    int tcount = pth_parse_pickle_tensors(pkl, entries[pkl_idx].uncomp_size, tensors, 1024);
+    free(pkl);
+    if (tcount < 10) { free(tensors); free(entries); fclose(fp); return 0; }
+
+    /* Build folded safetensors header & payload buffers */
+    uint8_t **blobs = (uint8_t **)calloc((size_t)tcount, sizeof(uint8_t *));
+    size_t *blens = (size_t *)calloc((size_t)tcount, sizeof(size_t));
+    size_t hdr_cap = (size_t)tcount * 160u + 256u;
+    char *hdr = (char *)malloc(hdr_cap);
+    if (!blobs || !blens || !hdr) {
+        free(blobs); free(blens); free(hdr); free(tensors); free(entries); fclose(fp);
+        return 0;
+    }
+
+    size_t hdr_len = 0;
+    hdr[hdr_len++] = '{';
+    uint64_t data_off = 0;
+    int ok = 1;
+
+    for (int t = 0; t < tcount && ok; t++) {
+        char entry_name[144];
+        snprintf(entry_name, sizeof(entry_name), "%s/data/%s", prefix, tensors[t].storage_id);
+        int zidx = -1;
+        for (int e = 0; e < ecount; e++) {
+            if (strcmp(entries[e].name, entry_name) == 0 && entries[e].comp_method == 0) {
+                zidx = e;
+                break;
+            }
+        }
+        if (zidx < 0 || entries[zidx].uncomp_size == 0) { ok = 0; break; }
+        fseek(fp, (long)entries[zidx].local_off, SEEK_SET);
+        if (fread(lhdr, 1, 30, fp) != 30 || rd_u32_le(lhdr) != 0x04034b50u) { ok = 0; break; }
+        uint32_t doff = entries[zidx].local_off + 30u + rd_u16_le(lhdr + 26) + rd_u16_le(lhdr + 28);
+        size_t raw_len = entries[zidx].uncomp_size;
+        uint8_t *raw = (uint8_t *)malloc(raw_len);
+        if (!raw) { ok = 0; break; }
+        fseek(fp, (long)doff, SEEK_SET);
+        if (fread(raw, 1, raw_len, fp) != raw_len) { free(raw); ok = 0; break; }
+
+        const char *out_name = tensors[t].name;
+        int64_t out_shape[6];
+        for (int d = 0; d < tensors[t].ndims; d++) out_shape[d] = tensors[t].shape[d];
+        int is_gps_w = strcmp(tensors[t].name, "upsampler.in_to_k.weight") == 0;
+        int is_gps_b = strcmp(tensors[t].name, "upsampler.in_to_k.bias") == 0;
+
+        if ((is_gps_w && tensors[t].ndims == 4 && out_shape[0] > 0 && (out_shape[0] % 8) == 0) ||
+            (is_gps_b && tensors[t].ndims == 1 && out_shape[0] > 0 && (out_shape[0] % 8) == 0)) {
+            int64_t out_ch = out_shape[0] / 8;
+            int64_t inner = is_gps_w ? (out_shape[1] * out_shape[2] * out_shape[3]) : 1;
+            size_t elem_sz = tensors[t].is_fp16 ? 2u : 4u;
+            size_t expect_in = (size_t)(out_shape[0] * inner) * elem_sz;
+            size_t fold_len = (size_t)(out_ch * inner) * elem_sz;
+            if (raw_len < expect_in) { free(raw); ok = 0; break; }
+            uint8_t *folded = (uint8_t *)malloc(fold_len);
+            if (!folded) { free(raw); ok = 0; break; }
+            for (int64_t c = 0; c < out_ch; c++) {
+                for (int64_t p = 0; p < inner; p++) {
+                    double acc = 0.0;
+                    for (int64_t g = 0; g < 8; g++) {
+                        size_t src_idx = (size_t)((g * out_ch + c) * inner + p);
+                        if (tensors[t].is_fp16) {
+                            uint16_t hv = rd_u16_le(raw + src_idx * 2u);
+                            acc += (double)fp16_to_fp32(hv);
+                        } else {
+                            float fv;
+                            memcpy(&fv, raw + src_idx * 4u, 4);
+                            acc += (double)fv;
+                        }
+                    }
+                    float mean_v = (float)(acc / 8.0);
+                    size_t dst_idx = (size_t)(c * inner + p);
+                    if (tensors[t].is_fp16) {
+                        uint16_t hv = fp32_to_fp16(mean_v);
+                        folded[dst_idx * 2u] = (uint8_t)(hv & 0xffu);
+                        folded[dst_idx * 2u + 1u] = (uint8_t)(hv >> 8);
+                    } else {
+                        memcpy(folded + dst_idx * 4u, &mean_v, 4);
+                    }
+                }
+            }
+            free(raw);
+            raw = folded;
+            raw_len = fold_len;
+            out_shape[0] = out_ch;
+            out_name = is_gps_w ? "upsampler.0.weight" : "upsampler.0.bias";
+        }
+
+        blobs[t] = raw;
+        blens[t] = raw_len;
+        if (t > 0 && hdr_len + 2 < hdr_cap) hdr[hdr_len++] = ',';
+        int n = snprintf(hdr + hdr_len, hdr_cap - hdr_len, "\"%s\":{\"dtype\":\"%s\",\"shape\":[",
+                         out_name, tensors[t].is_fp16 ? "F16" : "F32");
+        if (n < 0 || hdr_len + (size_t)n >= hdr_cap - 64) { ok = 0; break; }
+        hdr_len += (size_t)n;
+        for (int d = 0; d < tensors[t].ndims; d++) {
+            n = snprintf(hdr + hdr_len, hdr_cap - hdr_len, "%s%lld", d > 0 ? "," : "", (long long)out_shape[d]);
+            if (n < 0 || hdr_len + (size_t)n >= hdr_cap - 64) { ok = 0; break; }
+            hdr_len += (size_t)n;
+        }
+        n = snprintf(hdr + hdr_len, hdr_cap - hdr_len, "],\"data_offsets\":[%llu,%llu]}",
+                     (unsigned long long)data_off, (unsigned long long)(data_off + (uint64_t)raw_len));
+        if (n < 0 || hdr_len + (size_t)n >= hdr_cap - 4) { ok = 0; break; }
+        hdr_len += (size_t)n;
+        data_off += (uint64_t)raw_len;
+    }
+    fclose(fp);
+    free(entries);
+    free(tensors);
+
+    if (ok) {
+        hdr[hdr_len++] = '}';
+        char tmp_path[MAX_PATH];
+        snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", cache_path);
+        FILE *ofp = fopen(tmp_path, "wb");
+        if (ofp) {
+            uint64_t hlen_u64 = (uint64_t)hdr_len;
+            if (fwrite(&hlen_u64, 1, 8, ofp) != 8 || fwrite(hdr, 1, hdr_len, ofp) != hdr_len) ok = 0;
+            for (int t = 0; t < tcount && ok; t++) {
+                if (fwrite(blobs[t], 1, blens[t], ofp) != blens[t]) ok = 0;
+            }
+            fclose(ofp);
+            if (ok && MoveFileExA(tmp_path, cache_path, MOVEFILE_REPLACE_EXISTING)) {
+                snprintf(out_path, out_cap, "%s", cache_path);
+            } else {
+                DeleteFileA(tmp_path);
+                ok = 0;
+            }
+        } else {
+            ok = 0;
+        }
+    }
+
+    for (int t = 0; t < tcount; t++) free(blobs[t]);
+    free(blobs);
+    free(blens);
+    free(hdr);
+    return ok ? 1 : 0;
+}
+
 int32_t huiyu_sd_upscaler_open(
     const char *runtime_dir,
     const char *backend,
@@ -4470,6 +4960,11 @@ int32_t huiyu_sd_upscaler_open(
     char norm_model[MAX_PATH];
     snprintf(norm_model, sizeof(norm_model), "%s", model_path);
     normalize_slashes(norm_model);
+    char folded_model[MAX_PATH];
+    if (maybe_fold_mosr_gps_pth(norm_model, folded_model, sizeof(folded_model))) {
+        snprintf(norm_model, sizeof(norm_model), "%s", folded_model);
+        normalize_slashes(norm_model);
+    }
 
     int32_t st = g_upscaler_api.sd_opt_set_string(opt, "model_path", norm_model);
     if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "backend", backend);
