@@ -637,6 +637,29 @@ int32_t huiyu_sd_pipe_close(uint64_t pipe_handle) {
     return 0;
 }
 
+static int sd_utf8_to_wide_buf(const char *utf8, wchar_t *out, int out_cap) {
+    if (utf8 == NULL || out == NULL || out_cap <= 0) return -1;
+    int n = MultiByteToWideChar(CP_UTF8, 0, utf8, -1, out, out_cap);
+    if (n <= 0 || n > out_cap) return -1;
+    return n - 1;
+}
+
+static BOOL sd_delete_file_utf8(const char *path_utf8) {
+    wchar_t wpath[MAX_PATH * 2];
+    if (sd_utf8_to_wide_buf(path_utf8, wpath, (int)(sizeof(wpath) / sizeof(wpath[0]))) < 0) {
+        return FALSE;
+    }
+    return DeleteFileW(wpath);
+}
+
+static BOOL sd_move_file_replace_utf8(const char *src_utf8, const char *dst_utf8) {
+    wchar_t wsrc[MAX_PATH * 2];
+    wchar_t wdst[MAX_PATH * 2];
+    if (sd_utf8_to_wide_buf(src_utf8, wsrc, (int)(sizeof(wsrc) / sizeof(wsrc[0]))) < 0) return FALSE;
+    if (sd_utf8_to_wide_buf(dst_utf8, wdst, (int)(sizeof(wdst) / sizeof(wdst[0]))) < 0) return FALSE;
+    return MoveFileExW(wsrc, wdst, MOVEFILE_REPLACE_EXISTING);
+}
+
 typedef struct {
     HANDLE process;
     HANDLE job;
@@ -655,22 +678,30 @@ int32_t huiyu_sd_spawn_self_worker(
     *out_proc = 0;
     *out_pid = 0;
 
-    char exe_path[MAX_PATH];
-    DWORD n = GetModuleFileNameA(NULL, exe_path, MAX_PATH);
-    if (n == 0 || n >= MAX_PATH) {
+    wchar_t wexe_path[MAX_PATH * 2];
+    DWORD n = GetModuleFileNameW(NULL, wexe_path, (DWORD)(sizeof(wexe_path) / sizeof(wexe_path[0])));
+    if (n == 0 || n >= (DWORD)(sizeof(wexe_path) / sizeof(wexe_path[0]))) {
         return -2;
     }
 
-    char cmdline[1024];
-    int written = snprintf(cmdline, sizeof(cmdline), "\"%s\" %s %s", exe_path, arg1, arg2);
-    if (written <= 0 || (size_t)written >= sizeof(cmdline)) {
+    wchar_t warg1[512];
+    wchar_t warg2[512];
+    if (sd_utf8_to_wide_buf(arg1, warg1, (int)(sizeof(warg1) / sizeof(warg1[0]))) < 0 ||
+        sd_utf8_to_wide_buf(arg2, warg2, (int)(sizeof(warg2) / sizeof(warg2[0]))) < 0) {
         return -3;
     }
 
-    // Clear GGML_BACKEND_PATH before creating child so ggml only loads pinned backends.
-    SetEnvironmentVariableA("GGML_BACKEND_PATH", NULL);
+    wchar_t wcmdline[2048];
+    int written = _snwprintf(wcmdline, sizeof(wcmdline) / sizeof(wcmdline[0]), L"\"%ls\" %ls %ls", wexe_path, warg1, warg2);
+    if (written <= 0 || (size_t)written >= sizeof(wcmdline) / sizeof(wcmdline[0])) {
+        return -3;
+    }
+    wcmdline[(sizeof(wcmdline) / sizeof(wcmdline[0])) - 1] = L'\0';
 
-    HANDLE job = CreateJobObjectA(NULL, NULL);
+    // Clear GGML_BACKEND_PATH before creating child so ggml only loads pinned backends.
+    SetEnvironmentVariableW(L"GGML_BACKEND_PATH", NULL);
+
+    HANDLE job = CreateJobObjectW(NULL, NULL);
     if (job != NULL) {
         JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli;
         memset(&jeli, 0, sizeof(jeli));
@@ -678,15 +709,15 @@ int32_t huiyu_sd_spawn_self_worker(
         SetInformationJobObject(job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli));
     }
 
-    STARTUPINFOA si;
+    STARTUPINFOW si;
     PROCESS_INFORMATION pi;
     memset(&si, 0, sizeof(si));
     memset(&pi, 0, sizeof(pi));
     si.cb = sizeof(si);
 
-    BOOL ok = CreateProcessA(
-        exe_path,
-        cmdline,
+    BOOL ok = CreateProcessW(
+        wexe_path,
+        wcmdline,
         NULL,
         NULL,
         FALSE,
@@ -5328,10 +5359,10 @@ static int maybe_fold_mosr_gps_pth(const char *src_path, char *out_path, size_t 
                 if (fwrite(blobs[t], 1, blens[t], ofp) != blens[t]) ok = 0;
             }
             fclose(ofp);
-            if (ok && MoveFileExA(tmp_path, cache_path, MOVEFILE_REPLACE_EXISTING)) {
+            if (ok && sd_move_file_replace_utf8(tmp_path, cache_path)) {
                 snprintf(out_path, out_cap, "%s", cache_path);
             } else {
-                DeleteFileA(tmp_path);
+                sd_delete_file_utf8(tmp_path);
                 ok = 0;
             }
         } else {
@@ -5873,6 +5904,12 @@ static bool c_seedvr2_allow_file(const char *path, int32_t action, void *user_da
     return false;
 }
 
+static volatile LONG g_seedvr2_dgl_cancel = 0;
+
+void huiyu_sd_seedvr2_dgl_cancel(void) {
+    InterlockedExchange(&g_seedvr2_dgl_cancel, 1);
+}
+
 static void dgl_escape_str(const char *src, char *dst, size_t cap) {
     size_t out = 0;
     if (src == NULL || dst == NULL || cap == 0) return;
@@ -6073,16 +6110,27 @@ int32_t huiyu_sd_seedvr2_dgl(
     /* Write DGL program to a unique temp file and invoke isolated sd-cli.exe -M dgl.
      * Running in a child process avoids Windows ggml.dll/stable-diffusion.dll basename
      * collisions with _runners/sd-cpp and guarantees 100% CUDA VRAM reclamation on exit. */
-    char tmp_dir[MAX_PATH];
-    DWORD td_len = GetTempPathA(sizeof(tmp_dir), tmp_dir);
-    if (td_len == 0 || td_len >= sizeof(tmp_dir) - 48) {
-        copy_err("GetTempPathA failed for SeedVR2 DGL script", err_buf, err_cap);
+    InterlockedExchange(&g_seedvr2_dgl_cancel, 0);
+
+    wchar_t wtmp_dir[MAX_PATH * 2];
+    DWORD td_len = GetTempPathW((DWORD)(sizeof(wtmp_dir) / sizeof(wtmp_dir[0])), wtmp_dir);
+    if (td_len == 0 || td_len >= (DWORD)(sizeof(wtmp_dir) / sizeof(wtmp_dir[0])) - 64) {
+        copy_err("GetTempPathW failed for SeedVR2 DGL script", err_buf, err_cap);
         return -21;
     }
-    char script_path[MAX_PATH];
-    snprintf(script_path, sizeof(script_path), "%shuiyu-seedvr2-%lu-%llu.dgl",
-             tmp_dir, (unsigned long)GetCurrentProcessId(), (unsigned long long)t0.QuadPart);
-    FILE *sfp = fopen(script_path, "wb");
+    wchar_t wscript_path[MAX_PATH * 2];
+    int sw = _snwprintf(
+        wscript_path, sizeof(wscript_path) / sizeof(wscript_path[0]),
+        L"%lshuiyu-seedvr2-%lu-%llu.dgl",
+        wtmp_dir, (unsigned long)GetCurrentProcessId(), (unsigned long long)t0.QuadPart
+    );
+    if (sw <= 0 || (size_t)sw >= sizeof(wscript_path) / sizeof(wscript_path[0])) {
+        copy_err("SeedVR2 DGL temp script path overflow", err_buf, err_cap);
+        return -21;
+    }
+    wscript_path[(sizeof(wscript_path) / sizeof(wscript_path[0])) - 1] = L'\0';
+
+    FILE *sfp = _wfopen(wscript_path, L"wb");
     if (!sfp) {
         copy_err("failed to write temporary SeedVR2 DGL script", err_buf, err_cap);
         return -21;
@@ -6090,18 +6138,42 @@ int32_t huiyu_sd_seedvr2_dgl(
     size_t written = fwrite(dgl, 1, (size_t)n, sfp);
     fclose(sfp);
     if (written != (size_t)n) {
-        DeleteFileA(script_path);
+        DeleteFileW(wscript_path);
         copy_err("short write on temporary SeedVR2 DGL script", err_buf, err_cap);
         return -21;
     }
 
-    char cmdline[MAX_PATH * 4];
-    if (check_only != 0) {
-        snprintf(cmdline, sizeof(cmdline), "\"%s\" -M dgl --script \"%s\" --check", cli_exe, script_path);
-    } else {
-        snprintf(cmdline, sizeof(cmdline), "\"%s\" -M dgl --script \"%s\" --mmap --vae-tiling --vae-tile-size 512 --backend %s",
-                 cli_exe, script_path, backend);
+    char work_dir[MAX_PATH];
+    snprintf(work_dir, sizeof(work_dir), "%s", runtime_dir);
+    normalize_slashes(work_dir);
+
+    wchar_t wcli_exe[MAX_PATH * 2];
+    wchar_t wwork_dir[MAX_PATH * 2];
+    wchar_t wbackend[128];
+    if (sd_utf8_to_wide_buf(cli_exe, wcli_exe, (int)(sizeof(wcli_exe) / sizeof(wcli_exe[0]))) < 0 ||
+        sd_utf8_to_wide_buf(work_dir, wwork_dir, (int)(sizeof(wwork_dir) / sizeof(wwork_dir[0]))) < 0 ||
+        sd_utf8_to_wide_buf(backend, wbackend, (int)(sizeof(wbackend) / sizeof(wbackend[0]))) < 0) {
+        DeleteFileW(wscript_path);
+        copy_err("UTF-8 to UTF-16 conversion failed for SeedVR2 DGL subprocess", err_buf, err_cap);
+        return -21;
     }
+
+    wchar_t wcmdline[MAX_PATH * 6];
+    int cw = 0;
+    if (check_only != 0) {
+        cw = _snwprintf(wcmdline, sizeof(wcmdline) / sizeof(wcmdline[0]),
+            L"\"%ls\" -M dgl --script \"%ls\" --check", wcli_exe, wscript_path);
+    } else {
+        cw = _snwprintf(wcmdline, sizeof(wcmdline) / sizeof(wcmdline[0]),
+            L"\"%ls\" -M dgl --script \"%ls\" --mmap --vae-tiling --vae-tile-size 512 --backend %ls",
+            wcli_exe, wscript_path, wbackend);
+    }
+    if (cw <= 0 || (size_t)cw >= sizeof(wcmdline) / sizeof(wcmdline[0])) {
+        DeleteFileW(wscript_path);
+        copy_err("SeedVR2 DGL command line overflow", err_buf, err_cap);
+        return -21;
+    }
+    wcmdline[(sizeof(wcmdline) / sizeof(wcmdline[0])) - 1] = L'\0';
 
     SECURITY_ATTRIBUTES sa;
     memset(&sa, 0, sizeof(sa));
@@ -6109,13 +6181,21 @@ int32_t huiyu_sd_seedvr2_dgl(
     sa.bInheritHandle = TRUE;
     HANDLE pipe_r = NULL, pipe_w = NULL;
     if (!CreatePipe(&pipe_r, &pipe_w, &sa, 0)) {
-        DeleteFileA(script_path);
+        DeleteFileW(wscript_path);
         copy_err("CreatePipe failed for SeedVR2 DGL subprocess", err_buf, err_cap);
         return -22;
     }
     SetHandleInformation(pipe_r, HANDLE_FLAG_INHERIT, 0);
 
-    STARTUPINFOA si;
+    HANDLE job = CreateJobObjectW(NULL, NULL);
+    if (job != NULL) {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli;
+        memset(&jeli, 0, sizeof(jeli));
+        jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        SetInformationJobObject(job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli));
+    }
+
+    STARTUPINFOW si;
     PROCESS_INFORMATION pi;
     memset(&si, 0, sizeof(si));
     memset(&pi, 0, sizeof(pi));
@@ -6126,57 +6206,112 @@ int32_t huiyu_sd_seedvr2_dgl(
     si.hStdError = pipe_w;
     si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
 
-    char work_dir[MAX_PATH];
-    snprintf(work_dir, sizeof(work_dir), "%s", runtime_dir);
-    normalize_slashes(work_dir);
-
-    BOOL ok_proc = CreateProcessA(
-        NULL, cmdline, NULL, NULL, TRUE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, NULL, work_dir, &si, &pi
+    BOOL ok_proc = CreateProcessW(
+        NULL, wcmdline, NULL, NULL, TRUE,
+        CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS | CREATE_SUSPENDED,
+        NULL, wwork_dir, &si, &pi
     );
     CloseHandle(pipe_w);
     if (!ok_proc) {
         CloseHandle(pipe_r);
-        DeleteFileA(script_path);
+        if (job != NULL) CloseHandle(job);
+        DeleteFileW(wscript_path);
         copy_err("failed to launch sd-cli.exe for SeedVR2 DGL", err_buf, err_cap);
         return -23;
     }
+
+    if (job != NULL) {
+        AssignProcessToJobObject(job, pi.hProcess);
+    }
+    ResumeThread(pi.hThread);
 
     char log_tail[1024];
     size_t log_len = 0;
     log_tail[0] = '\0';
     char rbuf[512];
-    DWORD got = 0;
-    while (ReadFile(pipe_r, rbuf, sizeof(rbuf) - 1, &got, NULL) && got > 0) {
-        rbuf[got] = '\0';
-        if (log_len + got < sizeof(log_tail) - 1) {
-            memcpy(log_tail + log_len, rbuf, got);
-            log_len += got;
-            log_tail[log_len] = '\0';
-        } else {
-            size_t keep = sizeof(log_tail) / 2;
-            if (got >= sizeof(log_tail) - 1) {
-                memcpy(log_tail, rbuf + (got - (sizeof(log_tail) - 1)), sizeof(log_tail) - 1);
-                log_len = sizeof(log_tail) - 1;
+    ULONGLONG start_tick = GetTickCount64();
+    ULONGLONG timeout_ms = (check_only != 0) ? 60000ULL : 900000ULL;
+    int cancelled = 0;
+    int timed_out = 0;
+
+    for (;;) {
+        DWORD avail = 0;
+        while (PeekNamedPipe(pipe_r, NULL, 0, NULL, &avail, NULL) && avail > 0) {
+            DWORD to_read = avail < (DWORD)(sizeof(rbuf) - 1) ? avail : (DWORD)(sizeof(rbuf) - 1);
+            DWORD got = 0;
+            if (!ReadFile(pipe_r, rbuf, to_read, &got, NULL) || got == 0) break;
+            rbuf[got] = '\0';
+            if (log_len + got < sizeof(log_tail) - 1) {
+                memcpy(log_tail + log_len, rbuf, got);
+                log_len += got;
+                log_tail[log_len] = '\0';
             } else {
-                memmove(log_tail, log_tail + (log_len > keep ? log_len - keep : 0),
-                        log_len > keep ? keep : log_len);
-                log_len = log_len > keep ? keep : log_len;
-                size_t space = sizeof(log_tail) - 1 - log_len;
-                size_t cp = got < space ? got : space;
-                memcpy(log_tail + log_len, rbuf, cp);
-                log_len += cp;
+                size_t keep = sizeof(log_tail) / 2;
+                if (got >= sizeof(log_tail) - 1) {
+                    memcpy(log_tail, rbuf + (got - (sizeof(log_tail) - 1)), sizeof(log_tail) - 1);
+                    log_len = sizeof(log_tail) - 1;
+                } else {
+                    memmove(log_tail, log_tail + (log_len > keep ? log_len - keep : 0),
+                            log_len > keep ? keep : log_len);
+                    log_len = log_len > keep ? keep : log_len;
+                    size_t space = sizeof(log_tail) - 1 - log_len;
+                    size_t cp = got < space ? got : space;
+                    memcpy(log_tail + log_len, rbuf, cp);
+                    log_len += cp;
+                }
+                log_tail[log_len] = '\0';
             }
-            log_tail[log_len] = '\0';
+        }
+
+        if (InterlockedCompareExchange(&g_seedvr2_dgl_cancel, 0, 0) != 0) {
+            cancelled = 1;
+            if (job != NULL) TerminateJobObject(job, 1);
+            else TerminateProcess(pi.hProcess, 1);
+            WaitForSingleObject(pi.hProcess, 3000);
+            break;
+        }
+        if (GetTickCount64() - start_tick >= timeout_ms) {
+            timed_out = 1;
+            if (job != NULL) TerminateJobObject(job, 1);
+            else TerminateProcess(pi.hProcess, 1);
+            WaitForSingleObject(pi.hProcess, 3000);
+            break;
+        }
+
+        DWORD w = WaitForSingleObject(pi.hProcess, 200);
+        if (w == WAIT_OBJECT_0) {
+            // Drain any remaining pipe output after process exit
+            while (PeekNamedPipe(pipe_r, NULL, 0, NULL, &avail, NULL) && avail > 0) {
+                DWORD to_read = avail < (DWORD)(sizeof(rbuf) - 1) ? avail : (DWORD)(sizeof(rbuf) - 1);
+                DWORD got = 0;
+                if (!ReadFile(pipe_r, rbuf, to_read, &got, NULL) || got == 0) break;
+                rbuf[got] = '\0';
+                if (log_len + got < sizeof(log_tail) - 1) {
+                    memcpy(log_tail + log_len, rbuf, got);
+                    log_len += got;
+                    log_tail[log_len] = '\0';
+                }
+            }
+            break;
         }
     }
+
     CloseHandle(pipe_r);
-    WaitForSingleObject(pi.hProcess, INFINITE);
     DWORD exit_code = 1;
     GetExitCodeProcess(pi.hProcess, &exit_code);
     CloseHandle(pi.hThread);
     CloseHandle(pi.hProcess);
-    DeleteFileA(script_path);
+    if (job != NULL) CloseHandle(job);
+    DeleteFileW(wscript_path);
 
+    if (cancelled) {
+        copy_err("sd-cli SeedVR2 DGL cancelled", err_buf, err_cap);
+        return -25;
+    }
+    if (timed_out) {
+        copy_err("sd-cli SeedVR2 DGL timed out and was terminated", err_buf, err_cap);
+        return -26;
+    }
     if (exit_code != 0) {
         copy_err(log_len > 0 ? log_tail : "sd-cli SeedVR2 DGL exited with non-zero status", err_buf, err_cap);
         return check_only != 0 ? -22 : -24;
