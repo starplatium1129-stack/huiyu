@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <wincodec.h>
 #include <mmsystem.h>
+#include <commdlg.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -156,6 +157,47 @@ cleanup:
     return rc;
 }
 
+int32_t huiyu_media_decode_file_rgba(
+    const uint8_t *path_utf8,
+    uint64_t path_len,
+    uint32_t max_w,
+    uint32_t max_h,
+    uint8_t *dst_rgba,
+    uint64_t dst_cap,
+    uint32_t *out_w,
+    uint32_t *out_h
+) {
+    if (!path_utf8 || path_len == 0 || !dst_rgba || !out_w || !out_h) return -1;
+    wchar_t path_w[4096];
+    int n = MultiByteToWideChar(CP_UTF8, 0, (const char *)path_utf8, (int)path_len, path_w, 4095);
+    if (n <= 0) return -2;
+    path_w[n] = L'\0';
+
+    HANDLE h = CreateFileW(path_w, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (h == INVALID_HANDLE_VALUE) return -3;
+    LARGE_INTEGER sz;
+    if (!GetFileSizeEx(h, &sz) || sz.QuadPart <= 0 || sz.QuadPart > (32LL * 1024LL * 1024LL)) {
+        CloseHandle(h);
+        return -4;
+    }
+    uint64_t len = (uint64_t)sz.QuadPart;
+    uint8_t *buf = (uint8_t *)malloc((size_t)len);
+    if (!buf) {
+        CloseHandle(h);
+        return -5;
+    }
+    DWORD got = 0;
+    BOOL ok = ReadFile(h, buf, (DWORD)len, &got, NULL);
+    CloseHandle(h);
+    if (!ok || (uint64_t)got != len) {
+        free(buf);
+        return -6;
+    }
+    int32_t rc = huiyu_media_decode_rgba(buf, len, max_w, max_h, dst_rgba, dst_cap, out_w, out_h);
+    free(buf);
+    return rc;
+}
+
 int32_t huiyu_media_play_wav(const uint8_t *wav, uint64_t len) {
     if (!wav || len < 44ULL || len > (64ULL * 1024ULL * 1024ULL)) {
         return -1;
@@ -179,4 +221,86 @@ void huiyu_media_stop_wav(void) {
         free(g_active_wav_buf);
         g_active_wav_buf = NULL;
     }
+}
+
+static int32_t huiyu_utf8_to_wide(const uint8_t *src, uint64_t len, wchar_t *dst, int dst_cap) {
+    if (!dst || dst_cap <= 0) return 0;
+    dst[0] = L'\0';
+    if (!src || len == 0) return 0;
+    int written = MultiByteToWideChar(CP_UTF8, 0, (const char *)src, (int)len, dst, dst_cap - 1);
+    if (written < 0) written = 0;
+    dst[written] = L'\0';
+    return (int32_t)written;
+}
+
+int32_t huiyu_media_open_file_dialog(
+    const uint8_t *title_utf8,
+    uint64_t title_len,
+    uint8_t *out_path_utf8,
+    uint64_t out_cap,
+    uint64_t *out_len
+) {
+    if (!out_path_utf8 || out_cap == 0 || !out_len) return -1;
+    *out_len = 0;
+    wchar_t title_w[256];
+    huiyu_utf8_to_wide(title_utf8, title_len, title_w, 256);
+
+    wchar_t file_buf[4096];
+    file_buf[0] = L'\0';
+
+    OPENFILENAMEW ofn;
+    memset(&ofn, 0, sizeof(ofn));
+    ofn.lStructSize = sizeof(ofn);
+    ofn.lpstrFilter = L"Images & PSD\0*.png;*.jpg;*.jpeg;*.webp;*.psd\0All Files\0*.*\0";
+    ofn.lpstrFile = file_buf;
+    ofn.nMaxFile = 4096;
+    ofn.lpstrTitle = title_w[0] ? title_w : NULL;
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR | OFN_HIDEREADONLY;
+
+    if (!GetOpenFileNameW(&ofn)) {
+        return 1; // Cancelled
+    }
+    int need = WideCharToMultiByte(CP_UTF8, 0, file_buf, -1, NULL, 0, NULL, NULL);
+    if (need <= 1 || (uint64_t)(need - 1) > out_cap) return -2;
+    int written = WideCharToMultiByte(CP_UTF8, 0, file_buf, -1, (char *)out_path_utf8, (int)out_cap, NULL, NULL);
+    if (written <= 1) return -3;
+    *out_len = (uint64_t)(written - 1);
+    return 0;
+}
+
+int32_t huiyu_media_save_file_dialog(
+    const uint8_t *title_utf8,
+    uint64_t title_len,
+    const uint8_t *default_name_utf8,
+    uint64_t default_name_len,
+    uint8_t *out_path_utf8,
+    uint64_t out_cap,
+    uint64_t *out_len
+) {
+    if (!out_path_utf8 || out_cap == 0 || !out_len) return -1;
+    *out_len = 0;
+    wchar_t title_w[256];
+    huiyu_utf8_to_wide(title_utf8, title_len, title_w, 256);
+
+    wchar_t file_buf[4096];
+    huiyu_utf8_to_wide(default_name_utf8, default_name_len, file_buf, 4096);
+
+    OPENFILENAMEW ofn;
+    memset(&ofn, 0, sizeof(ofn));
+    ofn.lStructSize = sizeof(ofn);
+    ofn.lpstrFilter = L"PSD / PNG\0*.psd;*.png\0All Files\0*.*\0";
+    ofn.lpstrFile = file_buf;
+    ofn.nMaxFile = 4096;
+    ofn.lpstrTitle = title_w[0] ? title_w : NULL;
+    ofn.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+
+    if (!GetSaveFileNameW(&ofn)) {
+        return 1; // Cancelled
+    }
+    int need = WideCharToMultiByte(CP_UTF8, 0, file_buf, -1, NULL, 0, NULL, NULL);
+    if (need <= 1 || (uint64_t)(need - 1) > out_cap) return -2;
+    int written = WideCharToMultiByte(CP_UTF8, 0, file_buf, -1, (char *)out_path_utf8, (int)out_cap, NULL, NULL);
+    if (written <= 1) return -3;
+    *out_len = (uint64_t)(written - 1);
+    return 0;
 }

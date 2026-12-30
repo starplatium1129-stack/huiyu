@@ -31,27 +31,31 @@ pub fn pill_style<Msg>(mut v: ui.View<Msg>, bg: ui.Color, fg: ui.Color) -> ui.St
 pub fn card_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
     v.style(ui.Style {
         bg: .Some(p.bg_surface),
-        corners: .Squircle,
-        radius: RADIUS_LG,
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_LG),
         pad: ui.Insets.all(SPACE_LG),
-        border_w: 1.0,
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
         border: .Some(p.border_soft),
-        shadow_blur: if p.is_dark { 20.0 } else { 14.0 },
-        shadow_dy: 8.0,
+        shadow_blur: if p.is_pixel { 0.0 } else if p.is_dark { 20.0 } else { 14.0 },
+        shadow_dy: if p.is_pixel { 4.0 } else { 8.0 },
         shadow_alpha: if p.is_dark { 0.32 } else { 0.09 },
-        glass: .Surface,
-        glass_rim: .Some(ui.GlassRim {
-            width: 0.75,
-            glow_spread: 5.0,
-            glow: if p.is_dark { 0.03 } else { 0.0 },
-            sheen: 0.55,
-            corner: 0.45,
-            wash: if p.is_dark { 0.015 } else { 0.0 },
-        }),
+        glass: if p.is_pixel { .Flat } else { .Surface },
+        glass_rim: if p.is_pixel {
+            .None
+        } else {
+            .Some(ui.GlassRim {
+                width: 0.75,
+                glow_spread: 5.0,
+                glow: if p.is_dark { 0.03 } else { 0.0 },
+                sheen: 0.55,
+                corner: 0.45,
+                wash: if p.is_dark { 0.015 } else { 0.0 },
+            })
+        },
         animate: true,
         fade_enter: true,
         fade_exit: true,
-        enter_dy: 14.0,
+        enter_dy: MOTION_ENTER_DY_MD,
     })
 }
 
@@ -82,13 +86,13 @@ pub fn elevated_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
     v.style(ui.Style {
         bg: .Some(p.bg_elevated),
         hover_bg: .Some(p.bg_hover),
-        corners: .Squircle,
-        radius: RADIUS_MD,
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_MD),
         pad: ui.Insets.xy(SPACE_MD, SPACE_SM),
-        border_w: 1.0,
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
         border: .Some(p.border_soft),
         hover_border: .Some(p.border_strong),
-        shadow_blur: 8.0,
+        shadow_blur: if p.is_pixel { 0.0 } else { 8.0 },
         shadow_dy: 3.0,
         shadow_alpha: if p.is_dark { 0.22 } else { 0.06 },
         animate: true,
@@ -100,18 +104,22 @@ pub fn btn_primary_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
         bg: .Some(p.accent),
         hover_bg: .Some(p.accent_hover),
         pressed_bg: .Some(p.accent),
-        gradient: .Some(ui.Gradient {
-            from: p.accent,
-            to: p.accent_hover,
-            vertical: false,
-            rim_alpha: 0.32,
-        }),
+        gradient: if p.is_pixel {
+            .None
+        } else {
+            .Some(ui.Gradient {
+                from: p.accent,
+                to: p.accent_hover,
+                vertical: false,
+                rim_alpha: 0.32,
+            })
+        },
         color: .Some(p.on_primary),
-        corners: .Squircle,
-        radius: RADIUS_SM,
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_SM),
         pad: ui.Insets.xy(15.0, 9.0),
-        font: ui.Font.sized(13.0, ui.FACE_SEMIBOLD),
-        shadow_blur: 14.0,
+        font: font_label_strong(),
+        shadow_blur: if p.is_pixel { 0.0 } else { 14.0 },
         shadow_dy: 4.0,
         shadow_alpha: if p.is_dark { 0.28 } else { 0.14 },
         animate: true,
@@ -125,10 +133,10 @@ pub fn btn_secondary_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
         pressed_bg: .Some(p.accent_soft),
         color: .Some(p.text_primary),
         hover_color: .Some(p.accent),
-        corners: .Squircle,
-        radius: RADIUS_SM,
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_SM),
         pad: ui.Insets.xy(12.0, 7.5),
-        border_w: 1.0,
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
         border: .Some(p.border_strong),
         hover_border: .Some(p.accent),
         font: ui.Font.sized(12.5, ui.FACE_MEDIUM),

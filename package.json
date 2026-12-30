@@ -26,7 +26,7 @@
     "build:blood": "powershell -ExecutionPolicy Bypass -File scripts/build-blood-installer.ps1 -SkipNsis",
     "package:blood": "powershell -ExecutionPolicy Bypass -File scripts/build-blood-installer.ps1",
     "switch:blood": "powershell -ExecutionPolicy Bypass -File scripts/switch-to-blood-main.ps1 -Launch",
-    "check:blood": "powershell -NoProfile -Command \"Set-Location blood-runtime; blood check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint\"",
+    "check:blood": "powershell -NoProfile -Command \"Set-Location blood-runtime; blood check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Set-Location ui; blood check --frozen; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint --frozen; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood test --frozen\"",
     "predev": "npm run build:runtime",
     "dev": "vite",
     "prebuild": "npm run build:runtime",

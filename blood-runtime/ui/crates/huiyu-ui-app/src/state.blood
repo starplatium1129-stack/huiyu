@@ -15,11 +15,51 @@ pub enum WinId {
 
 @derive(Copy, Eq, Show)
 pub enum StudioTab {
+    Home
+    PromptBuilder
     Catalog
     Gallery
     Chat
     Relations
+    Control
+    Resources
+    Guide
     VideoSettings
+}
+
+@derive(Copy, Eq, Show)
+pub enum HomeMuse {
+    Nene
+    Natsume
+}
+
+@derive(Copy, Eq, Show)
+pub enum DirectorMode {
+    Basic
+    Pro
+}
+
+@derive(Copy, Eq, Show)
+pub enum MaterialTab {
+    Characters
+    Scenes
+    Story
+    History
+}
+
+@derive(Copy, Eq, Show)
+pub enum CharSource {
+    Studio
+    Popular
+    Unbound
+}
+
+@derive(Copy, Eq, Show)
+pub enum InspectorTab {
+    Render
+    Image
+    Prompt
+    Tasks
 }
 
 @derive(Eq, Show)
@@ -32,9 +72,33 @@ pub enum Msg {
     ToggleWindow(WinId)
     CloseWindow(WinId)
     SetStudioTab(StudioTab)
-    // QuickGen
+    SelectHomeMuse(HomeMuse)
+    ToggleMoreMenu
+    CloseMoreMenu
+    // QuickGen / Phase D3 PromptBuilder Probe
     SetPrompt(str)
     SetNegPrompt(str)
+    PromptImeAction(huiyu_ui_kit.ImeEditorAction)
+    ToggleTagPopover
+    CloseTagPopover
+    InsertTagSuggestion(str)
+    ToggleBlueprintSelect
+    CloseBlueprintSelect
+    PickBlueprint(u64)
+    SetStepsSlider(f32)
+    SetCfgSlider(f32)
+    PickReferenceFile
+    SetDirectorMode(DirectorMode)
+    SetMaterialTab(MaterialTab)
+    SetCharSource(CharSource)
+    SetInspectorTab(InspectorTab)
+    SelectDirectorChar(HomeMuse)
+    ToggleDirectorTrait(str)
+    ToggleCharLora
+    ToggleFocusMode
+    ToggleMaterialsRail
+    ToggleInspectorRail
+    SelectResolution(u64)
     CycleModel
     SwitchModelNow
     CycleLora
@@ -66,10 +130,20 @@ pub enum Msg {
     SendChat
     PlayVoiceSample
     StopVoice
-    // Relations (Stage B3 real `/api/catalog/relations`)
+    // Relations / Phase D3 Node Graph + Multiline Chinese IME Modal Probe
     SetRelQuery(str)
     LoadRelationsNow
     SelectGraphNode(str)
+    GraphEvent(huiyu_ui_kit.GraphInteraction)
+    CloseGraphContextMenu
+    PickGraphContextAction(str)
+    OpenNodeEditModal
+    CloseNodeEditModal
+    SaveNodeEditModal
+    NodeNoteImeAction(huiyu_ui_kit.ImeEditorAction)
+    ToggleNodeRoleSelect
+    CloseNodeRoleSelect
+    PickNodeRole(u64)
     // Video & Settings
     TriggerVideoSelfTest
     Quit
@@ -128,7 +202,22 @@ pub struct MonitorData {
 
 pub struct QuickGenData {
     pub prompt: str = "masterpiece, best quality, 1girl, solo, anime, sakura atelier"
+    pub prompt_editor: huiyu_ui_kit.MultilineImeEditor = huiyu_ui_kit.MultilineImeEditor.new("masterpiece, best quality, 1girl, solo\nanime, sakura atelier, 温暖光影")
     pub neg_prompt: str = "lowres, worst quality, blurry"
+    pub director_mode: DirectorMode = .Basic
+    pub material_tab: MaterialTab = .Characters
+    pub char_source: CharSource = .Studio
+    pub inspector_tab: InspectorTab = .Render
+    pub selected_char: HomeMuse = .Nene
+    pub selected_scene_title: str = "樱花画室"
+    pub active_traits: Vec<str> = ["白发", "紫瞳", "樱花飘落"]
+    pub use_char_lora: bool = true
+    pub focus_mode: bool = false
+    pub materials_collapsed: bool = false
+    pub inspector_collapsed: bool = false
+    pub tag_popover_open: bool = false
+    pub blueprint_select: huiyu_ui_kit.SelectState = huiyu_ui_kit.SelectState {}
+    pub picked_file_path: str = ""
     pub models: Vec<str> = []
     pub active_model_id: str = ""
     pub model_ix: u64 = 0u64
@@ -137,7 +226,9 @@ pub struct QuickGenData {
     pub lora_ix: u64 = 0u64
     pub res_ix: u64 = 0u64
     pub steps_ix: u64 = 0u64
+    pub steps_val: f32 = 8.0
     pub cfg_ix: u64 = 0u64
+    pub cfg_val: f32 = 1.0
     pub active_job_id: str = ""
     pub last_finished_job_id: str = ""
     pub loaded_result_job_id: str = ""
@@ -146,6 +237,7 @@ pub struct QuickGenData {
     pub total_steps: u64 = 8u64
     pub sampling_ms: u64 = 0u64
     pub preview_tex: ui.ImageId = ui.ImageId.none()
+    pub preview_slot: huiyu_ui_kit.FrameSurfaceSlot = huiyu_ui_kit.FrameSurfaceSlot.empty()
     pub preview_w: u32 = 0u32
     pub preview_h: u32 = 0u32
     pub sse_events_seen: u64 = 0u64
@@ -164,7 +256,21 @@ pub struct ResourcesData {
 }
 
 pub struct StudioData {
-    pub active_tab: StudioTab = .Catalog
+    pub active_tab: StudioTab = .Home
+    pub home_muse: HomeMuse = .Nene
+    pub more_menu_open: bool = false
+    pub hero_nene_tex: ui.ImageId = ui.ImageId.none()
+    pub hero_natsume_tex: ui.ImageId = ui.ImageId.none()
+    pub nene_portrait_tex: ui.ImageId = ui.ImageId.none()
+    pub natsume_portrait_tex: ui.ImageId = ui.ImageId.none()
+    pub nene_avatar_tex: ui.ImageId = ui.ImageId.none()
+    pub natsume_avatar_tex: ui.ImageId = ui.ImageId.none()
+    pub chap_draw_tex: ui.ImageId = ui.ImageId.none()
+    pub chap_scene_tex: ui.ImageId = ui.ImageId.none()
+    pub chap_video_tex: ui.ImageId = ui.ImageId.none()
+    pub chap_room_tex: ui.ImageId = ui.ImageId.none()
+    pub chap_works_tex: ui.ImageId = ui.ImageId.none()
+    pub home_art_attempted: bool = false
     // Catalog
     pub catalog_query: str = ""
     pub catalog_page: u64 = 1u64
@@ -192,7 +298,7 @@ pub struct StudioData {
     pub chat_history: Vec<ChatBubble> = []
     pub chat_ok: bool = false
     pub voice_playing: bool = false
-    // Stage B3 Relations (live `/api/catalog/relations`)
+    // Stage B3 / Phase D3 Relations (live `/api/catalog/relations` + interactive node drag & IME modal)
     pub rel_char_id: str = "nene"
     pub rel_query_input: str = "nene"
     pub rel_work_title: str = ""
@@ -201,6 +307,13 @@ pub struct StudioData {
     pub graph_nodes: Vec<huiyu_ui_kit.GraphNode> = []
     pub graph_edges: Vec<huiyu_ui_kit.GraphEdge> = []
     pub selected_graph_node: str = ""
+    pub graph_vp: huiyu_ui_kit.GraphViewport = huiyu_ui_kit.GraphViewport {}
+    pub graph_ctx_open: bool = false
+    pub graph_ctx_node_id: str = ""
+    pub node_modal_open: bool = false
+    pub node_edit_id: str = ""
+    pub node_role_select: huiyu_ui_kit.SelectState = huiyu_ui_kit.SelectState {}
+    pub node_note_editor: huiyu_ui_kit.MultilineImeEditor = huiyu_ui_kit.MultilineImeEditor.new("# 角色羁绊备注\n\n支持**多行中文 IME**与*实时 Markdown 预览*。")
     // Video & Settings
     pub video_status: str = "—"
     pub video_jobs_summary: str = "—"
@@ -214,10 +327,10 @@ pub struct AppState {
     pub palette: huiyu_ui_kit.PaletteVariant = .Sakura
     pub locale: huiyu_ui_kit.Locale = .ZhCn
     pub toast_msg: str = ""
-    pub show_monitor: bool = true
-    pub show_quickgen: bool = true
-    pub show_resources: bool = true
-    pub show_studio: bool = false
+    pub show_monitor: bool = false
+    pub show_quickgen: bool = false
+    pub show_resources: bool = false
+    pub show_studio: bool = true
     pub monitor: MonitorData = MonitorData {}
     pub quickgen: QuickGenData = QuickGenData {}
     pub resources: ResourcesData = ResourcesData {}
@@ -241,10 +354,6 @@ pub fn res_label(ix: u64) -> str {
 
 pub fn steps_value(ix: u64) -> i32 {
     if ix == 1u64 { 20i32 } else if ix == 2u64 { 30i32 } else { 8i32 }
-}
-
-pub fn cfg_label(ix: u64) -> str {
-    if ix == 1u64 { "4.5" } else { "1.0" }
 }
 
 pub fn zoom_label(ix: u64) -> str {
@@ -321,7 +430,66 @@ pub fn fetch_and_upload_texture(
     ui.ImageId.none()
 }
 
+priv fn upload_local_art_candidates(
+    mut s: AppState,
+    host: u64,
+    paths: [str],
+    max_w: u32,
+    max_h: u32,
+) -> ui.ImageId needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative } {
+    if host == 0u64 { return ui.ImageId.none() }
+    for i in 0u64..paths.len() {
+        if huiyu_ui_media_ffi.decode_file_rgba(paths[i], max_w, max_h) is .Some(img) {
+            let raw = ui.WindowHost.image(host, 0u64, img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
+            if raw != 0u64 {
+                s.tex_uploads += 1u64
+                return ui.ImageId { raw: raw.to_u32() }
+            }
+        }
+    }
+    ui.ImageId.none()
+}
+
+pub fn hydrate_home_art(mut s: AppState, studio_host: u64) needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative } {
+    if studio_host == 0u64 || s.studio.home_art_attempted { return }
+    s.studio.home_art_attempted = true
+    let nene_paths: [str; 4] = [
+        "assets/characters/nene-home-cg.jpg",
+        "assets/characters/nene-home-cg-1024.webp",
+        "Resources/assets/characters/nene-home-cg.jpg",
+        "Resources/assets/characters/nene-home-cg-1024.webp",
+    ]
+    let natsume_paths: [str; 4] = [
+        "assets/characters/natsume-home-cg.jpg",
+        "assets/characters/natsume-home-cg-1024.webp",
+        "Resources/assets/characters/natsume-home-cg.jpg",
+        "Resources/assets/characters/natsume-home-cg-1024.webp",
+    ]
+    let nene_port_paths: [str; 2] = ["src/assets/illustrations/nene-portrait-384.webp", "assets/characters/nene-portrait.webp"]
+    let natsume_port_paths: [str; 2] = ["src/assets/illustrations/natsume-portrait-384.webp", "assets/characters/natsume-portrait.webp"]
+    let nene_av_paths: [str; 1] = ["src/assets/illustrations/nene-avatar-256.webp"]
+    let natsume_av_paths: [str; 1] = ["src/assets/illustrations/natsume-avatar-256.webp"]
+    let draw_paths: [str; 2] = ["src/assets/illustrations/atelier-studio-768.webp", "src/assets/illustrations/atelier-create-spot-256.webp"]
+    let scene_paths: [str; 2] = ["src/assets/illustrations/home-scene-768.webp", "src/assets/illustrations/atelier-inspiration-spot-256.webp"]
+    let video_paths: [str; 1] = ["src/assets/illustrations/home-motion-768.webp"]
+    let room_paths: [str; 1] = ["src/assets/illustrations/home-room-768.webp"]
+    let works_paths: [str; 2] = ["src/assets/illustrations/home-archive-768.webp", "src/assets/illustrations/atelier-collection-spot-256.webp"]
+
+    s.studio.hero_nene_tex = upload_local_art_candidates(mut s, studio_host, nene_paths, 720u32, 405u32)
+    s.studio.hero_natsume_tex = upload_local_art_candidates(mut s, studio_host, natsume_paths, 720u32, 405u32)
+    s.studio.nene_portrait_tex = upload_local_art_candidates(mut s, studio_host, nene_port_paths, 192u32, 280u32)
+    s.studio.natsume_portrait_tex = upload_local_art_candidates(mut s, studio_host, natsume_port_paths, 192u32, 280u32)
+    s.studio.nene_avatar_tex = upload_local_art_candidates(mut s, studio_host, nene_av_paths, 64u32, 64u32)
+    s.studio.natsume_avatar_tex = upload_local_art_candidates(mut s, studio_host, natsume_av_paths, 64u32, 64u32)
+    s.studio.chap_draw_tex = upload_local_art_candidates(mut s, studio_host, draw_paths, 320u32, 200u32)
+    s.studio.chap_scene_tex = upload_local_art_candidates(mut s, studio_host, scene_paths, 320u32, 200u32)
+    s.studio.chap_video_tex = upload_local_art_candidates(mut s, studio_host, video_paths, 320u32, 200u32)
+    s.studio.chap_room_tex = upload_local_art_candidates(mut s, studio_host, room_paths, 320u32, 200u32)
+    s.studio.chap_works_tex = upload_local_art_candidates(mut s, studio_host, works_paths, 320u32, 200u32)
+}
+
 pub fn hydrate_visible_textures(mut s: AppState, studio_host: u64, gen_host: u64) needs { ui.WindowHost, std.sys.Net, huiyu_ui_media_ffi.MediaNative } {
+    hydrate_home_art(mut s, studio_host)
     // 1. Live QuickGen mid-sampling preview OR final full-res image once job finishes
     if gen_host != 0u64 {
         if !s.quickgen.active_job_id.is_empty() && s.quickgen.job_state == "running" {
@@ -329,9 +497,8 @@ pub fn hydrate_visible_textures(mut s: AppState, studio_host: u64, gen_host: u64
             let brep = huiyu_ui_kit.http_get_bytes(s.port, p_path, 600u64)
             if brep.ok && !brep.data.is_empty() {
                 if huiyu_ui_media_ffi.decode_image_rgba(brep.data.view_of(), 320u32, 320u32) is .Some(img) {
-                    let raw = ui.WindowHost.image(gen_host, s.quickgen.preview_tex.raw.to_u64(), img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
-                    if raw != 0u64 {
-                        s.quickgen.preview_tex = ui.ImageId { raw: raw.to_u32() }
+                    if s.quickgen.preview_slot.upload_rgba(gen_host, img.rgba.view_of(), img.width, img.height) {
+                        s.quickgen.preview_tex = s.quickgen.preview_slot.image_id
                         s.quickgen.preview_w = img.width
                         s.quickgen.preview_h = img.height
                         s.tex_uploads += 1u64
@@ -343,9 +510,8 @@ pub fn hydrate_visible_textures(mut s: AppState, studio_host: u64, gen_host: u64
             let brep = huiyu_ui_kit.http_get_bytes(s.port, img_path, 1500u64)
             if brep.ok && !brep.data.is_empty() {
                 if huiyu_ui_media_ffi.decode_image_rgba(brep.data.view_of(), 512u32, 512u32) is .Some(img) {
-                    let raw = ui.WindowHost.image(gen_host, s.quickgen.preview_tex.raw.to_u64(), img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
-                    if raw != 0u64 {
-                        s.quickgen.preview_tex = ui.ImageId { raw: raw.to_u32() }
+                    if s.quickgen.preview_slot.upload_rgba(gen_host, img.rgba.view_of(), img.width, img.height) {
+                        s.quickgen.preview_tex = s.quickgen.preview_slot.image_id
                         s.quickgen.preview_w = img.width
                         s.quickgen.preview_h = img.height
                         s.quickgen.loaded_result_job_id = s.quickgen.last_finished_job_id.clone()
@@ -495,6 +661,7 @@ pub fn load_relations_for(mut s: AppState, char_id: str) needs { std.sys.Net } {
                     })
                 }
             }
+            huiyu_ui_kit.ensure_graph_layout(mut nodes, 820.0, 260.0)
             s.studio.graph_nodes = nodes
             s.studio.graph_edges = edges
             s.studio.selected_graph_node = if !s.studio.graph_nodes.is_empty() { s.studio.graph_nodes[0u64].id.clone() } else { "" }
@@ -779,6 +946,15 @@ pub fn poll_gateway_state(mut s: AppState) needs { std.sys.Net } {
         s.monitor.reserved_mib = huiyu_ui_kit.json_find_u64(vram_rep.body, "reservedLeaseBytes") / 1048576u64
     } else {
         s.monitor.gateway_ok = false
+        if vram_rep.error == "connect_failed" {
+            s.resources.gateway_ok = false
+            s.resources.status_summary = vram_rep.error
+            s.studio.catalog_ok = false
+            s.studio.gallery_ok = false
+            s.studio.chat_ok = false
+            s.studio.video_ok = false
+            return
+        }
     }
 
     let caps_rep = huiyu_ui_kit.http_get(s.port, "/api/sd/capabilities")
@@ -861,14 +1037,17 @@ pub fn trigger_switch_model(mut s: AppState) needs { std.sys.Net } {
 pub fn trigger_generate(mut s: AppState) needs { std.sys.Net } {
     let w = res_width(s.quickgen.res_ix)
     let h = res_height(s.quickgen.res_ix)
-    let steps = steps_value(s.quickgen.steps_ix)
-    let cfg = cfg_label(s.quickgen.cfg_ix)
+    let steps = std.f32.round(s.quickgen.steps_val).to_i32()
+    let cfg_tenth = std.f32.round(s.quickgen.cfg_val * 10.0).to_i32()
+    let cfg_str = "${cfg_tenth / 10i32}.${cfg_tenth % 10i32}"
+    let prompt_text = s.quickgen.prompt_editor.to_text()
+    s.quickgen.prompt = prompt_text.clone()
     let loras_json = if s.quickgen.lora_ix > 0u64 && s.quickgen.lora_ix < s.quickgen.lora_paths.len() && !s.quickgen.lora_paths[s.quickgen.lora_ix].is_empty() {
         "[{\"path\":${std.json.encode(s.quickgen.lora_paths[s.quickgen.lora_ix])},\"strength\":0.8}]"
     } else {
         "[]"
     }
-    let body = "{\"width\":${w},\"height\":${h},\"steps\":${steps},\"cfg\":${cfg},\"prompt\":${std.json.encode(s.quickgen.prompt)},\"negativePrompt\":${std.json.encode(s.quickgen.neg_prompt)},\"loras\":${loras_json},\"preview\":true}"
+    let body = "{\"width\":${w},\"height\":${h},\"steps\":${steps},\"cfg\":${cfg_str},\"prompt\":${std.json.encode(prompt_text)},\"negativePrompt\":${std.json.encode(s.quickgen.neg_prompt)},\"loras\":${loras_json},\"preview\":true}"
     let rep = huiyu_ui_kit.http_post_json(s.port, "/api/sd/generate", body)
     if rep.ok {
         s.quickgen.active_job_id = huiyu_ui_kit.json_find_str(rep.body, "jobId")
@@ -879,6 +1058,169 @@ pub fn trigger_generate(mut s: AppState) needs { std.sys.Net } {
     } else {
         s.quickgen.job_state = "error"
         s.quickgen.last_message = "HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn blueprint_labels() -> Vec<str> {
+    [
+        "樱花画室 · 暖光肖像 (832×1216)",
+        "夜樱晴空 · 宁宁星夜立绘 (832×1216)",
+        "暖光咖啡厅 · 夏目日常 (1024×1024)",
+        "双人羁绊 · 宽银幕 CG (1152×1536)",
+    ]
+}
+
+pub fn apply_blueprint_preset(mut s: AppState, ix: u64) {
+    s.quickgen.blueprint_select.pick(ix)
+    if ix == 1u64 {
+        s.quickgen.selected_scene_title = "星夜教室 · 宁宁立绘"
+        s.quickgen.selected_char = .Nene
+        s.quickgen.prompt_editor.set_text("masterpiece, best quality, 1girl, solo, silver hair, violet eyes\nnight sakura sky, glowing lantern, cinematic lighting")
+        s.quickgen.res_ix = 0u64
+        s.quickgen.steps_val = 20.0
+        s.quickgen.cfg_val = 4.5
+    } else if ix == 2u64 {
+        s.quickgen.selected_scene_title = "暖光咖啡厅 · 夏目日常"
+        s.quickgen.selected_char = .Natsume
+        s.quickgen.prompt_editor.set_text("masterpiece, best quality, 1girl, warm sunlight, cafe window\namber tones, cozy afternoon, detailed anime illustration")
+        s.quickgen.res_ix = 1u64
+        s.quickgen.steps_val = 24.0
+        s.quickgen.cfg_val = 4.0
+    } else if ix == 3u64 {
+        s.quickgen.selected_scene_title = "双人羁绊 · 宽银幕 CG"
+        s.quickgen.prompt_editor.set_text("masterpiece, best quality, 2girls, sakura petals, gentle smile\natelier background, depth of field, highres")
+        s.quickgen.res_ix = 2u64
+        s.quickgen.steps_val = 30.0
+        s.quickgen.cfg_val = 4.5
+    } else {
+        s.quickgen.selected_scene_title = "樱花画室 · 暖光肖像"
+        s.quickgen.prompt_editor.set_text("masterpiece, best quality, 1girl, solo, anime\nsakura atelier, soft rim light, warm palette")
+        s.quickgen.res_ix = 0u64
+        s.quickgen.steps_val = 8.0
+        s.quickgen.cfg_val = 1.0
+    }
+    s.quickgen.prompt = s.quickgen.prompt_editor.to_text()
+}
+
+pub fn has_trait(traits: [str], tag: str) -> bool {
+    for i in 0u64..traits.len() {
+        if traits[i] == tag { return true }
+    }
+    false
+}
+
+pub fn toggle_director_trait(mut s: AppState, tag: str) {
+    let next: Vec<str> = []
+    let existed = false
+    for i in 0u64..s.quickgen.active_traits.len() {
+        if s.quickgen.active_traits[i] == tag {
+            existed = true
+        } else {
+            next.push(s.quickgen.active_traits[i].clone())
+        }
+    }
+    if !existed {
+        next.push(tag.clone())
+        s.quickgen.prompt_editor.insert_prompt_tag(tag)
+        s.quickgen.prompt = s.quickgen.prompt_editor.to_text()
+    }
+    s.quickgen.active_traits = move next
+}
+
+pub fn director_trait_chips(ch: HomeMuse) -> Vec<str> {
+    match ch {
+        .Nene => ["白发", "紫瞳", "学院制服", "温柔微笑", "樱花飘落", "星夜月光"]
+        .Natsume => ["黑长直", "琥珀瞳", "红丝带", "午后暖光", "咖啡馆", "安静侧颜"]
+    }
+}
+
+pub fn curated_tag_suggestions() -> Vec<str> {
+    [
+        "masterpiece",
+        "best quality",
+        "sakura petals",
+        "cinematic lighting",
+        "depth of field",
+        "soft rim light",
+        "warm atelier",
+        "starry night sky",
+        "detailed eyes",
+        "anime key visual",
+    ]
+}
+
+pub fn node_role_options() -> Vec<str> {
+    ["主角", "关键同伴", "挚友", "对手", "导师"]
+}
+
+pub fn open_node_edit_modal(mut s: AppState, node_id: str) {
+    let target = if !node_id.is_empty() { node_id } else { s.studio.selected_graph_node.clone() }
+    if target.is_empty() { return }
+    s.studio.node_edit_id = target.clone()
+    s.studio.graph_ctx_open = false
+    let roles = node_role_options()
+    for i in 0u64..s.studio.graph_nodes.len() {
+        if s.studio.graph_nodes[i].id == target {
+            let cur_note = s.studio.graph_nodes[i].note.clone()
+            let initial_note = if cur_note.is_empty() {
+                "## ${s.studio.graph_nodes[i].label}\n\n- 定位: **${s.studio.graph_nodes[i].role}**\n- 羁绊记录: 待补充"
+            } else {
+                cur_note
+            }
+            s.studio.node_note_editor.set_text(initial_note)
+            s.studio.node_role_select.selected = .Some(0u64)
+            for r in 0u64..roles.len() {
+                if roles[r] == s.studio.graph_nodes[i].role {
+                    s.studio.node_role_select.selected = .Some(r)
+                }
+            }
+            break
+        }
+    }
+    s.studio.node_modal_open = true
+}
+
+pub fn save_node_edit_modal(mut s: AppState) {
+    let target = s.studio.node_edit_id.clone()
+    let note_txt = s.studio.node_note_editor.to_text()
+    let roles = node_role_options()
+    let role_txt = match s.studio.node_role_select.selected {
+        .Some(ix) => if ix < roles.len() { roles[ix].clone() } else { "Character" }
+        .None => "Character"
+    }
+    for i in 0u64..s.studio.graph_nodes.len() {
+        if s.studio.graph_nodes[i].id == target {
+            s.studio.graph_nodes[i].note = note_txt.clone()
+            s.studio.graph_nodes[i].role = role_txt.clone()
+            break
+        }
+    }
+    s.studio.node_modal_open = false
+    s.studio.node_role_select.close()
+    s.toast_msg = "Saved note for ${target}"
+}
+
+pub fn handle_graph_interaction(mut s: AppState, ev: huiyu_ui_kit.GraphInteraction) {
+    match ev {
+        .SelectNode(id) => {
+            s.studio.selected_graph_node = id.clone()
+            s.studio.graph_ctx_open = false
+        }
+        .ContextMenuNode(id) => {
+            s.studio.selected_graph_node = id.clone()
+            s.studio.graph_ctx_node_id = id.clone()
+            s.studio.graph_ctx_open = true
+        }
+        .DragNode { id, dx, dy } => {
+            let _ = huiyu_ui_kit.move_graph_node(mut s.studio.graph_nodes, id, dx, dy, s.studio.graph_vp, 820.0, 260.0)
+        }
+        .ZoomIn => s.studio.graph_vp.clamp_zoom(s.studio.graph_vp.zoom + 0.15)
+        .ZoomOut => s.studio.graph_vp.clamp_zoom(s.studio.graph_vp.zoom - 0.15)
+        .ResetViewport => {
+            s.studio.graph_vp.reset()
+            huiyu_ui_kit.reset_graph_layout(mut s.studio.graph_nodes, 820.0, 260.0)
+        }
+        .EditSelectedNode => open_node_edit_modal(mut s, s.studio.selected_graph_node.clone())
     }
 }
 

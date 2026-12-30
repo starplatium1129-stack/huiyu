@@ -202,11 +202,16 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
 
   const hasRustRuntime = fs.existsSync(path.join(ROOT, 'runtime-rs/Cargo.toml'));
   const hasBloodRuntime = fs.existsSync(path.join(ROOT, 'blood-runtime/workspace.blood'));
+  const hasBloodUi = fs.existsSync(path.join(ROOT, 'blood-runtime/ui/workspace.blood'));
   const bloodCmd = process.platform === 'win32' ? 'powershell' : 'sh';
   const bloodArgs = process.platform === 'win32'
     ? ['-NoProfile', '-Command', 'Set-Location blood-runtime; blood check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint']
     : ['-c', 'cd blood-runtime && blood check && blood lint'];
   const bloodRuntimeTask = single({ name: 'blood:runtime', cmd: bloodCmd, args: bloodArgs });
+  const bloodUiArgs = process.platform === 'win32'
+    ? ['-NoProfile', '-Command', 'Set-Location blood-runtime/ui; blood check --frozen; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint --frozen; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood test --frozen']
+    : ['-c', 'cd blood-runtime/ui && blood check --frozen && blood lint --frozen && blood test --frozen'];
+  const bloodUiTask = single({ name: 'blood:ui', cmd: bloodCmd, args: bloodUiArgs });
 
   const i18nAudit = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--all'] });
   const i18nAuditChanged = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--changed'] });
@@ -235,6 +240,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
         single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }),
         single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }),
         ...(hasBloodRuntime ? [bloodRuntimeTask] : []),
+        ...(hasBloodUi ? [bloodUiTask] : []),
         ...(hasRustRuntime ? [checkContracts, rustRuntimeTask] : []),
         ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/Cargo.toml')) && fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'))
           ? [single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env })]
@@ -255,7 +261,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const browserToolsChanged = changed.some(f => /^(?:tools\/|assets\/theme-bootstrap\.ts$|docs\/guides\/prompts\/|tsconfig\.browser-tools\.json$)/.test(f));
   const docsChanged = changed.some(f => /^(?:docs\/|runtime-rs\/docs\/|tools\/.*\/README\.md$|desktop-tauri\/src-tauri\/installer\/vendor\/README\.md$|\.(?:cursorrules|cursor\/rules\/|claude\/CLAUDE\.md|gemini\/GEMINI\.md)|(?:README|README_zh|README_ja|DESIGN|AGENTS|AGENT_INSTALL|STARTUP|CLAUDE|GEMINI)\.md$)/.test(f));
   const manifestsChanged = changed.some(f => /^(?:contracts\/.*\.json$|runtime-rs\/src\/(?:control\/(?:setup-models|first-run-tiers)|images\/(?:catalog|endfield-lora))\.json$|tools\/(?:inference|interrogate|voice)\/.*\.json$|scripts\/maintenance\/check-model-manifests\.ts$)/.test(f));
-  const bloodChanged = changed.some(f => f.startsWith('blood-runtime/'));
+  const bloodUiChanged = changed.some(f => f.startsWith('blood-runtime/ui/'));
+  const bloodBackendChanged = changed.some(f => f.startsWith('blood-runtime/') && !f.startsWith('blood-runtime/ui/'));
   const runtimeRsChanged = hasRustRuntime && changed.some(f => f.startsWith('runtime-rs/'));
   const tauriChanged = fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/Cargo.toml')) && changed.some(f => f.startsWith('desktop-tauri/'));
   const lintFiles = changed.filter(f =>
@@ -298,7 +305,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   if (manifestsChanged) {
     tasks.push(single({ name: 'models:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-model-manifests.ts')] }));
   }
-  if (hasBloodRuntime && bloodChanged) tasks.push(bloodRuntimeTask);
+  if (hasBloodRuntime && bloodBackendChanged) tasks.push(bloodRuntimeTask);
+  if (hasBloodUi && bloodUiChanged) tasks.push(bloodUiTask);
   if (hasRustRuntime && (runtimeRsChanged || tauriChanged || changed.includes('types/runtime.generated.ts'))) tasks.push(checkContracts);
   if (runtimeRsChanged) {
     const scopedPackages = resolveRustWorkspacePackages(changed);

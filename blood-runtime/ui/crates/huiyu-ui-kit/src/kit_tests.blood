@@ -1,0 +1,264 @@
+namespace huiyu_ui_kit
+
+// Real pure-logic invariant tests for huiyu_ui_kit (zero mocks, caps: []).
+
+test "texture_lru_cache_clamps_bounds_and_evicts_least_recently_used" {
+    let min_cache = TextureLruCache.new(0u64)
+    assert min_cache.cap == 1u64
+
+    let max_cache = TextureLruCache.new(999u64)
+    assert max_cache.cap == HARD_MAX_IMAGES
+
+    let cache = TextureLruCache.new(2u64)
+    let slot_a = cache.plan_slot("art:a")
+    assert slot_a == .Insert(0u64)
+    cache.commit_slot(0u64, "art:a", ui.ImageId { raw: 11u32 })
+
+    let slot_b = cache.plan_slot("art:b")
+    assert slot_b == .Insert(1u64)
+    cache.commit_slot(1u64, "art:b", ui.ImageId { raw: 22u32 })
+
+    // Touch "art:a" so "art:b" becomes the least-recently-used slot.
+    assert cache.lookup("art:a") == .Some(ui.ImageId { raw: 11u32 })
+    assert cache.plan_slot("art:a") == .Hit(0u64)
+    assert cache.plan_slot("art:c") == .Evict(1u64)
+    cache.commit_slot(1u64, "art:c", ui.ImageId { raw: 33u32 })
+
+    assert cache.lookup("art:b") == .None
+    assert cache.lookup("art:c") == .Some(ui.ImageId { raw: 33u32 })
+}
+
+test "http_text_and_binary_parsers_handle_ok_error_and_malformed_payloads" {
+    let ok_rep = parse_http_response("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n{\"ok\":true,\"count\":42}")
+    assert ok_rep.ok
+    assert ok_rep.status == 200u16
+    assert ok_rep.error == ""
+    assert ok_rep.body == "{\"ok\":true,\"count\":42}"
+
+    let auth_rep = parse_http_response("HTTP/1.1 401 Unauthorized\r\n\r\n{\"error\":\"denied\"}")
+    assert !auth_rep.ok
+    assert auth_rep.status == 401u16
+    assert auth_rep.error == "http_401"
+
+    let bad_rep = parse_http_response("not an http response")
+    assert !bad_rep.ok
+    assert bad_rep.status == 0u16
+    assert bad_rep.error == "invalid_http_response"
+
+    // Binary PNG magic bytes preserved verbatim without UTF-8 decoding.
+    let raw_bin: Vec<u8> = []
+    let hdr = std.bytes.of_str("HTTP/1.1 200 OK\r\nContent-Type: image/png\r\n\r\n")
+    for i in 0u64..hdr.len() { raw_bin.push(hdr[i]) }
+    raw_bin.push(0x89u8)
+    raw_bin.push(0x50u8)
+    raw_bin.push(0x4Eu8)
+    raw_bin.push(0x47u8)
+    let bin_rep = parse_http_bytes_response(raw_bin.view_of())
+    assert bin_rep.ok
+    assert bin_rep.status == 200u16
+    assert bin_rep.data.len() == 4u64
+    assert bin_rep.data[0u64] == 0x89u8
+    assert bin_rep.data[3u64] == 0x47u8
+}
+
+test "sse_and_json_extractors_preserve_unknown_fields_without_trapping" {
+    let sse = "event: progress\ndata: {\"state\":\"running\",\"currentStep\":5,\"extra\":true}\n\ndata: [DONE]\n\ndata: {\"state\":\"done\"}\n"
+    let frames = parse_sse_frames(sse, 8u64)
+    assert frames.len() == 2u64
+    assert frames[0u64].event == "progress"
+    assert json_find_str(frames[0u64].data, "state") == "running"
+    assert json_find_u64(frames[0u64].data, "currentStep") == 5u64
+    assert json_find_bool(frames[0u64].data, "extra")
+    assert !json_find_bool(frames[0u64].data, "missingFlag")
+    assert frames[1u64].event == "message"
+    assert json_find_str(frames[1u64].data, "state") == "done"
+
+    let payload = "{\"unknownTop\":123,\"items\":[{\"id\":\"nene\",\"name\":\"绫地宁宁\",\"tags\":[\"1girl\",\"silver hair\"]},{\"id\":\"natsume\",\"name\":\"四季夏目\",\"tags\":[\"1girl\"]}]}"
+    let objs = json_extract_objects(payload, "items", 10u64)
+    assert objs.len() == 2u64
+    assert json_find_str(objs[0u64], "id") == "nene"
+    assert json_find_str(objs[0u64], "name") == "绫地宁宁"
+    let tags = json_extract_string_array(objs[0u64], "tags", 8u64)
+    assert tags.len() == 2u64
+    assert tags[0u64] == "1girl"
+    assert tags[1u64] == "silver hair"
+}
+
+test "url_encode_query_encodes_spaces_and_cjk_while_keeping_unreserved" {
+    assert url_encode_query("nene_01-a.b~") == "nene_01-a.b~"
+    assert url_encode_query("a b") == "a%20b"
+    assert url_encode_query("宁") == "%E5%AE%81"
+}
+
+test "theme_palettes_and_trilingual_i18n_round_trip" {
+    let ds = palette_for_variant(.Dark, .Sakura)
+    let dy = palette_for_variant(.Dark, .Yozakura)
+    let dt = palette_for_variant(.Dark, .Terraria)
+    let ls = palette_for_variant(.Light, .Sakura)
+    let ly = palette_for_variant(.Light, .Yozakura)
+    let lt = palette_for_variant(.Light, .Terraria)
+    assert ds.is_dark && !ds.is_pixel
+    assert dy.is_dark && !dy.is_pixel
+    assert dt.is_dark && dt.is_pixel
+    assert !ls.is_dark && !ls.is_pixel
+    assert !ly.is_dark && !ly.is_pixel
+    assert !lt.is_dark && lt.is_pixel
+    assert scaled_radius(dt, RADIUS_LG) == 0.0
+    assert scaled_radius(ds, RADIUS_LG) == RADIUS_LG
+    assert to_ui_theme(ds) is .Dark
+    assert to_ui_theme(lt) is .Light
+    assert toggle_theme(.Dark) == .Light
+    assert toggle_theme(.Light) == .Dark
+    assert toggle_palette(.Sakura) == .Yozakura
+    assert toggle_palette(.Yozakura) == .Terraria
+    assert toggle_palette(.Terraria) == .Sakura
+
+    assert next_locale(.ZhCn) == .En
+    assert next_locale(.En) == .Ja
+    assert next_locale(.Ja) == .ZhCn
+
+    let locales: [Locale; 3] = [.ZhCn, .En, .Ja]
+    for i in 0u64..3u64 {
+        let loc = locales[i]
+        assert !locale_code(loc).is_empty()
+        assert !palette_label(loc, .Terraria).is_empty()
+        assert !tr(loc, .AppTitle).is_empty()
+        assert !tr(loc, .WinStudio).is_empty()
+        assert !tr(loc, .TabRelations).is_empty()
+        assert !tr(loc, .BtnGenerate).is_empty()
+        assert !tr(loc, .ImeHintLabel).is_empty()
+    }
+}
+
+test "multiline_ime_editor_cjk_split_merge_tag_insert_and_undo_redo" {
+    let ed = MultilineImeEditor.new("绫地宁宁\r\n樱花画室")
+    assert ed.line_count() == 2u64
+    assert ed.to_text() == "绫地宁宁\n樱花画室"
+    // 4 CJK chars + 1 newline + 4 CJK chars = 9 scalars
+    assert ed.char_count() == 9u64
+
+    // Mid-line UTF-8 split on line 0 after "绫地" (6 UTF-8 bytes)
+    ed.lines[0u64].select(6u64, 6u64)
+    let next_ix = ed.split_line(0u64)
+    assert next_ix == 1u64
+    assert ed.line_count() == 3u64
+    assert ed.lines[0u64].value == "绫地"
+    assert ed.lines[1u64].value == "宁宁"
+
+    // Merge line 1 back into line 0
+    let merged_ix = ed.merge_with_prev(1u64)
+    assert merged_ix == 0u64
+    assert ed.line_count() == 2u64
+    assert ed.lines[0u64].value == "绫地宁宁"
+
+    // Prompt tag insertion and tag count
+    ed.insert_prompt_tag("masterpiece")
+    ed.insert_prompt_tag("best quality")
+    assert ed.lines[0u64].value == "绫地宁宁, masterpiece, best quality"
+    assert ed.tag_count() == 4u64
+
+    // Undo / redo round-trip
+    assert ed.undo()
+    assert ed.lines[0u64].value == "绫地宁宁, masterpiece"
+    assert ed.redo()
+    assert ed.lines[0u64].value == "绫地宁宁, masterpiece, best quality"
+}
+
+test "virtual_grid_10k_slice_and_masonry_packing" {
+    assert responsive_grid_cols(960.0, 200.0, 12.0, 6u64) == 4u64
+    assert responsive_grid_cols(180.0, 200.0, 12.0, 6u64) == 1u64
+
+    let win = compute_virtual_grid_window(VirtualGridSpec {
+        item_count: 10000u64,
+        cols: 4u64,
+        row_height: 200.0,
+        row_gap: 10.0,
+        viewport_height: 600.0,
+        scroll_y: 21000.0,
+        overscan_rows: 1u64,
+    })
+    assert win.total_rows == 2500u64
+    assert win.first_row == 99u64
+    assert win.end_row <= 106u64
+    assert (win.end_item - win.first_item) <= 28u64
+    assert win.top_spacer_pt > 20000.0
+    assert win.bottom_spacer_pt > 400000.0
+
+    let heights: [f32; 5] = [120.0, 240.0, 100.0, 150.0, 90.0]
+    let m = compute_masonry_layout(heights, 2u64, 10.0)
+    assert m.cols == 2u64
+    assert m.items.len() == 5u64
+    // Item 0 -> col 0 (y=0..120), Item 1 -> col 1 (y=0..240), Item 2 -> col 0 (y=130..230)
+    assert m.items[0u64].col == 0u64
+    assert m.items[1u64].col == 1u64
+    assert m.items[2u64].col == 0u64
+    let vis = visible_masonry_indices(m, 0.0, 150.0, 0.0)
+    assert vis.len() == 3u64
+}
+
+test "markdown_blocks_and_inline_spans_parse_cjk_and_unclosed_safely" {
+    let md = "# 绘遇工作台\n\n> 温暖、细腻的**角色创作**与`原生 GPU`画室\n\n- 支持*多行中文*\n1. 零 WebView2\n---\n```blood\nlet x = 1\n```\n"
+    let blocks = parse_markdown_blocks(md)
+    assert blocks.len() == 6u64
+    assert blocks[0u64] == .Heading { level: 1u8, text: "绘遇工作台" }
+    assert blocks[1u64] == .BlockQuote { text: "温暖、细腻的**角色创作**与`原生 GPU`画室" }
+    assert blocks[2u64] == .ListItem { ordered: false, marker: "•", text: "支持*多行中文*" }
+    assert blocks[3u64] == .ListItem { ordered: true, marker: "1.", text: "零 WebView2" }
+    assert blocks[4u64] == .Rule
+    assert blocks[5u64] == .CodeBlock { lang: "blood", code: "let x = 1" }
+
+    let spans = parse_inline_spans("温暖**加粗**与`code`和*斜体*及*未闭合")
+    assert spans.len() >= 6u64
+    assert spans[1u64] == InlineSpan { kind: .Bold, text: "加粗" }
+    assert spans[3u64] == InlineSpan { kind: .Code, text: "code" }
+    assert spans[5u64] == InlineSpan { kind: .Italic, text: "斜体" }
+}
+
+test "psd_encode_inspect_roundtrip_and_invalid_signature_rejection" {
+    assert parse_psd_header([0u8, 1u8, 2u8]) is .None
+    let rgba: [u8; 16] = [
+        255u8, 0u8, 0u8, 255u8,
+        0u8, 255u8, 0u8, 255u8,
+        0u8, 0u8, 255u8, 255u8,
+        255u8, 255u8, 255u8, 128u8,
+    ]
+    let .Some(encoded) = encode_rgba_psd(2u32, 2u32, rgba) else { assert false; return }
+    let .Some(doc) = inspect_psd_document(encoded.view_of()) else { assert false; return }
+    assert doc.header.version == 1u16
+    assert doc.header.width == 2u32
+    assert doc.header.height == 2u32
+    assert doc.header.channels == 4u16
+    assert doc.header.depth == 8u16
+    assert doc.header.color_mode == 3u16
+    assert doc.layers.is_empty()
+}
+
+test "graph_viewport_layout_drag_and_frame_aspect_fit" {
+    let nodes: Vec<GraphNode> = [
+        GraphNode { id: "nene", label: "绫地宁宁", role: "主角" },
+        GraphNode { id: "natsume", label: "四季夏目", role: "同伴" },
+    ]
+    ensure_graph_layout(mut nodes, 800.0, 260.0)
+    assert nodes[0u64].has_pos && nodes[1u64].has_pos
+    let orig_x = nodes[0u64].x
+
+    let vp = GraphViewport {}
+    vp.clamp_zoom(5.0)
+    assert vp.zoom == 2.2
+    vp.clamp_zoom(0.1)
+    assert vp.zoom == 0.5
+    vp.reset()
+    assert vp.zoom == 1.0
+
+    assert move_graph_node(mut nodes, "nene", 40.0, 12.0, vp, 800.0, 260.0)
+    assert nodes[0u64].x != orig_x
+
+    let fit = aspect_fit_size(832u32, 1216u32, 400.0, 400.0)
+    assert fit.h > 399.0 && fit.w < 280.0
+
+    let sel = SelectState {}
+    sel.toggle()
+    assert sel.open
+    sel.pick(2u64)
+    assert !sel.open && sel.selected == .Some(2u64)
+}

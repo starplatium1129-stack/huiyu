@@ -11,7 +11,7 @@
 本项目最终架构目标明确且唯一：
 
 1. **后端与桌面壳 100% Blood 化（✅ 已在 `main` 达成）**：已彻底替代 Rust（`runtime-rs`）与 Tauri 2（`desktop-tauri`），实现全仓零 Rust / 零 Cargo / 零 `@tauri-apps/cli`；
-2. **前端 100% Blood 原生 GPU UI 完美复刻（⏳ 下一阶段：Phase D → E）**：基于 Blood `pkg/ui`（D3D12 + DirectWrite + Win32/IMM32）逐页达到像素级与交互级 1:1 复刻，最终彻底移除 Vue 3（`src/`）与 WebView2；
+2. **前端现役架构（Vue 3，长期保留打磨）与原生 GPU UI（⏸️ 暂缓冻结为技术储备）**：在 Blood `0.0.27` 上完成 D1 脱敏与 D2/D3 实机探针后，经 1:1 截图实测确认当前 `pkg/ui`（Experimental）尚缺 `flex-wrap`、圆角 `object-fit: cover` 裁图、真实 `backdrop-filter` 背景模糊、原生多行自动折行 IME 与 Windows `ui.desktop` 链接支持，尚无法满足「铁律 2 · 零体验倒退」；因此**正式暂缓 Phase D/E 全量替代，现阶段定型为 `Blood 后端 + Blood 桌面壳 + Vue 3 前端` 并全力打磨日常体验**，待 Blood 上游 `pkg/ui` 补齐核心能力后再评估重启；
 3. **推理与媒体底层保留 C++ / CUDA / ONNX / FFmpeg**：通过薄 C ABI FFI + 独立常驻 worker 进程 + `linear struct` 租约由 Blood 统一编排。
 
 ### 执行铁律
@@ -29,14 +29,14 @@
 | :--- | :--- | :--- | :--- |
 | **后端运行时** | `blood-runtime/crates/`（19 crate，**96 测 / 0 lint**，增量 `blood check` 0.7–2.3 s，缓存 1.87 GB） | `runtime-rs`（194,545 LOC，16 crate，缓存 ~55 GB） | ✅ **Phase B1–B4 + Phase C 已完工**：6 图像族管线（Anima 607 万像素 `max_diff=0`）、非阻塞 ORT/NVENC/48 kHz 语音、流式画廊、统一云端+OAuth 对话、通用 Remote Relay、AVX2 核、SQLite `ANALYZE` 与真 Minisign 验签全绿；退役模块已剥离 |
 | **桌面壳 + Live2D** | `huiyu-desktop-shell` + 零 Rust `blood-runtime/native-live2d-cpp/`（`huiyu-live2d-renderer.exe` C++/D3D11+BC7，`Huiyu.exe` + `huiyu-runtime.exe`，NSIS **121.35 MiB**） | `desktop-tauri`（19,010 LOC，NSIS 181.60 MB） | ✅ **Phase B3–B4 + Phase C 已完工**：`--smoke-test` **17/17**（RSS 26.68 MiB），`bloodShellAdapter.ts` 28+ 占位清零，Live2D `AICSBC71` 磁盘缓存冷→热提速 4.22×–11.81×；切主干后正在做日常回归边角修补 |
-| **前端界面** | `src/`（Vue 3 / TS / CSS，19 个视图，现役主界面）+ `blood-runtime/ui/`（3 crate 原型，5/5 单测，0 lint，`huiyu-ui-app.exe` 1.80 MiB） | 同 `src/`（243,922 LOC） | ⏳ **即将进入 Phase D**：B0 压测（10k 列表 P50 7.00 ms / P99 7.70 ms）已过，但 `blood-runtime/ui/` 仍停留在原型阶段，且 `scripts/build-blood-ui.ps1` 仍耦合在 `runtime/tmp/b0-lab/upstream` |
+| **前端界面** | **`src/`（Vue 3 / TS / CSS，19 个视图，现役正式主界面）** + `blood-runtime/ui/`（⏸️ 休眠技术储备：独立 `workspace.blood` + `package.lock`，15/15 单测 / 0 lint，已接入 `check:blood`） | 同 `src/`（243,922 LOC） | ✅ **现役定型为 Vue 3**：D1 脱敏与 D2/D3 原型探针已验证并封存；因 Blood `0.0.27` `pkg/ui` 视觉与多行编辑底座尚不足以无损对齐 Vue 3，暂缓 Phase D/E，优先打磨「Blood 后端 + Vue 3 前端」真实体验 |
 
 ### 2. 已验证强项与当前边界
 - **已验证强项**：详细真机实测均归档于 [benchmarks.md](benchmarks.md) §5（含 Phase B1–B4 全链路门禁、`max_diff=0` 画质对照、非阻塞 P50 < 1.1 ms、Live2D BC7 4.00× 显存降幅与 Minisign 篡改拒装）。
 - **必须正视的边界与待补项**：
   - `blood 0.0.27` 仍属 pre-alpha，Windows `pkg/ui` 为 `Experimental`；`http.serve` 为单线程 `WSAPoll`（阻塞任务必须继续走 `WorkerLane`/独立子进程），未捕获 runtime trap 会直接 exit 101；
   - 本机尚未安装 Vulkan SDK 与 Anima SnapRef v3 权重（当前诚实返回 `424`），CLIPSeg 缺 ONNX 权重（当前诚实返回 `503`），待环境齐备后补真机画质建档；
-  - `blood-runtime/ui/` 尚未脱离 `runtime/tmp/b0-lab/upstream` 临时目录构建，属于 Phase D1 首要阻塞项。
+  - `blood 0.0.27` 官方 `ui.desktop` 包在 Windows MSVC 链接期会被编译器外部 C 门禁拒编（`win/desktop_win.c` 间接引入 SDK 头的 `__asm__` 关键字报错）；D1 已暂不绑定 `ui.desktop`，桌面文件对话框/系统集成暂由自研薄 FFI 或 `huiyu-desktop-shell` 承接，待上游 `0.0.28+` 修复后再接入。
 
 ---
 
@@ -57,8 +57,8 @@
 flowchart LR
     PA["Phase A ✅\n真实缺口清零矩阵"] --> PB["Phase B ✅\n后端 & 桌面壳真复刻\n(B1–B4 全绿)"]
     PB --> PC["Phase C ✅\nBlood 接管 main\n(零Rust生产转正)"]
-    PC --> PD["Phase D ⏳\n原生 GPU UI 底座\n+ 双高难探针"]
-    PD --> PE["Phase E ⬜\n19 页逐页完美复刻\n→ 摘除 WebView2/Vue3"]
+    PC --> PD["Phase D ⏸️\n原生 GPU UI 底座\n(D1–D3 探针封存)"]
+    PD -.->|"上游 pkg/ui 成熟后重启"| PE["Phase E ⏸️\n19 页复刻（暂缓）"]
 ```
 
 ### ✅ Phase A · 真实差距审计与清零矩阵（已完成）
@@ -75,20 +75,11 @@ flowchart LR
 - 已合入 `7f2ed3cba` 与 `5d1eba3c7`，彻底移除 `runtime-rs/`、`desktop-tauri/`、`@tauri-apps/cli` 与全仓 `Cargo.toml`，统一 `npm run check:blood` / `npm run wf -- check` / `npm run build` 门禁；
 - **当前收尾动作**：在主力机日常使用中持续收敛边角缺陷（已合入 check 守卫、Live2D 渲染器拷贝、HiDPI 托盘菜单、Anima preflight 等热修），并清理剩余历史脚本与旧文档口径；Vulkan SDK / SnapRef v3 与 CLIPSeg ONNX 真机数据待环境就绪后补录 [benchmarks.md](benchmarks.md)。
 
-### ⏳ Phase D · 原生 GPU UI 工程底座固化 + 高难度能力探针（下一阶段）
-- **目标**：在铺开 19 个页面之前，先建好可长期维护的 UI 工程基建，并正面攻克最难的交互与渲染关卡。
-- **D1 · 工程基建脱敏**：
-  - 彻底解除 `scripts/build-blood-ui.ps1` 与 `scripts/build-blood-installer.ps1` 对 `runtime/tmp/b0-lab/upstream` 的耦合，固化 `pkg/ui` 及配套包（`abi`/`color`/`gpu`/`motion`）的离线锁定与单命令可复现构建，并纳入统一 `check/lint/test` 门禁。
-- **D2 · 生产级 `huiyu-ui-kit` 组件与图形底座**：
-  - 按 `DESIGN.md` 1:1 复刻设计令牌、多主题色板、字阶与动效曲线；
-  - 补齐生产控件：多行中文 IME 富输入、下拉/Popovers/Modal/Tooltip/ContextMenu、文件拖放、虚拟网格/瀑布流、Markdown 富文本、完整三语、原生音视频与 Live2D 纹理帧合成接口，以及 PSD 读写 C/C++ FFI（**已按产品决策裁剪局部重绘蒙版 2D 画布，不再纳入 Phase D/E 范围**）。
-- **D3 · 高难度技术探针（先啃最硬的骨头）**：
-  - 选取最复杂的两项核心交互做成 1:1 复刻探针并真机验收：
-    1. **提示词工作台 + 生图实时预览闭环**（蓝图/标签补全/参数面板/实时预览流）；
-    2. **关系/节点图 + 复杂中文 IME 表单与弹窗交互**。
-  - **进入 Phase E 硬门槛**：探针在视觉保真度、交互手感、中文输入、HiDPI 与帧率内存上全面达到或超越 Vue 3 版本。
+### ⏸️ Phase D · 原生 GPU UI 工程底座与探针（已封存为技术储备，暂缓继续投入）
+- **决策依据（2026-12-30 实机截图对照）**：已完成 D1 脱敏（脱离 `b0-lab`、锁定 Blood `0.0.27` 官方包、15/15 单测接入 `check:blood`）以及 D2/D3 首页与三栏绘图画室实机探针；但实拍对照表明当前 Blood `0.0.27` `pkg/ui`（Experimental）缺少 `flex-wrap`、圆角 `object-fit: cover` 裁图、真实 `backdrop-filter` 模糊、原生多行自动折行 IME 与 Windows `ui.desktop` 编译支持，强行推进违背「铁律 2 · 零体验倒退」。
+- **重启门槛**：仅当 Blood 上游 `pkg/ui` 补齐上述原生排版、图像裁切/模糊与多行编辑能力后，再重新评估启动 Phase E；现阶段安装包默认不打入 `huiyu-ui-app.exe`（保留 `-IncludeNativeUi` 可选开关）。
 
-### ⬜ Phase E · 19 个页面逐页完美复刻 → 摘除 WebView2 与 Vue 3
+### ⏸️ Phase E · 19 页原生复刻（暂缓，现阶段全力打磨 Blood 后端 + Vue 3 前端）
 - **策略**：依托 `native-ui.json` 逐页切为默认并保留切换期回退保险；每页必须通过“1:1 视觉对照 + 全功能回归 + 帧率/内存压测”才算清零：
   1. **批次 1 · 基础与中枢**：`Home`、`Control`（设置/服务/远程中继）、`ResourceAssistant`、`Guide`；
   2. **批次 2 · 资产与图库**：`Character`、`Gallery`、`SceneExplorer`、`PopularSceneExplorer`、`SceneManager`、`Showcase`、`Lora`；

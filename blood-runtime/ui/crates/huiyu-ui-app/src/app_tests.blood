@@ -1,0 +1,114 @@
+namespace huiyu_ui_app
+
+// Pure routing and parameter preset invariant tests for huiyu_ui_app.
+
+test "parse_u64_simple_accepts_digits_and_falls_back_on_invalid_input" {
+    assert parse_u64_simple("3124", 0u64) == 3124u64
+    assert parse_u64_simple("0", 99u64) == 0u64
+    assert parse_u64_simple("", 3124u64) == 3124u64
+    assert parse_u64_simple("31a4", 3124u64) == 3124u64
+}
+
+test "apply_window_mode_routes_all_native_ui_views_and_studio_tabs" {
+    let s = AppState {}
+    assert s.show_studio && s.studio.active_tab == .Home
+
+    apply_window_mode(mut s, "home")
+    assert s.show_studio && s.studio.active_tab == .Home
+
+    apply_window_mode(mut s, "prompt-builder")
+    assert s.show_studio && s.studio.active_tab == .PromptBuilder
+
+    apply_window_mode(mut s, "control")
+    assert s.show_studio && s.studio.active_tab == .Control
+
+    apply_window_mode(mut s, "guide")
+    assert s.show_studio && s.studio.active_tab == .Guide
+
+    apply_window_mode(mut s, "relations")
+    assert s.show_studio
+    assert !s.show_monitor
+    assert !s.show_quickgen
+    assert !s.show_resources
+    assert s.studio.active_tab == .Relations
+
+    apply_window_mode(mut s, "gallery")
+    assert s.show_studio
+    assert s.studio.active_tab == .Gallery
+
+    apply_window_mode(mut s, "chat")
+    assert s.show_studio
+    assert s.studio.active_tab == .Chat
+
+    apply_window_mode(mut s, "settings")
+    assert s.show_studio
+    assert s.studio.active_tab == .VideoSettings
+
+    apply_window_mode(mut s, "quickgen")
+    assert s.show_quickgen
+    assert !s.show_studio
+
+    apply_window_mode(mut s, "all")
+    assert s.show_monitor
+    assert s.show_quickgen
+    assert s.show_resources
+    assert !s.show_studio
+}
+
+test "quickgen_and_gallery_presets_are_valid_across_cycle_indices" {
+    for ix in 0u64..3u64 {
+        assert res_width(ix) >= 832i32
+        assert res_height(ix) >= 1024i32
+        assert !res_label(ix).is_empty()
+        assert steps_value(ix) >= 8i32
+        assert zoom_px(ix) > 100.0
+        assert !zoom_label(ix).is_empty()
+    }
+}
+
+test "prompt_builder_blueprint_and_tag_suggestion_workflow" {
+    let s = AppState {}
+    apply_blueprint_preset(mut s, 1u64)
+    assert s.quickgen.blueprint_select.selected == .Some(1u64)
+    assert s.quickgen.steps_val == 20.0
+    assert s.quickgen.cfg_val == 4.5
+    assert s.quickgen.prompt_editor.line_count() == 2u64
+
+    s.quickgen.prompt_editor.insert_prompt_tag("starry night sky")
+    s.quickgen.prompt = s.quickgen.prompt_editor.to_text()
+    assert s.quickgen.prompt.contains("starry night sky")
+    assert curated_tag_suggestions().len() >= 8u64
+}
+
+test "relation_graph_interactive_drag_zoom_and_chinese_ime_modal_roundtrip" {
+    let s = AppState {}
+    let nodes: Vec<huiyu_ui_kit.GraphNode> = [
+        huiyu_ui_kit.GraphNode { id: "nene", label: "绫地宁宁", role: "主角" },
+        huiyu_ui_kit.GraphNode { id: "natsume", label: "四季夏目", role: "关键同伴" },
+    ]
+    huiyu_ui_kit.ensure_graph_layout(mut nodes, 820.0, 260.0)
+    s.studio.graph_nodes = move nodes
+    s.studio.selected_graph_node = "nene"
+
+    let orig_x = s.studio.graph_nodes[0u64].x
+    handle_graph_interaction(mut s, .ZoomIn)
+    assert s.studio.graph_vp.zoom > 1.0
+    handle_graph_interaction(mut s, .DragNode { id: "nene", dx: 30.0, dy: 15.0 })
+    assert s.studio.graph_nodes[0u64].x != orig_x
+
+    handle_graph_interaction(mut s, .ContextMenuNode("nene"))
+    assert s.studio.graph_ctx_open && s.studio.graph_ctx_node_id == "nene"
+
+    open_node_edit_modal(mut s, "nene")
+    assert s.studio.node_modal_open && !s.studio.graph_ctx_open
+    s.studio.node_role_select.pick(2u64) // "挚友"
+    s.studio.node_note_editor.set_text("## 绫地宁宁\n\n星夜下**约定**的羁绊。")
+    save_node_edit_modal(mut s)
+
+    assert !s.studio.node_modal_open
+    assert s.studio.graph_nodes[0u64].role == "挚友"
+    assert s.studio.graph_nodes[0u64].note.contains("星夜下**约定**的羁绊")
+
+    handle_graph_interaction(mut s, .ResetViewport)
+    assert s.studio.graph_vp.zoom == 1.0
+}

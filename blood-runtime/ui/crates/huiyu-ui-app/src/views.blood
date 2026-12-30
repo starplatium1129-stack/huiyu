@@ -10,6 +10,75 @@ fn active_palette(s: AppState) -> huiyu_ui_kit.Palette {
     huiyu_ui_kit.palette_for_variant(s.theme, s.palette)
 }
 
+fn draw_studio_nav(s: AppState, mut v: ui.View<Msg>) {
+    let p = active_palette(s)
+    let loc = s.locale
+    let nav_st = v.style(ui.Style {
+        bg: .Some(p.bg_surface),
+        corners: huiyu_ui_kit.card_corners(p),
+        radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_LG),
+        pad: ui.Insets.xy(18.0, 10.0),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
+        border: .Some(p.border_soft),
+        shadow_blur: if p.is_pixel { 0.0 } else if p.is_dark { 18.0 } else { 10.0 },
+        shadow_dy: 4.0,
+        shadow_alpha: if p.is_dark { 0.30 } else { 0.08 },
+        glass: if p.is_pixel { .Flat } else { .Surface },
+        glass_rim: if p.is_pixel {
+            .None
+        } else {
+            .Some(ui.GlassRim {
+                width: 0.7,
+                glow_spread: 4.0,
+                glow: if p.is_dark { 0.03 } else { 0.0 },
+                sheen: 0.55,
+                corner: 0.45,
+                wash: 0.01,
+            })
+        },
+        animate: true,
+    })
+    let brand_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(17.0, ui.FACE_BOLD) })
+    let sec_btn = huiyu_ui_kit.btn_secondary_style(mut v, p)
+    let tab = s.studio.active_tab
+    let nav_home = huiyu_ui_kit.btn_nav_style(mut v, p, tab == .Home)
+    let nav_draw = huiyu_ui_kit.btn_nav_style(mut v, p, tab == .PromptBuilder)
+    let nav_char = huiyu_ui_kit.btn_nav_style(mut v, p, tab == .Catalog)
+    let nav_rel = huiyu_ui_kit.btn_nav_style(mut v, p, tab == .Relations)
+    let nav_gal = huiyu_ui_kit.btn_nav_style(mut v, p, tab == .Gallery)
+    let nav_chat = huiyu_ui_kit.btn_nav_style(mut v, p, tab == .Chat)
+    let more_active = tab == .Control || tab == .Resources || tab == .Guide || tab == .VideoSettings
+    let nav_more = huiyu_ui_kit.btn_nav_style(mut v, p, more_active || s.studio.more_menu_open)
+
+    v.col("studio_nav_wrap", ui.Box { gap: 6.0 }) { mut v =>
+        v.row("chrome", ui.Box { align: .Center, gap: 8.0, style: nav_st }) { mut v =>
+            huiyu_ui_kit.brand_diamond_mark(mut v, "brand_dot", p)
+            v.text("brand_name", "绘遇", brand_st)
+            v.spacer("nav_gap_l", .Fixed(12.0), .Fixed(1.0))
+            v.button_styled("nav_home", huiyu_ui_kit.tr(loc, .NavHome), nav_home, .SetStudioTab(.Home))
+            v.button_styled("nav_draw", huiyu_ui_kit.tr(loc, .NavDraw), nav_draw, .SetStudioTab(.PromptBuilder))
+            v.button_styled("nav_char", huiyu_ui_kit.tr(loc, .NavCharacters), nav_char, .SetStudioTab(.Catalog))
+            v.button_styled("nav_rel", huiyu_ui_kit.tr(loc, .NavScenes), nav_rel, .SetStudioTab(.Relations))
+            v.button_styled("nav_gal", huiyu_ui_kit.tr(loc, .NavWorks), nav_gal, .SetStudioTab(.Gallery))
+            v.button_styled("nav_chat", huiyu_ui_kit.tr(loc, .NavRoom), nav_chat, .SetStudioTab(.Chat))
+            v.button_styled("nav_more", huiyu_ui_kit.tr(loc, .NavMore), nav_more, .ToggleMoreMenu)
+            v.space()
+            huiyu_ui_kit.breathing_status_dot(mut v, "gw_dot", if s.monitor.gateway_ok { p.success } else { p.warning })
+            v.button_styled("btn_pal", huiyu_ui_kit.palette_label(loc, s.palette), sec_btn, .TogglePalette)
+            v.button_styled("btn_theme", huiyu_ui_kit.theme_label(loc, s.theme), sec_btn, .ToggleTheme)
+            v.button_styled("btn_loc", huiyu_ui_kit.locale_code(loc), sec_btn, .CycleLocale)
+        }
+        huiyu_ui_kit.huiyu_popover(mut v, "more_pop", p, s.studio.more_menu_open, 420.0, .CloseMoreMenu) { mut v =>
+            v.row("more_row", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                v.button_styled("m_ctl", huiyu_ui_kit.tr(loc, .NavControl), sec_btn, .SetStudioTab(.Control))
+                v.button_styled("m_res", huiyu_ui_kit.tr(loc, .NavResources), sec_btn, .SetStudioTab(.Resources))
+                v.button_styled("m_vid", huiyu_ui_kit.tr(loc, .TabVideoSettings), sec_btn, .SetStudioTab(.VideoSettings))
+                v.button_styled("m_guide", huiyu_ui_kit.tr(loc, .NavGuide), sec_btn, .SetStudioTab(.Guide))
+            }
+        }
+    }
+}
+
 fn draw_chrome(s: AppState, active_win: WinId, title: str, mut v: ui.View<Msg>) {
     let p = active_palette(s)
     let loc = s.locale
@@ -148,6 +217,11 @@ pub fn draw_quickgen(s: AppState, mut v: ui.View<Msg>) {
     let step_pct = if s.quickgen.total_steps > 0u64 { s.quickgen.current_step.to_f32() / s.quickgen.total_steps.to_f32() } else { 0.0 }
     let cur_model = if s.quickgen.model_ix < s.quickgen.models.len() { s.quickgen.models[s.quickgen.model_ix] } else { "(loading…)" }
     let cur_lora = if s.quickgen.lora_ix < s.quickgen.lora_names.len() { s.quickgen.lora_names[s.quickgen.lora_ix] } else { "none" }
+    let blueprints = blueprint_labels()
+    let tag_sugs = curated_tag_suggestions()
+    let steps_int = std.f32.round(s.quickgen.steps_val).to_i32()
+    let cfg_tenth = std.f32.round(s.quickgen.cfg_val * 10.0).to_i32()
+    let cfg_txt = "${cfg_tenth / 10i32}.${cfg_tenth % 10i32}"
 
     v.col("gen_root", ui.Box { h: .Fill, gap: 12.0, style: root_st }) { mut v =>
         draw_chrome(s, .QuickGen, huiyu_ui_kit.tr(loc, .WinQuickGen), mut v)
@@ -157,16 +231,84 @@ pub fn draw_quickgen(s: AppState, mut v: ui.View<Msg>) {
                 v.button_styled("btn_mdl", "Model (${s.quickgen.models.len()}): ${cur_model}", sec_btn, .CycleModel)
                 v.button_styled("btn_sw", huiyu_ui_kit.tr(loc, .BtnSwitchModel), sec_btn, .SwitchModelNow)
                 v.button_styled("btn_lora", "LoRA: ${cur_lora}", sec_btn, .CycleLora)
+                v.button_styled("btn_tags", huiyu_ui_kit.tr(loc, .BtnTagSuggest), sec_btn, .ToggleTagPopover)
+                v.button_styled("btn_file", huiyu_ui_kit.tr(loc, .BtnOpenFile), sec_btn, .PickReferenceFile)
             }
-            v.text("p_lbl", huiyu_ui_kit.tr(loc, .PromptLabel), lbl_st)
-            v.field("prompt_in", huiyu_ui_kit.tr(loc, .PromptLabel), s.quickgen.prompt, ui.FieldSpec {}, |move txt| { Msg.SetPrompt(move txt) })
+            v.row("bp_row", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                v.text("bp_lbl", huiyu_ui_kit.tr(loc, .BtnBlueprintPicker), lbl_st)
+                huiyu_ui_kit.huiyu_select(
+                    mut v,
+                    "bp_sel",
+                    p,
+                    loc,
+                    blueprints.view_of(),
+                    s.quickgen.blueprint_select,
+                    .ToggleBlueprintSelect,
+                    .CloseBlueprintSelect,
+                    |ix| { Msg.PickBlueprint(ix) },
+                )
+                if !s.quickgen.picked_file_path.is_empty() {
+                    v.text("picked_fp", s.quickgen.picked_file_path, lbl_st)
+                }
+            }
+
+            huiyu_ui_kit.render_multiline_ime_editor(
+                mut v,
+                "prompt_ime",
+                p,
+                loc,
+                huiyu_ui_kit.tr(loc, .PromptLabel),
+                s.quickgen.prompt_editor,
+                96.0,
+                true,
+                |act| { Msg.PromptImeAction(act.clone()) },
+            )
+
+            huiyu_ui_kit.huiyu_popover(mut v, "tag_pop", p, s.quickgen.tag_popover_open, 560.0, .CloseTagPopover) { mut v =>
+                v.row("tp_hdr", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                    v.text("tp_t", huiyu_ui_kit.tr(loc, .BtnTagSuggest), lbl_st)
+                    v.space()
+                    v.button_styled("tp_x", huiyu_ui_kit.tr(loc, .BtnClose), sec_btn, .CloseTagPopover)
+                }
+                v.row("tp_row_0", ui.Box { gap: 6.0 }) { mut v =>
+                    for i in 0u64..5u64 {
+                        if i < tag_sugs.len() {
+                            v.button_styled("ts_${i}", "+ ${tag_sugs[i]}", sec_btn, .InsertTagSuggestion(tag_sugs[i].clone()))
+                        }
+                    }
+                }
+                v.row("tp_row_1", ui.Box { gap: 6.0 }) { mut v =>
+                    for i in 5u64..tag_sugs.len() {
+                        v.button_styled("ts_${i}", "+ ${tag_sugs[i]}", sec_btn, .InsertTagSuggestion(tag_sugs[i].clone()))
+                    }
+                }
+            }
+
             v.text("np_lbl", huiyu_ui_kit.tr(loc, .NegPromptLabel), lbl_st)
             v.field("neg_in", huiyu_ui_kit.tr(loc, .NegPromptLabel), s.quickgen.neg_prompt, ui.FieldSpec {}, |move txt| { Msg.SetNegPrompt(move txt) })
 
-            v.row("params", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+            v.row("params", ui.Box { gap: 12.0, align: .Center }) { mut v =>
                 v.button_styled("btn_res", "${huiyu_ui_kit.tr(loc, .Resolution)}: ${res_label(s.quickgen.res_ix)}", sec_btn, .CycleResolution)
-                v.button_styled("btn_steps", "${huiyu_ui_kit.tr(loc, .Steps)}: ${steps_value(s.quickgen.steps_ix)}", sec_btn, .CycleSteps)
-                v.button_styled("btn_cfg", "${huiyu_ui_kit.tr(loc, .CfgScale)}: ${cfg_label(s.quickgen.cfg_ix)}", sec_btn, .CycleCfg)
+                huiyu_ui_kit.huiyu_slider(
+                    mut v,
+                    "sl_steps",
+                    p,
+                    huiyu_ui_kit.tr(loc, .Steps),
+                    "${steps_int}",
+                    s.quickgen.steps_val,
+                    ui.kit.SliderSpec { min: 4.0, max: 40.0, step: 1.0, width: 160.0 },
+                    |val| { Msg.SetStepsSlider(val) },
+                )
+                huiyu_ui_kit.huiyu_slider(
+                    mut v,
+                    "sl_cfg",
+                    p,
+                    huiyu_ui_kit.tr(loc, .CfgScale),
+                    cfg_txt,
+                    s.quickgen.cfg_val,
+                    ui.kit.SliderSpec { min: 1.0, max: 10.0, step: 0.5, width: 140.0 },
+                    |val| { Msg.SetCfgSlider(val) },
+                )
             }
 
             v.row("actions", ui.Box { gap: 10.0 }) { mut v =>
@@ -192,8 +334,18 @@ pub fn draw_quickgen(s: AppState, mut v: ui.View<Msg>) {
                     v.text("j_msg", s.quickgen.last_message, lbl_st)
                 }
             }
-            if !s.quickgen.preview_tex.is_none() {
-                v.col("gen_stage", ui.Box { style: stage_frame_st }) { mut v =>
+            if s.quickgen.preview_slot.has_frame() {
+                huiyu_ui_kit.render_frame_surface(
+                    mut v,
+                    "gen_stage",
+                    p,
+                    s.quickgen.preview_slot,
+                    200.0,
+                    200.0,
+                    huiyu_ui_kit.tr(loc, .JobIdle),
+                )
+            } else if !s.quickgen.preview_tex.is_none() {
+                v.col("gen_stage_legacy", ui.Box { style: stage_frame_st }) { mut v =>
                     v.image("gen_prev", ui.Size { w: 200.0, h: 200.0 }, s.quickgen.preview_tex)
                 }
             }
@@ -250,62 +402,617 @@ pub fn draw_resources(s: AppState, mut v: ui.View<Msg>) {
 pub fn draw_studio(s: AppState, mut v: ui.View<Msg>) {
     let p = active_palette(s)
     let loc = s.locale
-    let root_st = v.style(ui.Style { bg: .Some(p.bg_base), pad: ui.Insets.all(18.0), animate: true })
+    let root_st = v.style(ui.Style { bg: .Some(p.bg_base), pad: ui.Insets.xy(24.0, 16.0), animate: true })
     let card_st = huiyu_ui_kit.card_style(mut v, p)
     let elev_st = huiyu_ui_kit.elevated_style(mut v, p)
-    let hero_st = huiyu_ui_kit.stage_hero_style(mut v, p, s.studio.active_tab == .Chat)
-    let h1_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(20.0, ui.FACE_BOLD) })
-    let h2_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(15.0, ui.FACE_SEMIBOLD) })
-    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: ui.Font.sized(12.5, ui.FACE_REGULAR) })
+    let is_natsume = s.studio.home_muse == .Natsume
+    let hero_st = huiyu_ui_kit.stage_hero_style(mut v, p, is_natsume)
+    let display_st = v.style(ui.Style { color: .Some(p.text_primary), font: huiyu_ui_kit.font_display() })
+    let accent_display_st = v.style(ui.Style {
+        color: .Some(if is_natsume { p.natsume } else { p.accent }),
+        font: huiyu_ui_kit.font_display(),
+    })
+    let eyebrow_st = v.style(ui.Style {
+        color: .Some(if is_natsume { p.natsume } else { p.nene }),
+        font: huiyu_ui_kit.font_label_strong(),
+    })
+    let h2_st = v.style(ui.Style { color: .Some(p.text_primary), font: huiyu_ui_kit.font_title() })
+    let card_title_st = v.style(ui.Style { color: .Some(p.text_primary), font: huiyu_ui_kit.font_section() })
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: huiyu_ui_kit.font_label() })
+    let sub_st = v.style(ui.Style { color: .Some(p.text_muted), font: huiyu_ui_kit.font_caption() })
     let pri_btn = huiyu_ui_kit.btn_primary_style(mut v, p)
     let sec_btn = huiyu_ui_kit.btn_secondary_style(mut v, p)
     let dng_btn = huiyu_ui_kit.btn_danger_style(mut v, p)
     let ok_pill = huiyu_ui_kit.pill_style(mut v, p.success, p.on_primary)
-    let nene_pill = huiyu_ui_kit.pill_style(mut v, p.nene, p.on_primary)
+    let info_pill = huiyu_ui_kit.pill_style(mut v, p.info, p.on_primary)
     let warn_pill = huiyu_ui_kit.pill_style(mut v, p.warning, p.on_primary)
-    let tab_cat = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Catalog)
-    let tab_gal = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Gallery)
-    let tab_chat = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Chat)
-    let tab_rel = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Relations)
-    let tab_vid = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .VideoSettings)
-
+    let muse_pill_st = v.style(ui.Style {
+        bg: .Some(p.bg_surface),
+        corners: huiyu_ui_kit.pill_corners(p),
+        radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_LG),
+        pad: ui.Insets.xy(6.0, 5.0),
+        border_w: 1.0,
+        border: .Some(p.border_strong),
+    })
     let art_mat_st = v.style(ui.Style {
         bg: .Some(p.art_stage),
-        corners: .Squircle,
-        radius: huiyu_ui_kit.RADIUS_MD,
+        corners: huiyu_ui_kit.card_corners(p),
+        radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_LG),
         pad: ui.Insets.all(6.0),
         border_w: 1.0,
-        border: .Some(p.border_soft),
+        border: .Some(p.border_strong),
         clip_children: true,
+        shadow_blur: if p.is_pixel { 0.0 } else { 20.0 },
+        shadow_dy: 8.0,
+        shadow_alpha: 0.34,
         animate: true,
     })
+    let chap_card_st = v.style(ui.Style {
+        bg: .Some(p.bg_surface),
+        hover_bg: .Some(p.bg_elevated),
+        corners: huiyu_ui_kit.card_corners(p),
+        radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_LG),
+        pad: ui.Insets.all(10.0),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
+        border: .Some(p.border_soft),
+        hover_border: .Some(p.accent),
+        shadow_blur: if p.is_pixel { 0.0 } else { 12.0 },
+        shadow_dy: 4.0,
+        shadow_alpha: if p.is_dark { 0.24 } else { 0.08 },
+        animate: true,
+        fade_enter: true,
+        enter_dy: 10.0,
+    })
 
-    v.col("stu_root", ui.Box { h: .Fill, gap: 12.0, style: root_st }) { mut v =>
-        draw_chrome(s, .Studio, huiyu_ui_kit.tr(loc, .WinStudio), mut v)
-
-        // Galgame Gradient Stage Banner
-        v.row("hero_stage", ui.Box { align: .Center, gap: 14.0, style: hero_st }) { mut v =>
-            v.col("hero_left", ui.Box { gap: 4.0 }) { mut v =>
-                v.row("hero_top", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
-                    v.text("hero_t", huiyu_ui_kit.tr(loc, .AppTitle), h1_st)
-                    v.text("hero_b", "D3D12 · DirectWrite", nene_pill)
-                }
-                v.text("hero_sub", huiyu_ui_kit.tr(loc, .HeroTagline), lbl_st)
-            }
-            v.space()
-            v.button_styled("stu_ref", huiyu_ui_kit.tr(loc, .Refresh), sec_btn, .RefreshNow)
-        }
-
-        // Animated Route Navigation Strip
-        v.row("stu_tabs", ui.Box { gap: 6.0, align: .Center }) { mut v =>
-            v.button_styled("tab_cat", huiyu_ui_kit.tr(loc, .TabCatalog), tab_cat, .SetStudioTab(.Catalog))
-            v.button_styled("tab_gal", huiyu_ui_kit.tr(loc, .TabGallery), tab_gal, .SetStudioTab(.Gallery))
-            v.button_styled("tab_chat", huiyu_ui_kit.tr(loc, .TabChat), tab_chat, .SetStudioTab(.Chat))
-            v.button_styled("tab_rel", huiyu_ui_kit.tr(loc, .TabRelations), tab_rel, .SetStudioTab(.Relations))
-            v.button_styled("tab_vid", huiyu_ui_kit.tr(loc, .TabVideoSettings), tab_vid, .SetStudioTab(.VideoSettings))
-        }
+    v.col("stu_root", ui.Box { h: .Fill, gap: 16.0, style: root_st }) { mut v =>
+        draw_studio_nav(s, mut v)
 
         match s.studio.active_tab {
+            .Home => {
+                let active_hero_tex = if is_natsume { s.studio.hero_natsume_tex } else { s.studio.hero_nene_tex }
+                v.scroll("home_scroll", ui.Box { w: .Fill, h: .Fill, gap: 18.0 }) { mut v =>
+                    // 1:1 Vue 3 HomeView Hero Storybook Stage Card
+                    v.row("hero_stage", ui.Box { align: .Center, gap: 24.0, style: hero_st }) { mut v =>
+                        v.col("hero_copy", ui.Box { w: .Fill, gap: 12.0 }) { mut v =>
+                            v.text("h_eye", huiyu_ui_kit.tr(loc, .HomeEyebrow), eyebrow_st)
+                            v.col("h_title_grp", ui.Box { gap: 2.0 }) { mut v =>
+                                v.text("h_lead", huiyu_ui_kit.tr(loc, .HomeHeroLead), display_st)
+                                v.text("h_acc", huiyu_ui_kit.tr(loc, .HomeHeroAccent), accent_display_st)
+                            }
+                            v.text("h_sub", huiyu_ui_kit.tr(loc, .HeroTagline), lbl_st)
+                            v.row("h_ctas", ui.Box { gap: 10.0, align: .Center }) { mut v =>
+                                v.button_styled("cta_draw", huiyu_ui_kit.tr(loc, .HomeCtaStart), pri_btn, .SetStudioTab(.PromptBuilder))
+                                v.button_styled("cta_works", huiyu_ui_kit.tr(loc, .NavWorks), sec_btn, .SetStudioTab(.Gallery))
+                            }
+                            v.row("h_muses", ui.Box { w: .Hug, gap: 6.0, align: .Center, style: muse_pill_st }) { mut v =>
+                                v.row("mn_wrap", ui.Box { w: .Hug, gap: 6.0, align: .Center, style: if !is_natsume { pri_btn } else { sec_btn } }) { mut v =>
+                                    if !s.studio.nene_avatar_tex.is_none() {
+                                        v.image("mn_av", ui.Size { w: 22.0, h: 22.0 }, s.studio.nene_avatar_tex)
+                                    }
+                                    v.text("mn_t", huiyu_ui_kit.tr(loc, .MuseNene), v.style(ui.Style { color: .Some(if !is_natsume { p.on_primary } else { p.text_primary }), font: huiyu_ui_kit.font_label_strong() }))
+                                }
+                                v.on_click(.SelectHomeMuse(.Nene))
+                                v.row("mt_wrap", ui.Box { w: .Hug, gap: 6.0, align: .Center, style: if is_natsume { pri_btn } else { sec_btn } }) { mut v =>
+                                    if !s.studio.natsume_avatar_tex.is_none() {
+                                        v.image("mt_av", ui.Size { w: 22.0, h: 22.0 }, s.studio.natsume_avatar_tex)
+                                    }
+                                    v.text("mt_t", huiyu_ui_kit.tr(loc, .MuseNatsume), v.style(ui.Style { color: .Some(if is_natsume { p.on_primary } else { p.text_primary }), font: huiyu_ui_kit.font_label_strong() }))
+                                }
+                                v.on_click(.SelectHomeMuse(.Natsume))
+                            }
+                        }
+                        v.col("hero_orbit", ui.Box { w: .Hug, style: art_mat_st }) { mut v =>
+                            if !active_hero_tex.is_none() {
+                                v.image("hero_cg", ui.Size { w: 540.0, h: 304.0 }, active_hero_tex)
+                            } else {
+                                v.col("hero_fb", ui.Box { w: .Fixed(540.0), h: .Fixed(304.0), align: .Center, justify: .Center }) { mut v =>
+                                    v.text("hero_fb_t", if is_natsume { huiyu_ui_kit.tr(loc, .MuseNatsume) } else { huiyu_ui_kit.tr(loc, .MuseNene) }, h2_st)
+                                }
+                            }
+                        }
+                    }
+
+                    // 1:1 Vue 3 画室章节 (5 Illustrated Chapter Cards)
+                    v.col("home_chapters", ui.Box { gap: 10.0 }) { mut v =>
+                        v.row("ch_hdr", ui.Box { align: .Center, gap: 10.0 }) { mut v =>
+                            v.text("ch_t", huiyu_ui_kit.tr(loc, .HomeChapters), h2_st)
+                            v.space()
+                            v.button_styled("ch_guide", huiyu_ui_kit.tr(loc, .HomeGuideLink), sec_btn, .SetStudioTab(.Guide))
+                        }
+                        v.row("ch_row", ui.Box { gap: 12.0, align: .Start }) { mut v =>
+                            v.col("ch_1", ui.Box { w: .Fill, gap: 6.0, style: chap_card_st }) { mut v =>
+                                if !s.studio.chap_draw_tex.is_none() {
+                                    v.image("ch1_img", ui.Size { w: 212.0, h: 122.0 }, s.studio.chap_draw_tex)
+                                }
+                                v.text("ch1_n", "01", eyebrow_st)
+                                v.text("ch1_t", huiyu_ui_kit.tr(loc, .NavDraw), card_title_st)
+                                v.text("ch1_s", "蓝图 · 标签补全 · 实时预览", sub_st)
+                            }
+                            v.on_click(.SetStudioTab(.PromptBuilder))
+
+                            v.col("ch_2", ui.Box { w: .Fill, gap: 6.0, style: chap_card_st }) { mut v =>
+                                if !s.studio.chap_scene_tex.is_none() {
+                                    v.image("ch2_img", ui.Size { w: 212.0, h: 122.0 }, s.studio.chap_scene_tex)
+                                }
+                                v.text("ch2_n", "02", eyebrow_st)
+                                v.text("ch2_t", huiyu_ui_kit.tr(loc, .NavScenes), card_title_st)
+                                v.text("ch2_s", "角色关系节点图 · 灵感检索", sub_st)
+                            }
+                            v.on_click(.SetStudioTab(.Relations))
+
+                            v.col("ch_3", ui.Box { w: .Fill, gap: 6.0, style: chap_card_st }) { mut v =>
+                                if !s.studio.chap_video_tex.is_none() {
+                                    v.image("ch3_img", ui.Size { w: 212.0, h: 122.0 }, s.studio.chap_video_tex)
+                                }
+                                v.text("ch3_n", "03", eyebrow_st)
+                                v.text("ch3_t", huiyu_ui_kit.tr(loc, .TabVideoSettings), card_title_st)
+                                v.text("ch3_s", "H3 Ref2VA · FFmpeg NVENC", sub_st)
+                            }
+                            v.on_click(.SetStudioTab(.VideoSettings))
+
+                            v.col("ch_4", ui.Box { w: .Fill, gap: 6.0, style: chap_card_st }) { mut v =>
+                                if !s.studio.chap_room_tex.is_none() {
+                                    v.image("ch4_img", ui.Size { w: 212.0, h: 122.0 }, s.studio.chap_room_tex)
+                                }
+                                v.text("ch4_n", "04", eyebrow_st)
+                                v.text("ch4_t", huiyu_ui_kit.tr(loc, .NavRoom), card_title_st)
+                                v.text("ch4_s", "酒馆角色卡 · 48 kHz 语音", sub_st)
+                            }
+                            v.on_click(.SetStudioTab(.Chat))
+
+                            v.col("ch_5", ui.Box { w: .Fill, gap: 6.0, style: chap_card_st }) { mut v =>
+                                if !s.studio.chap_works_tex.is_none() {
+                                    v.image("ch5_img", ui.Size { w: 212.0, h: 122.0 }, s.studio.chap_works_tex)
+                                }
+                                v.text("ch5_n", "05", eyebrow_st)
+                                v.text("ch5_t", huiyu_ui_kit.tr(loc, .NavWorks), card_title_st)
+                                v.text("ch5_s", "v9 SQLite 作品册 · 超分精修", sub_st)
+                            }
+                            v.on_click(.SetStudioTab(.Gallery))
+                        }
+                    }
+
+                    // 1:1 Vue 3 资料与作品 (Archive & Studio Tools Band)
+                    v.col("home_band", ui.Box { gap: 10.0 }) { mut v =>
+                        v.text("hb_t", huiyu_ui_kit.tr(loc, .HomeResourcesBand), h2_st)
+                        v.row("hb_row", ui.Box { gap: 12.0 }) { mut v =>
+                            huiyu_ui_kit.metric_tile(mut v, "hb_cat", p, huiyu_ui_kit.tr(loc, .NavCharacters), "${s.studio.catalog_total} 条角色索引", "点击进入角色档案")
+                            v.on_click(.SetStudioTab(.Catalog))
+                            huiyu_ui_kit.metric_tile(mut v, "hb_res", p, huiyu_ui_kit.tr(loc, .NavResources), "${s.monitor.models_count} 底模 · ${s.monitor.loras_count} LoRA", "模型校验与断点续传")
+                            v.on_click(.SetStudioTab(.Resources))
+                            huiyu_ui_kit.metric_tile(mut v, "hb_ctl", p, huiyu_ui_kit.tr(loc, .NavControl), s.monitor.device_name, "显存调度 · 引擎状态 · 远程中继")
+                            v.on_click(.SetStudioTab(.Control))
+                        }
+                    }
+                }
+            }
+            .PromptBuilder => {
+                // 1:1 Vue 3 PromptDrawingWorkspace.vue (Scene-first, 3-column Atelier: 312px | Stage Fill | 344px)
+                let blueprints = blueprint_labels()
+                let tag_sugs = curated_tag_suggestions()
+                let is_running = s.quickgen.job_state == "running"
+                let step_pct = if s.quickgen.total_steps > 0u64 { s.quickgen.current_step.to_f32() / s.quickgen.total_steps.to_f32() } else { 0.0 }
+                let steps_int = std.f32.round(s.quickgen.steps_val).to_i32()
+                let cfg_tenth = std.f32.round(s.quickgen.cfg_val * 10.0).to_i32()
+                let cfg_txt = "${cfg_tenth / 10i32}.${cfg_tenth % 10i32}"
+                let cur_model = if s.quickgen.model_ix < s.quickgen.models.len() { s.quickgen.models[s.quickgen.model_ix] } else { "Anima · 动漫绘图" }
+                let cur_lora = if s.quickgen.lora_ix < s.quickgen.lora_names.len() { s.quickgen.lora_names[s.quickgen.lora_ix] } else { "角色专属 LoRA" }
+                let is_nene_char = s.quickgen.selected_char == .Nene
+                let char_name = if s.quickgen.char_source == .Unbound { "无角色" } else if is_nene_char { "绫地宁宁" } else { "四季夏目" }
+                let char_accent = if is_nene_char { p.nene } else { p.natsume }
+                let traits = director_trait_chips(s.quickgen.selected_char)
+
+                let rail_st = v.style(ui.Style {
+                    bg: .Some(p.bg_surface),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_LG),
+                    pad: ui.Insets.all(14.0),
+                    border_w: if p.is_pixel { 2.0 } else { 1.0 },
+                    border: .Some(p.border_soft),
+                    animate: true,
+                })
+                let stage_panel_st = v.style(ui.Style {
+                    bg: .Some(p.bg_surface),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_XL),
+                    pad: ui.Insets.all(16.0),
+                    border_w: if p.is_pixel { 2.0 } else { 1.0 },
+                    border: .Some(p.border_soft),
+                    animate: true,
+                })
+                let canvas_well_st = v.style(ui.Style {
+                    bg: .Some(p.bg_deep),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_LG),
+                    pad: ui.Insets.all(20.0),
+                    border_w: 1.0,
+                    border: .Some(p.border_soft),
+                })
+                let seg_bar_st = v.style(ui.Style {
+                    bg: .Some(p.bg_deep),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_MD),
+                    pad: ui.Insets.all(3.0),
+                    border_w: 1.0,
+                    border: .Some(p.border_soft),
+                })
+                let tab_on_st = v.style(ui.Style {
+                    bg: .Some(p.bg_elevated),
+                    color: .Some(p.accent),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_SM),
+                    pad: ui.Insets.xy(10.0, 6.0),
+                    border_w: 1.0,
+                    border: .Some(p.accent),
+                    font: huiyu_ui_kit.font_label_strong(),
+                    animate: true,
+                })
+                let tab_off_st = v.style(ui.Style {
+                    bg: .Some(ui.Color.clear()),
+                    hover_bg: .Some(p.bg_elevated),
+                    color: .Some(p.text_secondary),
+                    hover_color: .Some(p.text_primary),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_SM),
+                    pad: ui.Insets.xy(10.0, 6.0),
+                    font: huiyu_ui_kit.font_label(),
+                    animate: true,
+                })
+                let char_card_on = v.style(ui.Style {
+                    bg: .Some(p.accent_soft),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_MD),
+                    pad: ui.Insets.all(8.0),
+                    border_w: 1.5,
+                    border: .Some(char_accent),
+                    animate: true,
+                })
+                let char_card_off = v.style(ui.Style {
+                    bg: .Some(p.bg_elevated),
+                    hover_bg: .Some(p.bg_hover),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_MD),
+                    pad: ui.Insets.all(8.0),
+                    border_w: 1.0,
+                    border: .Some(p.border_soft),
+                    animate: true,
+                })
+                let chip_on = huiyu_ui_kit.pill_style(mut v, p.accent_soft, p.accent)
+                let chip_off = huiyu_ui_kit.pill_style(mut v, p.bg_elevated, p.text_secondary)
+                let cue_pill = huiyu_ui_kit.pill_style(mut v, p.bg_elevated, char_accent)
+                let status_badge = huiyu_ui_kit.pill_style(
+                    mut v,
+                    if s.monitor.gateway_ok { p.success.with_alpha(0.16) } else { p.warning.with_alpha(0.16) },
+                    if s.monitor.gateway_ok { p.success } else { p.warning },
+                )
+                let quote_st = v.style(ui.Style { color: .Some(char_accent), font: huiyu_ui_kit.font_body() })
+                let rail_hdr_st = v.style(ui.Style { color: .Some(p.text_primary), font: huiyu_ui_kit.font_section() })
+                let dock_bar_st = v.style(ui.Style {
+                    bg: .Some(p.bg_elevated),
+                    corners: huiyu_ui_kit.card_corners(p),
+                    radius: huiyu_ui_kit.scaled_radius(p, huiyu_ui_kit.RADIUS_MD),
+                    pad: ui.Insets.all(10.0),
+                    border_w: 1.0,
+                    border: .Some(p.border_strong),
+                })
+
+                v.col("pb_workspace", ui.Box { h: .Fill, gap: 12.0 }) { mut v =>
+                    // 1. Exact Vue 3 `.pb-topline` Header Bar
+                    v.row("pb_topline", ui.Box { align: .Center, gap: 10.0 }) { mut v =>
+                        v.text("pb_h1", "绘图画室", h2_st)
+                        v.text("pb_cue", "● ${char_name} · ${s.quickgen.selected_scene_title}", cue_pill)
+                        v.text(
+                            "pb_eng_st",
+                            if s.monitor.gateway_ok { "Anima · 已连接" } else { "Anima · 待启动" },
+                            status_badge,
+                        )
+                        v.space()
+                        v.row("pb_mode_seg", ui.Box { w: .Hug, gap: 3.0, style: seg_bar_st }) { mut v =>
+                            v.button_styled("md_basic", "场景模式", if s.quickgen.director_mode == .Basic { tab_on_st } else { tab_off_st }, .SetDirectorMode(.Basic))
+                            v.button_styled("md_pro", "专家模式", if s.quickgen.director_mode == .Pro { tab_on_st } else { tab_off_st }, .SetDirectorMode(.Pro))
+                        }
+                        if !s.quickgen.focus_mode {
+                            v.button_styled("tog_mat", if s.quickgen.materials_collapsed { "展开素材" } else { "素材" }, sec_btn, .ToggleMaterialsRail)
+                            v.button_styled("tog_ins", if s.quickgen.inspector_collapsed { "展开参数" } else { "参数" }, sec_btn, .ToggleInspectorRail)
+                        }
+                        v.button_styled("pb_focus", if s.quickgen.focus_mode { "退出专注" } else { "专注模式" }, if s.quickgen.focus_mode { pri_btn } else { sec_btn }, .ToggleFocusMode)
+                    }
+
+                    // 2. Exact Vue 3 3-Column Atelier Grid: [创作素材 312px] | [中央绘制画布 Fill] | [绘制工具 344px]
+                    v.row("pb_3col", ui.Box { h: .Fill, gap: 14.0, align: .Start }) { mut v =>
+                        // ---- LEFT RAIL: 创作素材 (`DirectorMaterialDrawer.vue`) ----
+                        if !s.quickgen.focus_mode && !s.quickgen.materials_collapsed {
+                            v.col("mat_drawer", ui.Box { w: .Fixed(308.0), h: .Fill, gap: 10.0, style: rail_st }) { mut v =>
+                                v.row("mat_hdr", ui.Box { align: .Center, gap: 6.0 }) { mut v =>
+                                    v.text("mh_i", "✦", eyebrow_st)
+                                    v.text("mh_t", "创作素材", rail_hdr_st)
+                                }
+                                v.row("mat_tabs", ui.Box { gap: 4.0, style: seg_bar_st }) { mut v =>
+                                    v.button_styled("mt_c", "角色", if s.quickgen.material_tab == .Characters { tab_on_st } else { tab_off_st }, .SetMaterialTab(.Characters))
+                                    v.button_styled("mt_s", "场景", if s.quickgen.material_tab == .Scenes { tab_on_st } else { tab_off_st }, .SetMaterialTab(.Scenes))
+                                    v.button_styled("mt_d", "描述", if s.quickgen.material_tab == .Story { tab_on_st } else { tab_off_st }, .SetMaterialTab(.Story))
+                                    if s.quickgen.director_mode == .Pro {
+                                        v.button_styled("mt_h", "历史", if s.quickgen.material_tab == .History { tab_on_st } else { tab_off_st }, .SetMaterialTab(.History))
+                                    }
+                                }
+                                match s.quickgen.material_tab {
+                                    .Characters => {
+                                        v.row("cs_seg", ui.Box { gap: 3.0, style: seg_bar_st }) { mut v =>
+                                            v.button_styled("cs_st", "画室角色", if s.quickgen.char_source == .Studio { tab_on_st } else { tab_off_st }, .SetCharSource(.Studio))
+                                            v.button_styled("cs_pop", "热门角色", if s.quickgen.char_source == .Popular { tab_on_st } else { tab_off_st }, .SetCharSource(.Popular))
+                                            v.button_styled("cs_free", "自由", if s.quickgen.char_source == .Unbound { tab_on_st } else { tab_off_st }, .SetCharSource(.Unbound))
+                                        }
+                                        if s.quickgen.char_source == .Unbound {
+                                            v.text("free_hint", "自由创作模式：不绑定预设角色，直接从场景或描述开始绘制。", lbl_st)
+                                        } else {
+                                            // Visual character portrait cards (Nene & Natsume)
+                                            v.row("char_gal", ui.Box { gap: 8.0 }) { mut v =>
+                                                v.col("cc_nene", ui.Box { w: .Fill, gap: 6.0, align: .Center, style: if is_nene_char { char_card_on } else { char_card_off } }) { mut v =>
+                                                    if !s.studio.nene_portrait_tex.is_none() {
+                                                        v.image("cc_n_img", ui.Size { w: 112.0, h: 156.0 }, s.studio.nene_portrait_tex)
+                                                    }
+                                                    v.text("cc_n_t", if is_nene_char { "✓ 绫地宁宁" } else { "绫地宁宁" }, card_title_st)
+                                                    v.text("cc_n_s", "Ayachi Nene", sub_st)
+                                                }
+                                                v.on_click(.SelectDirectorChar(.Nene))
+
+                                                v.col("cc_nat", ui.Box { w: .Fill, gap: 6.0, align: .Center, style: if !is_nene_char { char_card_on } else { char_card_off } }) { mut v =>
+                                                    if !s.studio.natsume_portrait_tex.is_none() {
+                                                        v.image("cc_t_img", ui.Size { w: 112.0, h: 156.0 }, s.studio.natsume_portrait_tex)
+                                                    }
+                                                    v.text("cc_t_t", if !is_nene_char { "✓ 四季夏目" } else { "四季夏目" }, card_title_st)
+                                                    v.text("cc_t_s", "Shiki Natsume", sub_st)
+                                                }
+                                                v.on_click(.SelectDirectorChar(.Natsume))
+                                            }
+                                            v.text("tr_lbl", "角色特征标签", lbl_st)
+                                            v.row("tr_r0", ui.Box { gap: 6.0 }) { mut v =>
+                                                for i in 0u64..3u64 {
+                                                    if i < traits.len() {
+                                                        let tg = traits[i]
+                                                        let on = has_trait(s.quickgen.active_traits.view_of(), tg)
+                                                        v.button_styled("tr_${i}", tg, if on { chip_on } else { chip_off }, .ToggleDirectorTrait(tg.clone()))
+                                                    }
+                                                }
+                                            }
+                                            v.row("tr_r1", ui.Box { gap: 6.0 }) { mut v =>
+                                                for i in 3u64..traits.len() {
+                                                    let tg = traits[i]
+                                                    let on = has_trait(s.quickgen.active_traits.view_of(), tg)
+                                                    v.button_styled("tr_${i}", tg, if on { chip_on } else { chip_off }, .ToggleDirectorTrait(tg.clone()))
+                                                }
+                                            }
+                                        }
+                                        v.space()
+                                        v.col("mat_scene_cur", ui.Box { gap: 6.0, style: elev_st }) { mut v =>
+                                            v.text("msc_l", "这一幕 · 当前场景", sub_st)
+                                            v.text("msc_v", s.quickgen.selected_scene_title, card_title_st)
+                                            v.button_styled("msc_go", "更换场景预设 →", sec_btn, .SetMaterialTab(.Scenes))
+                                        }
+                                    }
+                                    .Scenes => {
+                                        v.text("sc_h", "蓝图场景预设", lbl_st)
+                                        for i in 0u64..blueprints.len() {
+                                            let is_sel = s.quickgen.blueprint_select.selected == .Some(i)
+                                            v.button_styled("bp_c_${i}", blueprints[i], if is_sel { pri_btn } else { sec_btn }, .PickBlueprint(i))
+                                        }
+                                    }
+                                    .Story => {
+                                        huiyu_ui_kit.render_multiline_ime_editor(mut v, "mat_ime", p, loc, "故事与画面描述", s.quickgen.prompt_editor, 220.0, true, |act| { Msg.PromptImeAction(act.clone()) })
+                                        v.button_styled("mat_tags", "✦ 打开标签补全", sec_btn, .ToggleTagPopover)
+                                    }
+                                    .History => {
+                                        v.text("hist_h", "最近作品与配方 (${s.studio.artworks.len()})", lbl_st)
+                                        v.button_styled("hist_gal", "在作品册中浏览全部 →", sec_btn, .SetStudioTab(.Gallery))
+                                    }
+                                }
+                            }
+                        }
+
+                        // ---- CENTER STAGE: 绘制画布 (`DirectorStagePanel.vue`) ----
+                        v.col("stage_slot", ui.Box { w: .Fill, h: .Fill, gap: 10.0, style: stage_panel_st }) { mut v =>
+                            v.row("cv_hdr", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                                v.text("cv_t", if is_running { "铺纸起稿 · 采样预览" } else if s.quickgen.preview_slot.has_frame() { "当前成片" } else { s.quickgen.selected_scene_title }, rail_hdr_st)
+                                v.text("cv_sub", if s.quickgen.preview_slot.has_frame() { "${s.quickgen.preview_w}×${s.quickgen.preview_h}" } else { "场景参考" }, sub_st)
+                                v.space()
+                                v.button_styled("cv_sc", "更换场景", sec_btn, .SetMaterialTab(.Scenes))
+                            }
+                            v.col("stage_vp", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, gap: 14.0, style: canvas_well_st }) { mut v =>
+                                if s.quickgen.preview_slot.has_frame() {
+                                    huiyu_ui_kit.render_frame_surface(mut v, "st_frame", p, s.quickgen.preview_slot, 440.0, 440.0, "空闲就绪")
+                                    huiyu_ui_kit.cel_sheen_progress_bar(mut v, "st_prog", p, step_pct, 420.0, is_running)
+                                } else {
+                                    // Editorial Idle Canvas Guide matching DirectorStagePanel.vue
+                                    if !s.studio.chap_draw_tex.is_none() {
+                                        v.image("st_empty_art", ui.Size { w: 240.0, h: 142.0 }, s.studio.chap_draw_tex)
+                                    }
+                                    v.text("st_title", "${char_name} · ${s.quickgen.selected_scene_title}", h2_st)
+                                    v.text(
+                                        "st_quote",
+                                        if is_nene_char { "「画纸已经铺好，今天想记录哪一段星夜光影？」" } else { "「午后的光线刚好，一起把这一刻留下来吧。」" },
+                                        quote_st,
+                                    )
+                                    v.text("st_copy", "选择左侧场景或直接编写画面描述，点击右侧「生成图片」立即铺纸起稿。", lbl_st)
+                                    v.row("st_qacts", ui.Box { w: .Hug, gap: 10.0, align: .Center }) { mut v =>
+                                        v.button_styled("st_pick_sc", "✦ 选择场景", pri_btn, .SetMaterialTab(.Scenes))
+                                        v.button_styled("st_write", "编写画面描述", sec_btn, .SetMaterialTab(.Story))
+                                    }
+                                }
+                                if !s.quickgen.last_message.is_empty() {
+                                    v.text("st_msg", s.quickgen.last_message, sub_st)
+                                }
+                            }
+                        }
+
+                        // ---- RIGHT RAIL: 绘制工具 (`DirectorInspector.vue` + docked `GenerationActionBar.vue`) ----
+                        if !s.quickgen.focus_mode && !s.quickgen.inspector_collapsed {
+                            v.col("ins_panel", ui.Box { w: .Fixed(348.0), h: .Fill, gap: 10.0, style: rail_st }) { mut v =>
+                                v.row("ins_hdr", ui.Box { align: .Center, gap: 6.0 }) { mut v =>
+                                    v.text("ih_i", "⚙", eyebrow_st)
+                                    v.text("ih_t", "绘制工具", rail_hdr_st)
+                                    v.space()
+                                    if is_running {
+                                        huiyu_ui_kit.gpu_spinner_ring(mut v, "ins_spin", p, 16.0)
+                                    }
+                                }
+                                v.row("ins_tabs", ui.Box { gap: 4.0, style: seg_bar_st }) { mut v =>
+                                    v.button_styled("it_r", "绘制", if s.quickgen.inspector_tab == .Render { tab_on_st } else { tab_off_st }, .SetInspectorTab(.Render))
+                                    v.button_styled("it_i", "图像", if s.quickgen.inspector_tab == .Image { tab_on_st } else { tab_off_st }, .SetInspectorTab(.Image))
+                                    v.button_styled("it_p", "提示词", if s.quickgen.inspector_tab == .Prompt { tab_on_st } else { tab_off_st }, .SetInspectorTab(.Prompt))
+                                    v.button_styled("it_t", "任务", if s.quickgen.inspector_tab == .Tasks { tab_on_st } else { tab_off_st }, .SetInspectorTab(.Tasks))
+                                }
+
+                                v.col("ins_body", ui.Box { w: .Fill, h: .Fill, gap: 12.0 }) { mut v =>
+                                    match s.quickgen.inspector_tab {
+                                        .Render => {
+                                            v.col("bm_grp", ui.Box { gap: 6.0 }) { mut v =>
+                                                v.text("bm_l", "底模与引擎", lbl_st)
+                                                v.button_styled("bm_btn", "${cur_model}  ▾", sec_btn, .CycleModel)
+                                            }
+                                            v.row("lora_row", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                                                v.button_styled("lora_tog", if s.quickgen.use_char_lora { "✓ 启用角色 LoRA" } else { "○ 角色 LoRA 已关" }, if s.quickgen.use_char_lora { tab_on_st } else { sec_btn }, .ToggleCharLora)
+                                                v.button_styled("lora_pick", cur_lora, sec_btn, .CycleLora)
+                                            }
+                                            v.col("sz_grp", ui.Box { gap: 6.0 }) { mut v =>
+                                                v.text("sz_l", "画幅比例", lbl_st)
+                                                v.row("sz_row", ui.Box { gap: 6.0 }) { mut v =>
+                                                    v.button_styled("sz_0", "竖图 832×1216", if s.quickgen.res_ix == 0u64 { tab_on_st } else { sec_btn }, .SelectResolution(0u64))
+                                                    v.button_styled("sz_1", "方图 1024²", if s.quickgen.res_ix == 1u64 { tab_on_st } else { sec_btn }, .SelectResolution(1u64))
+                                                    v.button_styled("sz_2", "大竖 1152×1536", if s.quickgen.res_ix == 2u64 { tab_on_st } else { sec_btn }, .SelectResolution(2u64))
+                                                }
+                                            }
+                                            v.col("tune_grp", ui.Box { gap: 10.0, style: elev_st }) { mut v =>
+                                                v.text("tn_h", "采样微调", lbl_st)
+                                                huiyu_ui_kit.huiyu_slider(mut v, "ins_st", p, "采样步数", "${steps_int}", s.quickgen.steps_val, ui.kit.SliderSpec { min: 4.0, max: 40.0, step: 1.0, width: 290.0 }, |val| { Msg.SetStepsSlider(val) })
+                                                huiyu_ui_kit.huiyu_slider(mut v, "ins_cf", p, "引导系数 CFG", cfg_txt, s.quickgen.cfg_val, ui.kit.SliderSpec { min: 1.0, max: 10.0, step: 0.5, width: 290.0 }, |val| { Msg.SetCfgSlider(val) })
+                                            }
+                                        }
+                                        .Image => {
+                                            v.text("im_h", "图像后处理与超分精修", lbl_st)
+                                            v.button_styled("im_mosr", "✦ MoSR 2× 快档放大", sec_btn, .UpscaleMosr)
+                                            v.button_styled("im_sv2", "✦ SeedVR2 7B 精修", sec_btn, .UpscaleSeedvr2)
+                                            v.button_styled("im_file", "导入参考图 / PSD 文件…", sec_btn, .PickReferenceFile)
+                                            if !s.quickgen.picked_file_path.is_empty() {
+                                                v.text("im_fp", s.quickgen.picked_file_path, sub_st)
+                                            }
+                                        }
+                                        .Prompt => {
+                                            huiyu_ui_kit.render_multiline_ime_editor(mut v, "ins_ime", p, loc, "正向提示词", s.quickgen.prompt_editor, 120.0, true, |act| { Msg.PromptImeAction(act.clone()) })
+                                            v.row("ip_acts", ui.Box { gap: 6.0 }) { mut v =>
+                                                v.button_styled("ip_tags", "标签补全 ▾", sec_btn, .ToggleTagPopover)
+                                            }
+                                            huiyu_ui_kit.huiyu_popover(mut v, "ins_tpop", p, s.quickgen.tag_popover_open, 310.0, .CloseTagPopover) { mut v =>
+                                                v.row("itp0", ui.Box { gap: 4.0 }) { mut v =>
+                                                    for i in 0u64..3u64 {
+                                                        if i < tag_sugs.len() {
+                                                            v.button_styled("its_${i}", "+ ${tag_sugs[i]}", sec_btn, .InsertTagSuggestion(tag_sugs[i].clone()))
+                                                        }
+                                                    }
+                                                }
+                                                v.row("itp1", ui.Box { gap: 4.0 }) { mut v =>
+                                                    for i in 3u64..6u64 {
+                                                        if i < tag_sugs.len() {
+                                                            v.button_styled("its_${i}", "+ ${tag_sugs[i]}", sec_btn, .InsertTagSuggestion(tag_sugs[i].clone()))
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            v.text("ip_nl", "反向提示词", lbl_st)
+                                            v.field("ip_neg", "反向提示词", s.quickgen.neg_prompt, ui.FieldSpec {}, |move txt| { Msg.SetNegPrompt(move txt) })
+                                        }
+                                        .Tasks => {
+                                            huiyu_ui_kit.kv_row(mut v, "tk_st", p, "任务状态", s.quickgen.job_state)
+                                            huiyu_ui_kit.kv_row(mut v, "tk_sp", p, "进度步数", "${s.quickgen.current_step} / ${s.quickgen.total_steps}")
+                                            huiyu_ui_kit.kv_row(mut v, "tk_ss", p, "SSE 事件", "${s.quickgen.sse_events_seen}")
+                                            if is_running {
+                                                v.button_styled("tk_can", "■ 立即停止生成", dng_btn, .CancelGenerate)
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // Docked GenerationActionBar.vue at bottom of right inspector
+                                v.col("gen_dock", ui.Box { gap: 8.0, style: dock_bar_st }) { mut v =>
+                                    if is_running {
+                                        v.button_box("dock_stop", "■ 停止生成 (${s.quickgen.current_step}/${s.quickgen.total_steps})", .Fill, .Fixed(38.0), dng_btn, .CancelGenerate)
+                                    } else {
+                                        v.button_box("dock_go", "✦ 生成图片", .Fill, .Fixed(38.0), pri_btn, .StartGenerate)
+                                    }
+                                    v.row("dock_meta", ui.Box { align: .Center, gap: 6.0 }) { mut v =>
+                                        huiyu_ui_kit.breathing_status_dot(mut v, "dm_dot", if is_running { p.info } else if s.monitor.gateway_ok { p.success } else { p.warning })
+                                        v.text("dm_st", if is_running { "正在绘制…" } else if s.monitor.gateway_ok { "准备就绪" } else { "生成时启动服务" }, sub_st)
+                                        v.space()
+                                        v.text("dm_sz", res_label(s.quickgen.res_ix), sub_st)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .Control => {
+                let used_vram = if s.monitor.vram_total_mib > s.monitor.vram_free_mib { s.monitor.vram_total_mib - s.monitor.vram_free_mib } else { 0u64 }
+                let vram_pct = if s.monitor.vram_total_mib > 0u64 { used_vram.to_f32() / s.monitor.vram_total_mib.to_f32() } else { 0.0 }
+                let used_ram = if s.monitor.host_total_mib > s.monitor.host_avail_mib { s.monitor.host_total_mib - s.monitor.host_avail_mib } else { 0u64 }
+                v.col("route_ctl", ui.Box { gap: 14.0 }) { mut v =>
+                    v.col("ctl_gpu", ui.Box { gap: 12.0, style: card_st }) { mut v =>
+                        v.row("ctl_h", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                            v.text("t", huiyu_ui_kit.tr(loc, .NavControl), h2_st)
+                            v.space()
+                            v.button_styled("ctl_ref", huiyu_ui_kit.tr(loc, .Refresh), sec_btn, .RefreshNow)
+                        }
+                        v.row("ctl_tiles", ui.Box { gap: 10.0 }) { mut v =>
+                            huiyu_ui_kit.metric_tile(mut v, "ct_gpu", p, huiyu_ui_kit.tr(loc, .GpuDevice), s.monitor.device_name, "PCI ${s.monitor.pci_bus_id}")
+                            huiyu_ui_kit.metric_tile(mut v, "ct_vram", p, huiyu_ui_kit.tr(loc, .VramUsage), "${used_vram} / ${s.monitor.vram_total_mib} MiB", "Free ${s.monitor.vram_free_mib} MiB")
+                            huiyu_ui_kit.metric_tile(mut v, "ct_lease", p, huiyu_ui_kit.tr(loc, .ActiveLeases), "${s.monitor.active_leases}", "GPU Tex ${s.tex_uploads} / 256")
+                        }
+                        huiyu_ui_kit.cel_sheen_progress_bar(mut v, "ct_bar", p, vram_pct, 680.0, s.monitor.active_leases > 0u64)
+                        huiyu_ui_kit.kv_row(mut v, "ct_ram", p, huiyu_ui_kit.tr(loc, .HostRam), "${used_ram} / ${s.monitor.host_total_mib} MiB")
+                        huiyu_ui_kit.kv_row(mut v, "ct_mdl", p, huiyu_ui_kit.tr(loc, .ModelsCountLabel), "${s.monitor.models_count} models · ${s.monitor.loras_count} LoRAs")
+                    }
+                    v.col("ctl_caps", ui.Box { gap: 10.0, style: card_st }) { mut v =>
+                        v.text("ch", huiyu_ui_kit.tr(loc, .EngineCaps), h2_st)
+                        v.row("cp", ui.Box { gap: 8.0 }) { mut v =>
+                            v.text("p_sd", "sd.cpp (${s.monitor.sd_backend})", if s.monitor.sd_ready { ok_pill } else { warn_pill })
+                            v.text("p_sv2", "SeedVR2 7B", if s.monitor.seedvr2_ready { info_pill } else { warn_pill })
+                            v.text("p_sr", "Anima SnapRef v3", if s.monitor.snapref_ready { info_pill } else { warn_pill })
+                            v.text("p_up", if s.monitor.upgraded_runner { "SM89 Runner" } else { "Standby" }, if s.monitor.upgraded_runner { ok_pill } else { warn_pill })
+                        }
+                    }
+                }
+            }
+            .Resources => {
+                let dl_pct = if s.resources.bytes_total > 0u64 { s.resources.bytes_done.to_f32() / s.resources.bytes_total.to_f32() } else { 0.0 }
+                v.col("route_res", ui.Box { gap: 14.0 }) { mut v =>
+                    v.col("res_s", ui.Box { gap: 10.0, style: card_st }) { mut v =>
+                        v.row("rh", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                            v.text("rt", huiyu_ui_kit.tr(loc, .ResStatusTitle), h2_st)
+                            v.space()
+                            v.button_styled("rref", huiyu_ui_kit.tr(loc, .Refresh), sec_btn, .RefreshNow)
+                        }
+                        huiyu_ui_kit.kv_row(mut v, "rsum", p, huiyu_ui_kit.tr(loc, .ResCatalogTitle), s.resources.status_summary)
+                    }
+                    v.col("res_t", ui.Box { gap: 10.0, style: card_st }) { mut v =>
+                        v.text("rth", huiyu_ui_kit.tr(loc, .ResActiveTask), h2_st)
+                        if s.resources.active_task_id.is_empty() {
+                            v.text("rtn", huiyu_ui_kit.tr(loc, .ResNoTask), lbl_st)
+                        } else {
+                            huiyu_ui_kit.kv_row(mut v, "rtid", p, s.resources.active_task_id, "${s.resources.task_state} ${s.resources.task_phase}")
+                            huiyu_ui_kit.cel_sheen_progress_bar(mut v, "rdl", p, dl_pct, 580.0, true)
+                        }
+                        v.row("ract", ui.Box { gap: 10.0 }) { mut v =>
+                            v.button_styled("rs", huiyu_ui_kit.tr(loc, .BtnStartDownload), pri_btn, .StartResourceDownload)
+                            v.button_styled("rc", huiyu_ui_kit.tr(loc, .BtnCancelTask), dng_btn, .CancelResourceTask)
+                        }
+                    }
+                }
+            }
+            .Guide => {
+                let guide_md = "# 绘遇 · 原生画室使用指南\n\n> 温暖、细腻的角色创作与故事画室，基于 **Blood 0.0.27 原生 D3D12 + DirectWrite** 渲染。\n\n## 快速上手\n\n1. 在 **首页** 切换 `绫地宁宁` / `四季夏目` 视觉主题，点击 **选场景，开始创作** 进入绘制工作台。\n2. 在 **绘制** 页面选择蓝图预设、点击 **标签补全** 插入提示词，使用原生多行中文 IME 编辑并调节 `Steps` / `CFG` 滑块。\n3. 在 **灵感** 页面查看角色关系节点图，支持拖拽节点、右键菜单与多行中文 IME 羁绊备注弹窗。\n\n---\n\n## 主题与外观\n\n- 顶部工具栏一键切换 **暖樱 / 夜樱 / 泰拉（像素锐角）** 三套色板与 **暗色 / 纸白** 双模式（共 6 套完整主题）。\n- 所有旧工作区数据、v9 SQLite 作品册与无法识别的原始字段均无损兼容保留。"
+                v.scroll("route_guide", ui.Box { w: .Fill, h: .Fill, style: card_st }) { mut v =>
+                    huiyu_ui_kit.render_markdown(mut v, "guide_md", p, guide_md)
+                }
+            }
             .Catalog => {
                 v.col("route_cat", ui.Box { h: .Fill, gap: 10.0, style: card_st }) { mut v =>
                     v.row("cat_bar", ui.Box { gap: 8.0, align: .Center }) { mut v =>
@@ -479,7 +1186,13 @@ pub fn draw_studio(s: AppState, mut v: ui.View<Msg>) {
                                 for i in 0u64..s.studio.chat_history.len() {
                                     let b = s.studio.chat_history[i]
                                     let is_u = b.role == "user"
-                                    v.text("cb_${i}", "${b.role}: ${b.text}", if is_u { user_bub } else { ai_bub })
+                                    if is_u {
+                                        v.text("cb_${i}", "${b.role}: ${b.text}", user_bub)
+                                    } else {
+                                        v.col("cb_${i}", ui.Box { style: ai_bub }) { mut v =>
+                                            huiyu_ui_kit.render_markdown(mut v, "md_${i}", p, b.text)
+                                        }
+                                    }
                                 }
                             }
                             v.row("chat_in_row", ui.Box { gap: 8.0, align: .Center }) { mut v =>
@@ -491,28 +1204,95 @@ pub fn draw_studio(s: AppState, mut v: ui.View<Msg>) {
                 }
             }
             .Relations => {
-                v.col("route_rel", ui.Box { gap: 10.0 }) { mut v =>
-                    v.row("rel_bar", ui.Box { gap: 8.0, align: .Center, style: elev_st }) { mut v =>
-                        v.text("rel_h", if !s.studio.rel_work_title.is_empty() { "${huiyu_ui_kit.tr(loc, .RelGraphTitle)} · ${s.studio.rel_work_title}" } else { huiyu_ui_kit.tr(loc, .RelGraphTitle) }, h2_st)
-                        v.space()
-                        v.field("rel_in", huiyu_ui_kit.tr(loc, .RelCharPlaceholder), s.studio.rel_query_input, ui.FieldSpec {}, |move q| { Msg.SetRelQuery(move q) })
-                        v.button_styled("rel_go", huiyu_ui_kit.tr(loc, .BtnLoadRelations), pri_btn, .LoadRelationsNow)
-                        v.text("rel_st", s.studio.rel_status, lbl_st)
-                    }
-                    if s.studio.graph_nodes.is_empty() {
-                        v.col("rel_empty_c", ui.Box { style: card_st }) { mut v =>
-                            v.text("rel_empty", huiyu_ui_kit.tr(loc, .RelNoGraphHint), lbl_st)
+                let ctx_entries: Vec<ui.kit.MenuEntry> = [
+                    .SectionHeader { label: s.studio.graph_ctx_node_id.clone() },
+                    .Action { id: "edit_note", label: huiyu_ui_kit.tr(loc, .BtnEditNode), shortcut: "Enter" },
+                    .Action { id: "focus_node", label: huiyu_ui_kit.tr(loc, .DetailPanelTitle) },
+                    .Separator,
+                    .Action { id: "reset_layout", label: huiyu_ui_kit.tr(loc, .BtnResetLayout) },
+                ]
+                let role_opts = node_role_options()
+                v.stack("route_rel_stack", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+                    v.col("route_rel", ui.Box { gap: 10.0 }) { mut v =>
+                        v.row("rel_bar", ui.Box { gap: 8.0, align: .Center, style: elev_st }) { mut v =>
+                            v.text("rel_h", if !s.studio.rel_work_title.is_empty() { "${huiyu_ui_kit.tr(loc, .RelGraphTitle)} · ${s.studio.rel_work_title}" } else { huiyu_ui_kit.tr(loc, .RelGraphTitle) }, h2_st)
+                            v.space()
+                            v.field("rel_in", huiyu_ui_kit.tr(loc, .RelCharPlaceholder), s.studio.rel_query_input, ui.FieldSpec {}, |move q| { Msg.SetRelQuery(move q) })
+                            v.button_styled("rel_go", huiyu_ui_kit.tr(loc, .BtnLoadRelations), pri_btn, .LoadRelationsNow)
+                            v.text("rel_st", s.studio.rel_status, lbl_st)
                         }
-                    } else {
-                        huiyu_ui_kit.render_relation_graph(
+                        if s.studio.graph_nodes.is_empty() {
+                            v.col("rel_empty_c", ui.Box { style: card_st }) { mut v =>
+                                v.text("rel_empty", huiyu_ui_kit.tr(loc, .RelNoGraphHint), lbl_st)
+                            }
+                        } else {
+                            huiyu_ui_kit.render_interactive_relation_graph(
+                                mut v,
+                                "rel_graph",
+                                p,
+                                loc,
+                                s.studio.graph_nodes.view_of(),
+                                s.studio.graph_edges.view_of(),
+                                s.studio.selected_graph_node,
+                                s.studio.graph_vp,
+                                |ev| { Msg.GraphEvent(ev.clone()) },
+                            )
+                        }
+                    }
+
+                    huiyu_ui_kit.huiyu_context_menu(
+                        mut v,
+                        "rel_ctx",
+                        p,
+                        s.studio.graph_ctx_open,
+                        ctx_entries.view_of(),
+                        .CloseGraphContextMenu,
+                        |act| { Msg.PickGraphContextAction(act.clone()) },
+                    )
+
+                    huiyu_ui_kit.huiyu_modal(
+                        mut v,
+                        "node_modal",
+                        p,
+                        loc,
+                        s.studio.node_modal_open,
+                        "${huiyu_ui_kit.tr(loc, .BtnEditNode)} · ${s.studio.node_edit_id}",
+                        620.0,
+                        .CloseNodeEditModal,
+                    ) { mut v =>
+                        v.row("nm_role", ui.Box { align: .Center, gap: 10.0 }) { mut v =>
+                            v.text("nm_rlbl", huiyu_ui_kit.tr(loc, .NodeRoleLabel), lbl_st)
+                            huiyu_ui_kit.huiyu_select(
+                                mut v,
+                                "nm_rsel",
+                                p,
+                                loc,
+                                role_opts.view_of(),
+                                s.studio.node_role_select,
+                                .ToggleNodeRoleSelect,
+                                .CloseNodeRoleSelect,
+                                |ix| { Msg.PickNodeRole(ix) },
+                            )
+                        }
+                        huiyu_ui_kit.render_multiline_ime_editor(
                             mut v,
-                            "rel_graph",
+                            "nm_ime",
                             p,
-                            s.studio.graph_nodes.view_of(),
-                            s.studio.graph_edges.view_of(),
-                            s.studio.selected_graph_node,
-                            |id| { Msg.SelectGraphNode(id.clone()) },
+                            loc,
+                            huiyu_ui_kit.tr(loc, .NodeNoteLabel),
+                            s.studio.node_note_editor,
+                            120.0,
+                            true,
+                            |act| { Msg.NodeNoteImeAction(act.clone()) },
                         )
+                        v.col("nm_prev", ui.Box { gap: 4.0, style: elev_st }) { mut v =>
+                            huiyu_ui_kit.render_markdown(mut v, "nm_md", p, s.studio.node_note_editor.to_text())
+                        }
+                        v.row("nm_acts", ui.Box { gap: 8.0 }) { mut v =>
+                            v.space()
+                            v.button_styled("nm_cancel", huiyu_ui_kit.tr(loc, .BtnClose), sec_btn, .CloseNodeEditModal)
+                            v.button_styled("nm_save", huiyu_ui_kit.tr(loc, .BtnConfirm), pri_btn, .SaveNodeEditModal)
+                        }
                     }
                 }
             }

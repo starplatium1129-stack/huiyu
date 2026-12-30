@@ -296,6 +296,35 @@ test('Blood Endgame A desktop packaging stays zero-Tauri/zero-Rust with strict c
   assert.ok(!/^\s*ffi\s*:/m.test(httpManifest), 'huiyu-http-slice must never declare ffi directly')
 })
 
+test('Phase D1 Blood native UI workspace is decoupled from b0-lab and locked to Blood 0.0.27 official packages', () => {
+  const repoRoot = path.resolve(import.meta.dirname, '../..')
+  const uiWorkspacePath = path.join(repoRoot, 'blood-runtime/ui/workspace.blood')
+  const uiLockPath = path.join(repoRoot, 'blood-runtime/ui/package.lock')
+  assert.ok(fs.existsSync(uiWorkspacePath), 'blood-runtime/ui/workspace.blood must exist')
+  assert.ok(fs.existsSync(uiLockPath), 'blood-runtime/ui/package.lock must exist')
+
+  const uiWorkspace = fs.readFileSync(uiWorkspacePath, 'utf8')
+  assert.match(uiWorkspace, /toolchain:\s*"0\.0\.27"/, 'UI workspace must pin Blood 0.0.27')
+  assert.match(uiWorkspace, /members:\s*\[\s*"crates\/\*"\s*\]/, 'UI workspace must include crates/*')
+
+  const uiLock = fs.readFileSync(uiLockPath, 'utf8')
+  for (const dep of ['ui', 'ui.app', 'ui.tokens', 'abi', 'color', 'gpu', 'motion']) {
+    assert.match(uiLock, new RegExp(`name:\\s*"${dep.replace('.', '\\.')}"`), `UI package.lock must lock official ${dep}`)
+  }
+  assert.match(uiLock, /ref:\s*"refs\/tags\/v0\.0\.27"/, 'UI package.lock must pin refs/tags/v0.0.27')
+
+  for (const rel of ['scripts/build-blood-ui.ps1', 'scripts/build-blood-installer.ps1']) {
+    const scriptText = fs.readFileSync(path.join(repoRoot, rel), 'utf8')
+    assert.doesNotMatch(scriptText, /b0-lab|BLOOD_UI_UPSTREAM|UpstreamDir/, `${rel} must not depend on runtime/tmp/b0-lab/upstream`)
+  }
+
+  const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as { scripts?: Record<string, string> }
+  const checkBlood = pkg.scripts?.['check:blood'] ?? ''
+  assert.match(checkBlood, /blood check --frozen/, 'check:blood must run frozen UI check')
+  assert.match(checkBlood, /blood lint --frozen/, 'check:blood must run frozen UI lint')
+  assert.match(checkBlood, /blood test --frozen/, 'check:blood must run frozen UI tests')
+})
+
 test('sd-cpp distribution packs companion CUDA extension and DirectStorage DLLs and rejects tampering', () => {
   const root = setupTempDistributionRoot()
   try {

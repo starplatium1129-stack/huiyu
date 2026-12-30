@@ -1,0 +1,192 @@
+namespace huiyu_ui_kit
+
+// O(visible) virtual grid and shortest-column masonry (waterfall) layout engine.
+// Pure layout math (`caps: []`) designed for 10,000+ gallery / catalog / LoRA cards
+// while realizing only visible rows + overscan in the retained `ui.View` tree.
+
+@derive(Copy, Eq, Show)
+pub struct VirtualGridSpec {
+    pub item_count: u64
+    pub cols: u64 = 4u64
+    pub row_height: f32 = 220.0
+    pub row_gap: f32 = 10.0
+    pub viewport_height: f32 = 420.0
+    pub scroll_y: f32 = 0.0
+    pub overscan_rows: u64 = 1u64
+}
+
+@derive(Copy, Eq, Show)
+pub struct VirtualGridWindow {
+    pub cols: u64
+    pub total_rows: u64
+    pub first_row: u64
+    pub end_row: u64
+    pub first_item: u64
+    pub end_item: u64
+    pub top_spacer_pt: f32
+    pub bottom_spacer_pt: f32
+    pub total_height_pt: f32
+}
+
+/// Computes responsive grid columns for a given container width, minimum card width, and gap.
+pub fn responsive_grid_cols(container_w: f32, min_card_w: f32, gap: f32, max_cols: u64) -> u64 {
+    if container_w <= 0.0 || min_card_w <= 0.0 {
+        return 1u64
+    }
+    let eff_gap = if gap > 0.0 { gap } else { 0.0 }
+    let raw = ((container_w + eff_gap) / (min_card_w + eff_gap)).to_u64()
+    let clamped = if raw == 0u64 { 1u64 } else { raw }
+    if max_cols > 0u64 && clamped > max_cols { max_cols } else { clamped }
+}
+
+/// Computes exact visible row and item slice plus top/bottom spacers for O(visible) rendering.
+pub fn compute_virtual_grid_window(spec: VirtualGridSpec) -> VirtualGridWindow {
+    let cols = if spec.cols == 0u64 { 1u64 } else { spec.cols }
+    if spec.item_count == 0u64 {
+        return VirtualGridWindow {
+            cols,
+            total_rows: 0u64,
+            first_row: 0u64,
+            end_row: 0u64,
+            first_item: 0u64,
+            end_item: 0u64,
+            top_spacer_pt: 0.0,
+            bottom_spacer_pt: 0.0,
+            total_height_pt: 0.0,
+        }
+    }
+    let total_rows = (spec.item_count + cols - 1u64) / cols
+    let row_h = if spec.row_height > 1.0 { spec.row_height } else { 1.0 }
+    let gap = if spec.row_gap >= 0.0 { spec.row_gap } else { 0.0 }
+    let stride = row_h + gap
+    let total_height_pt = total_rows.to_f32() * stride - gap
+    let scroll = if spec.scroll_y < 0.0 {
+        0.0
+    } else if spec.scroll_y > total_height_pt {
+        total_height_pt
+    } else {
+        spec.scroll_y
+    }
+    let vp_h = if spec.viewport_height > 1.0 { spec.viewport_height } else { row_h }
+
+    let raw_first = (scroll / stride).to_u64()
+    let first_row = if raw_first > spec.overscan_rows { raw_first - spec.overscan_rows } else { 0u64 }
+    let visible_rows = ((vp_h / stride).to_u64()) + 2u64 + spec.overscan_rows * 2u64
+    let raw_end = first_row + visible_rows
+    let end_row = if raw_end > total_rows { total_rows } else { raw_end }
+
+    let first_item = first_row * cols
+    let raw_end_item = end_row * cols
+    let end_item = if raw_end_item > spec.item_count { spec.item_count } else { raw_end_item }
+
+    let top_spacer_pt = first_row.to_f32() * stride
+    let trailing_rows = total_rows - end_row
+    let bottom_spacer_pt = trailing_rows.to_f32() * stride
+
+    VirtualGridWindow {
+        cols,
+        total_rows,
+        first_row,
+        end_row,
+        first_item,
+        end_item,
+        top_spacer_pt,
+        bottom_spacer_pt,
+        total_height_pt,
+    }
+}
+
+/// Renders only the visible rows of a virtual grid inside a scroll container, using top/bottom spacers.
+pub fn render_virtual_grid<Msg>(
+    mut v: ui.View<Msg>,
+    key: str,
+    spec: VirtualGridSpec,
+    cell_gap: f32,
+    render_cell: |mut ui.View<Msg>, u64| -> (),
+) {
+    let win = compute_virtual_grid_window(spec)
+    v.scroll(key, ui.Box { w: .Fill, h: .Fixed(spec.viewport_height), gap: spec.row_gap }) { mut v =>
+        if win.top_spacer_pt > 0.5 {
+            v.spacer("vg_top", .Fixed(0.0), .Fixed(win.top_spacer_pt))
+        }
+        let r = win.first_row
+        while r < win.end_row {
+            let base = r * win.cols
+            v.row("vgr_${r}", ui.Box { gap: cell_gap, align: .Start }) { mut v =>
+                for c in 0u64..win.cols {
+                    let ix = base + c
+                    if ix < spec.item_count {
+                        render_cell(mut v, ix)
+                    }
+                }
+            }
+            r += 1u64
+        }
+        if win.bottom_spacer_pt > 0.5 {
+            v.spacer("vg_bot", .Fixed(0.0), .Fixed(win.bottom_spacer_pt))
+        }
+    }
+}
+
+// ---- Shortest-Column Masonry (Waterfall) Layout ----
+
+@derive(Copy, Eq, Show)
+pub struct MasonryItemPlacement {
+    pub index: u64
+    pub col: u64
+    pub y: f32
+    pub height: f32
+}
+
+pub struct MasonryLayout {
+    pub cols: u64
+    pub total_height: f32
+    pub items: Vec<MasonryItemPlacement>
+}
+
+/// Greedy shortest-column masonry packer for variable-height gallery/artwork cards.
+pub fn compute_masonry_layout(item_heights: [f32], cols_in: u64, gap: f32) -> MasonryLayout {
+    let cols = if cols_in == 0u64 { 1u64 } else { cols_in }
+    let eff_gap = if gap > 0.0 { gap } else { 0.0 }
+    let col_y: Vec<f32> = Vec.with_capacity(cols)
+    for _ in 0u64..cols {
+        col_y.push(0.0)
+    }
+    let items: Vec<MasonryItemPlacement> = Vec.with_capacity(item_heights.len())
+    for i in 0u64..item_heights.len() {
+        let best_col: u64 = 0u64
+        let best_y = col_y[0u64]
+        for c in 1u64..cols {
+            if col_y[c] < best_y {
+                best_y = col_y[c]
+                best_col = c
+            }
+        }
+        let h = if item_heights[i] > 1.0 { item_heights[i] } else { 1.0 }
+        let y = best_y
+        items.push(MasonryItemPlacement { index: i, col: best_col, y, height: h })
+        col_y[best_col] = y + h + eff_gap
+    }
+    let max_h: f32 = 0.0
+    for c in 0u64..cols {
+        let col_end = if col_y[c] > eff_gap { col_y[c] - eff_gap } else { col_y[c] }
+        if col_end > max_h {
+            max_h = col_end
+        }
+    }
+    MasonryLayout { cols, total_height: max_h, items: move items }
+}
+
+/// Returns indices of masonry items intersecting `[scroll_y - overscan, scroll_y + viewport_h + overscan]`.
+pub fn visible_masonry_indices(layout: MasonryLayout, scroll_y: f32, viewport_h: f32, overscan_pt: f32) -> Vec<u64> {
+    let lo = scroll_y - overscan_pt
+    let hi = scroll_y + viewport_h + overscan_pt
+    let out: Vec<u64> = []
+    for i in 0u64..layout.items.len() {
+        let it = layout.items[i]
+        if it.y + it.height >= lo && it.y <= hi {
+            out.push(it.index)
+        }
+    }
+    out
+}

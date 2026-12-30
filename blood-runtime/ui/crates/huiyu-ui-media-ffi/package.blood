@@ -6,7 +6,7 @@ Package {
         symbols: ["huiyu_media_*"]
         windows: Link {
             c_sources: ["src/media_win.c"]
-            libs: ["ole32", "windowscodecs", "winmm"]
+            libs: ["ole32", "windowscodecs", "winmm", "comdlg32"]
         }
     }
 }

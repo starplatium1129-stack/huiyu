@@ -5,10 +5,10 @@ Package {
     caps: [.Net, .Clock, .Stdio, .Env]
     test_caps: []
     deps: [
-        Dep { name: "ui", allow_ffi: true }
-        Dep { name: "ui.app", allow_ffi: true }
-        Dep { name: "ui.tokens" }
+        Dep { name: "ui", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_ui_live_relayout_cb"] }
+        Dep { name: "ui.app", source: .Blood, allow_ffi: true }
+        Dep { name: "ui.tokens", source: .Blood }
         Dep { name: "huiyu_ui_media_ffi", allow_ffi: true }
-        Dep { name: "huiyu_ui_kit", caps: [.Net] }
+        Dep { name: "huiyu_ui_kit", caps: [.Net], allow_ffi: true }
     ]
 }

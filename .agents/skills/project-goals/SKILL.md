@@ -69,7 +69,7 @@ description: >-
 | 指标 | 当前实测（2026-12-29） | 目标（Phase D / Phase E 退出门禁） | 校验入口 |
 | :--- | :--- | :--- | :--- |
 | 后端与桌面壳 Blood 化 | **100%** 非退役模块已在 `main` 零 Rust 转正（96 测 / 0 lint） | 维持日常回归零倒退，补齐外部环境缺口真机实测 | `npm run check:blood`、`docs/blood-migration-roadmap.md` |
-| 原生 GPU UI（`blood-runtime/ui/`） | 3 crate 原型（3,959 LOC，5/5 单测，0 lint）；10k 列表 P50 **7.00 ms** / P99 **7.6–7.7 ms**；构建仍耦合 `runtime/tmp/b0-lab/upstream` | **Phase D**：脱离临时目录构建、补齐 `huiyu-ui-kit` 并过双高难探针；**Phase E**：**19/19** 页 1:1 复刻后摘除 WebView2 & Vue 3 | `docs/blood-migration-roadmap.md` |
+| 原生 GPU UI（`blood-runtime/ui/`） | ⏸️ **已暂缓封存为技术储备**：独立 `workspace.blood` + `package.lock`（Blood `0.0.27` 官方包），15/15 单测 / 0 lint，已接入 `check:blood` | 现役定型 **Blood 后端+桌面壳 + Vue 3 前端**；待 Blood 上游 `pkg/ui` 补齐 `flex-wrap`/圆角裁图/背景模糊/多行自动折行 IME 后再评估重启 | `npm run check:blood`、`docs/blood-migration-roadmap.md` |
 
 ## 8. 暂不可测量 / 缺失基线（Unmeasured — 严禁臆测）
 

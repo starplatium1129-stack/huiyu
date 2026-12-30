@@ -15,8 +15,37 @@ pub extern service MediaNative {
         @ptr mut out_h: [u32],
     ) -> i32 = "huiyu_media_decode_rgba"
 
+    fn decode_file_rgba(
+        @ptr path_utf8: [u8],
+        path_len: u64,
+        max_w: u32,
+        max_h: u32,
+        @ptr mut dst: [u8],
+        dst_cap: u64,
+        @ptr mut out_w: [u32],
+        @ptr mut out_h: [u32],
+    ) -> i32 = "huiyu_media_decode_file_rgba"
+
     fn play_wav(@ptr wav: [u8], len: u64) -> i32 = "huiyu_media_play_wav"
     fn stop_wav() = "huiyu_media_stop_wav"
+
+    fn open_file_dialog(
+        @ptr title_utf8: [u8],
+        title_len: u64,
+        @ptr mut out_path: [u8],
+        out_cap: u64,
+        @ptr mut out_len: [u64],
+    ) -> i32 = "huiyu_media_open_file_dialog"
+
+    fn save_file_dialog(
+        @ptr title_utf8: [u8],
+        title_len: u64,
+        @ptr default_name_utf8: [u8],
+        default_name_len: u64,
+        @ptr mut out_path: [u8],
+        out_cap: u64,
+        @ptr mut out_len: [u64],
+    ) -> i32 = "huiyu_media_save_file_dialog"
 }
 
 pub struct DecodedImage {
@@ -62,6 +91,31 @@ pub fn decode_image_rgba(src: [u8], max_w: u32, max_h: u32) -> Option<DecodedIma
     .Some(DecodedImage { width: w, height: h, rgba: trimmed })
 }
 
+pub fn decode_file_rgba(path: str, max_w: u32, max_h: u32) -> Option<DecodedImage> needs { MediaNative } {
+    let pb = std.bytes.of_str(path)
+    if pb.is_empty() || max_w == 0u32 || max_h == 0u32 {
+        return .None
+    }
+    let cap = max_w.to_u64() * max_h.to_u64() * 4u64
+    if cap == 0u64 || cap > 67_108_864u64 {
+        return .None
+    }
+    let buf: Vec<u8> = Vec.with_capacity(cap)
+    for _ in 0u64..cap { buf.push(0u8) }
+    let out_w: [u32; 1] = [0u32]
+    let out_h: [u32; 1] = [0u32]
+    let rc = MediaNative.decode_file_rgba(pb, pb.len(), max_w, max_h, mut buf, cap, mut out_w, mut out_h)
+    if rc != 0i32 || out_w[0u64] == 0u32 || out_h[0u64] == 0u32 {
+        return .None
+    }
+    let w = out_w[0u64]
+    let h = out_h[0u64]
+    let used = w.to_u64() * h.to_u64() * 4u64
+    let trimmed: Vec<u8> = Vec.with_capacity(used)
+    for i in 0u64..used { trimmed.push(buf[i]) }
+    .Some(DecodedImage { width: w, height: h, rgba: trimmed })
+}
+
 pub fn play_wav_bytes(wav: [u8]) -> bool needs { MediaNative } {
     if wav.len() < 44u64 {
         return false
@@ -71,4 +125,33 @@ pub fn play_wav_bytes(wav: [u8]) -> bool needs { MediaNative } {
 
 pub fn stop_audio() needs { MediaNative } {
     MediaNative.stop_wav()
+}
+
+pub fn pick_open_file(title: str) -> Option<str> needs { MediaNative } {
+    let tb = std.bytes.of_str(title)
+    let buf: Vec<u8> = Vec.with_capacity(4096u64)
+    for _ in 0u64..4096u64 { buf.push(0u8) }
+    let out_len: [u64; 1] = [0u64]
+    let rc = MediaNative.open_file_dialog(tb, tb.len(), mut buf, 4096u64, mut out_len)
+    if rc != 0i32 || out_len[0u64] == 0u64 || out_len[0u64] > 4096u64 {
+        return .None
+    }
+    let acc = std.bytes.Bytes.with_capacity(out_len[0u64])
+    for i in 0u64..out_len[0u64] { acc.push_byte(buf[i]) }
+    try { .Some(acc.to_str()?) } catch { std.Malformed { .. } => .None }
+}
+
+pub fn pick_save_file(title: str, default_name: str) -> Option<str> needs { MediaNative } {
+    let tb = std.bytes.of_str(title)
+    let db = std.bytes.of_str(default_name)
+    let buf: Vec<u8> = Vec.with_capacity(4096u64)
+    for _ in 0u64..4096u64 { buf.push(0u8) }
+    let out_len: [u64; 1] = [0u64]
+    let rc = MediaNative.save_file_dialog(tb, tb.len(), db, db.len(), mut buf, 4096u64, mut out_len)
+    if rc != 0i32 || out_len[0u64] == 0u64 || out_len[0u64] > 4096u64 {
+        return .None
+    }
+    let acc = std.bytes.Bytes.with_capacity(out_len[0u64])
+    for i in 0u64..out_len[0u64] { acc.push_byte(buf[i]) }
+    try { .Some(acc.to_str()?) } catch { std.Malformed { .. } => .None }
 }

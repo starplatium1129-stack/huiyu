@@ -1,35 +1,40 @@
 param(
     [string]$OutExe = "",
-    [string]$UpstreamDir = "",
-    [switch]$SkipTests
+    [switch]$SkipTests,
+    [switch]$Dev
 )
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($OutExe)) {
     $OutExe = Join-Path $repoRoot "runtime\blood-desktop-stage\Engine\huiyu-ui-app.exe"
+} elseif (-not [System.IO.Path]::IsPathRooted($OutExe)) {
+    $OutExe = [System.IO.Path]::GetFullPath((Join-Path (Get-Location).Path $OutExe))
 }
-if ([string]::IsNullOrWhiteSpace($UpstreamDir)) {
-    if (-not [string]::IsNullOrWhiteSpace($env:BLOOD_UI_UPSTREAM)) {
-        $UpstreamDir = $env:BLOOD_UI_UPSTREAM
-    } else {
-        $UpstreamDir = Join-Path $repoRoot "runtime\tmp\b0-lab\upstream"
-    }
+$uiWorkspace = Join-Path $repoRoot "blood-runtime\ui"
+if (-not (Test-Path (Join-Path $uiWorkspace "workspace.blood"))) {
+    throw "Blood UI workspace not found at $uiWorkspace\workspace.blood"
 }
-if (-not (Test-Path (Join-Path $UpstreamDir "workspace.blood"))) {
-    throw "Blood 0.0.27 pkg/ui checkout not found at $UpstreamDir (override via -UpstreamDir or env:BLOOD_UI_UPSTREAM)"
+if (-not (Test-Path (Join-Path $uiWorkspace "package.lock"))) {
+    throw "Blood UI lockfile not found at $uiWorkspace\package.lock (run 'blood pkg lock' in blood-runtime/ui)"
 }
-Copy-Item -Recurse -Force (Join-Path $repoRoot "blood-runtime\ui\crates\huiyu-ui-media-ffi") (Join-Path $UpstreamDir "pkg\")
-Copy-Item -Recurse -Force (Join-Path $repoRoot "blood-runtime\ui\crates\huiyu-ui-kit") (Join-Path $UpstreamDir "pkg\")
-Copy-Item -Recurse -Force (Join-Path $repoRoot "blood-runtime\ui\crates\huiyu-ui-app") (Join-Path $UpstreamDir "pkg\")
-Push-Location $UpstreamDir
+
+Push-Location $uiWorkspace
 try {
-    blood check pkg/huiyu-ui-media-ffi pkg/huiyu-ui-kit pkg/huiyu-ui-app
+    blood check --frozen
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    blood lint pkg/huiyu-ui-media-ffi pkg/huiyu-ui-kit pkg/huiyu-ui-app
+    blood lint --frozen
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    if (-not $SkipTests) {
+        blood test --frozen
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
     $outDir = Split-Path -Parent $OutExe
     if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
-    blood build huiyu_ui_app.main -o $OutExe
+    if ($Dev) {
+        blood build --frozen --dev huiyu_ui_app.main -o $OutExe
+    } else {
+        blood build --frozen --release --lto thin huiyu_ui_app.main -o $OutExe
+    }
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     # Flip PE Subsystem CUI (3) -> GUI (2) so double-click / IPC launch shows no black console window
     $peBytes = [System.IO.File]::ReadAllBytes($OutExe)

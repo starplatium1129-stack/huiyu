@@ -1,0 +1,201 @@
+namespace huiyu_ui_kit
+
+// Pure-Blood Adobe Photoshop PSD binary reader/writer (`caps: []`, memory-safe, zero C UB).
+// - Parses PSD v1 (`8BPS`) header (width, height, channels, bit depth, color mode),
+//   layer count & per-layer bounding rects + Pascal-string names.
+// - Encodes minimal 8-bit RGBA uncompressed PSD v1 files for PromptBuilder / Studio export
+//   without dragging in `ag-psd` or external C libraries.
+
+@derive(Copy, Eq, Show)
+pub struct PsdHeader {
+    pub version: u16
+    pub channels: u16
+    pub height: u32
+    pub width: u32
+    pub depth: u16
+    pub color_mode: u16
+}
+
+@derive(Eq, Show)
+pub struct PsdLayerInfo {
+    pub name: str
+    pub top: i32
+    pub left: i32
+    pub bottom: i32
+    pub right: i32
+    pub opacity: u8
+    pub visible: bool
+}
+
+@derive(Eq, Show)
+pub struct PsdDocumentInfo {
+    pub header: PsdHeader
+    pub layers: Vec<PsdLayerInfo>
+}
+
+priv fn read_be_u16(b: [u8], off: u64) -> u16 {
+    (b[off].to_u16() << 8u16) | b[off + 1u64].to_u16()
+}
+
+priv fn read_be_u32(b: [u8], off: u64) -> u32 {
+    (b[off].to_u32() << 24u32)
+        | (b[off + 1u64].to_u32() << 16u32)
+        | (b[off + 2u64].to_u32() << 8u32)
+        | b[off + 3u64].to_u32()
+}
+
+priv fn read_be_i16(b: [u8], off: u64) -> i16 {
+    let raw = read_be_u16(b, off)
+    if raw >= 32768u16 {
+        (raw.to_i32() - 65536i32).to_i16()
+    } else {
+        raw.to_i16()
+    }
+}
+
+priv fn read_be_i32(b: [u8], off: u64) -> i32 {
+    read_be_u32(b, off).to_i32()
+}
+
+priv fn push_be_u16(mut out: Vec<u8>, v: u16) {
+    out.push(((v >> 8u16) & 0xFFu16).to_u8())
+    out.push((v & 0xFFu16).to_u8())
+}
+
+priv fn push_be_u32(mut out: Vec<u8>, v: u32) {
+    out.push(((v >> 24u32) & 0xFFu32).to_u8())
+    out.push(((v >> 16u32) & 0xFFu32).to_u8())
+    out.push(((v >> 8u32) & 0xFFu32).to_u8())
+    out.push((v & 0xFFu32).to_u8())
+}
+
+/// Parses the 26-byte PSD header (`8BPS`), rejecting truncated or invalid signatures safely.
+pub fn parse_psd_header(bytes: [u8]) -> Option<PsdHeader> {
+    if bytes.len() < 26u64 { return .None }
+    // "8BPS" = 0x38 0x42 0x50 0x53
+    if bytes[0u64] != 56u8 || bytes[1u64] != 66u8 || bytes[2u64] != 80u8 || bytes[3u64] != 83u8 {
+        return .None
+    }
+    let version = read_be_u16(bytes, 4u64)
+    if version != 1u16 { return .None }
+    let channels = read_be_u16(bytes, 12u64)
+    let height = read_be_u32(bytes, 14u64)
+    let width = read_be_u32(bytes, 18u64)
+    let depth = read_be_u16(bytes, 22u64)
+    let color_mode = read_be_u16(bytes, 24u64)
+    if width == 0u32 || height == 0u32 || channels == 0u16 {
+        return .None
+    }
+    .Some(PsdHeader { version, channels, height, width, depth, color_mode })
+}
+
+/// Parses PSD header plus layer records (bounds, opacity, visibility, and Pascal-string names).
+pub fn inspect_psd_document(bytes: [u8]) -> Option<PsdDocumentInfo> {
+    let .Some(header) = parse_psd_header(bytes) else { return .None }
+    let n = bytes.len()
+    let pos: u64 = 26u64
+    // 1. Color mode data section
+    if pos + 4u64 > n { return .Some(PsdDocumentInfo { header, layers: [] }) }
+    let color_len = read_be_u32(bytes, pos).to_u64()
+    pos += 4u64 + color_len
+    // 2. Image resources section
+    if pos + 4u64 > n { return .Some(PsdDocumentInfo { header, layers: [] }) }
+    let res_len = read_be_u32(bytes, pos).to_u64()
+    pos += 4u64 + res_len
+    // 3. Layer and mask information section
+    if pos + 4u64 > n { return .Some(PsdDocumentInfo { header, layers: [] }) }
+    let lm_len = read_be_u32(bytes, pos).to_u64()
+    pos += 4u64
+    if lm_len == 0u64 || pos + 6u64 > n {
+        return .Some(PsdDocumentInfo { header, layers: [] })
+    }
+    let lm_end = if pos + lm_len <= n { pos + lm_len } else { n }
+    let layer_info_len = read_be_u32(bytes, pos).to_u64()
+    pos += 4u64
+    if layer_info_len < 2u64 || pos + 2u64 > lm_end {
+        return .Some(PsdDocumentInfo { header, layers: [] })
+    }
+    let raw_count = read_be_i16(bytes, pos)
+    pos += 2u64
+    let layer_count: u64 = if raw_count < 0i16 { (0i32 - raw_count.to_i32()).to_u64() } else { raw_count.to_u64() }
+    let capped_count = if layer_count > 256u64 { 256u64 } else { layer_count }
+
+    let layers: Vec<PsdLayerInfo> = []
+    for _ in 0u64..capped_count {
+        if pos + 18u64 > lm_end { break }
+        let top = read_be_i32(bytes, pos)
+        let left = read_be_i32(bytes, pos + 4u64)
+        let bottom = read_be_i32(bytes, pos + 8u64)
+        let right = read_be_i32(bytes, pos + 12u64)
+        let num_ch = read_be_u16(bytes, pos + 16u64).to_u64()
+        pos += 18u64
+        // Channel info records (6 bytes each)
+        if pos + num_ch * 6u64 + 16u64 > lm_end { break }
+        pos += num_ch * 6u64
+        // Blend mode signature ("8BIM", 4B) + key (4B) + opacity (1B) + clipping (1B) + flags (1B) + filler (1B) + extra_len (4B)
+        let opacity = bytes[pos + 8u64]
+        let flags = bytes[pos + 10u64]
+        let visible = (flags & 0x02u8) == 0u8
+        let extra_len = read_be_u32(bytes, pos + 12u64).to_u64()
+        pos += 16u64
+        if pos + extra_len > lm_end { break }
+        let extra_end = pos + extra_len
+        let p = pos
+        let layer_name = ""
+        // Skip layer mask data + blending ranges to reach Pascal layer name
+        if p + 4u64 <= extra_end {
+            let mask_len = read_be_u32(bytes, p).to_u64()
+            p += 4u64 + mask_len
+        }
+        if p + 4u64 <= extra_end {
+            let ranges_len = read_be_u32(bytes, p).to_u64()
+            p += 4u64 + ranges_len
+        }
+        if p < extra_end {
+            let name_len = bytes[p].to_u64()
+            p += 1u64
+            if name_len > 0u64 && p + name_len <= extra_end {
+                let nb = std.bytes.Bytes.with_capacity(name_len)
+                for k in 0u64..name_len { nb.push_byte(bytes[p + k]) }
+                let dec: std.Option<str> = try { .Some(nb.to_str()?) } catch { std.Malformed { .. } => .None }
+                if dec is .Some(nm) { layer_name = nm }
+            }
+        }
+        layers.push(PsdLayerInfo { name: layer_name, top, left, bottom, right, opacity, visible })
+        pos = extra_end
+    }
+
+    .Some(PsdDocumentInfo { header, layers: move layers })
+}
+
+/// Encodes a valid uncompressed 8-bit RGBA PSD v1 file from an interleaved RGBA8 pixel buffer.
+/// Returns `.None` if dimensions are zero or `rgba.len() != width * height * 4`.
+pub fn encode_rgba_psd(width: u32, height: u32, rgba: [u8]) -> Option<Vec<u8>> {
+    if width == 0u32 || height == 0u32 { return .None }
+    let pixel_count = width.to_u64() * height.to_u64()
+    if pixel_count == 0u64 || rgba.len() != pixel_count * 4u64 {
+        return .None
+    }
+    let out: Vec<u8> = Vec.with_capacity(40u64 + pixel_count * 4u64)
+    // Header (26 bytes): "8BPS", version=1, reserved=6x0, channels=4, height, width, depth=8, mode=RGB(3)
+    out.push(56u8); out.push(66u8); out.push(80u8); out.push(83u8)
+    push_be_u16(mut out, 1u16)
+    for _ in 0u64..6u64 { out.push(0u8) }
+    push_be_u16(mut out, 4u16)
+    push_be_u32(mut out, height)
+    push_be_u32(mut out, width)
+    push_be_u16(mut out, 8u16)
+    push_be_u16(mut out, 3u16)
+    // Empty Color Mode Data (4B), Image Resources (4B), Layer and Mask Info (4B)
+    push_be_u32(mut out, 0u32)
+    push_be_u32(mut out, 0u32)
+    push_be_u32(mut out, 0u32)
+    // Image Data section: compression = 0 (Raw), planar R, G, B, A
+    push_be_u16(mut out, 0u16)
+    for ch in 0u64..4u64 {
+        for px in 0u64..pixel_count {
+            out.push(rgba[px * 4u64 + ch])
+        }
+    }
+    .Some(move out)
+}

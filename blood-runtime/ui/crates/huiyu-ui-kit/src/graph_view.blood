@@ -1,13 +1,20 @@
 namespace huiyu_ui_kit
 
-// Stage B3 native GPU vector relation-graph widget (zero-WebView2 `@vue-flow` replacement).
-// Renders smooth quadratic Bezier edges with animated Drift.Slide data pulses,
-// directional arrowheads, breathing node aura rings, and spring-animated node cards.
+// Production native GPU interactive relation-node graph (`@vue-flow` replacement).
+// Features:
+// - Radial auto-layout + persisted per-node (x, y) coordinates & editable notes
+// - Zoom & pan viewport transform (`GraphViewport`)
+// - Interactive node drag (`v.on_drag`), left-click select, right-click context menu (`v.on_right_click`)
+// - Quadratic Bezier edges with directional arrowheads & animated `Drift.Slide` pulses
 
 pub struct GraphNode {
     pub id: str
     pub label: str
     pub role: str
+    pub x: f32 = 0.0
+    pub y: f32 = 0.0
+    pub has_pos: bool = false
+    pub note: str = ""
 }
 
 pub struct GraphEdge {
@@ -16,7 +23,45 @@ pub struct GraphEdge {
     pub relation: str
 }
 
-priv fn node_pos(idx: u64, count: u64, w: f32, h: f32) -> ui.canvas.Pt {
+@derive(Copy, Eq, Show)
+pub struct GraphViewport {
+    pub zoom: f32 = 1.0
+    pub pan_x: f32 = 0.0
+    pub pan_y: f32 = 0.0
+}
+
+@derive(Eq, Show)
+pub enum GraphInteraction {
+    SelectNode(str)
+    ContextMenuNode(str)
+    DragNode { id: str, dx: f32, dy: f32 }
+    ZoomIn
+    ZoomOut
+    ResetViewport
+    EditSelectedNode
+}
+
+pub fn GraphViewport.clamp_zoom(mut vp: GraphViewport, next_zoom: f32) {
+    if !std.f32.is_finite(next_zoom) { return }
+    vp.zoom = if next_zoom < 0.5 { 0.5 } else if next_zoom > 2.2 { 2.2 } else { next_zoom }
+}
+
+pub fn GraphViewport.reset(mut vp: GraphViewport) {
+    vp.zoom = 1.0
+    vp.pan_x = 0.0
+    vp.pan_y = 0.0
+}
+
+pub fn GraphViewport.world_to_canvas(vp: GraphViewport, pt: ui.canvas.Pt, w: f32, h: f32) -> ui.canvas.Pt {
+    let cx = w * 0.5
+    let cy = h * 0.5
+    ui.canvas.Pt.new(
+        cx + (pt.x - cx) * vp.zoom + vp.pan_x,
+        cy + (pt.y - cy) * vp.zoom + vp.pan_y,
+    )
+}
+
+pub fn default_node_pos(idx: u64, count: u64, w: f32, h: f32) -> ui.canvas.Pt {
     if count == 0u64 {
         return ui.canvas.Pt.new(w * 0.5, h * 0.5)
     }
@@ -26,8 +71,62 @@ priv fn node_pos(idx: u64, count: u64, w: f32, h: f32) -> ui.canvas.Pt {
     ui.canvas.Pt.new(w * 0.5 + std.f32.cos(angle) * rx, h * 0.5 + std.f32.sin(angle) * ry)
 }
 
+/// Initializes radial coordinates on any nodes that do not yet have custom positions.
+pub fn ensure_graph_layout(mut nodes: Vec<GraphNode>, w: f32, h: f32) {
+    let count = nodes.len()
+    for i in 0u64..count {
+        if !nodes[i].has_pos {
+            let pt = default_node_pos(i, count, w, h)
+            nodes[i].x = pt.x
+            nodes[i].y = pt.y
+            nodes[i].has_pos = true
+        }
+    }
+}
+
+/// Resets all node coordinates back to the clean radial auto-layout.
+pub fn reset_graph_layout(mut nodes: Vec<GraphNode>, w: f32, h: f32) {
+    let count = nodes.len()
+    for i in 0u64..count {
+        let pt = default_node_pos(i, count, w, h)
+        nodes[i].x = pt.x
+        nodes[i].y = pt.y
+        nodes[i].has_pos = true
+    }
+}
+
+/// Applies a pointer drag delta (scaled inversely by viewport zoom) to the named node, clamped to canvas bounds.
+pub fn move_graph_node(mut nodes: Vec<GraphNode>, id: str, dx: f32, dy: f32, vp: GraphViewport, w: f32, h: f32) -> bool {
+    let z = if vp.zoom > 0.1 { vp.zoom } else { 1.0 }
+    for i in 0u64..nodes.len() {
+        if nodes[i].id == id {
+            if !nodes[i].has_pos {
+                let pt = default_node_pos(i, nodes.len(), w, h)
+                nodes[i].x = pt.x
+                nodes[i].y = pt.y
+                nodes[i].has_pos = true
+            }
+            let nx = nodes[i].x + dx / z
+            let ny = nodes[i].y + dy / z
+            nodes[i].x = if nx < 24.0 { 24.0 } else if nx > w - 24.0 { w - 24.0 } else { nx }
+            nodes[i].y = if ny < 24.0 { 24.0 } else if ny > h - 24.0 { h - 24.0 } else { ny }
+            return true
+        }
+    }
+    false
+}
+
+priv fn resolved_node_pos(nodes: [GraphNode], idx: u64, w: f32, h: f32) -> ui.canvas.Pt {
+    let nd = nodes[idx]
+    if nd.has_pos {
+        ui.canvas.Pt.new(nd.x, nd.y)
+    } else {
+        default_node_pos(idx, nodes.len(), w, h)
+    }
+}
+
 priv fn find_node_index(nodes: [GraphNode], id: str) -> Option<u64> {
-    for i in 0..nodes.len() {
+    for i in 0u64..nodes.len() {
         if nodes[i].id == id {
             return .Some(i)
         }
@@ -35,43 +134,48 @@ priv fn find_node_index(nodes: [GraphNode], id: str) -> Option<u64> {
     .None
 }
 
-pub fn render_relation_graph<Msg>(
+/// Renders the interactive relation graph with zoom/reset toolbar, draggable node chips,
+/// right-click node context trigger, directional Bezier arrowheads, and filtered edge list.
+pub fn render_interactive_relation_graph<Msg: std.Clone>(
     mut v: ui.View<Msg>,
     key: str,
     p: Palette,
+    loc: Locale,
     nodes: [GraphNode],
     edges: [GraphEdge],
     selected_id: str,
-    on_select: |str| -> Msg,
+    vp: GraphViewport,
+    on_event: |GraphInteraction| -> Msg,
 ) {
     let card_st = card_style(mut v, p)
     let pri_btn = btn_primary_style(mut v, p)
     let sec_btn = btn_secondary_style(mut v, p)
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: font_caption() })
     let canvas_box_st = v.style(ui.Style {
         bg: .Some(p.bg_deep),
-        corners: .Squircle,
-        radius: RADIUS_LG,
-        border_w: 1.0,
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_LG),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
         border: .Some(p.border_soft),
         clip_children: true,
     })
     let edge_st = v.style(ui.Style {
         bg: .Some(p.bg_elevated),
         hover_bg: .Some(p.bg_hover),
-        corners: .Squircle,
-        radius: RADIUS_SM,
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_SM),
         pad: ui.Insets.xy(12.0, 7.0),
         border_w: 1.0,
         border: .Some(p.border_soft),
         color: .Some(p.text_reading),
-        font: ui.Font.sized(12.5, ui.FACE_REGULAR),
+        font: font_label(),
         animate: true,
         fade_enter: true,
-        enter_dy: 8.0,
+        enter_dy: MOTION_ENTER_DY_SM,
     })
 
     let canvas_w: f32 = 820.0
-    let canvas_h: f32 = 240.0
+    let canvas_h: f32 = 260.0
     let n_count = nodes.len()
     let accent = p.accent
     let accent_hover = p.accent_hover
@@ -79,11 +183,23 @@ pub fn render_relation_graph<Msg>(
     let cyan = p.archive_cyan
     let dim_wire = p.border_strong
     let node_bg = p.bg_surface
+    let zoom_pct = std.f32.round(vp.zoom * 100.0).to_u64()
 
     v.col(key, ui.Box { gap: 12.0, style: card_st }) { mut v =>
-        // Interactive GPU Bezier Graph Canvas
+        // Viewport toolbar (zoom, reset layout, edit selected node modal)
+        v.row("g_tools", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+            v.button_styled("gz_out", tr(loc, .BtnZoomOut), sec_btn, on_event(.ZoomOut))
+            v.text("gz_pct", "${zoom_pct}%", lbl_st)
+            v.button_styled("gz_in", tr(loc, .BtnZoomIn), sec_btn, on_event(.ZoomIn))
+            v.button_styled("gz_rst", tr(loc, .BtnResetLayout), sec_btn, on_event(.ResetViewport))
+            v.space()
+            if !selected_id.is_empty() {
+                v.button_styled("g_edit", tr(loc, .BtnEditNode), pri_btn, on_event(.EditSelectedNode))
+            }
+        }
+
+        // Interactive GPU Bezier Graph Canvas with directional arrowheads & Drift.Slide pulses
         v.canvas_styled("g_canvas", ui.Size { w: canvas_w, h: canvas_h }, canvas_box_st, |mut c, _t| {
-            // Subtle background cross-hair grid
             let grid_ink = ui.Color.srgb(248u8, 240u8, 232u8, if p.is_dark { 0.04 } else { 0.07 })
             for gx in 1u64..8u64 {
                 let x = (gx.to_f32() / 8.0) * canvas_w
@@ -94,15 +210,15 @@ pub fn render_relation_graph<Msg>(
                 c.line(ui.canvas.Pt.new(0.0, y), ui.canvas.Pt.new(canvas_w, y), ui.canvas.StrokeStyle.plain(grid_ink))
             }
 
-            // Curved Bezier edges + travelling Drift.Slide pulse on active edges
-            for ei in 0..edges.len() {
+            // Curved Bezier edges + directional arrow chevron + travelling Drift.Slide pulse
+            for ei in 0u64..edges.len() {
                 let e = edges[ei]
                 match (find_node_index(nodes, e.from_id), find_node_index(nodes, e.to_id)) {
                     (.Some(fi), .Some(ti)) => {
-                        let a = node_pos(fi, n_count, canvas_w, canvas_h)
-                        let b = node_pos(ti, n_count, canvas_w, canvas_h)
+                        let a = vp.world_to_canvas(resolved_node_pos(nodes, fi, canvas_w, canvas_h), canvas_w, canvas_h)
+                        let b = vp.world_to_canvas(resolved_node_pos(nodes, ti, canvas_w, canvas_h), canvas_w, canvas_h)
                         let mid = ui.canvas.Pt.mid(a, b)
-                        let ctrl = ui.canvas.Pt.new(mid.x, mid.y - 26.0)
+                        let ctrl = ui.canvas.Pt.new(mid.x, mid.y - 26.0 * vp.zoom)
                         let active_edge = selected_id.is_empty() || e.from_id == selected_id || e.to_id == selected_id
                         let base_ink = if active_edge { violet } else { dim_wire }
                         c.quad_bezier(a, ctrl, b, ui.canvas.StrokeStyle {
@@ -119,8 +235,22 @@ pub fn render_relation_graph<Msg>(
                                 s1: 0.22,
                                 tail_feather_px: 22.0,
                                 caps: 1u32,
-                                drift: .Slide { period_ns: 2_100_000_000u64 },
+                                drift: .Slide { period_ns: MOTION_PULSE_NS },
                             })
+                        }
+                        // Directional arrowhead near target node `b` along tangent `(b - ctrl)`
+                        let tx = b.x - ctrl.x
+                        let ty = b.y - ctrl.y
+                        let tlen = std.f32.sqrt(tx * tx + ty * ty)
+                        if tlen > 1.0 {
+                            let ux = tx / tlen
+                            let uy = ty / tlen
+                            let tip = ui.canvas.Pt.new(b.x - ux * 18.0 * vp.zoom, b.y - uy * 18.0 * vp.zoom)
+                            let left_wing = ui.canvas.Pt.new(tip.x - ux * 7.0 - uy * 4.5, tip.y - uy * 7.0 + ux * 4.5)
+                            let right_wing = ui.canvas.Pt.new(tip.x - ux * 7.0 + uy * 4.5, tip.y - uy * 7.0 - ux * 4.5)
+                            let arrow_st = ui.canvas.StrokeStyle { width: 2.0, ink: base_ink, caps: 1u32, drift: .Still }
+                            c.line(tip, left_wing, arrow_st)
+                            c.line(tip, right_wing, arrow_st)
                         }
                     }
                     _ => {}
@@ -128,24 +258,25 @@ pub fn render_relation_graph<Msg>(
             }
 
             // Nodes with breathing aura ring on selected node
-            for ni in 0..n_count {
+            for ni in 0u64..n_count {
                 let nd = nodes[ni]
-                let pt = node_pos(ni, n_count, canvas_w, canvas_h)
+                let pt = vp.world_to_canvas(resolved_node_pos(nodes, ni, canvas_w, canvas_h), canvas_w, canvas_h)
                 let is_sel = nd.id == selected_id
                 let ring_ink = if is_sel { accent } else if ni % 2u64 == 0u64 { violet } else { cyan }
+                let r_scale = vp.zoom
                 if is_sel {
-                    c.arc(pt, 24.0, 0.0, 6.283, ui.canvas.StrokeStyle {
+                    c.arc(pt, 24.0 * r_scale, 0.0, 6.283, ui.canvas.StrokeStyle {
                         width: 2.4,
                         ink: accent_hover,
                         drift: .Breathe { period_ns: 1_800_000_000u64, low: 0.22 },
                     })
                 }
-                c.arc(pt, 14.0, 0.0, 6.283, ui.canvas.StrokeStyle {
-                    width: 14.0,
+                c.arc(pt, 14.0 * r_scale, 0.0, 6.283, ui.canvas.StrokeStyle {
+                    width: 14.0 * r_scale,
                     ink: node_bg,
                     drift: .Still,
                 })
-                c.arc(pt, 16.0, 0.0, 6.283, ui.canvas.StrokeStyle {
+                c.arc(pt, 16.0 * r_scale, 0.0, 6.283, ui.canvas.StrokeStyle {
                     width: if is_sel { 3.0 } else { 2.0 },
                     ink: ring_ink,
                     drift: .Still,
@@ -153,23 +284,34 @@ pub fn render_relation_graph<Msg>(
             }
         })
 
-        // Interactive spring-animated node selector chips
+        // Interactive draggable + right-clickable node selector chips
         v.row("g_nodes", ui.Box { gap: 8.0, align: .Center }) { mut v =>
-            for i in 0..n_count {
+            for i in 0u64..n_count {
                 let nd = nodes[i]
                 let is_sel = nd.id == selected_id
+                let nid = nd.id.clone()
+                let nid_rc = nd.id.clone()
+                let nid_dg = nd.id.clone()
                 v.button_styled(
                     "gn_${i}",
                     "${nd.label} · ${nd.role}",
                     if is_sel { pri_btn } else { sec_btn },
-                    on_select(nd.id.clone()),
+                    on_event(.SelectNode(nid)),
                 )
+                v.on_right_click(on_event(.ContextMenuNode(nid_rc)))
+                v.on_drag(|ev| {
+                    if ev.kind is .Move {
+                        .Some(on_event(.DragNode { id: nid_dg.clone(), dx: ev.dx, dy: ev.dy }))
+                    } else {
+                        .None
+                    }
+                })
             }
         }
 
         // Filtered relation edge cards with reveal animation
         v.col("g_edges", ui.Box { gap: 6.0 }) { mut v =>
-            for j in 0..edges.len() {
+            for j in 0u64..edges.len() {
                 let e = edges[j]
                 if selected_id.is_empty() || e.from_id == selected_id || e.to_id == selected_id {
                     v.text("ge_${j}", "${e.from_id}  ──[${e.relation}]──▶  ${e.to_id}", edge_st)
@@ -177,4 +319,34 @@ pub fn render_relation_graph<Msg>(
             }
         }
     }
+}
+
+/// Legacy single-callback wrapper preserved for simple read-only relation views.
+pub fn render_relation_graph<Msg: std.Clone>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    nodes: [GraphNode],
+    edges: [GraphEdge],
+    selected_id: str,
+    on_select: |str| -> Msg,
+) {
+    render_interactive_relation_graph(
+        mut v,
+        key,
+        p,
+        .ZhCn,
+        nodes,
+        edges,
+        selected_id,
+        GraphViewport {},
+        |ev| {
+            match ev {
+                .SelectNode(id) => on_select(id)
+                .ContextMenuNode(id) => on_select(id)
+                .DragNode { id, dx: _, dy: _ } => on_select(id)
+                .ZoomIn | .ZoomOut | .ResetViewport | .EditSelectedNode => on_select("")
+            }
+        },
+    )
 }

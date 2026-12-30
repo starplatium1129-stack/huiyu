@@ -1,0 +1,399 @@
+namespace huiyu_ui_kit
+
+// Production multiline Chinese/Japanese/English IME rich editor built on Blood 0.0.27
+// native IMM32 `ui.TextField` + `v.text_field` + `v.on_key`.
+// - Every line is a real IMM32-capable `ui.TextField` (native Pinyin/Wubi/Kana preedit,
+//   selection, copy/cut/paste, caret navigation).
+// - Supports mid-line Enter split (UTF-8 / CJK grapheme safe), col-0 Backspace merge,
+//   Up/Down cross-line focus navigation, document-level undo/redo snapshots, and
+//   smart comma-separated prompt tag insertion for PromptBuilder.
+
+pub const MAX_IME_UNDO_SNAPS: u64 = 32u64
+
+@derive(Eq, Show)
+pub enum ImeEditorAction {
+    FocusLine(u64)
+    SetLineText(u64, str)
+    SplitLine(u64)
+    MergePrevLine(u64)
+    MoveLineUp(u64)
+    MoveLineDown(u64)
+    AddLineAfterActive
+    Undo
+    Redo
+    Clear
+}
+
+pub struct MultilineImeEditor {
+    pub lines: Vec<ui.TextField>
+    pub active_line: u64 = 0u64
+    pub undo_snaps: Vec<str> = []
+    pub redo_snaps: Vec<str> = []
+}
+
+priv fn make_line_field(text: str) -> ui.TextField {
+    let f = ui.TextField {}
+    if !text.is_empty() {
+        f.set(text)
+    }
+    f
+}
+
+priv fn split_lines_lossless(text: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let b = std.bytes.of_str(text)
+    let n = b.len()
+    let start: u64 = 0u64
+    let i: u64 = 0u64
+    while i <= n {
+        if i == n || b[i] == 10u8 {
+            let end = if i > start && b[i - 1u64] == 13u8 { i - 1u64 } else { i }
+            if end > start {
+                out.push(text[start..end].clone())
+            } else {
+                out.push("")
+            }
+            start = i + 1u64
+        }
+        i += 1u64
+    }
+    if out.is_empty() {
+        out.push("")
+    }
+    out
+}
+
+pub fn MultilineImeEditor.new(initial_text: str) -> MultilineImeEditor {
+    let raw_lines = split_lines_lossless(initial_text)
+    let fields: Vec<ui.TextField> = Vec.with_capacity(raw_lines.len())
+    for i in 0u64..raw_lines.len() {
+        fields.push(make_line_field(raw_lines[i]))
+    }
+    MultilineImeEditor {
+        lines: move fields,
+        active_line: 0u64,
+        undo_snaps: [],
+        redo_snaps: [],
+    }
+}
+
+pub fn MultilineImeEditor.to_text(ed: MultilineImeEditor) -> str {
+    let out = ""
+    for i in 0u64..ed.lines.len() {
+        if i > 0u64 {
+            out = "${out}\n"
+        }
+        out = "${out}${ed.lines[i].value}"
+    }
+    out
+}
+
+pub fn MultilineImeEditor.line_count(ed: MultilineImeEditor) -> u64 {
+    ed.lines.len()
+}
+
+/// Counts UTF-8 Unicode scalar characters across all lines (accurate for CJK/emoji).
+pub fn MultilineImeEditor.char_count(ed: MultilineImeEditor) -> u64 {
+    let total: u64 = 0u64
+    for i in 0u64..ed.lines.len() {
+        let s = ed.lines[i].value
+        let at: u64 = 0u64
+        while at < s.len {
+            let c = std.text.decode_char(s, at)
+            at += c.len
+            total += 1u64
+        }
+    }
+    if ed.lines.len() > 1u64 {
+        total += ed.lines.len() - 1u64
+    }
+    total
+}
+
+/// Estimates prompt tag count (comma / newline separated non-empty segments).
+pub fn MultilineImeEditor.tag_count(ed: MultilineImeEditor) -> u64 {
+    let full = ed.to_text()
+    let b = std.bytes.of_str(full)
+    let n = b.len()
+    let count: u64 = 0u64
+    let in_tok = false
+    for i in 0u64..n {
+        let ch = b[i]
+        let is_sep = ch == 44u8 || ch == 10u8 || ch == 13u8
+        let is_ws = ch == 32u8 || ch == 9u8
+        if is_sep {
+            if in_tok {
+                count += 1u64
+                in_tok = false
+            }
+        } else if !is_ws {
+            in_tok = true
+        }
+    }
+    if in_tok {
+        count += 1u64
+    }
+    count
+}
+
+priv fn push_undo_snapshot(mut ed: MultilineImeEditor) {
+    let snap = ed.to_text()
+    if !ed.undo_snaps.is_empty() && ed.undo_snaps[ed.undo_snaps.len() - 1u64] == snap {
+        return
+    }
+    if ed.undo_snaps.len() >= MAX_IME_UNDO_SNAPS {
+        let trimmed: Vec<str> = Vec.with_capacity(MAX_IME_UNDO_SNAPS)
+        for i in 1u64..ed.undo_snaps.len() {
+            trimmed.push(ed.undo_snaps[i].clone())
+        }
+        ed.undo_snaps = move trimmed
+    }
+    ed.undo_snaps.push(snap)
+    ed.redo_snaps.clear()
+}
+
+priv fn restore_text_without_history(mut ed: MultilineImeEditor, text: str) {
+    let raw_lines = split_lines_lossless(text)
+    let fields: Vec<ui.TextField> = Vec.with_capacity(raw_lines.len())
+    for i in 0u64..raw_lines.len() {
+        fields.push(make_line_field(raw_lines[i]))
+    }
+    ed.lines = move fields
+    if ed.active_line >= ed.lines.len() {
+        ed.active_line = ed.lines.len() - 1u64
+    }
+}
+
+pub fn MultilineImeEditor.set_text(mut ed: MultilineImeEditor, text: str) {
+    if ed.to_text() == text { return }
+    push_undo_snapshot(mut ed)
+    restore_text_without_history(mut ed, text)
+}
+
+pub fn MultilineImeEditor.apply_field_change(mut ed: MultilineImeEditor, line_ix: u64, change: ui.FieldChange) -> bool {
+    if line_ix >= ed.lines.len() { return false }
+    ed.active_line = line_ix
+    let action = ed.lines[line_ix].apply_change(change)
+    action is .Changed
+}
+
+pub fn MultilineImeEditor.set_line_text(mut ed: MultilineImeEditor, line_ix: u64, text: str) {
+    if line_ix >= ed.lines.len() { return }
+    ed.active_line = line_ix
+    if ed.lines[line_ix].value == text { return }
+    push_undo_snapshot(mut ed)
+    ed.lines[line_ix].set(text)
+}
+
+/// Splits `line_ix` at the active UTF-8 caret/selection range (or end of line), moving focus to the new line.
+pub fn MultilineImeEditor.split_line(mut ed: MultilineImeEditor, line_ix: u64) -> u64 {
+    if line_ix >= ed.lines.len() { return ed.active_line }
+    push_undo_snapshot(mut ed)
+    let cur = ed.lines[line_ix].value.clone()
+    let sel_s = ed.lines[line_ix].selection.start()
+    let sel_e = ed.lines[line_ix].selection.end()
+    let left_end = if sel_s <= cur.len { sel_s } else { cur.len }
+    let right_start = if sel_e <= cur.len { sel_e } else { cur.len }
+    let left = cur[0u64..left_end].clone()
+    let right = cur[right_start..cur.len].clone()
+
+    let next_lines: Vec<ui.TextField> = Vec.with_capacity(ed.lines.len() + 1u64)
+    for i in 0u64..ed.lines.len() {
+        if i == line_ix {
+            let lf = make_line_field(left)
+            lf.select(left.len, left.len)
+            next_lines.push(move lf)
+            let rf = make_line_field(right)
+            rf.select(0u64, 0u64)
+            next_lines.push(move rf)
+        } else {
+            next_lines.push(make_line_field(ed.lines[i].value))
+        }
+    }
+    ed.lines = move next_lines
+    ed.active_line = line_ix + 1u64
+    ed.active_line
+}
+
+/// Merges `line_ix` (> 0) onto the end of `line_ix - 1` and places caret at the join point.
+pub fn MultilineImeEditor.merge_with_prev(mut ed: MultilineImeEditor, line_ix: u64) -> u64 {
+    if line_ix == 0u64 || line_ix >= ed.lines.len() { return ed.active_line }
+    push_undo_snapshot(mut ed)
+    let prev_txt = ed.lines[line_ix - 1u64].value.clone()
+    let cur_txt = ed.lines[line_ix].value.clone()
+    let join_pos = prev_txt.len
+    let merged = "${prev_txt}${cur_txt}"
+
+    let next_lines: Vec<ui.TextField> = Vec.with_capacity(ed.lines.len() - 1u64)
+    for i in 0u64..ed.lines.len() {
+        if i == line_ix - 1u64 {
+            let mf = make_line_field(merged)
+            mf.select(join_pos, join_pos)
+            next_lines.push(move mf)
+        } else if i != line_ix {
+            next_lines.push(make_line_field(ed.lines[i].value))
+        }
+    }
+    ed.lines = move next_lines
+    ed.active_line = line_ix - 1u64
+    ed.active_line
+}
+
+/// Inserts a prompt tag onto the active line with smart comma spacing (PromptBuilder autocomplete).
+pub fn MultilineImeEditor.insert_prompt_tag(mut ed: MultilineImeEditor, tag: str) {
+    let clean = tag.trim()
+    if clean.is_empty() { return }
+    if ed.lines.is_empty() {
+        ed.lines.push(make_line_field(""))
+        ed.active_line = 0u64
+    }
+    let ix = if ed.active_line < ed.lines.len() { ed.active_line } else { ed.lines.len() - 1u64 }
+    push_undo_snapshot(mut ed)
+    let cur = ed.lines[ix].value.trim()
+    let next = if cur.is_empty() {
+        clean.clone()
+    } else if cur.ends_with(",") {
+        "${cur} ${clean}"
+    } else {
+        "${cur}, ${clean}"
+    }
+    ed.lines[ix].set(next)
+}
+
+pub fn MultilineImeEditor.undo(mut ed: MultilineImeEditor) -> bool {
+    let popped: Option<str> = try { .Some(ed.undo_snaps.pop()?) } catch { std.NotFound { .. } => .None }
+    let .Some(prev) = popped else { return false }
+    let current = ed.to_text()
+    ed.redo_snaps.push(current)
+    restore_text_without_history(mut ed, prev)
+    true
+}
+
+pub fn MultilineImeEditor.redo(mut ed: MultilineImeEditor) -> bool {
+    let popped: Option<str> = try { .Some(ed.redo_snaps.pop()?) } catch { std.NotFound { .. } => .None }
+    let .Some(next) = popped else { return false }
+    let current = ed.to_text()
+    ed.undo_snaps.push(current)
+    restore_text_without_history(mut ed, next)
+    true
+}
+
+pub fn MultilineImeEditor.apply_action(mut ed: MultilineImeEditor, action: ImeEditorAction) {
+    match action {
+        .FocusLine(ix) => {
+            if ix < ed.lines.len() { ed.active_line = ix }
+        }
+        .SetLineText(ix, txt) => ed.set_line_text(ix, txt)
+        .SplitLine(ix) => { let _ = ed.split_line(ix) }
+        .MergePrevLine(ix) => { let _ = ed.merge_with_prev(ix) }
+        .MoveLineUp(ix) => {
+            if ix > 0u64 { ed.active_line = ix - 1u64 }
+        }
+        .MoveLineDown(ix) => {
+            if ix + 1u64 < ed.lines.len() { ed.active_line = ix + 1u64 }
+        }
+        .AddLineAfterActive => {
+            let ix = if ed.active_line < ed.lines.len() { ed.active_line } else { 0u64 }
+            let _ = ed.split_line(ix)
+        }
+        .Undo => { let _ = ed.undo() }
+        .Redo => { let _ = ed.redo() }
+        .Clear => ed.set_text("")
+    }
+}
+
+/// Renders the HUIYU-styled multiline IMM32 editor with optional line numbers, toolbar,
+/// and native keyboard bindings (Enter split, Backspace merge on empty line, Up/Down move).
+pub fn render_multiline_ime_editor<Msg>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    loc: Locale,
+    label: str,
+    ed: MultilineImeEditor,
+    max_height_pt: f32,
+    show_line_numbers: bool,
+    on_action: |ImeEditorAction| -> Msg,
+) {
+    let shell_st = v.style(ui.Style {
+        bg: .Some(p.bg_deep),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_MD),
+        pad: ui.Insets.all(SPACE_SM),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
+        border: .Some(p.border_strong),
+        animate: true,
+    })
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: font_label_strong() })
+    let hint_st = v.style(ui.Style { color: .Some(p.text_muted), font: font_caption() })
+    let gutter_st = v.style(ui.Style {
+        color: .Some(p.text_muted),
+        font: font_mono(),
+        pad: ui.Insets.xy(4.0, 5.0),
+    })
+    let gutter_active_st = v.style(ui.Style {
+        color: .Some(p.accent),
+        font: font_mono(),
+        pad: ui.Insets.xy(4.0, 5.0),
+    })
+    let line_st = v.style(ui.Style {
+        bg: .Some(p.bg_surface),
+        color: .Some(p.text_primary),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(8.0, 4.0),
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+        font: font_body(),
+    })
+    let line_active_st = v.style(ui.Style {
+        bg: .Some(p.bg_elevated),
+        color: .Some(p.text_primary),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(8.0, 4.0),
+        border_w: 1.0,
+        border: .Some(p.accent),
+        font: font_body(),
+    })
+    let sec_btn = btn_secondary_style(mut v, p)
+    let stat_pill = pill_style(mut v, p.accent_soft, p.accent)
+
+    v.col(key, ui.Box { gap: 6.0, style: shell_st }) { mut v =>
+        v.row("ime_hdr", ui.Box { align: .Center, gap: 6.0 }) { mut v =>
+            v.text("lbl", label, lbl_st)
+            v.text("stats", "${ed.line_count()}L · ${ed.char_count()}C · ${ed.tag_count()}T", stat_pill)
+            v.space()
+            v.button_styled("add_ln", tr(loc, .BtnAddLine), sec_btn, on_action(.AddLineAfterActive))
+            v.button_styled("undo", tr(loc, .BtnUndo), sec_btn, on_action(.Undo))
+            v.button_styled("redo", tr(loc, .BtnRedo), sec_btn, on_action(.Redo))
+            v.button_styled("clr", tr(loc, .BtnClear), sec_btn, on_action(.Clear))
+        }
+        v.scroll("ime_lines", ui.Box { w: .Fill, h: .Fixed(max_height_pt), gap: 4.0 }) { mut v =>
+            for i in 0u64..ed.lines.len() {
+                let is_act = i == ed.active_line
+                let val = ed.lines[i].value
+                v.row("ln_${i}", ui.Box { align: .Center, gap: 6.0 }) { mut v =>
+                    if show_line_numbers {
+                        v.text("g_${i}", "${i + 1u64}", if is_act { gutter_active_st } else { gutter_st })
+                    }
+                    let spec = ui.FieldSpec {
+                        w: .Fill,
+                        h: .Fixed { pt: 30.0 },
+                        style: if is_act { line_active_st } else { line_st },
+                    }
+                    v.field("f_${i}", "${label} #${i + 1u64}", val, spec, |move next| {
+                        on_action(.SetLineText(i, move next))
+                    })
+                    v.on_key(.Enter, ui.Mods {}, on_action(.SplitLine(i)))
+                    v.on_key(.Up, ui.Mods {}, on_action(.MoveLineUp(i)))
+                    v.on_key(.Down, ui.Mods {}, on_action(.MoveLineDown(i)))
+                    if i > 0u64 && val.is_empty() {
+                        v.on_key(.Backspace, ui.Mods {}, on_action(.MergePrevLine(i)))
+                    }
+                }
+            }
+        }
+        v.text("ime_hint", tr(loc, .ImeHintLabel), hint_st)
+    }
+}

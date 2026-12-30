@@ -41,10 +41,13 @@ pub fn palette_label(loc: Locale, variant: PaletteVariant) -> str {
     match (loc, variant) {
         (.ZhCn, .Sakura) => "暖樱"
         (.ZhCn, .Yozakura) => "夜樱"
+        (.ZhCn, .Terraria) => "泰拉"
         (.En, .Sakura) => "Sakura"
         (.En, .Yozakura) => "Yozakura"
+        (.En, .Terraria) => "Terraria"
         (.Ja, .Sakura) => "暖桜"
         (.Ja, .Yozakura) => "夜桜"
+        (.Ja, .Terraria) => "テラリア"
     }
 }
 
@@ -130,6 +133,42 @@ pub enum TextKey {
     BtnLoadRelations
     DetailPanelTitle
     NeedImageFirst
+    BtnAddLine
+    BtnUndo
+    BtnRedo
+    BtnClear
+    BtnClose
+    BtnConfirm
+    BtnOpenFile
+    BtnTagSuggest
+    BtnBlueprintPicker
+    BtnResetLayout
+    BtnZoomIn
+    BtnZoomOut
+    BtnEditNode
+    NodeNoteLabel
+    NodeRoleLabel
+    ImeHintLabel
+    EmptySelection
+    NavHome
+    NavDraw
+    NavCharacters
+    NavScenes
+    NavWorks
+    NavRoom
+    NavMore
+    NavControl
+    NavResources
+    NavGuide
+    HomeEyebrow
+    HomeHeroLead
+    HomeHeroAccent
+    HomeCtaStart
+    HomeChapters
+    HomeResourcesBand
+    HomeGuideLink
+    MuseNene
+    MuseNatsume
 }
 
 pub fn tr(loc: Locale, key: TextKey) -> str {
@@ -533,6 +572,186 @@ pub fn tr(loc: Locale, key: TextKey) -> str {
             .ZhCn => "请先生成一张图片再执行超分精修"
             .En => "Generate an image first before running super-resolution"
             .Ja => "先に画像を生成してから超解像を実行してください"
+        }
+        .BtnAddLine => match loc {
+            .ZhCn => "+ 换行"
+            .En => "+ Line"
+            .Ja => "+ 改行"
+        }
+        .BtnUndo => match loc {
+            .ZhCn => "撤销"
+            .En => "Undo"
+            .Ja => "戻す"
+        }
+        .BtnRedo => match loc {
+            .ZhCn => "重做"
+            .En => "Redo"
+            .Ja => "やり直し"
+        }
+        .BtnClear => match loc {
+            .ZhCn => "清空"
+            .En => "Clear"
+            .Ja => "クリア"
+        }
+        .BtnClose => match loc {
+            .ZhCn => "关闭"
+            .En => "Close"
+            .Ja => "閉じる"
+        }
+        .BtnConfirm => match loc {
+            .ZhCn => "确认保存"
+            .En => "Save"
+            .Ja => "保存"
+        }
+        .BtnOpenFile => match loc {
+            .ZhCn => "选择文件"
+            .En => "Open File"
+            .Ja => "ファイル選択"
+        }
+        .BtnTagSuggest => match loc {
+            .ZhCn => "标签补全"
+            .En => "Tag Complete"
+            .Ja => "タグ補完"
+        }
+        .BtnBlueprintPicker => match loc {
+            .ZhCn => "蓝图预设"
+            .En => "Blueprints"
+            .Ja => "ブループリント"
+        }
+        .BtnResetLayout => match loc {
+            .ZhCn => "重置布局"
+            .En => "Reset Layout"
+            .Ja => "配置リセット"
+        }
+        .BtnZoomIn => match loc {
+            .ZhCn => "放大"
+            .En => "Zoom +"
+            .Ja => "拡大"
+        }
+        .BtnZoomOut => match loc {
+            .ZhCn => "缩小"
+            .En => "Zoom -"
+            .Ja => "縮小"
+        }
+        .BtnEditNode => match loc {
+            .ZhCn => "编辑节点备注"
+            .En => "Edit Node Note"
+            .Ja => "ノード編集"
+        }
+        .NodeNoteLabel => match loc {
+            .ZhCn => "角色羁绊备注（支持多行中文 IME）"
+            .En => "Character Bond Note (Multiline IME)"
+            .Ja => "キャラクター絆メモ（複数行 IME）"
+        }
+        .NodeRoleLabel => match loc {
+            .ZhCn => "关系角色定位"
+            .En => "Node Role"
+            .Ja => "役割"
+        }
+        .ImeHintLabel => match loc {
+            .ZhCn => "Enter 换行 · Backspace 合并 · 上下键跨行 · 原生 IMM32 中文输入"
+            .En => "Enter newline · Backspace merge · Up/Down lines · Native IMM32 IME"
+            .Ja => "Enter 改行 · Backspace 結合 · 上下移動 · ネイティブ IMM32 IME"
+        }
+        .EmptySelection => match loc {
+            .ZhCn => "请选择一项"
+            .En => "Select an option"
+            .Ja => "選択してください"
+        }
+        .NavHome => match loc {
+            .ZhCn => "首页"
+            .En => "Home"
+            .Ja => "ホーム"
+        }
+        .NavDraw => match loc {
+            .ZhCn => "绘制"
+            .En => "Draw"
+            .Ja => "描く"
+        }
+        .NavCharacters => match loc {
+            .ZhCn => "角色"
+            .En => "Characters"
+            .Ja => "キャラ"
+        }
+        .NavScenes => match loc {
+            .ZhCn => "灵感"
+            .En => "Scenes"
+            .Ja => "着想"
+        }
+        .NavWorks => match loc {
+            .ZhCn => "我的作品"
+            .En => "Works"
+            .Ja => "作品"
+        }
+        .NavRoom => match loc {
+            .ZhCn => "房间"
+            .En => "Room"
+            .Ja => "ルーム"
+        }
+        .NavMore => match loc {
+            .ZhCn => "更多 ▾"
+            .En => "More ▾"
+            .Ja => "その他 ▾"
+        }
+        .NavControl => match loc {
+            .ZhCn => "控制面板"
+            .En => "Control"
+            .Ja => "コントロール"
+        }
+        .NavResources => match loc {
+            .ZhCn => "资源助手"
+            .En => "Resources"
+            .Ja => "リソース"
+        }
+        .NavGuide => match loc {
+            .ZhCn => "使用指南"
+            .En => "Guide"
+            .Ja => "ガイド"
+        }
+        .HomeEyebrow => match loc {
+            .ZhCn => "✦ 绘遇 · 创作手帖"
+            .En => "✦ HUIYU · ATELIER NOTES"
+            .Ja => "✦ 絵遇 · 創作ノート"
+        }
+        .HomeHeroLead => match loc {
+            .ZhCn => "把喜欢的角色，"
+            .En => "Bring your favorite characters,"
+            .Ja => "好きなキャラクターを、"
+        }
+        .HomeHeroAccent => match loc {
+            .ZhCn => "画进你的故事。"
+            .En => "into your story."
+            .Ja => "あなたの物語へ。"
+        }
+        .HomeCtaStart => match loc {
+            .ZhCn => "✦ 选场景，开始创作"
+            .En => "✦ Start Creating"
+            .Ja => "✦ シーンを選んで創作開始"
+        }
+        .HomeChapters => match loc {
+            .ZhCn => "画室章节"
+            .En => "Atelier Chapters"
+            .Ja => "アトリエの章"
+        }
+        .HomeResourcesBand => match loc {
+            .ZhCn => "资料与作品"
+            .En => "Archive & Works"
+            .Ja => "資料と作品"
+        }
+        .HomeGuideLink => match loc {
+            .ZhCn => "使用指南 →"
+            .En => "Guide →"
+            .Ja => "ガイド →"
+        }
+        .MuseNene => match loc {
+            .ZhCn => "绫地宁宁"
+            .En => "Ayachi Nene"
+            .Ja => "綾地寧々"
+        }
+        .MuseNatsume => match loc {
+            .ZhCn => "四季夏目"
+            .En => "Shiki Natsume"
+            .Ja => "四季ナツメ"
         }
     }
 }

@@ -18,6 +18,7 @@
 param(
     [switch]$SkipBuild,
     [switch]$SkipNsis,
+    [switch]$IncludeNativeUi,
     [string]$DefaultInstallDir = "E:\HUIYU-Blood"
 )
 
@@ -103,13 +104,13 @@ $Live2dSrc = Join-Path $BenchDir "huiyu-live2d-renderer.exe"
 if (Test-Path $Live2dSrc) {
     Copy-Item $Live2dSrc (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe") -Force
 }
-# Optional Stage B native D3D12 UI companion binary (`Engine\huiyu-ui-app.exe`)
+# Opt-in Phase D native D3D12 UI companion binary (`Engine\huiyu-ui-app.exe`); paused by default in production installer
 $NativeUiOut = Join-Path $StageDir "Engine\huiyu-ui-app.exe"
 $NativeUiScript = Join-Path $RepoRoot "scripts\build-blood-ui.ps1"
-$NativeUiUpstream = if (-not [string]::IsNullOrWhiteSpace($env:BLOOD_UI_UPSTREAM)) { $env:BLOOD_UI_UPSTREAM } else { Join-Path $RepoRoot "runtime\tmp\b0-lab\upstream" }
-if ((Test-Path $NativeUiScript) -and (Test-Path (Join-Path $NativeUiUpstream "workspace.blood"))) {
-    Write-Host "[Production Blood] Building optional native D3D12 UI (huiyu-ui-app.exe)..." -ForegroundColor Cyan
-    & $NativeUiScript -OutExe $NativeUiOut -UpstreamDir $NativeUiUpstream
+$NativeUiWorkspace = Join-Path $BloodRoot "ui\workspace.blood"
+if ($IncludeNativeUi -and (Test-Path $NativeUiScript) -and (Test-Path $NativeUiWorkspace)) {
+    Write-Host "[Production Blood] Building opt-in native D3D12 UI (huiyu-ui-app.exe)..." -ForegroundColor Cyan
+    & $NativeUiScript -OutExe $NativeUiOut
     if ($LASTEXITCODE -ne 0) { throw "scripts/build-blood-ui.ps1 failed with exit $LASTEXITCODE" }
 }
 Copy-Item $LoaderDll (Join-Path $StageDir "WebView2Loader.dll") -Force

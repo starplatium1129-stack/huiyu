@@ -165,7 +165,7 @@ const WORKFLOWS: RegisteredWorkflows = {
     run: { nature: ['service', 'writes-product'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/dev-server.mts', unknown: [], notes: ['构建失败保留上一版网关；旧进程退出前不启动新实例'] } },
   'blood:start': { desc: '启动零 Rust Blood 桌面端（自托管网关 + Win32/WebView2 壳）', cmd: ['npm', 'run', 'start:blood'],
     run: { nature: ['service', 'writes-product'], machine: ['windows', 'node'], switches: {}, resume: 'na', evidence: 'scripts/launch-blood.ps1', unknown: [] } },
-  'blood:check': { desc: '运行 Blood 后端 workspace 静态检查、lint 与全部单元测试', cmd: ['npm', 'run', 'check:blood'],
+  'blood:check': { desc: '运行 Blood 后端与原生 UI workspace 静态检查、lint 与 UI 单元测试', cmd: ['npm', 'run', 'check:blood'],
     run: { nature: ['read-only', 'guard'], machine: ['windows'], switches: {}, resume: 'na', evidence: 'package.json scripts.check:blood', unknown: [] } },
   'office:health': { desc: '检查办公机工程目录与维护入口', cmd: ['node', 'scripts/maintenance/office-health.ts'],
     run: { nature: ['read-only', 'guard'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/maintenance/office-health.ts', unknown: [] } },

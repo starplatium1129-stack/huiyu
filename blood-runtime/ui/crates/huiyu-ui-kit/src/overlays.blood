@@ -1,0 +1,342 @@
+namespace huiyu_ui_kit
+
+// Production HUIYU-themed overlay & form widgets built over Blood 0.0.27 `ui.View` & `ui.kit`:
+// - Dropdown Select (`huiyu_select`)
+// - Popover (`huiyu_popover`)
+// - Modal Dialog (`huiyu_modal`)
+// - Hover Tooltip (`huiyu_tooltip`)
+// - Structured Context Menu (`huiyu_context_menu`)
+// - Parameter Slider (`huiyu_slider`)
+
+@derive(Copy, Eq, Show)
+pub struct SelectState {
+    pub open: bool = false
+    pub selected: Option<u64> = .None
+}
+
+pub fn SelectState.toggle(mut s: SelectState) {
+    s.open = !s.open
+}
+
+pub fn SelectState.pick(mut s: SelectState, ix: u64) {
+    s.selected = .Some(ix)
+    s.open = false
+}
+
+pub fn SelectState.close(mut s: SelectState) {
+    s.open = false
+}
+
+/// HUIYU-styled dropdown select with Crystal Acrylic / Terraria surface & Escape dismissal.
+pub fn huiyu_select<Msg: std.Clone>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    loc: Locale,
+    options: [str],
+    state: SelectState,
+    move on_toggle: Msg,
+    move on_close: Msg,
+    on_pick: |u64| -> Msg,
+) {
+    let trigger_txt = match state.selected {
+        .Some(ix) => if ix < options.len() { options[ix] } else { tr(loc, .EmptySelection) }
+        .None => tr(loc, .EmptySelection)
+    }
+    let trigger_st = btn_secondary_style(mut v, p)
+    let menu_st = v.style(ui.Style {
+        overlay: true,
+        blocks_input: true,
+        bg: .Some(p.bg_surface),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_MD),
+        pad: ui.Insets.all(6.0),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
+        border: .Some(p.border_strong),
+        shadow_blur: if p.is_pixel { 0.0 } else { 18.0 },
+        shadow_dy: 6.0,
+        shadow_alpha: if p.is_dark { 0.38 } else { 0.14 },
+        animate: true,
+        fade_enter: true,
+        enter_dy: 6.0,
+    })
+    let item_st = v.style(ui.Style {
+        bg: .Some(ui.Color.clear()),
+        hover_bg: .Some(p.bg_hover),
+        color: .Some(p.text_primary),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(10.0, 6.0),
+        font: font_label(),
+        animate: true,
+    })
+    let item_sel_st = v.style(ui.Style {
+        bg: .Some(p.accent_soft),
+        hover_bg: .Some(p.accent_glow),
+        color: .Some(p.accent),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(10.0, 6.0),
+        font: font_label_strong(),
+        animate: true,
+    })
+
+    v.col(key, ui.Box { gap: 4.0 }) { mut v =>
+        let caret = if state.open { "▴" } else { "▾" }
+        v.button_styled("trig", "${trigger_txt}  ${caret}", trigger_st, on_toggle.clone())
+        if state.open {
+            v.col("menu", ui.Box { w: .Fixed(220.0), gap: 2.0, style: menu_st }) { mut v =>
+                v.on_key(.Escape, ui.Mods {}, on_close.clone())
+                for i in 0u64..options.len() {
+                    let is_sel = match state.selected {
+                        .Some(cur) => cur == i
+                        .None => false
+                    }
+                    let prefix = if is_sel { "✓ " } else { "  " }
+                    v.button_styled("opt_${i}", "${prefix}${options[i]}", if is_sel { item_sel_st } else { item_st }, on_pick(i))
+                }
+            }
+        }
+    }
+}
+
+/// HUIYU-styled overlay popover panel (autocomplete lists, blueprint pickers, quick inspectors).
+pub fn huiyu_popover<Msg: std.Clone>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    open: bool,
+    width_pt: f32,
+    move on_close: Msg,
+    body: |mut ui.View<Msg>| -> (),
+) {
+    if !open {
+        let _ = move on_close
+        return
+    }
+    let panel_st = v.style(ui.Style {
+        overlay: true,
+        blocks_input: true,
+        bg: .Some(p.bg_surface),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_LG),
+        pad: ui.Insets.all(SPACE_MD),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
+        border: .Some(p.border_strong),
+        shadow_blur: if p.is_pixel { 0.0 } else { 22.0 },
+        shadow_dy: 8.0,
+        shadow_alpha: if p.is_dark { 0.42 } else { 0.16 },
+        glass: if p.is_pixel { .Flat } else { .Surface },
+        animate: true,
+        fade_enter: true,
+        fade_exit: true,
+        enter_dy: MOTION_ENTER_DY_SM,
+    })
+    v.col(key, ui.Box { w: .Fixed(width_pt), gap: 8.0, style: panel_st }) { mut v =>
+        v.on_key(.Escape, ui.Mods {}, on_close.clone())
+        body(mut v)
+    }
+}
+
+/// HUIYU-styled centered modal dialog with backdrop scrim, titlebar, and Escape dismissal.
+pub fn huiyu_modal<Msg: std.Clone>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    loc: Locale,
+    open: bool,
+    title: str,
+    max_width_pt: f32,
+    move on_close: Msg,
+    body: |mut ui.View<Msg>| -> (),
+) {
+    if !open {
+        let _ = move on_close
+        return
+    }
+    let scrim_alpha: f32 = if p.is_dark { 0.62 } else { 0.36 }
+    let scrim_st = v.style(ui.Style {
+        overlay: true,
+        blocks_input: true,
+        bg: .Some(ui.Color.srgb(8u8, 10u8, 14u8, scrim_alpha)),
+    })
+    let panel_st = v.style(ui.Style {
+        overlay: true,
+        blocks_input: true,
+        bg: .Some(p.bg_surface),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XL),
+        pad: ui.Insets.all(SPACE_XL),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
+        border: .Some(p.border_strong),
+        shadow_blur: if p.is_pixel { 0.0 } else { 32.0 },
+        shadow_dy: 12.0,
+        shadow_alpha: if p.is_dark { 0.52 } else { 0.20 },
+        glass: if p.is_pixel { .Flat } else { .Surface },
+        animate: true,
+        fade_enter: true,
+        fade_exit: true,
+        enter_dy: MOTION_ENTER_DY_MD,
+    })
+    let title_st = v.style(ui.Style { color: .Some(p.text_primary), font: font_title() })
+    let close_btn = btn_secondary_style(mut v, p)
+    let backdrop_btn = v.style(ui.Style { bg: .Some(ui.Color.clear()), pad: ui.Insets.zero() })
+
+    v.stack(key, ui.Box { w: .Fill, h: .Fill, style: scrim_st }) { mut v =>
+        v.on_key(.Escape, ui.Mods {}, on_close.clone())
+        v.button_box("scrim_close", "", .Fill, .Fill, backdrop_btn, on_close.clone())
+        v.col("center_wrap", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+            v.spacer("top", .Fixed(0.0), .Fill)
+            v.row("mid_row", ui.Box { h: .Hug, justify: .Center }) { mut v =>
+                v.col("panel", ui.Box { w: .Fixed(max_width_pt), h: .Hug, gap: 14.0, style: panel_st }) { mut v =>
+                    v.row("hdr", ui.Box { align: .Center, gap: 10.0 }) { mut v =>
+                        v.text("t", title, title_st)
+                        v.space()
+                        v.button_styled("x", tr(loc, .BtnClose), close_btn, on_close.clone())
+                    }
+                    body(mut v)
+                }
+            }
+            v.spacer("bot", .Fixed(0.0), .Fill)
+        }
+    }
+}
+
+/// HUIYU-styled high-contrast overlay tooltip.
+pub fn huiyu_tooltip<Msg>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    visible: bool,
+    text: str,
+) {
+    if !visible || text.is_empty() { return }
+    let tip_st = v.style(ui.Style {
+        overlay: true,
+        blocks_input: false,
+        bg: .Some(p.text_primary),
+        color: .Some(p.bg_deep),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(10.0, 5.0),
+        border_w: 1.0,
+        border: .Some(p.border_strong),
+        shadow_blur: if p.is_pixel { 0.0 } else { 12.0 },
+        shadow_dy: 4.0,
+        shadow_alpha: 0.28,
+        font: font_caption(),
+        animate: true,
+        fade_enter: true,
+        enter_dy: 4.0,
+    })
+    v.text(key, text, tip_st)
+}
+
+/// HUIYU-styled structured context menu delegating state machine to `ui.kit.MenuEntry`.
+pub fn huiyu_context_menu<Msg: std.Clone>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    open: bool,
+    entries: [ui.kit.MenuEntry],
+    move on_close: Msg,
+    on_pick: |str| -> Msg,
+) {
+    if !open || entries.is_empty() {
+        let _ = move on_close
+        return
+    }
+    let panel_st = v.style(ui.Style {
+        overlay: true,
+        blocks_input: true,
+        bg: .Some(p.bg_surface),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_MD),
+        pad: ui.Insets.all(6.0),
+        border_w: if p.is_pixel { 2.0 } else { 1.0 },
+        border: .Some(p.border_strong),
+        shadow_blur: if p.is_pixel { 0.0 } else { 20.0 },
+        shadow_dy: 8.0,
+        shadow_alpha: if p.is_dark { 0.44 } else { 0.16 },
+        animate: true,
+        fade_enter: true,
+        enter_dy: 6.0,
+    })
+    let row_st = v.style(ui.Style {
+        bg: .Some(ui.Color.clear()),
+        hover_bg: .Some(p.bg_hover),
+        color: .Some(p.text_primary),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(10.0, 6.0),
+        font: font_label(),
+        animate: true,
+    })
+    let danger_st = v.style(ui.Style {
+        bg: .Some(ui.Color.clear()),
+        hover_bg: .Some(p.danger.with_alpha(0.16)),
+        color: .Some(p.danger),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(10.0, 6.0),
+        font: font_label_strong(),
+        animate: true,
+    })
+    let disabled_st = v.style(ui.Style {
+        color: .Some(p.text_disabled),
+        pad: ui.Insets.xy(10.0, 6.0),
+        font: font_label(),
+    })
+    let header_st = v.style(ui.Style {
+        color: .Some(p.text_muted),
+        pad: ui.Insets.xy(10.0, 4.0),
+        font: font_caption(),
+    })
+    let sep_st = v.style(ui.Style { bg: .Some(p.border_soft) })
+
+    v.col(key, ui.Box { w: .Fixed(220.0), gap: 2.0, style: panel_st }) { mut v =>
+        v.on_key(.Escape, ui.Mods {}, on_close.clone())
+        for i in 0u64..entries.len() {
+            match entries[i] {
+                .Separator => {
+                    v.rect("sep_${i}", ui.Box { w: .Fill, h: .Fixed(1.0), style: sep_st })
+                }
+                .SectionHeader { label } => {
+                    v.text("sec_${i}", label, header_st)
+                }
+                .Action { id, label, shortcut, disabled, destructive } => {
+                    let full_lbl = if shortcut.is_empty() { label.clone() } else { "${label}  (${shortcut})" }
+                    if disabled {
+                        v.text("dis_${i}", full_lbl, disabled_st)
+                    } else {
+                        v.button_styled("act_${i}", full_lbl, if destructive { danger_st } else { row_st }, on_pick(id.clone()))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// HUIYU-styled numeric slider built on `ui.kit.slider` with synchronized `ui.tokens.Theme`.
+pub fn huiyu_slider<Msg: std.Clone>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    label: str,
+    value_text: str,
+    value: f32,
+    spec: ui.kit.SliderSpec,
+    on_change: |f32| -> Msg,
+) {
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: font_label() })
+    let val_st = v.style(ui.Style { color: .Some(p.accent), font: font_mono() })
+    let w = if spec.width > 40.0 { spec.width } else { 180.0 }
+    v.col(key, ui.Box { w: .Fixed(w), gap: 4.0 }) { mut v =>
+        v.row("hdr", ui.Box { w: .Fill, align: .Center, gap: 8.0 }) { mut v =>
+            v.text("l", label, lbl_st)
+            v.space()
+            v.text("v", value_text, val_st)
+        }
+        ui.kit.slider(mut v, "sl", label, value, spec, to_ui_theme(p), on_change)
+    }
+}

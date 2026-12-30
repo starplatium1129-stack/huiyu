@@ -173,7 +173,9 @@ tools/gsv-native/target/
 
 # Blood experimental workspace build artifacts
 blood-runtime/.blood/
+blood-runtime/**/.blood/
 blood-runtime/target/
+blood-runtime/ui/target/
 blood-runtime/dist/
 blood-runtime/**/*.exe
 blood-runtime/**/*.dll

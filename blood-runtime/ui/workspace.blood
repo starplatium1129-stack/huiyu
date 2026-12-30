@@ -1,0 +1,4 @@
+Workspace {
+    members: ["crates/*"]
+    toolchain: "0.0.27"
+}

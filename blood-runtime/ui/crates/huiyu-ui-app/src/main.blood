@@ -20,7 +20,7 @@ fn parse_u64_simple(s: str, fallback: u64) -> u64 {
 fn declare_windows(s: AppState, mut sh: ui.app.Shell<WinId, Msg>) {
     let loc = s.locale
     if s.show_studio {
-        sh.window(.Studio, huiyu_ui_kit.tr(loc, .WinStudio), 1120.0, 740.0)
+        sh.window(.Studio, huiyu_ui_kit.tr(loc, .WinStudio), 1280.0, 820.0)
         sh.on_close(.CloseWindow(.Studio))
     }
     if s.show_monitor {
@@ -46,9 +46,21 @@ fn apply_window_mode(mut state: AppState, mode: str) {
         state.show_monitor = false; state.show_quickgen = true; state.show_resources = false; state.show_studio = false
     } else if mode == "resources" {
         state.show_monitor = false; state.show_quickgen = false; state.show_resources = true; state.show_studio = false
-    } else if mode == "studio" || mode == "catalog" {
+    } else if mode == "home" || mode == "studio" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .Home
+    } else if mode == "prompt" || mode == "prompt-builder" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .PromptBuilder
+    } else if mode == "catalog" {
         state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
         state.studio.active_tab = .Catalog
+    } else if mode == "control" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .Control
+    } else if mode == "guide" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .Guide
     } else if mode == "gallery" {
         state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
         state.studio.active_tab = .Gallery
@@ -109,6 +121,10 @@ fn run_app() -> u8 needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative, std.sy
     while running {
         let studio_host = runner.window_handle(.Studio)
         let gen_host = runner.window_handle(.QuickGen)
+        if studio_host != 0u64 && !state.studio.home_art_attempted {
+            hydrate_home_art(mut state, studio_host)
+            runner.invalidate(.Studio)
+        }
         let keep = runner.next(
             mut state,
             |s, mut sh| { declare_windows(s, mut sh) },
@@ -163,11 +179,64 @@ fn run_app() -> u8 needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative, std.sy
                     }
                     .SetStudioTab(tab) => {
                         s.studio.active_tab = tab
+                        s.studio.more_menu_open = false
                         poll_studio_state(mut s)
                         hydrate_visible_textures(mut s, studio_host, gen_host)
                     }
-                    .SetPrompt(txt) => s.quickgen.prompt = txt
+                    .SelectHomeMuse(m) => {
+                        s.studio.home_muse = m
+                    }
+                    .ToggleMoreMenu => s.studio.more_menu_open = !s.studio.more_menu_open
+                    .CloseMoreMenu => s.studio.more_menu_open = false
+                    .SetPrompt(txt) => {
+                        s.quickgen.prompt = txt.clone()
+                        s.quickgen.prompt_editor.set_text(txt)
+                    }
                     .SetNegPrompt(txt) => s.quickgen.neg_prompt = txt
+                    .PromptImeAction(act) => {
+                        s.quickgen.prompt_editor.apply_action(act)
+                        s.quickgen.prompt = s.quickgen.prompt_editor.to_text()
+                    }
+                    .ToggleTagPopover => s.quickgen.tag_popover_open = !s.quickgen.tag_popover_open
+                    .CloseTagPopover => s.quickgen.tag_popover_open = false
+                    .InsertTagSuggestion(tag) => {
+                        s.quickgen.prompt_editor.insert_prompt_tag(tag)
+                        s.quickgen.prompt = s.quickgen.prompt_editor.to_text()
+                    }
+                    .ToggleBlueprintSelect => s.quickgen.blueprint_select.toggle()
+                    .CloseBlueprintSelect => s.quickgen.blueprint_select.close()
+                    .PickBlueprint(ix) => apply_blueprint_preset(mut s, ix)
+                    .SetStepsSlider(val) => s.quickgen.steps_val = val
+                    .SetCfgSlider(val) => s.quickgen.cfg_val = val
+                    .PickReferenceFile => {
+                        if huiyu_ui_media_ffi.pick_open_file("Select Image / PSD") is .Some(fp) {
+                            s.quickgen.picked_file_path = fp.clone()
+                            s.quickgen.last_message = "Selected: ${fp}"
+                        }
+                    }
+                    .SetDirectorMode(m) => {
+                        s.quickgen.director_mode = m
+                        if m == .Basic && s.quickgen.material_tab == .History {
+                            s.quickgen.material_tab = .Characters
+                        }
+                    }
+                    .SetMaterialTab(t) => s.quickgen.material_tab = t
+                    .SetCharSource(src) => s.quickgen.char_source = src
+                    .SetInspectorTab(t) => s.quickgen.inspector_tab = t
+                    .SelectDirectorChar(ch) => {
+                        s.quickgen.selected_char = ch
+                        s.quickgen.char_source = .Studio
+                        s.quickgen.active_traits = match ch {
+                            .Nene => ["白发", "紫瞳", "樱花飘落"]
+                            .Natsume => ["黑长直", "琥珀瞳", "午后暖光"]
+                        }
+                    }
+                    .ToggleDirectorTrait(tag) => toggle_director_trait(mut s, tag)
+                    .ToggleCharLora => s.quickgen.use_char_lora = !s.quickgen.use_char_lora
+                    .ToggleFocusMode => s.quickgen.focus_mode = !s.quickgen.focus_mode
+                    .ToggleMaterialsRail => s.quickgen.materials_collapsed = !s.quickgen.materials_collapsed
+                    .ToggleInspectorRail => s.quickgen.inspector_collapsed = !s.quickgen.inspector_collapsed
+                    .SelectResolution(ix) => s.quickgen.res_ix = ix % 3u64
                     .CycleModel => {
                         if !s.quickgen.models.is_empty() {
                             s.quickgen.model_ix = (s.quickgen.model_ix + 1u64) % s.quickgen.models.len()
@@ -180,8 +249,14 @@ fn run_app() -> u8 needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative, std.sy
                         }
                     }
                     .CycleResolution => s.quickgen.res_ix = (s.quickgen.res_ix + 1u64) % 3u64
-                    .CycleSteps => s.quickgen.steps_ix = (s.quickgen.steps_ix + 1u64) % 3u64
-                    .CycleCfg => s.quickgen.cfg_ix = (s.quickgen.cfg_ix + 1u64) % 2u64
+                    .CycleSteps => {
+                        s.quickgen.steps_ix = (s.quickgen.steps_ix + 1u64) % 3u64
+                        s.quickgen.steps_val = steps_value(s.quickgen.steps_ix).to_f32()
+                    }
+                    .CycleCfg => {
+                        s.quickgen.cfg_ix = (s.quickgen.cfg_ix + 1u64) % 2u64
+                        s.quickgen.cfg_val = if s.quickgen.cfg_ix == 1u64 { 4.5 } else { 1.0 }
+                    }
                     .StartGenerate => trigger_generate(mut s)
                     .CancelGenerate => trigger_cancel(mut s)
                     .UpscaleMosr => trigger_upscale_mosr(mut s, gen_host)
@@ -215,7 +290,9 @@ fn run_app() -> u8 needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative, std.sy
                     .ApplyCatalogToQuickGen(ix) => {
                         if ix < s.studio.catalog_items.len() {
                             let item = s.studio.catalog_items[ix]
-                            s.quickgen.prompt = if !item.tags.is_empty() { "${item.name}, ${item.tags}" } else { item.name.clone() }
+                            let next_p = if !item.tags.is_empty() { "${item.name}, ${item.tags}" } else { item.name.clone() }
+                            s.quickgen.prompt = next_p.clone()
+                            s.quickgen.prompt_editor.set_text(next_p)
                             s.show_quickgen = true
                         }
                     }
@@ -248,6 +325,29 @@ fn run_app() -> u8 needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative, std.sy
                     .SetRelQuery(q) => s.studio.rel_query_input = q
                     .LoadRelationsNow => load_relations_for(mut s, s.studio.rel_query_input.clone())
                     .SelectGraphNode(id) => s.studio.selected_graph_node = id
+                    .GraphEvent(ev) => handle_graph_interaction(mut s, ev)
+                    .CloseGraphContextMenu => s.studio.graph_ctx_open = false
+                    .PickGraphContextAction(act) => {
+                        s.studio.graph_ctx_open = false
+                        if act == "edit_note" {
+                            open_node_edit_modal(mut s, s.studio.graph_ctx_node_id.clone())
+                        } else if act == "focus_node" {
+                            s.studio.selected_graph_node = s.studio.graph_ctx_node_id.clone()
+                        } else if act == "reset_layout" {
+                            s.studio.graph_vp.reset()
+                            huiyu_ui_kit.reset_graph_layout(mut s.studio.graph_nodes, 820.0, 260.0)
+                        }
+                    }
+                    .OpenNodeEditModal => open_node_edit_modal(mut s, s.studio.selected_graph_node.clone())
+                    .CloseNodeEditModal => {
+                        s.studio.node_modal_open = false
+                        s.studio.node_role_select.close()
+                    }
+                    .SaveNodeEditModal => save_node_edit_modal(mut s)
+                    .NodeNoteImeAction(act) => s.studio.node_note_editor.apply_action(act)
+                    .ToggleNodeRoleSelect => s.studio.node_role_select.toggle()
+                    .CloseNodeRoleSelect => s.studio.node_role_select.close()
+                    .PickNodeRole(ix) => s.studio.node_role_select.pick(ix)
                     .TriggerVideoSelfTest => trigger_video_nvenc_selftest(mut s)
                     .Quit => {
                         s.show_monitor = false

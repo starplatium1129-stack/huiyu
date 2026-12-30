@@ -1,0 +1,289 @@
+namespace huiyu_ui_kit
+
+// Pure-Blood Markdown block & inline rich-text parser and GPU renderer (`caps: []`).
+// Supports headings (H1-H3), fenced code blocks, blockquotes, bullet/numbered lists,
+// horizontal rules, and inline bold/italic/code spans without trapping on malformed UTF-8.
+
+@derive(Copy, Eq, Show)
+pub enum InlineSpanKind {
+    Plain
+    Bold
+    Italic
+    Code
+}
+
+@derive(Eq, Show)
+pub struct InlineSpan {
+    pub kind: InlineSpanKind
+    pub text: str
+}
+
+@derive(Eq, Show)
+pub enum MarkdownBlock {
+    Heading { level: u8, text: str }
+    Paragraph { text: str }
+    CodeBlock { lang: str, code: str }
+    BlockQuote { text: str }
+    ListItem { ordered: bool, marker: str, text: str }
+    Rule
+}
+
+priv fn is_ascii_digit(ch: u8) -> bool {
+    ch >= 48u8 && ch <= 57u8
+}
+
+priv fn parse_ordered_prefix(line: str) -> Option<(str, str)> {
+    let b = std.bytes.of_str(line)
+    let n = b.len()
+    let i: u64 = 0u64
+    while i < n && is_ascii_digit(b[i]) {
+        i += 1u64
+    }
+    if i > 0u64 && i + 1u64 < n && b[i] == 46u8 && b[i + 1u64] == 32u8 {
+        let marker = line[0u64..(i + 1u64)].clone()
+        let rest = line[(i + 2u64)..n].trim()
+        return .Some((marker, rest))
+    }
+    .None
+}
+
+/// Parses Markdown text into structured blocks (non-trapping on unclosed fences or CJK text).
+pub fn parse_markdown_blocks(src: str) -> Vec<MarkdownBlock> {
+    let blocks: Vec<MarkdownBlock> = []
+    let b = std.bytes.of_str(src)
+    let n = b.len()
+    let in_code = false
+    let code_lang = ""
+    let code_acc = ""
+    let start: u64 = 0u64
+    let i: u64 = 0u64
+
+    while i <= n {
+        if i == n || b[i] == 10u8 {
+            let end = if i > start && b[i - 1u64] == 13u8 { i - 1u64 } else { i }
+            let raw_line = if end > start { src[start..end].clone() } else { "" }
+            let trimmed = raw_line.trim()
+
+            if in_code {
+                if trimmed.starts_with("```") {
+                    blocks.push(.CodeBlock { lang: code_lang.clone(), code: code_acc.clone() })
+                    in_code = false
+                    code_lang = ""
+                    code_acc = ""
+                } else {
+                    if !code_acc.is_empty() { code_acc = "${code_acc}\n" }
+                    code_acc = "${code_acc}${raw_line}"
+                }
+            } else if trimmed.is_empty() {
+                // Blank line separator
+            } else if trimmed.starts_with("```") {
+                in_code = true
+                code_lang = if trimmed.len > 3u64 { trimmed[3u64..trimmed.len].trim() } else { "" }
+                code_acc = ""
+            } else if trimmed == "---" || trimmed == "***" || trimmed == "___" {
+                blocks.push(.Rule)
+            } else if trimmed.starts_with("### ") {
+                blocks.push(.Heading { level: 3u8, text: trimmed[4u64..trimmed.len].trim() })
+            } else if trimmed.starts_with("## ") {
+                blocks.push(.Heading { level: 2u8, text: trimmed[3u64..trimmed.len].trim() })
+            } else if trimmed.starts_with("# ") {
+                blocks.push(.Heading { level: 1u8, text: trimmed[2u64..trimmed.len].trim() })
+            } else if trimmed.starts_with("> ") {
+                blocks.push(.BlockQuote { text: trimmed[2u64..trimmed.len].trim() })
+            } else if trimmed.starts_with("- ") || trimmed.starts_with("* ") {
+                blocks.push(.ListItem { ordered: false, marker: "•", text: trimmed[2u64..trimmed.len].trim() })
+            } else if parse_ordered_prefix(trimmed) is .Some((mk, rest)) {
+                blocks.push(.ListItem { ordered: true, marker: mk, text: rest })
+            } else {
+                blocks.push(.Paragraph { text: trimmed })
+            }
+            start = i + 1u64
+        }
+        i += 1u64
+    }
+
+    if in_code {
+        blocks.push(.CodeBlock { lang: code_lang, code: code_acc })
+    }
+    blocks
+}
+
+/// Tokenizes inline `**bold**`, `*italic*`, and `` `code` `` spans safely for UTF-8/CJK text.
+pub fn parse_inline_spans(text: str) -> Vec<InlineSpan> {
+    let out: Vec<InlineSpan> = []
+    let b = std.bytes.of_str(text)
+    let n = b.len()
+    let i: u64 = 0u64
+    let plain_start: u64 = 0u64
+
+    while i < n {
+        // Inline code `...`
+        if b[i] == 96u8 {
+            let j = i + 1u64
+            while j < n && b[j] != 96u8 { j += 1u64 }
+            if j < n && j > i + 1u64 {
+                if i > plain_start {
+                    out.push(InlineSpan { kind: .Plain, text: text[plain_start..i].clone() })
+                }
+                out.push(InlineSpan { kind: .Code, text: text[(i + 1u64)..j].clone() })
+                i = j + 1u64
+                plain_start = i
+                continue
+            }
+        }
+        // Bold **...**
+        if i + 1u64 < n && b[i] == 42u8 && b[i + 1u64] == 42u8 {
+            let j = i + 2u64
+            while j + 1u64 < n && !(b[j] == 42u8 && b[j + 1u64] == 42u8) { j += 1u64 }
+            if j + 1u64 < n && j > i + 2u64 {
+                if i > plain_start {
+                    out.push(InlineSpan { kind: .Plain, text: text[plain_start..i].clone() })
+                }
+                out.push(InlineSpan { kind: .Bold, text: text[(i + 2u64)..j].clone() })
+                i = j + 2u64
+                plain_start = i
+                continue
+            }
+        }
+        // Italic *...*
+        if b[i] == 42u8 {
+            let j = i + 1u64
+            while j < n && b[j] != 42u8 { j += 1u64 }
+            if j < n && j > i + 1u64 {
+                if i > plain_start {
+                    out.push(InlineSpan { kind: .Plain, text: text[plain_start..i].clone() })
+                }
+                out.push(InlineSpan { kind: .Italic, text: text[(i + 1u64)..j].clone() })
+                i = j + 1u64
+                plain_start = i
+                continue
+            }
+        }
+        i += 1u64
+    }
+
+    if plain_start < n {
+        out.push(InlineSpan { kind: .Plain, text: text[plain_start..n].clone() })
+    }
+    if out.is_empty() && !text.is_empty() {
+        out.push(InlineSpan { kind: .Plain, text: text.clone() })
+    }
+    out
+}
+
+priv fn render_inline_row<Msg>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    text: str,
+    plain_st: ui.StyleId,
+    bold_st: ui.StyleId,
+    italic_st: ui.StyleId,
+    code_st: ui.StyleId,
+) {
+    let spans = parse_inline_spans(text)
+    if spans.len() <= 1u64 {
+        let st = if spans.len() == 1u64 {
+            match spans[0u64].kind {
+                .Plain => plain_st
+                .Bold => bold_st
+                .Italic => italic_st
+                .Code => code_st
+            }
+        } else {
+            plain_st
+        }
+        let body = if spans.len() == 1u64 { spans[0u64].text.clone() } else { text.clone() }
+        v.text(key, body, st)
+        return
+    }
+    v.row(key, ui.Box { gap: 4.0, align: .Center }) { mut v =>
+        for i in 0u64..spans.len() {
+            let sp = spans[i]
+            let st = match sp.kind {
+                .Plain => plain_st
+                .Bold => bold_st
+                .Italic => italic_st
+                .Code => code_st
+            }
+            v.text("sp_${i}", sp.text, st)
+        }
+    }
+    let _ = p
+}
+
+/// Renders Markdown rich text with HUIYU typography and 6-theme palette styling.
+pub fn render_markdown<Msg>(mut v: ui.View<Msg>, key: str, p: Palette, src: str) {
+    let blocks = parse_markdown_blocks(src)
+    let h1_st = v.style(ui.Style { color: .Some(p.text_primary), font: font_heading() })
+    let h2_st = v.style(ui.Style { color: .Some(p.text_primary), font: font_title() })
+    let h3_st = v.style(ui.Style { color: .Some(p.accent), font: font_section() })
+    let body_st = v.style(ui.Style { color: .Some(p.text_reading), font: font_body() })
+    let bold_st = v.style(ui.Style { color: .Some(p.text_primary), font: font_label_strong() })
+    let italic_st = v.style(ui.Style { color: .Some(p.secondary), font: font_body() })
+    let inline_code_st = v.style(ui.Style {
+        bg: .Some(p.bg_deep),
+        color: .Some(p.archive_cyan),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_XS),
+        pad: ui.Insets.xy(6.0, 2.0),
+        font: font_mono(),
+    })
+    let code_box_st = v.style(ui.Style {
+        bg: .Some(p.bg_deep),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_SM),
+        pad: ui.Insets.all(SPACE_MD),
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+    })
+    let code_txt_st = v.style(ui.Style { color: .Some(p.archive_cyan), font: font_mono() })
+    let lang_st = v.style(ui.Style { color: .Some(p.text_muted), font: font_caption() })
+    let quote_st = v.style(ui.Style {
+        bg: .Some(p.accent_soft),
+        corners: card_corners(p),
+        radius: scaled_radius(p, RADIUS_SM),
+        pad: ui.Insets.xy(12.0, 8.0),
+        border_w: 1.0,
+        border: .Some(p.accent),
+    })
+    let quote_txt_st = v.style(ui.Style { color: .Some(p.text_reading), font: font_body() })
+    let bullet_st = v.style(ui.Style { color: .Some(p.accent), font: font_label_strong() })
+    let rule_st = v.style(ui.Style { bg: .Some(p.border_strong) })
+
+    v.col(key, ui.Box { gap: 8.0 }) { mut v =>
+        for i in 0u64..blocks.len() {
+            match blocks[i] {
+                .Heading { level, text } => {
+                    let st = if level <= 1u8 { h1_st } else if level == 2u8 { h2_st } else { h3_st }
+                    v.text("md_h_${i}", text, st)
+                }
+                .Paragraph { text } => {
+                    render_inline_row(mut v, "md_p_${i}", p, text, body_st, bold_st, italic_st, inline_code_st)
+                }
+                .CodeBlock { lang, code } => {
+                    v.col("md_c_${i}", ui.Box { gap: 4.0, style: code_box_st }) { mut v =>
+                        if !lang.is_empty() {
+                            v.text("lang", lang, lang_st)
+                        }
+                        v.text("src", code, code_txt_st)
+                    }
+                }
+                .BlockQuote { text } => {
+                    v.col("md_q_${i}", ui.Box { style: quote_st }) { mut v =>
+                        v.text("qt", text, quote_txt_st)
+                    }
+                }
+                .ListItem { ordered: _, marker, text } => {
+                    v.row("md_li_${i}", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                        v.text("mk", marker, bullet_st)
+                        render_inline_row(mut v, "tx", p, text, body_st, bold_st, italic_st, inline_code_st)
+                    }
+                }
+                .Rule => {
+                    v.rect("md_hr_${i}", ui.Box { w: .Fill, h: .Fixed(1.0), style: rule_st })
+                }
+            }
+        }
+    }
+}
