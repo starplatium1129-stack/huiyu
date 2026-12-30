@@ -114,6 +114,10 @@ Ensure-GuiSubsystem (Join-Path $StageDir "Huiyu.exe")
 Ensure-GuiSubsystem (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe")
 Write-Host "[Switch] Deploying zero-Rust Blood binaries into $InstallDir..." -ForegroundColor Cyan
 Copy-Item (Join-Path $StageDir "Huiyu.exe") (Join-Path $InstallDir "Huiyu.exe") -Force
+if (Test-Path (Join-Path $StageDir "Bin")) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $InstallDir "Bin") | Out-Null
+    Copy-Item (Join-Path $StageDir "Bin\*") (Join-Path $InstallDir "Bin") -Force
+}
 New-Item -ItemType Directory -Force -Path (Join-Path $InstallDir "Engine") | Out-Null
 Copy-Item (Join-Path $StageDir "Engine\huiyu-runtime.exe") (Join-Path $InstallDir "Engine\huiyu-runtime.exe") -Force
 if (Test-Path (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe")) {

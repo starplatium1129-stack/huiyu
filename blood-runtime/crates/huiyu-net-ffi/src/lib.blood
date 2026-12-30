@@ -50,6 +50,16 @@ pub extern service NetNative {
     fn download_close(handle: u64) = "huiyu_net_download_close"
     fn dpapi_protect(@ptr plain: [u8], plain_len: i32, @ptr mut out_hex: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_protect"
     fn dpapi_unprotect(@ptr hex_in: [u8], hex_len: i32, @ptr mut out_plain: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_unprotect"
+    fn dpapi_unprotect_utf16(@ptr hex_in: [u8], hex_len: i32, @ptr mut out_utf8: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_unprotect_utf16"
+    fn muse_relay_start(
+        @ptr url_ptr: [u8], url_len: i32,
+        @ptr agent_ptr: [u8], agent_len: i32,
+        local_port: u16,
+        @ptr local_tok_ptr: [u8], local_tok_len: i32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_net_muse_relay_start"
+    fn muse_relay_notify_finished(handle: u64) = "huiyu_net_muse_relay_notify_finished"
+    fn muse_relay_stop(handle: u64) = "huiyu_net_muse_relay_stop"
     fn blake2b512(@ptr data: [u8], len: u64, @ptr mut out64: [u8]) -> i32 = "huiyu_net_blake2b512"
     fn ed25519_verify(@ptr sig64: [u8], @ptr msg: [u8], msg_len: u64, @ptr pk32: [u8]) -> i32 = "huiyu_net_ed25519_verify"
     fn ed25519_sign_seed(@ptr seed32: [u8], @ptr msg: [u8], msg_len: u64, @ptr mut out_pk32: [u8], @ptr mut out_sig64: [u8]) -> i32 = "huiyu_net_ed25519_sign_seed"
@@ -164,6 +174,14 @@ pub struct ExecPollSnapshot {
     pub exit_code: i32
     pub elapsed_ms: u64
     pub output: str
+}
+
+@derive(Eq, Show)
+pub struct MuseRelayBridgeConfig {
+    pub relay_url: str
+    pub agent_token: str
+    pub local_port: u16
+    pub local_token: str
 }
 
 @derive(Copy, Eq, Show)
@@ -645,6 +663,10 @@ pub service NetRuntime {
     fn append_file(path: str, data: [u8]) -> u64 fails { NetError }
     fn file_stat_mtime(path: str) -> Option<(u64, u64)>
     fn read_file_range(path: str, offset: u64, max_len: u64) -> (Vec<u8>, u64) fails { NetError }
+    fn dpapi_unprotect_utf16(hex_blob: str) -> str fails { NetError }
+    fn muse_relay_start(cfg: MuseRelayBridgeConfig) -> u64 fails { NetError }
+    fn muse_relay_notify_finished(handle: u64)
+    fn muse_relay_stop(handle: u64)
 }
 
 priv fn process_sse_line(
@@ -1123,5 +1145,54 @@ pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
         let out = Vec.with_capacity<u8>(n)
         for i in 0u64..n { out.push(buf[i]) }
         (out, total[0u64])
+    }
+
+    fn dpapi_unprotect_utf16(hex_blob: str) -> str fails { NetError } {
+        if hex_blob.is_empty() { return "" }
+        let bs = std.bytes.of_str(hex_blob)
+        let cap: u64 = bs.len() + 256u64
+        let out = Vec.filled<u8>(cap, 0u8)
+        let n = NetNative.dpapi_unprotect_utf16(bs.view_of(), bs.len().to_i32(), mut out.items.slice_mut(0u64, cap), cap.to_i32())
+        if n < 0i32 {
+            fail NetError.upstream("DPAPI_UTF16_FAILED", "Windows DPAPI SecureString 解密失败 (${n})")
+        }
+        try {
+            std.text.from_utf8_slice(out.view_of()[0u64..n.to_u64()])?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("DPAPI_BAD_UTF8", "DPAPI 明文 UTF-8 异常")
+        }
+    }
+
+    fn muse_relay_start(cfg: MuseRelayBridgeConfig) -> u64 fails { NetError } {
+        if cfg.relay_url.trim().is_empty() || cfg.agent_token.trim().is_empty() || cfg.local_token.trim().is_empty() {
+            fail NetError.invalid("muse_relay_start: relay_url / agent_token / local_token 不能为空")
+        }
+        let ub = std.bytes.of_str(cfg.relay_url)
+        let ab = std.bytes.of_str(cfg.agent_token)
+        let lb = std.bytes.of_str(cfg.local_token)
+        let out_h: [u64; 1] = [0u64]
+        let rc = NetNative.muse_relay_start(
+            ub.view_of(), ub.len().to_i32(),
+            ab.view_of(), ab.len().to_i32(),
+            cfg.local_port,
+            lb.view_of(), lb.len().to_i32(),
+            mut out_h,
+        )
+        if rc != 0i32 || out_h[0u64] == 0u64 {
+            fail NetError.upstream("MUSE_RELAY_START_FAILED", "启动 Muse 中转连接器失败 (rc=${rc})")
+        }
+        out_h[0u64]
+    }
+
+    fn muse_relay_notify_finished(handle: u64) {
+        if handle != 0u64 {
+            NetNative.muse_relay_notify_finished(handle)
+        }
+    }
+
+    fn muse_relay_stop(handle: u64) {
+        if handle != 0u64 {
+            NetNative.muse_relay_stop(handle)
+        }
     }
 }

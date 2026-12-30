@@ -2496,6 +2496,11 @@ priv fn run_shell_loop(
     let startup_prefs = ctx.prefs.clone()
     let _ = apply_global_hotkeys(win, mut ctx, startup_prefs, false)
 
+    // Pre-warm hidden transparent tray-menu WebView2 so first right-click has zero white flash
+    if !opts.smoke_mode && opts.enable_tray {
+        let _ = ensure_tray_menu_window(mut tray_menu_slot, ctx)
+    }
+
     let smoke_mode = opts.smoke_mode
     let smoke_injected = false
     let smoke_report: Option<SmokeProbePayload> = .None

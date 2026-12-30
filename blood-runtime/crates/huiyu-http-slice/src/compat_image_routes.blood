@@ -3123,10 +3123,40 @@ priv fn studio_task_dispatch(
         }
         match png_opt {
             .Some(png) => {
+                let total_bytes = png.len()
                 let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
-                let hdrs = match sha_opt {
-                    .Some(sha) => "Cache-Control: no-store\r\nETag: \"${sha}\"\r\nX-Result-Sha256: ${sha}\r\n"
-                    .None => "Cache-Control: no-store\r\n"
+                let sha = sha_opt ?? ""
+                if ws_query_param(query, "part") is .Some(part_s) {
+                    let part_idx = std.num.parse_u64(part_s) catch { std.Malformed { .. } => 999_999_999u64, std.Overflow { .. } => 999_999_999u64 }
+                    let count_raw = match ws_query_param(query, "count") {
+                        .Some(cs) => std.num.parse_u64(cs) catch { std.Malformed { .. } => 1u64, std.Overflow { .. } => 1u64 }
+                        .None => 1u64
+                    }
+                    let count = if count_raw < 1u64 { 1u64 } else if count_raw > 16u64 { 16u64 } else { count_raw }
+                    let part_unit: u64 = 131_072u64
+                    let offset = part_idx * part_unit
+                    if offset >= total_bytes {
+                        return http.Response.error_json(416u16, "INVALID_RANGE", "请求的分片超出文件范围")
+                    }
+                    let remain = total_bytes - offset
+                    let want = count * part_unit
+                    let take = if want < remain { want } else { remain }
+                    let chunk = Vec.with_capacity<u8>(take)
+                    for i in 0u64..take { chunk.push(png[offset + i]) }
+                    let part_sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(chunk.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                    let part_sha = part_sha_opt ?? ""
+                    let phdrs = "Cache-Control: private, no-store, no-transform\r\nAccept-Ranges: bytes\r\nETag: \"${sha}\"\r\nX-Result-Bytes: ${total_bytes}\r\nX-Result-Sha256: ${sha}\r\nX-Result-Offset: ${offset}\r\nX-Part-Sha256: ${part_sha}\r\nX-Part-Bytes: ${take}\r\n"
+                    return http.Response {
+                        status: 200u16,
+                        content_type: "application/octet-stream",
+                        headers: phdrs,
+                        body: http.Body.Bytes(move chunk),
+                    }
+                }
+                let hdrs = if !sha.is_empty() {
+                    "Cache-Control: no-store\r\nAccept-Ranges: bytes\r\nETag: \"${sha}\"\r\nX-Result-Bytes: ${total_bytes}\r\nX-Result-Sha256: ${sha}\r\n"
+                } else {
+                    "Cache-Control: no-store\r\nAccept-Ranges: bytes\r\nX-Result-Bytes: ${total_bytes}\r\n"
                 }
                 return http.Response {
                     status: 200u16,

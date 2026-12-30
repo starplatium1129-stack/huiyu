@@ -516,13 +516,36 @@ priv fn anima_minimum_vram_bytes(model_id: str, arch: str, diff_bytes: u64, int8
 }
 
 priv fn anima_activation_reserve_bytes(w: u32, h: u32, hires_fix: bool, hires_scale: f64) -> u64 {
+    let px = w.to_u64() * h.to_u64()
     let max_side = if w >= h { w.to_f64() } else { h.to_f64() }
     let eff_side = if hires_fix && hires_scale > 1.0f64 { max_side * hires_scale } else { max_side }
-    if eff_side > 1536.0f64 || (w.to_u64() * h.to_u64()) >= (1152u64 * 1536u64) {
-        2u64 * huiyu_control.GIB
+    if px > (1536u64 * 1536u64) || eff_side > 1536.0f64 {
+        4u64 * huiyu_control.GIB
+    } else if hires_fix || px >= (1152u64 * 1536u64) {
+        2560u64 * 1024u64 * 1024u64
     } else {
         huiyu_control.GIB
     }
+}
+
+priv fn compute_safe_disk_budget_gib(free_bytes: u64, canvas_px: u64, conservative: bool) -> u64 {
+    let reserve_g: u64 = if canvas_px > (1536u64 * 1536u64) {
+        4u64
+    } else if conservative {
+        3u64
+    } else {
+        2u64
+    }
+    let free_g = free_bytes / huiyu_control.GIB
+    let raw_g = if free_g > reserve_g { free_g - reserve_g } else { 4u64 }
+    let max_g: u64 = if conservative {
+        if canvas_px >= (2048u64 * 1536u64) { 5u64 } else { 6u64 }
+    } else if canvas_px > (1536u64 * 1536u64) {
+        6u64
+    } else {
+        10u64
+    }
+    if raw_g < 4u64 { 4u64 } else if raw_g > max_g { max_g } else { raw_g }
 }
 
 priv fn sd_file_size_or_zero(p: str) -> u64 needs { std.sys.Fs } {
@@ -1558,10 +1581,26 @@ priv fn start_queued_job_locked(
     let eff_sess_cfg = job.sess_cfg.clone()
     let eff_cmd = job.cmd.clone()
     let eff_model_key = job.model_key.clone()
-    if st.session.is_some() && job.family == "anima" && !eff_sess_cfg.eager_load && st.loaded_model_key.contains("|true|") {
-        // Reusing an already-resident eager Anima worker: do not inherit stale disk-offload vae_tiling
-        // that was computed at enqueue time while this very worker occupied VRAM.
-        if eff_cmd.width <= 1536i32 && eff_cmd.height <= 1536i32 {
+    let eff_px = eff_cmd.width.to_u64() * eff_cmd.height.to_u64()
+    if st.session.is_some() && job.family == "anima" && st.loaded_model_key.contains("|true|") {
+        // Reusing an already-resident eager Anima worker:
+        // 1. For huge canvases (>1536x1536, e.g. 1536x2048 or 2048x2048), verify live headroom first;
+        //    if tight (<4 GiB free), proactively switch to disk offload + VAE tiling instead of aborting 0xC0000409.
+        // 2. For standard canvases (<=1536x1536), clear stale disk-offload vae_tiling computed at enqueue time.
+        if eff_px > (1536u64 * 1536u64) || eff_cmd.width > 1536i32 || eff_cmd.height > 1536i32 {
+            eff_cmd.vae_tiling_enabled = true
+            eff_cmd.vae_tile_w = 512i32
+            eff_cmd.vae_tile_h = 512i32
+            eff_cmd.vae_tile_overlap = 0.25f64
+            let warm_dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+            let need_evict = match warm_dev.free_vram {
+                .Some(f) => f < (4u64 * huiyu_control.GIB)
+                .None => eff_px >= (2048u64 * 1536u64)
+            }
+            if need_evict {
+                reset_resident_session_locked(mut st)
+            }
+        } else if !eff_sess_cfg.eager_load {
             eff_cmd.vae_tiling_enabled = false
         }
     }
@@ -1574,7 +1613,7 @@ priv fn start_queued_job_locked(
             let has_hf = job.hires_plan.is_some()
             let hf_sc = match job.hires_plan { .Some(hp) => hp.scale, .None => 1.0f64 }
             let res_b = anima_activation_reserve_bytes(eff_cmd.width.to_u32(), eff_cmd.height.to_u32(), has_hf, hf_sc)
-            if !eff_sess_cfg.eager_load && free_now >= (min_b + res_b) {
+            if !eff_sess_cfg.eager_load && free_now >= (min_b + res_b) && eff_px <= (1536u64 * 1536u64) {
                 // Old worker was released and GPU now has ample headroom: restore full resident eager_load!
                 eff_sess_cfg.eager_load = true
                 eff_sess_cfg.params_backend = ""
@@ -1584,9 +1623,8 @@ priv fn start_queued_job_locked(
                 if eff_cmd.width <= 1536i32 && eff_cmd.height <= 1536i32 {
                     eff_cmd.vae_tiling_enabled = false
                 }
-            } else if eff_sess_cfg.eager_load && free_now < (min_b + res_b) {
-                let budget_g = if free_now > res_b { (free_now - res_b) / huiyu_control.GIB } else { 6u64 }
-                let clamped_g = if budget_g < 4u64 { 4u64 } else if budget_g > 10u64 { 10u64 } else { budget_g }
+            } else if eff_sess_cfg.eager_load && (free_now < (min_b + res_b) || eff_px >= (2048u64 * 1536u64)) {
+                let clamped_g = compute_safe_disk_budget_gib(free_now, eff_px, false)
                 eff_sess_cfg.eager_load = false
                 eff_sess_cfg.params_backend = "disk"
                 eff_sess_cfg.disable_prefetch = true
@@ -1597,7 +1635,7 @@ priv fn start_queued_job_locked(
                 eff_cmd.vae_tile_overlap = 0.25f64
                 eff_model_key = session_model_key(eff_sess_cfg)
             } else if !eff_cmd.vae_tiling_enabled
-                && (eff_cmd.width.to_u64() * eff_cmd.height.to_u64()) > (1024u64 * 1024u64)
+                && eff_px > (1024u64 * 1024u64)
                 && free_now < (5u64 * huiyu_control.GIB + min_b)
             {
                 // Large canvas with tight headroom: enable 512x512 VAE tiling to save ~1.5-1.85 GiB peak VRAM.
@@ -3578,9 +3616,25 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             }
 
             if p.state.is_terminal() {
-                // OOM / native CUDA abort conservative fallback retry (once per job: switches to Disk offload,
-                // forced 512x512@0.25 VAE tiling, and disables preview to minimize peak VRAM; never retries user cancel).
+                // OOM / native CUDA abort conservative fallback retry (once per pass: evicts resident worker &
+                // upscaler first, probes live free VRAM, picks safe dynamic cuda0=4..6 disk offload + forced
+                // 512x512@0.25 VAE tiling + preview off; never retries user cancel).
                 if p.state == .Failed && !oom_retried && is_recoverable_worker_crash(p.message) {
+                    reset_resident_session_locked(mut st)
+                    // Also reclaim resident CUDA upscaler BEFORE probing live VRAM for fallback budget
+                    match std.mem.replace(mut st.upscaler, .None) {
+                        .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                        .None => {}
+                    }
+                    st.loaded_upscaler_path = ""
+
+                    let fb_px = cmd.width.to_u64() * cmd.height.to_u64()
+                    let fb_probe = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                    let fb_budget_g: u64 = match fb_probe.free_vram {
+                        .Some(free_after_evict) => compute_safe_disk_budget_gib(free_after_evict, fb_px, true)
+                        .None => if fb_px >= (2048u64 * 1536u64) { 4u64 } else { 6u64 }
+                    }
+
                     let fb_cfg = huiyu_sd_cpp_ffi.AsyncSessionConfig {
                         runtime_dir: sess_cfg.runtime_dir.clone(),
                         sd_dll_dir: sess_cfg.sd_dll_dir.clone(),
@@ -3595,11 +3649,11 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                         t5xxl_path: sess_cfg.t5xxl_path.clone(),
                         linear_type: sess_cfg.linear_type.clone(),
                         wtype: sess_cfg.wtype.clone(),
-                        max_vram: "cuda0=8",
+                        max_vram: "cuda0=${fb_budget_g}",
                         params_backend: "disk",
                         disable_prefetch: true,
                         eager_load: false,
-                        cond_cache_size: 8i32,
+                        cond_cache_size: 4i32,
                         sage_attn: sess_cfg.sage_attn,
                         model_args: sess_cfg.model_args.clone(),
                         shm_bytes: sess_cfg.shm_bytes,
@@ -3610,14 +3664,6 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     fb_cmd.vae_tile_h = 512i32
                     fb_cmd.vae_tile_overlap = 0.25f64
                     fb_cmd.enable_preview = false
-
-                    reset_resident_session_locked(mut st)
-                    // Also reclaim resident CUDA upscaler before conservative OOM retry
-                    match std.mem.replace(mut st.upscaler, .None) {
-                        .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
-                        .None => {}
-                    }
-                    st.loaded_upscaler_path = ""
 
                     let retry_sess_res: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
                         .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(fb_cfg)?)
@@ -3754,95 +3800,145 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                     final_w = tw
                                     final_h = th
                                     final_rgb = resized
-                                } else if st.session is .Some(sess) {
-                                    let is_ultrasharp = hp.upscaler == "4x-UltraSharp"
-                                    let s2_steps: i32 = if hp.steps > 0i32 {
-                                        if is_ultrasharp {
-                                            huiyu_contracts.forge_hires_total_steps(hp.steps.to_u64(), hp.denoise).to_i32()
-                                        } else {
-                                            hp.steps
-                                        }
-                                    } else {
-                                        hp.base_steps
-                                    }
-                                    let tiling2 = huiyu_contracts.compute_image_vae_tiling(
-                                        "anima",
-                                        tw,
-                                        th,
-                                        sess_cfg.eager_load,
-                                        0.25f64,
-                                    )
-                                    let comp_ref2: Vec<u8> = Vec.new<u8>()
-                                    let comp_mask2: Vec<u8> = Vec.new<u8>()
-                                    if !composite_ref.is_empty() && !composite_mask.is_empty() {
-                                        let r2: Option<Vec<u8>> = try {
-                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(composite_ref.view_of(), p.width, p.height, tw, th)?)
-                                        } catch {
-                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
-                                        }
-                                        let m2: Option<Vec<u8>> = try {
-                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_nearest_gray8(composite_mask.view_of(), p.width, p.height, tw, th)?)
-                                        } catch {
-                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
-                                        }
-                                        if r2 is .Some(rr) && m2 is .Some(mm) {
-                                            comp_ref2 = rr
-                                            comp_mask2 = mm
-                                        }
-                                    }
-                                    let has_comp2 = !comp_ref2.is_empty() && !comp_mask2.is_empty()
-                                    let cmd2 = huiyu_sd_cpp_ffi.WorkerCommand {
-                                        kind: "generate",
-                                        width: tw.to_i32(),
-                                        height: th.to_i32(),
-                                        steps: s2_steps,
-                                        cfg: hp.cfg,
-                                        distilled_guidance: 0.0f64,
-                                        use_flow_shift: is_ultrasharp,
-                                        flow_shift: if is_ultrasharp { 3.0f64 } else { 0.0f64 },
-                                        strength: hp.denoise,
-                                        seed: hp.seed,
-                                        prompt: hp.prompt,
-                                        neg_prompt: hp.neg_prompt,
-                                        sampler: if is_ultrasharp { "euler" } else { hp.sampler },
-                                        scheduler: if is_ultrasharp { "discrete" } else { huiyu_contracts.map_sd_cpp_scheduler(hp.scheduler) },
-                                        custom_sigmas: [],
-                                        has_init_image: true,
-                                        has_mask: has_comp2,
-                                        enable_preview: hp.enable_preview,
-                                        vae_tiling_enabled: tiling2.enabled,
-                                        vae_tile_w: tiling2.tile_size_w,
-                                        vae_tile_h: tiling2.tile_size_h,
-                                        vae_tile_overlap: tiling2.target_overlap,
-                                        cache_mode: "",
-                                        tea_cache: false,
-                                        tea_cache_thresh: 0.10f64,
-                                        loras_spec: hp.loras_spec,
-                                    }
-                                    let s2_res: Option<u64> = try {
-                                        .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, cmd2.clone(), resized.view_of(), comp_mask2.view_of())?)
-                                    } catch {
-                                        huiyu_sd_cpp_ffi.SdError { .. } => .None
-                                    }
-                                    if s2_res is .Some(seq2) {
-                                        let s2_rcas = if is_ultrasharp && !has_comp2 { RCAS_HIRES_STRENGTH } else { 0.0f32 }
-                                        put_active(mut st.active, ActiveSdJob {
-                                            job_id, model_id, family, seq: seq2, lease_id, mode: "hires",
-                                            lora_count, lease: move lease, last_step: 0u64, last_state: .Queued,
-                                            last_preview_seq: next_prev_seq, hires_plan: .None,
-                                            rcas_strength: s2_rcas, check_moss: false, is_prewarm: false,
-                                            oom_retried, started_ns, sess_cfg, cmd: cmd2, init_rgb: resized,
-                                            mask_gray: comp_mask2.clone(), composite_ref: comp_ref2, composite_mask: comp_mask2,
-                                        })
-                                        return out
-                                    }
-                                    final_w = tw
-                                    final_h = th
-                                    final_rgb = resized
                                 } else {
-                                    final_w = tw
-                                    final_h = th
-                                    final_rgb = resized
+                                    // Reclaim resident CUDA upscaler VRAM immediately before Pass 2 diffusion!
+                                    match std.mem.replace(mut st.upscaler, .None) {
+                                        .Some(old_u) => huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                                        .None => {}
+                                    }
+                                    st.loaded_upscaler_path = ""
+
+                                    // For large Pass 2 canvases (>1536x1536), switch eager resident worker to safe
+                                    // disk offload proactively when live VRAM headroom is tight (<4 GiB).
+                                    let p2_px = tw.to_u64() * th.to_u64()
+                                    let p2_sess_cfg = sess_cfg.clone()
+                                    if p2_px > (1536u64 * 1536u64) && p2_sess_cfg.eager_load {
+                                        let p2_probe = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                                        let need_p2_disk = match p2_probe.free_vram {
+                                            .Some(f) => f < (4u64 * huiyu_control.GIB)
+                                            .None => true
+                                        }
+                                        if need_p2_disk {
+                                            reset_resident_session_locked(mut st)
+                                            let p2_after = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                                            let p2_bg = match p2_after.free_vram {
+                                                .Some(f) => compute_safe_disk_budget_gib(f, p2_px, true)
+                                                .None => 5u64
+                                            }
+                                            p2_sess_cfg.eager_load = false
+                                            p2_sess_cfg.params_backend = "disk"
+                                            p2_sess_cfg.disable_prefetch = true
+                                            p2_sess_cfg.max_vram = "cuda0=${p2_bg}"
+                                            p2_sess_cfg.cond_cache_size = 4i32
+                                            let reopened_opt: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
+                                                .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(p2_sess_cfg)?)
+                                            } catch {
+                                                huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                            }
+                                            match reopened_opt {
+                                                .Some(rs) => {
+                                                    st.loaded_model_key = session_model_key(p2_sess_cfg)
+                                                    st.loaded_base_key = session_base_model_key(p2_sess_cfg)
+                                                    st.resident_model_id = .Some(model_id.clone())
+                                                    st.sd_cpp_loads += 1u64
+                                                    put_session(mut st.session, move rs)
+                                                }
+                                                .None => {}
+                                            }
+                                        }
+                                    }
+
+                                    if st.session is .Some(sess) {
+                                        let is_ultrasharp = hp.upscaler == "4x-UltraSharp"
+                                        let s2_steps: i32 = if hp.steps > 0i32 {
+                                            if is_ultrasharp {
+                                                huiyu_contracts.forge_hires_total_steps(hp.steps.to_u64(), hp.denoise).to_i32()
+                                            } else {
+                                                hp.steps
+                                            }
+                                        } else {
+                                            hp.base_steps
+                                        }
+                                        let tiling2 = huiyu_contracts.compute_image_vae_tiling(
+                                            "anima",
+                                            tw,
+                                            th,
+                                            p2_sess_cfg.eager_load,
+                                            0.25f64,
+                                        )
+                                        let force_p2_tile = tiling2.enabled || p2_px > (1024u64 * 1024u64) || !p2_sess_cfg.eager_load
+                                        let comp_ref2: Vec<u8> = Vec.new<u8>()
+                                        let comp_mask2: Vec<u8> = Vec.new<u8>()
+                                        if !composite_ref.is_empty() && !composite_mask.is_empty() {
+                                            let r2: Option<Vec<u8>> = try {
+                                                .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(composite_ref.view_of(), p.width, p.height, tw, th)?)
+                                            } catch {
+                                                huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                            }
+                                            let m2: Option<Vec<u8>> = try {
+                                                .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_nearest_gray8(composite_mask.view_of(), p.width, p.height, tw, th)?)
+                                            } catch {
+                                                huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                            }
+                                            if r2 is .Some(rr) && m2 is .Some(mm) {
+                                                comp_ref2 = rr
+                                                comp_mask2 = mm
+                                            }
+                                        }
+                                        let has_comp2 = !comp_ref2.is_empty() && !comp_mask2.is_empty()
+                                        let cmd2 = huiyu_sd_cpp_ffi.WorkerCommand {
+                                            kind: "generate",
+                                            width: tw.to_i32(),
+                                            height: th.to_i32(),
+                                            steps: s2_steps,
+                                            cfg: hp.cfg,
+                                            distilled_guidance: 0.0f64,
+                                            use_flow_shift: is_ultrasharp,
+                                            flow_shift: if is_ultrasharp { 3.0f64 } else { 0.0f64 },
+                                            strength: hp.denoise,
+                                            seed: hp.seed,
+                                            prompt: hp.prompt,
+                                            neg_prompt: hp.neg_prompt,
+                                            sampler: if is_ultrasharp { "euler" } else { hp.sampler },
+                                            scheduler: if is_ultrasharp { "discrete" } else { huiyu_contracts.map_sd_cpp_scheduler(hp.scheduler) },
+                                            custom_sigmas: [],
+                                            has_init_image: true,
+                                            has_mask: has_comp2,
+                                            enable_preview: hp.enable_preview,
+                                            vae_tiling_enabled: force_p2_tile,
+                                            vae_tile_w: if tiling2.tile_size_w > 0i32 { tiling2.tile_size_w } else { 512i32 },
+                                            vae_tile_h: if tiling2.tile_size_h > 0i32 { tiling2.tile_size_h } else { 512i32 },
+                                            vae_tile_overlap: if tiling2.target_overlap > 0.0f64 { tiling2.target_overlap } else { 0.25f64 },
+                                            cache_mode: "",
+                                            tea_cache: false,
+                                            tea_cache_thresh: 0.10f64,
+                                            loras_spec: hp.loras_spec,
+                                        }
+                                        let s2_res: Option<u64> = try {
+                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, cmd2.clone(), resized.view_of(), comp_mask2.view_of())?)
+                                        } catch {
+                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                        }
+                                        if s2_res is .Some(seq2) {
+                                            let s2_rcas = if is_ultrasharp && !has_comp2 { RCAS_HIRES_STRENGTH } else { 0.0f32 }
+                                            put_active(mut st.active, ActiveSdJob {
+                                                job_id, model_id, family, seq: seq2, lease_id, mode: "hires",
+                                                lora_count, lease: move lease, last_step: 0u64, last_state: .Queued,
+                                                last_preview_seq: next_prev_seq, hires_plan: .None,
+                                                rcas_strength: s2_rcas, check_moss: false, is_prewarm: false,
+                                                oom_retried: false, started_ns, sess_cfg: p2_sess_cfg, cmd: cmd2, init_rgb: resized,
+                                                mask_gray: comp_mask2.clone(), composite_ref: comp_ref2, composite_mask: comp_mask2,
+                                            })
+                                            return out
+                                        }
+                                        final_w = tw
+                                        final_h = th
+                                        final_rgb = resized
+                                    } else {
+                                        final_w = tw
+                                        final_h = th
+                                        final_rgb = resized
+                                    }
                                 }
                             }
 

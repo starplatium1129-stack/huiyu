@@ -34,8 +34,38 @@ priv fn env_nonempty(key: str) -> Option<str> needs { std.sys.Env } {
     }
 }
 
-priv fn resolve_connection() -> Result<TargetConn, str> needs { std.sys.Env } {
-    let port_str = env_nonempty("HUIYU_CLI_PORT") ?? "3211"
+priv fn resolve_connection() -> Result<TargetConn, str> needs { std.sys.Env, std.sys.Fs } {
+    let env_port = env_nonempty("HUIYU_CLI_PORT")
+    let port_str = match env_port {
+        .Some(p) => p
+        .None => {
+            // Auto-detect Blood desktop gateway port from `%APPDATA%\com.aics.studio\desktop-gateway.json` (fallback 3124)
+            let detected = match env_nonempty("APPDATA") {
+                .Some(ap) => {
+                    let cfg_p = std.path.join(std.path.join(ap, "com.aics.studio"), "desktop-gateway.json")
+                    let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(cfg_p)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+                    match raw_opt {
+                        .Some(raw) => {
+                            let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(raw)?) } catch { std.json.Bad { .. } => .None }
+                            match doc_opt {
+                                .Some(doc) => match doc.root().get("port") {
+                                    .Some(v) => match v.as_i64() {
+                                        .Some(n) => if n > 0i64 && n <= 65535i64 { "${n}" } else { "3124" }
+                                        .None => "3124"
+                                    }
+                                    .None => "3124"
+                                }
+                                .None => "3124"
+                            }
+                        }
+                        .None => "3124"
+                    }
+                }
+                .None => "3124"
+            }
+            detected
+        }
+    }
     let raw_url = match env_nonempty("HUIYU_CLI_URL") {
         .Some(u) => u
         .None => {
@@ -240,20 +270,70 @@ priv fn mcp_tools_schema_json() -> str {
     "[{\"name\":\"huiyu_query\",\"description\":\"查询主机状态、模型选项、目录配方、队列、任务回执、作品册与工作室项目，并生成共享 batchKey。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"status\",\"health\",\"key\",\"models\",\"catalog\",\"detail\",\"queue\",\"recent\",\"job\",\"wait\",\"errors\",\"gallery_list\",\"gallery_show\",\"studio_projects\",\"studio_project\"]},\"batchKey\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"search\":{\"type\":\"string\"},\"character\":{\"type\":\"string\"},\"page\":{\"type\":\"integer\"},\"pageSize\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"},\"agent\":{\"type\":\"string\"},\"timeout\":{\"type\":\"integer\"},\"interval\":{\"type\":\"integer\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_draw\",\"description\":\"提交单图出图、cast 角色编排预览、批次创建、取消与保存原图。提交前先调用 key 获取 batchKey。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"draw\",\"draw_preview\",\"batch\",\"cancel\",\"save\"]},\"batchKey\":{\"type\":\"string\"},\"item\":{\"type\":\"integer\"},\"modelId\":{\"type\":\"string\"},\"prompt\":{\"type\":\"string\"},\"negativePrompt\":{\"type\":\"string\"},\"cast\":{\"type\":\"array\"},\"characterId\":{\"type\":\"string\"},\"outfitId\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"width\":{\"type\":\"integer\"},\"height\":{\"type\":\"integer\"},\"steps\":{\"type\":\"integer\"},\"seed\":{\"type\":\"integer\"},\"items\":{\"type\":\"array\"},\"outPath\":{\"type\":\"string\"},\"queueOnly\":{\"type\":\"boolean\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_vision\",\"description\":\"执行高清放大与 PixAI 图像反推。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"upscale\",\"interrogate_status\",\"interrogate\"]},\"batchKey\":{\"type\":\"string\"},\"imageBase64\":{\"type\":\"string\"},\"initImage\":{\"type\":\"string\"},\"upscaler\":{\"type\":\"string\"},\"scale\":{\"type\":\"number\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_media\",\"description\":\"语音状态查询与配音合成，以及视频状态查询、提交、查询、取消与批次拼接。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"voice_status\",\"voice_say\",\"video_status\",\"video_create\",\"video_job\",\"video_cancel\",\"video_batch\",\"video_concat\",\"video_retry\"]},\"batchKey\":{\"type\":\"string\"},\"text\":{\"type\":\"string\"},\"voice\":{\"type\":\"string\"},\"prompt\":{\"type\":\"string\"},\"modelId\":{\"type\":\"string\"}},\"required\":[\"action\"]}},{\"name\":\"huiyu_setup\",\"description\":\"查询本机推理状态与原生配置清单（仅本机 127.0.0.1 可用）。\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"enum\":[\"setup_status\",\"setup_voice_plan\"]}},\"required\":[\"action\"]}}]"
 }
 
+priv fn extract_batch_first_item_fields(body: str) -> (str, bool, str, str, str) {
+    // Returns (status, result_available, result_url, result_sha256, delivery_status)
+    let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(body)?) } catch { std.json.Bad { .. } => .None }
+    let .Some(doc) = doc_opt else { return ("", false, "", "", "") }
+    let root = doc.root()
+    let top_status = json_node_str(root, "status")
+    let top_avail = json_node_bool(root, "resultAvailable", false)
+    let top_url = json_node_str(root, "resultUrl")
+    let top_sha = json_node_str(root, "resultSha256")
+    let top_deliv = json_node_str(root, "deliveryStatus")
+    if root.get("items") is .Some(arr) {
+        if arr.len() > 0u64 {
+            if arr.at(0u64) is .Some(it) {
+                let st = json_node_str(it, "status")
+                let av = json_node_bool(it, "resultAvailable", top_avail)
+                let u = json_node_str(it, "resultUrl")
+                let sha = json_node_str(it, "resultSha256")
+                let deliv = json_node_str(it, "deliveryStatus")
+                return (
+                    if !st.is_empty() { st } else { top_status },
+                    av,
+                    if !u.is_empty() { u } else { top_url },
+                    if !sha.is_empty() { sha } else { top_sha },
+                    if !deliv.is_empty() { deliv } else { top_deliv },
+                )
+            }
+        }
+    }
+    if root.get("job") is .Some(jb) {
+        let st = json_node_str(jb, "status")
+        let av = json_node_bool(jb, "resultAvailable", top_avail)
+        let u = json_node_str(jb, "resultUrl")
+        let sha = json_node_str(jb, "resultSha256")
+        let deliv = json_node_str(jb, "deliveryStatus")
+        return (
+            if !st.is_empty() { st } else { top_status },
+            av,
+            if !u.is_empty() { u } else { top_url },
+            if !sha.is_empty() { sha } else { top_sha },
+            if !deliv.is_empty() { deliv } else { top_deliv },
+        )
+    }
+    (top_status, top_avail, top_url, top_sha, top_deliv)
+}
+
 priv fn wait_remote_job(c: TargetConn, key: str, timeout_s: u64, interval_s: u64) -> Result<(u16, str), str> needs { huiyu_net_ffi.NetRuntime, std.sys.Clock } {
     let eff_timeout = if timeout_s == 0u64 { 300u64 } else { timeout_s }
     let eff_interval = if interval_s < 1u64 { 1u64 } else { interval_s }
     let deadline = std.sys.Clock.now() + eff_timeout * 1_000_000_000u64
-    let path = "/api/muse/jobs/${huiyu_cli.encode_url_segment(key)}"
+    let path = "/api/muse/batches/${huiyu_cli.encode_url_segment(key)}"
     loop {
         let (st, body) = http_json_call(c, "GET", path, "", 20000i32)?
         if st >= 400u16 {
             return .Ok((st, body))
         }
-        let doc_opt: Option<std.json.Doc> = try { .Some(std.json.Doc.parse(body)?) } catch { std.json.Bad { .. } => .None }
-        if doc_opt is .Some(doc) {
-            let status_s = json_node_str(doc.root(), "status")
-            if status_s == "succeeded" || status_s == "completed" || status_s == "failed" || status_s == "cancelled" || status_s == "error" {
+        let (status_s, avail, res_url, _, deliv) = extract_batch_first_item_fields(body)
+        if status_s == "failed" || status_s == "cancelled" || status_s == "error" {
+            return .Ok((st, body))
+        }
+        if status_s == "succeeded" || status_s == "completed" {
+            // In relay mode, wait until Cloudflare Worker finishes caching the original (`resultAvailable: true`)
+            // or reports a terminal delivery state (`expired`, `storageFull`, `invalidReceipt`, `integrityError`).
+            let deliv_terminal = deliv == "expired" || deliv == "storageFull" || deliv == "invalidReceipt" || deliv == "integrityError"
+            if avail || !res_url.is_empty() || deliv_terminal || c.mode != "relay" {
                 return .Ok((st, body))
             }
         }
@@ -265,10 +345,20 @@ priv fn wait_remote_job(c: TargetConn, key: str, timeout_s: u64, interval_s: u64
 }
 
 priv fn save_remote_job_image(c: TargetConn, key: str, out_path: str) -> Result<str, str> needs { huiyu_net_ffi.NetRuntime, std.sys.Clock, std.sys.Fs } {
-    let path = "/api/muse/jobs/${huiyu_cli.encode_url_segment(key)}/result"
-    let (st, bytes) = http_binary_get(c, path, 60000i32)?
+    let status_path = "/api/muse/batches/${huiyu_cli.encode_url_segment(key)}"
+    let (bst, bbody) = http_json_call(c, "GET", status_path, "", 20000i32)?
+    let dl_path = "/api/muse/jobs/${huiyu_cli.encode_url_segment(key)}/result"
+    let expected_sha = ""
+    if bst >= 200u16 && bst < 300u16 {
+        let (_, _, res_url, res_sha, _) = extract_batch_first_item_fields(bbody)
+        if !res_url.is_empty() && res_url.starts_with("/") {
+            dl_path = res_url
+        }
+        expected_sha = res_sha
+    }
+    let (st, bytes) = http_binary_get(c, dl_path, 60000i32)?
     if st != 200u16 {
-        return .Err("取图失败：服务端返回 HTTP ${st}")
+        return .Err("取图失败：服务端返回 HTTP ${st} (${dl_path})")
     }
     if bytes.is_empty() {
         return .Err("取图失败：返回内容为空")
@@ -277,6 +367,9 @@ priv fn save_remote_job_image(c: TargetConn, key: str, out_path: str) -> Result<
         huiyu_net_ffi.NetRuntime.sha256_hex(bytes.view_of())?
     } catch {
         huiyu_net_ffi.NetError { message, .. } => return .Err("计算图片 SHA-256 失败：${message}")
+    }
+    if !expected_sha.is_empty() && sha != expected_sha {
+        return .Err("原图 SHA-256 校验不匹配：期望 ${expected_sha}，实际 ${sha}")
     }
     let ok_w = try { std.sys.Fs.write(out_path, bytes)?; true } catch { std.sys.IoError { .. } => false }
     if !ok_w {
@@ -429,7 +522,7 @@ pub fn execute_tool_json(tool: str, args_json: str) -> str needs { std.sys.Clock
     }
     if action == "job" {
         if batch_key.is_empty() { return receipt_err(action, "INVALID_INPUT", "job 需要 batchKey", .Some(conn)) }
-        match http_json_call(conn, "GET", "/api/muse/jobs/${huiyu_cli.encode_url_segment(batch_key)}", "", 15000i32) {
+        match http_json_call(conn, "GET", "/api/muse/batches/${huiyu_cli.encode_url_segment(batch_key)}", "", 15000i32) {
             .Ok((st, body)) => if st >= 200u16 && st < 300u16 { return receipt_ok_raw(action, conn, body) } else { return receipt_err(action, "HTTP_${st}", body, .Some(conn)) }
             .Err(m) => return receipt_err(action, "NET_ERROR", m, .Some(conn))
         }
@@ -497,7 +590,7 @@ pub fn execute_tool_json(tool: str, args_json: str) -> str needs { std.sys.Clock
         let item_opt: Option<u64> = match root.get("item") { .Some(v) => v.as_u64(), .None => Option.None }
         let ep = match item_opt {
             .Some(it) => "/api/muse/batches/${huiyu_cli.encode_url_segment(batch_key)}/${it}"
-            .None => "/api/muse/jobs/${huiyu_cli.encode_url_segment(batch_key)}"
+            .None => "/api/muse/batches/${huiyu_cli.encode_url_segment(batch_key)}"
         }
         match http_json_call(conn, "DELETE", ep, "", 15000i32) {
             .Ok((st, body)) => if st >= 200u16 && st < 300u16 { return receipt_ok_raw(action, conn, body) } else { return receipt_err(action, "HTTP_${st}", body, .Some(conn)) }
@@ -858,7 +951,17 @@ priv fn first_positional_after(args: Vec<str>, start_idx: u64) -> str {
 }
 
 pub fn run_cli_main() -> i32 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Stdio, huiyu_net_ffi.NetRuntime } {
-    let args = std.os.args()
+    let raw_args = std.os.args()
+    // Strip leading `--json` global flag for 100% compatibility with Rust `cli-anything-huiyu --json <cmd>`
+    let args: Vec<str> = []
+    let skipped_json = false
+    for i in 0u64..raw_args.len() {
+        if !skipped_json && args.is_empty() && raw_args[i] == "--json" {
+            skipped_json = true
+        } else {
+            args.push(raw_args[i].clone())
+        }
+    }
     if args.is_empty() {
         write_stdout("${build_help_json("")}\n")
         return 0i32

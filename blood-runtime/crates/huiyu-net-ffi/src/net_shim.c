@@ -1860,3 +1860,713 @@ int32_t huiyu_net_read_file_range(
     CloseHandle(h);
     return (int32_t)total_read;
 }
+
+// ---------------------------------------------------------------------------
+// 9. PowerShell Export-Clixml DPAPI SecureString (UTF-16LE) Decryptor
+// ---------------------------------------------------------------------------
+
+int32_t huiyu_net_dpapi_unprotect_utf16(
+    const uint8_t *hex_in, int32_t hex_len,
+    uint8_t *out_utf8, int32_t out_cap
+) {
+    if (!out_utf8 || out_cap <= 0 || hex_len <= 0 || (hex_len & 1) != 0 || !hex_in) return -1;
+    size_t bin_len = (size_t)(hex_len / 2);
+    uint8_t *bin = (uint8_t *)malloc(bin_len);
+    if (!bin) return -2;
+    for (size_t i = 0; i < bin_len; ++i) {
+        int hi = hex_nibble(hex_in[i * 2]);
+        int lo = hex_nibble(hex_in[i * 2 + 1]);
+        if (hi < 0 || lo < 0) { free(bin); return -3; }
+        bin[i] = (uint8_t)((hi << 4) | lo);
+    }
+    DATA_BLOB in_blob;
+    in_blob.pbData = (BYTE *)bin;
+    in_blob.cbData = (DWORD)bin_len;
+    DATA_BLOB out_blob;
+    memset(&out_blob, 0, sizeof(out_blob));
+    BOOL ok = CryptUnprotectData(&in_blob, NULL, NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &out_blob);
+    free(bin);
+    if (!ok) return -4;
+    if ((out_blob.cbData & 1u) != 0u) {
+        SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+        LocalFree(out_blob.pbData);
+        return -5;
+    }
+    int wchars = (int)(out_blob.cbData / 2u);
+    int written = WideCharToMultiByte(CP_UTF8, 0, (const wchar_t *)out_blob.pbData, wchars, (char *)out_utf8, out_cap, NULL, NULL);
+    SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+    LocalFree(out_blob.pbData);
+    if (written <= 0) return -6;
+    return written;
+}
+
+// ---------------------------------------------------------------------------
+// 10. Outbound-Only Muse Cloudflare Worker Relay Bridge (Rust relay/client.rs parity)
+// ---------------------------------------------------------------------------
+
+#define MUSE_RELAY_PART_BYTES (128u * 1024u)
+#define MUSE_RELAY_UPLOAD_WINDOW_PARTS 4u
+#define MUSE_RELAY_MAX_CMD_BYTES (12u * 1024u * 1024u)
+#define MUSE_RELAY_MAX_UPSTREAM_BYTES (32u * 1024u * 1024u)
+#define MUSE_RELAY_MAX_INFLIGHT 12
+
+typedef struct HuiyuMuseRelay {
+    SRWLOCK lock;
+    wchar_t *relay_host;
+    uint16_t relay_port;
+    int relay_https;
+    char *agent_token;
+    uint16_t local_port;
+    char *local_token;
+    volatile LONG stop_flag;
+    volatile LONG inflight_cmds;
+    HINTERNET active_poll_sess;
+    HINTERNET active_poll_req;
+    HANDLE poll_thread;
+} HuiyuMuseRelay;
+
+typedef struct MuseRelayCmdTask {
+    HuiyuMuseRelay *relay;
+    char ticket[96];
+    char method[16];
+    char *path;
+    uint8_t *body;
+    size_t body_len;
+    int parallel;
+} MuseRelayCmdTask;
+
+static int muse_parse_origin_url(const char *url, wchar_t **out_host, uint16_t *out_port, int *out_https) {
+    if (!url || !out_host || !out_port || !out_https) return -1;
+    int is_https = 0;
+    const char *p = NULL;
+    if (strncmp(url, "https://", 8) == 0) {
+        is_https = 1;
+        p = url + 8;
+    } else if (strncmp(url, "http://", 7) == 0) {
+        is_https = 0;
+        p = url + 7;
+    } else {
+        return -2;
+    }
+    const char *end = p;
+    while (*end && *end != '/' && *end != '?' && *end != '#') ++end;
+    const char *colon = NULL;
+    for (const char *c = p; c < end; ++c) {
+        if (*c == ':') colon = c;
+    }
+    size_t hlen = colon ? (size_t)(colon - p) : (size_t)(end - p);
+    if (hlen == 0 || hlen > 255) return -3;
+    uint16_t port = is_https ? 443 : 80;
+    if (colon && colon + 1 < end) {
+        unsigned long pv = strtoul(colon + 1, NULL, 10);
+        if (pv == 0 || pv > 65535) return -4;
+        port = (uint16_t)pv;
+    }
+    *out_host = utf8_to_wide_alloc(p, hlen);
+    if (!*out_host) return -5;
+    *out_port = port;
+    *out_https = is_https;
+    return 0;
+}
+
+static int muse_http_exchange(
+    const wchar_t *host,
+    uint16_t port,
+    int is_https,
+    const char *method,
+    const char *path,
+    const char *headers_utf8,
+    const uint8_t *body,
+    size_t body_len,
+    int connect_ms,
+    int recv_ms,
+    size_t max_resp_bytes,
+    HuiyuMuseRelay *track_poll,
+    uint16_t *out_status,
+    uint8_t **out_body,
+    size_t *out_body_len,
+    char *out_fwd_headers,
+    size_t fwd_hdr_cap,
+    char *out_result_sha,
+    size_t result_sha_cap
+) {
+    if (out_status) *out_status = 0;
+    if (out_body) *out_body = NULL;
+    if (out_body_len) *out_body_len = 0;
+    if (out_fwd_headers && fwd_hdr_cap > 0) out_fwd_headers[0] = '\0';
+    if (out_result_sha && result_sha_cap > 0) out_result_sha[0] = '\0';
+
+    HINTERNET h_sess = open_winhttp_session(connect_ms, recv_ms);
+    if (!h_sess) return -1;
+    HINTERNET h_conn = WinHttpConnect(h_sess, host, port, 0);
+    if (!h_conn) { WinHttpCloseHandle(h_sess); return -2; }
+
+    wchar_t *wmethod = utf8_to_wide_alloc(method, strlen(method));
+    wchar_t *wpath = utf8_to_wide_alloc(path, strlen(path));
+    if (!wmethod || !wpath) {
+        free(wmethod); free(wpath);
+        WinHttpCloseHandle(h_conn); WinHttpCloseHandle(h_sess);
+        return -3;
+    }
+
+    DWORD req_flags = is_https ? WINHTTP_FLAG_SECURE : 0;
+    HINTERNET h_req = WinHttpOpenRequest(h_conn, wmethod, wpath, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, req_flags);
+    free(wmethod); free(wpath);
+    if (!h_req) {
+        WinHttpCloseHandle(h_conn); WinHttpCloseHandle(h_sess);
+        return -4;
+    }
+
+    DWORD redir_policy = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
+    WinHttpSetOption(h_req, WINHTTP_OPTION_REDIRECT_POLICY, &redir_policy, sizeof(redir_policy));
+
+    if (headers_utf8 && headers_utf8[0] != '\0') {
+        wchar_t *whdrs = utf8_to_wide_alloc(headers_utf8, strlen(headers_utf8));
+        if (whdrs) {
+            WinHttpAddRequestHeaders(h_req, whdrs, (DWORD)-1, WINHTTP_ADDREQ_FLAG_ADD | WINHTTP_ADDREQ_FLAG_REPLACE);
+            free(whdrs);
+        }
+    }
+
+    if (track_poll) {
+        AcquireSRWLockExclusive(&track_poll->lock);
+        track_poll->active_poll_sess = h_sess;
+        track_poll->active_poll_req = h_req;
+        ReleaseSRWLockExclusive(&track_poll->lock);
+    }
+
+    BOOL ok = WinHttpSendRequest(
+        h_req,
+        WINHTTP_NO_ADDITIONAL_HEADERS, 0,
+        body && body_len > 0 ? (LPVOID)body : WINHTTP_NO_REQUEST_DATA,
+        (DWORD)body_len,
+        (DWORD)body_len,
+        0
+    );
+    if (ok) ok = WinHttpReceiveResponse(h_req, NULL);
+
+    int rc = 0;
+    if (!ok) {
+        rc = -5;
+    } else {
+        DWORD st = 0, st_sz = sizeof(st);
+        WinHttpQueryHeaders(h_req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &st, &st_sz, WINHTTP_NO_HEADER_INDEX);
+        if (out_status) *out_status = (uint16_t)st;
+
+        // Extract whitelisted upstream headers if requested
+        if (out_fwd_headers && fwd_hdr_cap > 32) {
+            static const wchar_t *kFwdNames[] = {
+                L"Content-Type",
+                L"X-Result-Mime",
+                L"X-Result-Offset",
+                L"X-Result-Bytes",
+                L"X-Result-Sha256",
+                L"X-Part-Sha256",
+                L"X-Part-Bytes",
+                L"ETag",
+                L"Accept-Ranges",
+                L"Retry-After",
+                L"Content-Length"
+            };
+            static const char *kOutNames[] = {
+                "Content-Type",
+                "X-Result-Mime",
+                "X-Result-Offset",
+                "X-Result-Bytes",
+                "X-Result-Sha256",
+                "X-Part-Sha256",
+                "X-Part-Bytes",
+                "ETag",
+                "Accept-Ranges",
+                "Retry-After",
+                "X-Upstream-Content-Length"
+            };
+            size_t pos = 0;
+            for (size_t i = 0; i < sizeof(kFwdNames) / sizeof(kFwdNames[0]); ++i) {
+                wchar_t wval[512];
+                DWORD vlen = sizeof(wval);
+                if (WinHttpQueryHeaders(h_req, WINHTTP_QUERY_CUSTOM, kFwdNames[i], wval, &vlen, WINHTTP_NO_HEADER_INDEX)) {
+                    char val_utf8[512];
+                    int vn = WideCharToMultiByte(CP_UTF8, 0, wval, -1, val_utf8, (int)sizeof(val_utf8), NULL, NULL);
+                    if (vn > 1) {
+                        if (i == 4 && out_result_sha && result_sha_cap > 0) {
+                            snprintf(out_result_sha, result_sha_cap, "%s", val_utf8);
+                        }
+                        int n = snprintf(out_fwd_headers + pos, fwd_hdr_cap - pos, "%s: %s\r\n", kOutNames[i], val_utf8);
+                        if (n > 0 && pos + (size_t)n < fwd_hdr_cap) pos += (size_t)n;
+                    }
+                }
+            }
+        }
+
+        if (out_body && out_body_len && max_resp_bytes > 0) {
+            size_t cap = 4096;
+            size_t len = 0;
+            uint8_t *buf = (uint8_t *)malloc(cap);
+            if (!buf) {
+                rc = -6;
+            } else {
+                for (;;) {
+                    DWORD avail = 0;
+                    if (!WinHttpQueryDataAvailable(h_req, &avail)) { rc = -7; break; }
+                    if (avail == 0) break;
+                    if (len + (size_t)avail > max_resp_bytes) { rc = -8; break; }
+                    if (len + (size_t)avail + 1 > cap) {
+                        size_t ncap = cap * 2;
+                        while (ncap < len + (size_t)avail + 1) ncap *= 2;
+                        if (ncap > max_resp_bytes + 1) ncap = max_resp_bytes + 1;
+                        uint8_t *nbuf = (uint8_t *)realloc(buf, ncap);
+                        if (!nbuf) { rc = -6; break; }
+                        buf = nbuf;
+                        cap = ncap;
+                    }
+                    DWORD got = 0;
+                    if (!WinHttpReadData(h_req, buf + len, avail, &got)) { rc = -7; break; }
+                    if (got == 0) break;
+                    len += (size_t)got;
+                }
+                if (rc == 0) {
+                    buf[len] = '\0';
+                    *out_body = buf;
+                    *out_body_len = len;
+                } else {
+                    free(buf);
+                }
+            }
+        }
+    }
+
+    if (track_poll) {
+        AcquireSRWLockExclusive(&track_poll->lock);
+        track_poll->active_poll_req = NULL;
+        track_poll->active_poll_sess = NULL;
+        ReleaseSRWLockExclusive(&track_poll->lock);
+    }
+
+    WinHttpCloseHandle(h_req);
+    WinHttpCloseHandle(h_conn);
+    WinHttpCloseHandle(h_sess);
+    return rc;
+}
+
+static const char *muse_skip_ws(const char *p, const char *end) {
+    while (p < end && (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n')) ++p;
+    return p;
+}
+
+static const char *muse_skip_json_value(const char *p, const char *end) {
+    p = muse_skip_ws(p, end);
+    if (p >= end) return end;
+    if (*p == '"') {
+        ++p;
+        while (p < end) {
+            if (*p == '\\' && p + 1 < end) { p += 2; continue; }
+            if (*p == '"') return p + 1;
+            ++p;
+        }
+        return end;
+    }
+    if (*p == '{' || *p == '[') {
+        int depth = 0;
+        int in_str = 0;
+        while (p < end) {
+            char c = *p++;
+            if (in_str) {
+                if (c == '\\' && p < end) { ++p; continue; }
+                if (c == '"') in_str = 0;
+            } else {
+                if (c == '"') in_str = 1;
+                else if (c == '{' || c == '[') depth++;
+                else if (c == '}' || c == ']') {
+                    depth--;
+                    if (depth == 0) return p;
+                }
+            }
+        }
+        return end;
+    }
+    while (p < end && *p != ',' && *p != '}' && *p != ']' && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n') ++p;
+    return p;
+}
+
+static int muse_json_unescape_str(const char *s, const char *e, char *out, size_t cap) {
+    if (!out || cap == 0 || s >= e || *s != '"') return -1;
+    ++s;
+    size_t pos = 0;
+    while (s < e && *s != '"') {
+        char c = *s++;
+        if (c == '\\' && s < e) {
+            char esc = *s++;
+            if (esc == 'n') c = '\n';
+            else if (esc == 'r') c = '\r';
+            else if (esc == 't') c = '\t';
+            else c = esc;
+        }
+        if (pos + 1 < cap) out[pos++] = c;
+    }
+    out[pos] = '\0';
+    return (int)pos;
+}
+
+static int muse_parse_command_json(const uint8_t *json, size_t len, MuseRelayCmdTask *task) {
+    const char *p = (const char *)json;
+    const char *end = p + len;
+    p = muse_skip_ws(p, end);
+    if (p >= end || *p != '{') return -1;
+    ++p;
+    while (p < end) {
+        p = muse_skip_ws(p, end);
+        if (p >= end || *p == '}') break;
+        if (*p == ',') { ++p; continue; }
+        if (*p != '"') return -2;
+        const char *k_end = muse_skip_json_value(p, end);
+        char key[64];
+        muse_json_unescape_str(p, k_end, key, sizeof(key));
+        p = muse_skip_ws(k_end, end);
+        if (p >= end || *p != ':') return -3;
+        ++p;
+        const char *v_start = muse_skip_ws(p, end);
+        const char *v_end = muse_skip_json_value(v_start, end);
+        if (strcmp(key, "ticket") == 0 && v_start < v_end && *v_start == '"') {
+            muse_json_unescape_str(v_start, v_end, task->ticket, sizeof(task->ticket));
+        } else if (strcmp(key, "method") == 0 && v_start < v_end && *v_start == '"') {
+            muse_json_unescape_str(v_start, v_end, task->method, sizeof(task->method));
+        } else if (strcmp(key, "path") == 0 && v_start < v_end && *v_start == '"') {
+            size_t plen = (size_t)(v_end - v_start) + 4;
+            task->path = (char *)malloc(plen);
+            if (task->path) muse_json_unescape_str(v_start, v_end, task->path, plen);
+        } else if (strcmp(key, "parallel") == 0) {
+            if ((size_t)(v_end - v_start) >= 4 && strncmp(v_start, "true", 4) == 0) task->parallel = 1;
+        } else if (strcmp(key, "body") == 0 && v_start < v_end) {
+            if (!((size_t)(v_end - v_start) == 4 && strncmp(v_start, "null", 4) == 0)) {
+                size_t blen = (size_t)(v_end - v_start);
+                task->body = (uint8_t *)malloc(blen + 1);
+                if (task->body) {
+                    memcpy(task->body, v_start, blen);
+                    task->body[blen] = '\0';
+                    task->body_len = blen;
+                }
+            }
+        }
+        p = v_end;
+    }
+    if (task->ticket[0] == '\0' || task->method[0] == '\0' || !task->path || task->path[0] != '/') return -4;
+    if (strncmp(task->path, "/api/", 5) != 0) return -5;
+    if (strstr(task->path, "..") != NULL || strchr(task->path, '\\') != NULL) return -6;
+    return 0;
+}
+
+static int muse_parse_parallel_result_path(const char *path, char *out_fam, size_t fam_cap, char *out_id, size_t id_cap, uint64_t *out_first_part) {
+    // Expected: /api/<family>/jobs/<32-hex>/result?part=<N>...
+    if (!path || strncmp(path, "/api/", 5) != 0) return -1;
+    const char *f0 = path + 5;
+    const char *f1 = strchr(f0, '/');
+    if (!f1 || (size_t)(f1 - f0) >= fam_cap) return -2;
+    memcpy(out_fam, f0, (size_t)(f1 - f0));
+    out_fam[f1 - f0] = '\0';
+    if (strncmp(f1, "/jobs/", 6) != 0) return -3;
+    const char *i0 = f1 + 6;
+    const char *i1 = strchr(i0, '/');
+    if (!i1 || (size_t)(i1 - i0) >= id_cap) return -4;
+    memcpy(out_id, i0, (size_t)(i1 - i0));
+    out_id[i1 - i0] = '\0';
+    const char *pq = strstr(i1, "part=");
+    *out_first_part = pq ? strtoull(pq + 5, NULL, 10) : 0ULL;
+    return 0;
+}
+
+static DWORD WINAPI muse_relay_cmd_worker(LPVOID param) {
+    MuseRelayCmdTask *task = (MuseRelayCmdTask *)param;
+    HuiyuMuseRelay *r = task->relay;
+
+    char local_hdrs[1024];
+    if (task->body && task->body_len > 0) {
+        snprintf(local_hdrs, sizeof(local_hdrs),
+            "X-Token: %s\r\nAuthorization: Bearer %s\r\nAccept-Encoding: identity\r\nContent-Type: application/json\r\n",
+            r->local_token, r->local_token);
+    } else {
+        snprintf(local_hdrs, sizeof(local_hdrs),
+            "X-Token: %s\r\nAuthorization: Bearer %s\r\nAccept-Encoding: identity\r\n",
+            r->local_token, r->local_token);
+    }
+
+    int recv_ms = 60000;
+    if (strstr(task->path, "/concat") || strstr(task->path, "/interrogate") || strstr(task->path, "/upscale")) {
+        recv_ms = 120000;
+    }
+
+    uint16_t up_status = 503;
+    uint8_t *up_body = NULL;
+    size_t up_body_len = 0;
+    char fwd_hdrs[2048];
+    char res_sha[80];
+    int up_rc = muse_http_exchange(
+        L"127.0.0.1", r->local_port, 0,
+        task->method, task->path, local_hdrs,
+        task->body, task->body_len,
+        5000, recv_ms, MUSE_RELAY_MAX_UPSTREAM_BYTES,
+        NULL,
+        &up_status, &up_body, &up_body_len,
+        fwd_hdrs, sizeof(fwd_hdrs),
+        res_sha, sizeof(res_sha)
+    );
+
+    char reply_path[160];
+    snprintf(reply_path, sizeof(reply_path), "/_agent/reply/%s", task->ticket);
+
+    if (up_rc == 0 && task->parallel && up_status == 200 && up_body && up_body_len > 0 && res_sha[0] != '\0') {
+        char fam[32], jid[64];
+        uint64_t first_part = 0;
+        int upload_ok = 0;
+        if (muse_parse_parallel_result_path(task->path, fam, sizeof(fam), jid, sizeof(jid), &first_part) == 0) {
+            upload_ok = 1;
+            size_t win_bytes = (size_t)MUSE_RELAY_UPLOAD_WINDOW_PARTS * (size_t)MUSE_RELAY_PART_BYTES;
+            for (size_t off = 0; off < up_body_len; off += win_bytes) {
+                size_t chunk_len = up_body_len - off;
+                if (chunk_len > win_bytes) chunk_len = win_bytes;
+                uint8_t part_hex[65];
+                memset(part_hex, 0, sizeof(part_hex));
+                if (huiyu_net_sha256_bytes(up_body + off, (uint64_t)chunk_len, part_hex) != 0) {
+                    upload_ok = 0;
+                    break;
+                }
+                uint64_t pnum = first_part + (uint64_t)(off / (size_t)MUSE_RELAY_PART_BYTES);
+                char up_path[160];
+                snprintf(up_path, sizeof(up_path), "/_agent/upload/%s/%s/%llu", fam, jid, (unsigned long long)pnum);
+                char up_hdrs[1024];
+                snprintf(up_hdrs, sizeof(up_hdrs),
+                    "Authorization: Bearer %s\r\nUser-Agent: Huiyu-Muse/1.0\r\nContent-Type: application/octet-stream\r\nX-Result-Sha256: %s\r\nX-Part-Sha256: %s\r\n",
+                    r->agent_token, res_sha, (const char *)part_hex);
+                uint16_t u_st = 0;
+                int urc = muse_http_exchange(
+                    r->relay_host, r->relay_port, r->relay_https,
+                    "POST", up_path, up_hdrs,
+                    up_body + off, chunk_len,
+                    10000, 30000, 4096,
+                    NULL, &u_st, NULL, NULL, NULL, 0, NULL, 0
+                );
+                if (urc != 0 || u_st < 200 || u_st >= 300) {
+                    upload_ok = 0;
+                    break;
+                }
+            }
+        }
+        char r_hdrs[512];
+        snprintf(r_hdrs, sizeof(r_hdrs),
+            "Authorization: Bearer %s\r\nUser-Agent: Huiyu-Muse/1.0\r\nX-Upstream-Status: %u\r\n",
+            r->agent_token, upload_ok ? 204u : 503u);
+        muse_http_exchange(
+            r->relay_host, r->relay_port, r->relay_https,
+            "POST", reply_path, r_hdrs, NULL, 0,
+            10000, 20000, 4096,
+            NULL, NULL, NULL, NULL, NULL, 0, NULL, 0
+        );
+    } else {
+        static const char *kFallbackErr = "{\"ok\":false,\"code\":\"MUSE_LOCAL_UNAVAILABLE\",\"message\":\"Local Blood gateway unavailable\"}";
+        const uint8_t *send_body = (up_rc == 0 && up_body) ? up_body : (const uint8_t *)kFallbackErr;
+        size_t send_len = (up_rc == 0 && up_body) ? up_body_len : strlen(kFallbackErr);
+        uint16_t send_st = (up_rc == 0) ? up_status : 503u;
+        char r_hdrs[3072];
+        snprintf(r_hdrs, sizeof(r_hdrs),
+            "Authorization: Bearer %s\r\nUser-Agent: Huiyu-Muse/1.0\r\nX-Upstream-Status: %u\r\n%s",
+            r->agent_token, (unsigned)send_st, (up_rc == 0) ? fwd_hdrs : "Content-Type: application/json\r\n");
+        muse_http_exchange(
+            r->relay_host, r->relay_port, r->relay_https,
+            "POST", reply_path, r_hdrs,
+            (strcmp(task->method, "HEAD") == 0) ? NULL : send_body,
+            (strcmp(task->method, "HEAD") == 0) ? 0 : send_len,
+            10000, 30000, 4096,
+            NULL, NULL, NULL, NULL, NULL, 0, NULL, 0
+        );
+    }
+
+    free(up_body);
+    free(task->path);
+    free(task->body);
+    free(task);
+    InterlockedDecrement(&r->inflight_cmds);
+    return 0;
+}
+
+static void muse_sleep_interruptible(HuiyuMuseRelay *r, int total_ms) {
+    int left = total_ms;
+    while (left > 0 && InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
+        int step = left > 100 ? 100 : left;
+        Sleep((DWORD)step);
+        left -= step;
+    }
+}
+
+static DWORD WINAPI muse_relay_poll_thread(LPVOID param) {
+    HuiyuMuseRelay *r = (HuiyuMuseRelay *)param;
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+
+    char poll_hdrs[1024];
+    snprintf(poll_hdrs, sizeof(poll_hdrs),
+        "Authorization: Bearer %s\r\n"
+        "User-Agent: Huiyu-Muse/1.0\r\n"
+        "X-Muse-Part-Count: 16\r\n"
+        "X-Muse-Parallel: 1\r\n"
+        "X-Muse-Voice: 1\r\n"
+        "X-Muse-Options: 1\r\n"
+        "X-Muse-Capabilities: interrogate,upscale,video,gallery,health,keyframe,manga,cast,preview\r\n",
+        r->agent_token);
+
+    int backoff_ms = 1000;
+    muse_sleep_interruptible(r, 500);
+    while (InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
+        uint16_t status = 0;
+        uint8_t *cmd_body = NULL;
+        size_t cmd_len = 0;
+        int rc = muse_http_exchange(
+            r->relay_host, r->relay_port, r->relay_https,
+            "POST", "/_agent/next", poll_hdrs,
+            NULL, 0,
+            10000, 22000, MUSE_RELAY_MAX_CMD_BYTES,
+            r,
+            &status, &cmd_body, &cmd_len,
+            NULL, 0, NULL, 0
+        );
+        if (InterlockedCompareExchange(&r->stop_flag, 0, 0) != 0) {
+            free(cmd_body);
+            break;
+        }
+        if (rc != 0) {
+            free(cmd_body);
+            muse_sleep_interruptible(r, backoff_ms);
+            if (backoff_ms < 8000) backoff_ms *= 2;
+            continue;
+        }
+        backoff_ms = 1000;
+        if (status == 204 || !cmd_body || cmd_len == 0) {
+            free(cmd_body);
+            continue;
+        }
+        if (status != 200) {
+            free(cmd_body);
+            muse_sleep_interruptible(r, 3000);
+            continue;
+        }
+
+        MuseRelayCmdTask *task = (MuseRelayCmdTask *)calloc(1, sizeof(MuseRelayCmdTask));
+        if (task) {
+            task->relay = r;
+            if (muse_parse_command_json(cmd_body, cmd_len, task) == 0) {
+                while (InterlockedCompareExchange(&r->inflight_cmds, 0, 0) >= MUSE_RELAY_MAX_INFLIGHT
+                    && InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
+                    Sleep(20);
+                }
+                if (InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
+                    InterlockedIncrement(&r->inflight_cmds);
+                    HANDLE th = CreateThread(NULL, 0, muse_relay_cmd_worker, task, 0, NULL);
+                    if (th) {
+                        CloseHandle(th);
+                        task = NULL;
+                    } else {
+                        InterlockedDecrement(&r->inflight_cmds);
+                    }
+                }
+            }
+            if (task) {
+                free(task->path);
+                free(task->body);
+                free(task);
+            }
+        }
+        free(cmd_body);
+    }
+    return 0;
+}
+
+int32_t huiyu_net_muse_relay_start(
+    const uint8_t *url_ptr, int32_t url_len,
+    const uint8_t *agent_ptr, int32_t agent_len,
+    uint16_t local_port,
+    const uint8_t *local_tok_ptr, int32_t local_tok_len,
+    uint64_t *out_handle
+) {
+    if (!url_ptr || url_len <= 0 || !agent_ptr || agent_len <= 0 || !local_tok_ptr || local_tok_len <= 0 || !out_handle) {
+        return -1;
+    }
+    *out_handle = 0;
+    char *url_s = (char *)malloc((size_t)url_len + 1);
+    if (!url_s) return -2;
+    memcpy(url_s, url_ptr, (size_t)url_len);
+    url_s[url_len] = '\0';
+
+    HuiyuMuseRelay *r = (HuiyuMuseRelay *)calloc(1, sizeof(HuiyuMuseRelay));
+    if (!r) { free(url_s); return -2; }
+    InitializeSRWLock(&r->lock);
+
+    int prc = muse_parse_origin_url(url_s, &r->relay_host, &r->relay_port, &r->relay_https);
+    free(url_s);
+    if (prc != 0) { free(r); return -3; }
+
+    r->agent_token = (char *)malloc((size_t)agent_len + 1);
+    r->local_token = (char *)malloc((size_t)local_tok_len + 1);
+    if (!r->agent_token || !r->local_token) {
+        free(r->relay_host); free(r->agent_token); free(r->local_token); free(r);
+        return -2;
+    }
+    memcpy(r->agent_token, agent_ptr, (size_t)agent_len);
+    r->agent_token[agent_len] = '\0';
+    memcpy(r->local_token, local_tok_ptr, (size_t)local_tok_len);
+    r->local_token[local_tok_len] = '\0';
+    r->local_port = local_port;
+
+    r->poll_thread = CreateThread(NULL, 0, muse_relay_poll_thread, r, 0, NULL);
+    if (!r->poll_thread) {
+        free(r->relay_host); free(r->agent_token); free(r->local_token); free(r);
+        return -4;
+    }
+    *out_handle = (uint64_t)(uintptr_t)r;
+    return 0;
+}
+
+static DWORD WINAPI muse_notify_finished_thread(LPVOID param) {
+    HuiyuMuseRelay *r = (HuiyuMuseRelay *)param;
+    char hdrs[512];
+    snprintf(hdrs, sizeof(hdrs), "Authorization: Bearer %s\r\nUser-Agent: Huiyu-Muse/1.0\r\n", r->agent_token);
+    muse_http_exchange(
+        r->relay_host, r->relay_port, r->relay_https,
+        "POST", "/_agent/finished", hdrs, NULL, 0,
+        5000, 5000, 512,
+        NULL, NULL, NULL, NULL, NULL, 0, NULL, 0
+    );
+    InterlockedDecrement(&r->inflight_cmds);
+    return 0;
+}
+
+void huiyu_net_muse_relay_notify_finished(uint64_t handle) {
+    if (!handle) return;
+    HuiyuMuseRelay *r = (HuiyuMuseRelay *)(uintptr_t)handle;
+    if (InterlockedCompareExchange(&r->stop_flag, 0, 0) != 0) return;
+    InterlockedIncrement(&r->inflight_cmds);
+    HANDLE th = CreateThread(NULL, 0, muse_notify_finished_thread, r, 0, NULL);
+    if (th) CloseHandle(th);
+    else InterlockedDecrement(&r->inflight_cmds);
+}
+
+void huiyu_net_muse_relay_stop(uint64_t handle) {
+    if (!handle) return;
+    HuiyuMuseRelay *r = (HuiyuMuseRelay *)(uintptr_t)handle;
+    InterlockedExchange(&r->stop_flag, 1);
+    AcquireSRWLockShared(&r->lock);
+    HINTERNET hreq = r->active_poll_req;
+    HINTERNET hsess = r->active_poll_sess;
+    ReleaseSRWLockShared(&r->lock);
+    if (hreq) WinHttpCloseHandle(hreq);
+    if (hsess) WinHttpCloseHandle(hsess);
+    if (r->poll_thread) {
+        WaitForSingleObject(r->poll_thread, 4000);
+        CloseHandle(r->poll_thread);
+        r->poll_thread = NULL;
+    }
+    for (int i = 0; i < 40 && InterlockedCompareExchange(&r->inflight_cmds, 0, 0) > 0; ++i) {
+        Sleep(50);
+    }
+    free(r->relay_host);
+    if (r->agent_token) { SecureZeroMemory(r->agent_token, strlen(r->agent_token)); free(r->agent_token); }
+    if (r->local_token) { SecureZeroMemory(r->local_token, strlen(r->local_token)); free(r->local_token); }
+    free(r);
+}

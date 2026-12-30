@@ -51,6 +51,7 @@
 #endif
 
 #define WM_HUIYU_TRAY (WM_APP + 101)
+#define WM_HUIYU_ACTIVATE (WM_APP + 102)
 #define TRAY_CMD_OPEN_ATELIER 40001
 #define TRAY_CMD_TOGGLE_COMPANION 40002
 #define TRAY_CMD_QUIT 40003
@@ -565,11 +566,31 @@ static void notify_tray_context_menu(ShellWindow *w) {
 }
 
 static const wchar_t *kWindowClass = L"HuiyuBloodWebView2ShellClass";
+static const wchar_t *kPopupWindowClass = L"HuiyuBloodWebView2PopupClass";
 static int g_class_registered = 0;
 
 static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     ShellWindow *w = (ShellWindow *)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
     switch (msg) {
+        case WM_ERASEBKGND:
+            if (w && (w->is_companion || w->is_tray_menu)) {
+                HDC hdc = (HDC)wp;
+                RECT rc;
+                if (hdc && GetClientRect(hwnd, &rc)) {
+                    // With DwmExtendFrameIntoClientArea({-1,-1,-1,-1}), GDI BLACK_BRUSH writes
+                    // 0x00000000 (alpha=0), keeping rounded tray/companion corners 100% transparent.
+                    FillRect(hdc, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH));
+                }
+                return 1;
+            }
+            return DefWindowProcW(hwnd, msg, wp, lp);
+        case WM_HUIYU_ACTIVATE:
+            if (w && !w->is_companion && !w->is_tray_menu) {
+                ShowWindow(hwnd, IsIconic(hwnd) ? SW_RESTORE : SW_SHOW);
+                SetForegroundWindow(hwnd);
+                queue_push(w, 6, _strdup("tray"), _strdup("open_atelier"));
+            }
+            return 0;
         case WM_NCCALCSIZE:
             if (w && !w->is_companion && !w->is_tray_menu && wp == TRUE) {
                 NCCALCSIZE_PARAMS *ncp = (NCCALCSIZE_PARAMS *)lp;
@@ -741,6 +762,10 @@ int32_t huiyu_shell_create(
     if ((flags & 2u) != 0u) {
         w->single_instance_mutex = CreateMutexW(NULL, TRUE, L"Local\\HuiyuBloodDesktopShell_SingleInstance");
         if (w->single_instance_mutex && GetLastError() == ERROR_ALREADY_EXISTS) {
+            HWND existing = FindWindowW(kWindowClass, NULL);
+            if (existing) {
+                PostMessageW(existing, WM_HUIYU_ACTIVATE, 0, 0);
+            }
             CloseHandle(w->single_instance_mutex);
             free(w);
             return -409;
@@ -784,6 +809,18 @@ int32_t huiyu_shell_create(
         wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
         wc.lpszClassName = kWindowClass;
         RegisterClassExW(&wc);
+
+        WNDCLASSEXW pwc;
+        memset(&pwc, 0, sizeof(pwc));
+        pwc.cbSize = sizeof(pwc);
+        pwc.style = CS_HREDRAW | CS_VREDRAW;
+        pwc.lpfnWndProc = shell_wnd_proc;
+        pwc.hInstance = hinst;
+        pwc.hCursor = LoadCursorW(NULL, MAKEINTRESOURCEW(32512));
+        pwc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
+        pwc.lpszClassName = kPopupWindowClass;
+        RegisterClassExW(&pwc);
+
         g_class_registered = 1;
     }
 
@@ -806,7 +843,7 @@ int32_t huiyu_shell_create(
 
     w->hwnd = CreateWindowExW(
         ex_style,
-        kWindowClass,
+        is_popup ? kPopupWindowClass : kWindowClass,
         wtitle ? wtitle : L"Huiyu Blood Shell",
         style,
         win_x, win_y,

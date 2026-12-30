@@ -10,7 +10,7 @@ Package {
         symbols: ["huiyu_shell_*"]
         windows: Link {
             c_sources: ["src/webview2_shim.c"]
-            libs: ["user32", "ole32", "shell32", "psapi", "dwmapi", "winhttp", "advapi32", "bcrypt", "crypt32", "windowscodecs"]
+            libs: ["user32", "gdi32", "ole32", "shell32", "psapi", "dwmapi", "winhttp", "advapi32", "bcrypt", "crypt32", "windowscodecs"]
         }
     }
 }

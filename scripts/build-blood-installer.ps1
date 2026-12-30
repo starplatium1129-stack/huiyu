@@ -52,6 +52,8 @@ if (-not $SkipBuild) {
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_http_slice failed" }
         blood build --release --lto thin crates/huiyu-desktop-shell -o target/bench/huiyu_desktop_shell.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_desktop_shell failed" }
+        blood build --release --lto thin crates/huiyu-cli-bin -o target/bench/huiyu-cli.exe
+        if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_cli_bin failed" }
         $L2dSrcDir = Join-Path $BloodRoot "native-live2d-cpp"
         $L2dBuildDir = Join-Path $BloodRoot "target\native-live2d-build"
         if (Test-Path (Join-Path $L2dSrcDir "CMakeLists.txt")) {
@@ -92,6 +94,7 @@ if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
 if (Test-Path $StageDir) { Remove-Item -Recurse -Force $StageDir }
 New-Item -ItemType Directory -Force -Path `
     $StageDir, `
+    (Join-Path $StageDir "Bin"), `
     (Join-Path $StageDir "Engine"), `
     (Join-Path $StageDir "Resources"), `
     (Join-Path $StageDir "System\Icons"), `
@@ -100,6 +103,12 @@ New-Item -ItemType Directory -Force -Path `
 $AppExe = Join-Path $StageDir "Huiyu.exe"
 Copy-Item $ShellSrc $AppExe -Force
 Copy-Item $GatewaySrc (Join-Path $StageDir "Engine\huiyu-runtime.exe") -Force
+$CliSrc = Join-Path $BenchDir "huiyu-cli.exe"
+if (Test-Path $CliSrc) {
+    Copy-Item $CliSrc (Join-Path $StageDir "Bin\huiyu-cli.exe") -Force
+    Copy-Item $CliSrc (Join-Path $StageDir "Bin\cli-anything-huiyu.exe") -Force
+    Copy-Item $CliSrc (Join-Path $StageDir "Bin\huiyu-mcp.exe") -Force
+}
 $Live2dSrc = Join-Path $BenchDir "huiyu-live2d-renderer.exe"
 if (Test-Path $Live2dSrc) {
     Copy-Item $Live2dSrc (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe") -Force
@@ -234,6 +243,8 @@ Section "Main" SecMain
     IfFileExists "`$INSTDIR\huiyu-app.json" skip_cfg 0
     File "$StageDir\huiyu-app.json"
 skip_cfg:
+    SetOutPath "`$INSTDIR\Bin"
+    File /nonfatal "$StageDir\Bin\*.*"
     SetOutPath "`$INSTDIR\Engine"
     File "$StageDir\Engine\huiyu-runtime.exe"
 $Live2dNsiLine

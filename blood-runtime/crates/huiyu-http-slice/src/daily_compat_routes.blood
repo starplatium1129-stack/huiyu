@@ -1117,6 +1117,20 @@ priv fn scan_db_files(ws_dir: str) -> (u64, u64, str) needs { std.sys.Fs } {
     (files, bytes, top_json)
 }
 
+priv fn dc_read_muse_relay_url() -> Option<str> needs { WorkspaceEnv, std.sys.Fs } {
+    let cfg = WorkspaceEnv.config()
+    if cfg.runtime_root.is_empty() { return .None }
+    let p = std.path.join(cfg.runtime_root, "muse-relay.json")
+    let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(p)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+    let .Some(raw) = raw_opt else { return .None }
+    let url = (extract_json_str_field(raw, "url") ?? "").trim()
+    let tok = (extract_json_str_field(raw, "agentToken") ?? "").trim()
+    if url.is_empty() || tok.is_empty() { return .None }
+    if !url.starts_with("https://") && !url.starts_with("http://") { return .None }
+    let trimmed = if url.ends_with("/") { url[0u64..(url.len() - 1u64)].clone() } else { url }
+    .Some(trimmed)
+}
+
 pub layer DailyCompatService.Live: DailyCompatService
     needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, NetDownloadService, SdRenderService, VoiceService, OrtService }
 {
@@ -1163,7 +1177,7 @@ pub layer DailyCompatService.Live: DailyCompatService
                 scope: "local-files-only",
             },
             remote_address: .None,
-            muse_relay_url: .None,
+            muse_relay_url: dc_read_muse_relay_url(),
         }
     }
 
