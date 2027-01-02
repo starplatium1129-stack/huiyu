@@ -837,7 +837,7 @@ priv fn mp_dispatch(
         } else {
             "${trimmed_ep}/audio/transcriptions"
         }
-        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let allow_local = is_loopback_http_url(target_url)
         let auth_line = if !api_key.is_empty() { "Authorization: Bearer ${api_key}\r\n" } else { "" }
         let fwd_hdrs = if !wav_bytes.is_empty() {
             "Content-Type: application/json\r\n${auth_line}"

@@ -279,39 +279,52 @@ priv fn decode_jwt_payload_json(jwt: str) -> Option<str> {
     }
 }
 
-priv fn cgpt_refresh_account_locked(
-    mut st: ChatGptRuntimeState,
+priv fn cgpt_refresh_account(
+    shared: std.sync.Shared<std.sync.Mutex<ChatGptRuntimeState>>,
     client_id: str,
     now_sec: i64,
 ) -> Result<str, (u16, str, str)> needs { std.sys.Fs, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
-    let idx = for i in 0u64..st.store.accounts.len() {
-        if st.store.accounts[i].client_id == client_id { break i }
-    } else {
-        return .Err((404u16, "CHATGPT_ACCOUNT_NOT_FOUND", "找不到指定的 ChatGPT 账号"))
-    }
-    let acc = st.store.accounts[idx].clone()
-    let cur_access = cgpt_open_opt(acc.sealed_access_token)
-    let need_refresh = match acc.expires_at {
-        .Some(exp) => exp <= now_sec + 60i64
-        .None => false
-    }
-    if !need_refresh {
-        if cur_access is .Some(tok) {
-            return .Ok(tok.clone())
+    // Phase 1: brief lock to inspect token expiry & extract refresh credentials.
+    let plan: Result<(bool, str, str, str), (u16, str, str)> = std.sync.Shared.with_mutex(shared) { mut st =>
+        let idx = for i in 0u64..st.store.accounts.len() {
+            if st.store.accounts[i].client_id == client_id { break i }
+        } else {
+            return .Err((404u16, "CHATGPT_ACCOUNT_NOT_FOUND", "找不到指定的 ChatGPT 账号"))
         }
-    }
-    let .Some(ref_tok) = cgpt_open_opt(acc.sealed_refresh_token) else {
-        if cur_access is .Some(tok) && !need_refresh {
-            return .Ok(tok.clone())
+        let acc = st.store.accounts[idx].clone()
+        let cur_access = cgpt_open_opt(acc.sealed_access_token)
+        let need_refresh = match acc.expires_at {
+            .Some(exp) => exp <= now_sec + 60i64
+            .None => false
         }
-        return .Err((401u16, "CHATGPT_REAUTH_REQUIRED", "ChatGPT 访问令牌已过期且无 refresh_token，请重新登录"))
+        if !need_refresh {
+            if cur_access is .Some(tok) {
+                return .Ok((false, tok.clone(), "", ""))
+            }
+        }
+        let .Some(ref_tok) = cgpt_open_opt(acc.sealed_refresh_token) else {
+            if cur_access is .Some(tok) && !need_refresh {
+                return .Ok((false, tok.clone(), "", ""))
+            }
+            return .Err((401u16, "CHATGPT_REAUTH_REQUIRED", "ChatGPT 访问令牌已过期且无 refresh_token，请重新登录"))
+        }
+        .Ok((true, acc.client_id.clone(), acc.token_endpoint.clone(), ref_tok))
     }
-    let form_body = "grant_type=refresh_token&client_id=${url_encode_query(acc.client_id)}&refresh_token=${url_encode_query(ref_tok)}"
-    let allow_local = acc.token_endpoint.starts_with("http://127.0.0.1") || acc.token_endpoint.starts_with("http://localhost")
+    let (do_refresh, p1, token_endpoint, ref_tok) = match plan {
+        .Ok(v) => v
+        .Err(e) => return .Err(e)
+    }
+    if !do_refresh {
+        return .Ok(p1)
+    }
+
+    // Phase 2: blocking OAuth token refresh HTTP request runs completely outside the mutex.
+    let form_body = "grant_type=refresh_token&client_id=${url_encode_query(p1)}&refresh_token=${url_encode_query(ref_tok)}"
+    let allow_local = is_loopback_http_url(token_endpoint)
     let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
         Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
             method: "POST",
-            url: acc.token_endpoint.clone(),
+            url: token_endpoint,
             headers: "Content-Type: application/x-www-form-urlencoded\r\nAccept: application/json\r\n",
             body: form_body,
             connect_timeout_ms: 10000i32,
@@ -337,14 +350,28 @@ priv fn cgpt_refresh_account_locked(
         .Ok(v) => v
         .Err(m) => return .Err((500u16, "DPAPI_ERROR", m))
     }
-    st.store.accounts[idx].sealed_access_token = sealed_acc
-    if !new_refresh.is_empty() {
-        if cgpt_seal_opt(new_refresh) is .Ok(sr) {
-            st.store.accounts[idx].sealed_refresh_token = sr
+    let sealed_ref_opt: Option<Option<str>> = if !new_refresh.is_empty() {
+        if cgpt_seal_opt(new_refresh) is .Ok(sr) { .Some(sr) } else { .None }
+    } else {
+        .None
+    }
+
+    // Phase 3: brief lock to persist refreshed credentials back into state & disk.
+    std.sync.Shared.with_mutex(shared) { mut st =>
+        let idx_opt = for i in 0u64..st.store.accounts.len() {
+            if st.store.accounts[i].client_id == client_id { break Option.Some(i) }
+        } else {
+            Option.None
+        }
+        if idx_opt is .Some(idx) {
+            st.store.accounts[idx].sealed_access_token = sealed_acc
+            if sealed_ref_opt is .Some(sr) {
+                st.store.accounts[idx].sealed_refresh_token = sr
+            }
+            st.store.accounts[idx].expires_at = .Some(now_sec + expires_in)
+            cgpt_save_disk(st)
         }
     }
-    st.store.accounts[idx].expires_at = .Some(now_sec + expires_in)
-    cgpt_save_disk(st)
     .Ok(new_access)
 }
 
@@ -359,7 +386,7 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
 
     fn resolve_active_bearer(client_id_opt: Option<str>) -> Result<(str, str, str), (u16, str, str)> {
         let now_sec = std.time.wall_ns() / 1_000_000_000i64
-        std.sync.Shared.with_mutex(shared) { mut st =>
+        let picked: Result<(str, str, str), (u16, str, str)> = std.sync.Shared.with_mutex(shared) { mut st =>
             cgpt_ensure_loaded(mut st)
             let active_copy = st.store.active_client_id.clone() ?? ""
             let target_id = match client_id_opt {
@@ -377,83 +404,70 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
             if st.store.accounts[acc_idx].usage_paused {
                 return .Err((429u16, "CHATGPT_USAGE_PAUSED", "当前 ChatGPT 账号额度已暂停，请先在设置中恢复或切换账号"))
             }
-            let token = cgpt_refresh_account_locked(mut st, target_id, now_sec)?
             let acc = st.store.accounts[acc_idx]
-            .Ok((acc.api_base.clone(), acc.selected_model.clone(), token))
+            .Ok((target_id, acc.api_base.clone(), acc.selected_model.clone()))
         }
+        let (target_id, api_base, selected_model) = match picked {
+            .Ok(v) => v
+            .Err(e) => return .Err(e)
+        }
+        let token = cgpt_refresh_account(shared, target_id, now_sec)?
+        .Ok((api_base, selected_model, token))
     }
 
     fn handle_request(route_id: u32, query: str, body: Vec<u8>) -> http.Response {
         let now_ms = std.time.wall_ns() / 1_000_000i64
         let now_sec = now_ms / 1000i64
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
-        std.sync.Shared.with_mutex(shared) { mut st =>
-            cgpt_ensure_loaded(mut st)
 
-            if route_id == ROUTE_CHAT_CHATGPT_STATUS {
-                return ws_json_response(200u16, cgpt_format_public_status(st))
+        if route_id == ROUTE_CGPT_AUTH_START {
+            let mode = extract_json_str_field(body_str, "mode") ?? "new"
+            if mode != "" && mode != "new" && mode != "retry" && mode != "reauth" && mode != "consent" {
+                return http.Response.error_json(400u16, "INVALID_AUTH_MODE", "无效的授权模式")
             }
+            let req_cid = extract_json_str_field(body_str, "clientId")
+            let cfg = WorkspaceEnv.config()
+            let default_redirect = "http://127.0.0.1:${cfg.port}/api/chat/chatgpt/auth/callback"
+            let redirect_uri = extract_json_str_field(body_str, "redirectUri") ?? default_redirect
 
-            if route_id == ROUTE_CGPT_WELCOME {
-                st.store.welcome_confirmed = true
-                cgpt_save_disk(st)
-                return ws_json_response(200u16, cgpt_format_public_status(st))
-            }
-
-            if route_id == ROUTE_CGPT_AUTH_CANCEL {
-                st.pending = .None
-                st.last_error = .None
-                st.last_error_code = .None
-                st.last_completed = false
-                return ws_json_response(200u16, cgpt_format_public_status(st))
-            }
-
-            if route_id == ROUTE_CGPT_AUTH_START {
-                let mode = extract_json_str_field(body_str, "mode") ?? "new"
-                if mode != "" && mode != "new" && mode != "retry" && mode != "reauth" && mode != "consent" {
-                    return http.Response.error_json(400u16, "INVALID_AUTH_MODE", "无效的授权模式")
-                }
-                let req_cid = extract_json_str_field(body_str, "clientId")
-                let cfg = WorkspaceEnv.config()
-                let default_redirect = "http://127.0.0.1:${cfg.port}/api/chat/chatgpt/auth/callback"
-                let redirect_uri = extract_json_str_field(body_str, "redirectUri") ?? default_redirect
-
-                // Optional OIDC discovery fetch (or custom issuer/endpoints for local test & enterprise proxy)
-                let issuer = extract_json_str_field(body_str, "issuer") ?? "https://auth.openai.com"
-                let auth_ep = extract_json_str_field(body_str, "authorizationEndpoint") ?? CGPT_DEFAULT_AUTH_EP
-                let token_ep = extract_json_str_field(body_str, "tokenEndpoint") ?? CGPT_DEFAULT_TOKEN_EP
-                let api_base = extract_json_str_field(body_str, "apiBase") ?? CGPT_DEFAULT_API_BASE
-                if extract_json_str_field(body_str, "discoveryUrl") is .Some(disc_url) {
-                    let allow_local = disc_url.starts_with("http://127.0.0.1") || disc_url.starts_with("http://localhost")
-                    let disc_res: Result<(u16, str), huiyu_net_ffi.NetError> = try {
-                        Result.Ok(huiyu_net_ffi.NetRuntime.http_get_text(disc_url, 65536u64, allow_local, 8000i32)?)
-                    } catch {
-                        e => Result.Err(e)
-                    }
-                    if disc_res is .Ok((200u16, djson)) {
-                        if extract_json_str_field(djson, "issuer") is .Some(v) { issuer = v }
-                        if extract_json_str_field(djson, "authorization_endpoint") is .Some(v) { auth_ep = v }
-                        if extract_json_str_field(djson, "token_endpoint") is .Some(v) { token_ep = v }
-                    }
-                }
-
-                let state_b = try { huiyu_net_ffi.NetRuntime.random_bytes(32u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
-                let nonce_b = try { huiyu_net_ffi.NetRuntime.random_bytes(32u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
-                let ver_b = try { huiyu_net_ffi.NetRuntime.random_bytes(48u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
-                let state_tok = base64url_encode_nopad(state_b.view_of())
-                let nonce_tok = base64url_encode_nopad(nonce_b.view_of())
-                let verifier = base64url_encode_nopad(ver_b.view_of())
-                let challenge = try {
-                    pkce_s256_challenge(verifier)?
+            // Optional OIDC discovery fetch runs outside the state mutex.
+            let issuer = extract_json_str_field(body_str, "issuer") ?? "https://auth.openai.com"
+            let auth_ep = extract_json_str_field(body_str, "authorizationEndpoint") ?? CGPT_DEFAULT_AUTH_EP
+            let token_ep = extract_json_str_field(body_str, "tokenEndpoint") ?? CGPT_DEFAULT_TOKEN_EP
+            let api_base = extract_json_str_field(body_str, "apiBase") ?? CGPT_DEFAULT_API_BASE
+            if extract_json_str_field(body_str, "discoveryUrl") is .Some(disc_url) {
+                let allow_local = is_loopback_http_url(disc_url)
+                let disc_res: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+                    Result.Ok(huiyu_net_ffi.NetRuntime.http_get_text(disc_url, 65536u64, allow_local, 8000i32)?)
                 } catch {
-                    huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "PKCE_ERROR", message)
+                    e => Result.Err(e)
                 }
-                let eff_cid = match req_cid {
-                    .Some(c) => if !c.trim().is_empty() { c.trim() } else { CGPT_DYNAMIC_CLIENT_ID }
-                    .None => CGPT_DYNAMIC_CLIENT_ID
+                if disc_res is .Ok((200u16, djson)) {
+                    if extract_json_str_field(djson, "issuer") is .Some(v) { issuer = v }
+                    if extract_json_str_field(djson, "authorization_endpoint") is .Some(v) { auth_ep = v }
+                    if extract_json_str_field(djson, "token_endpoint") is .Some(v) { token_ep = v }
                 }
-                let authorize_url = "${auth_ep}?client_id=${url_encode_query(eff_cid)}&ext_agent_host_id=${url_encode_query(st.store.host_id)}&response_type=code&redirect_uri=${url_encode_query(redirect_uri)}&scope=${url_encode_query(CGPT_REQUESTED_SCOPE)}&state=${url_encode_query(state_tok)}&nonce=${url_encode_query(nonce_tok)}&code_challenge_method=S256&code_challenge=${url_encode_query(challenge)}"
+            }
 
+            let state_b = try { huiyu_net_ffi.NetRuntime.random_bytes(32u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
+            let nonce_b = try { huiyu_net_ffi.NetRuntime.random_bytes(32u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
+            let ver_b = try { huiyu_net_ffi.NetRuntime.random_bytes(48u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
+            let state_tok = base64url_encode_nopad(state_b.view_of())
+            let nonce_tok = base64url_encode_nopad(nonce_b.view_of())
+            let verifier = base64url_encode_nopad(ver_b.view_of())
+            let challenge = try {
+                pkce_s256_challenge(verifier)?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "PKCE_ERROR", message)
+            }
+            let eff_cid = match req_cid {
+                .Some(c) => if !c.trim().is_empty() { c.trim() } else { CGPT_DYNAMIC_CLIENT_ID }
+                .None => CGPT_DYNAMIC_CLIENT_ID
+            }
+
+            return std.sync.Shared.with_mutex(shared) { mut st =>
+                cgpt_ensure_loaded(mut st)
+                let authorize_url = "${auth_ep}?client_id=${url_encode_query(eff_cid)}&ext_agent_host_id=${url_encode_query(st.store.host_id)}&response_type=code&redirect_uri=${url_encode_query(redirect_uri)}&scope=${url_encode_query(CGPT_REQUESTED_SCOPE)}&state=${url_encode_query(state_tok)}&nonce=${url_encode_query(nonce_tok)}&code_challenge_method=S256&code_challenge=${url_encode_query(challenge)}"
                 st.pending = .Some(PendingAuthAttempt {
                     mode: if mode.is_empty() { "new" } else { mode },
                     state: state_tok.clone(),
@@ -473,116 +487,127 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
                 ControlLogService.push("info", "chatgpt-oauth", "Started PKCE S256 OAuth flow (redirect=${redirect_uri})")
                 let status_json = cgpt_format_public_status(st)
                 let extra = "{\"authorizeUrl\":${std.json.encode(authorize_url)},\"redirectUri\":${std.json.encode(redirect_uri)},\"state\":${std.json.encode(state_tok)},\"codeChallengeMethod\":\"S256\",\"codeChallenge\":${std.json.encode(challenge)}}"
-                return ws_json_response(200u16, huiyu_workspace_core.merge_json_objects(status_json, extra, false))
+                ws_json_response(200u16, huiyu_workspace_core.merge_json_objects(status_json, extra, false))
+            }
+        }
+
+        if route_id == ROUTE_CGPT_AUTH_CALLBACK {
+            let code = extract_json_str_field(body_str, "code") ?? ws_query_param(query, "code") ?? ""
+            let state_in = extract_json_str_field(body_str, "state") ?? ws_query_param(query, "state") ?? ""
+            let att_opt = std.sync.Shared.with_mutex(shared) { mut st =>
+                cgpt_ensure_loaded(mut st)
+                st.pending.clone()
+            }
+            let .Some(att) = att_opt else {
+                return http.Response.error_json(409u16, "NO_PENDING_AUTH", "没有正在等待的 ChatGPT OAuth 授权流程")
+            }
+            if code.trim().is_empty() || state_in != att.state {
+                return http.Response.error_json(400u16, "OAUTH_STATE_MISMATCH", "OAuth 回调 code 无效或 state 校验失败")
+            }
+            let cid_for_exchange = att.expected_client_id ?? CGPT_DYNAMIC_CLIENT_ID
+            let form_body = "grant_type=authorization_code&client_id=${url_encode_query(cid_for_exchange)}&code=${url_encode_query(code)}&redirect_uri=${url_encode_query(att.redirect_uri)}&code_verifier=${url_encode_query(att.code_verifier)}"
+            let allow_local = is_loopback_http_url(att.token_endpoint)
+            let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+                Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                    method: "POST",
+                    url: att.token_endpoint.clone(),
+                    headers: "Content-Type: application/x-www-form-urlencoded\r\nAccept: application/json\r\n",
+                    body: form_body,
+                    connect_timeout_ms: 10000i32,
+                    recv_timeout_ms: 20000i32,
+                    allow_loopback_http: allow_local,
+                }, 262144u64)?)
+            } catch {
+                e => Result.Err(e)
+            }
+            let (st_code, tok_json) = match res_pair {
+                .Ok(p) => p
+                .Err(err) => {
+                    std.sync.Shared.with_mutex(shared) { mut st =>
+                        st.last_error = .Some(err.message.clone())
+                    }
+                    return http.Response.error_json(502u16, "OAUTH_TOKEN_EXCHANGE_FAILED", err.message)
+                }
+            }
+            if st_code < 200u16 || st_code >= 300u16 {
+                std.sync.Shared.with_mutex(shared) { mut st =>
+                    st.last_error = .Some("token endpoint returned HTTP ${st_code}")
+                }
+                return http.Response.error_json(502u16, "OAUTH_TOKEN_REJECTED", "OAuth 令牌交换失败（HTTP ${st_code}）")
+            }
+            let .Some(access_tok) = extract_json_str_field(tok_json, "access_token") else {
+                return http.Response.error_json(502u16, "OAUTH_TOKEN_INVALID", "令牌响应缺少 access_token")
+            }
+            let refresh_tok = extract_json_str_field(tok_json, "refresh_token") ?? ""
+            let id_tok = extract_json_str_field(tok_json, "id_token") ?? ""
+            let expires_in = extract_json_i64_field(tok_json, "expires_in") ?? 3600i64
+            let scope_str = extract_json_str_field(tok_json, "scope") ?? CGPT_REQUESTED_SCOPE
+            let assigned_cid = extract_json_str_field(tok_json, "client_id") ?? cid_for_exchange
+
+            let subject = ""
+            let email: Option<str> = .None
+            let email_verified = false
+            let name: Option<str> = .None
+            if !id_tok.is_empty() {
+                let .Some(claims) = decode_jwt_payload_json(id_tok) else {
+                    return http.Response.error_json(400u16, "INVALID_ID_TOKEN", "ID Token JWT 载荷无法解码")
+                }
+                if extract_json_str_field(claims, "nonce") is .Some(n_val) {
+                    if n_val != att.nonce {
+                        return http.Response.error_json(400u16, "ID_TOKEN_NONCE_MISMATCH", "ID Token nonce 校验失败")
+                    }
+                }
+                if extract_json_i64_field(claims, "exp") is .Some(exp_val) {
+                    if exp_val < now_sec - 5i64 {
+                        return http.Response.error_json(400u16, "ID_TOKEN_EXPIRED", "ID Token 已过期")
+                    }
+                }
+                subject = extract_json_str_field(claims, "sub") ?? ""
+                email = extract_json_str_field(claims, "email")
+                email_verified = dc_extract_bool_or(claims, "email_verified", false)
+                name = extract_json_str_field(claims, "name")
             }
 
-            if route_id == ROUTE_CGPT_AUTH_CALLBACK {
-                let code = extract_json_str_field(body_str, "code") ?? ws_query_param(query, "code") ?? ""
-                let state_in = extract_json_str_field(body_str, "state") ?? ws_query_param(query, "state") ?? ""
-                let .Some(att) = st.pending.clone() else {
-                    return http.Response.error_json(409u16, "NO_PENDING_AUTH", "没有正在等待的 ChatGPT OAuth 授权流程")
-                }
-                if code.trim().is_empty() || state_in != att.state {
-                    return http.Response.error_json(400u16, "OAUTH_STATE_MISMATCH", "OAuth 回调 code 无效或 state 校验失败")
-                }
-                let cid_for_exchange = att.expected_client_id ?? CGPT_DYNAMIC_CLIENT_ID
-                let form_body = "grant_type=authorization_code&client_id=${url_encode_query(cid_for_exchange)}&code=${url_encode_query(code)}&redirect_uri=${url_encode_query(att.redirect_uri)}&code_verifier=${url_encode_query(att.code_verifier)}"
-                let allow_local = att.token_endpoint.starts_with("http://127.0.0.1") || att.token_endpoint.starts_with("http://localhost")
-                let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
-                    Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
-                        method: "POST",
-                        url: att.token_endpoint.clone(),
-                        headers: "Content-Type: application/x-www-form-urlencoded\r\nAccept: application/json\r\n",
-                        body: form_body,
-                        connect_timeout_ms: 10000i32,
-                        recv_timeout_ms: 20000i32,
-                        allow_loopback_http: allow_local,
-                    }, 262144u64)?)
-                } catch {
-                    e => Result.Err(e)
-                }
-                let (st_code, tok_json) = match res_pair {
-                    .Ok(p) => p
-                    .Err(err) => {
-                        st.last_error = .Some(err.message.clone())
-                        return http.Response.error_json(502u16, "OAUTH_TOKEN_EXCHANGE_FAILED", err.message)
-                    }
-                }
-                if st_code < 200u16 || st_code >= 300u16 {
-                    st.last_error = .Some("token endpoint returned HTTP ${st_code}")
-                    return http.Response.error_json(502u16, "OAUTH_TOKEN_REJECTED", "OAuth 令牌交换失败（HTTP ${st_code}）")
-                }
-                let .Some(access_tok) = extract_json_str_field(tok_json, "access_token") else {
-                    return http.Response.error_json(502u16, "OAUTH_TOKEN_INVALID", "令牌响应缺少 access_token")
-                }
-                let refresh_tok = extract_json_str_field(tok_json, "refresh_token") ?? ""
-                let id_tok = extract_json_str_field(tok_json, "id_token") ?? ""
-                let expires_in = extract_json_i64_field(tok_json, "expires_in") ?? 3600i64
-                let scope_str = extract_json_str_field(tok_json, "scope") ?? CGPT_REQUESTED_SCOPE
-                let assigned_cid = extract_json_str_field(tok_json, "client_id") ?? cid_for_exchange
-
-                let subject = ""
-                let email: Option<str> = .None
-                let email_verified = false
-                let name: Option<str> = .None
-                if !id_tok.is_empty() {
-                    let .Some(claims) = decode_jwt_payload_json(id_tok) else {
-                        return http.Response.error_json(400u16, "INVALID_ID_TOKEN", "ID Token JWT 载荷无法解码")
-                    }
-                    if extract_json_str_field(claims, "nonce") is .Some(n_val) {
-                        if n_val != att.nonce {
-                            return http.Response.error_json(400u16, "ID_TOKEN_NONCE_MISMATCH", "ID Token nonce 校验失败")
-                        }
-                    }
-                    if extract_json_i64_field(claims, "exp") is .Some(exp_val) {
-                        if exp_val < now_sec - 5i64 {
-                            return http.Response.error_json(400u16, "ID_TOKEN_EXPIRED", "ID Token 已过期")
-                        }
-                    }
-                    subject = extract_json_str_field(claims, "sub") ?? ""
-                    email = extract_json_str_field(claims, "email")
-                    email_verified = dc_extract_bool_or(claims, "email_verified", false)
-                    name = extract_json_str_field(claims, "name")
-                }
-
-                let sealed_acc = match cgpt_seal_opt(access_tok) {
-                    .Ok(v) => v
-                    .Err(m) => return http.Response.error_json(500u16, "DPAPI_ERROR", m)
-                }
-                let sealed_ref = match cgpt_seal_opt(refresh_tok) {
-                    .Ok(v) => v
-                    .Err(m) => return http.Response.error_json(500u16, "DPAPI_ERROR", m)
-                }
-                let sealed_id = match cgpt_seal_opt(id_tok) {
-                    .Ok(v) => v
-                    .Err(m) => return http.Response.error_json(500u16, "DPAPI_ERROR", m)
-                }
-                let scopes_vec: Vec<str> = scope_str.split(" ")
-                let lbl = match email {
-                    .Some(e) => e.clone()
-                    .None => match name { .Some(n) => n.clone(), .None => "ChatGPT (${assigned_cid})" }
-                }
-                let acct = StoredChatGptAccount {
-                    client_id: assigned_cid.clone(),
-                    issuer: att.issuer,
-                    token_endpoint: att.token_endpoint,
-                    api_base: att.api_base,
-                    subject,
-                    email,
-                    email_verified,
-                    name,
-                    label: lbl,
-                    selected_model: "gpt-5",
-                    selected_model_name: "GPT-5",
-                    cached_models: [],
-                    usage_paused: false,
-                    scopes: scopes_vec,
-                    expires_at: .Some(now_sec + expires_in),
-                    saved_at: .Some(std.time.format_rfc3339(std.sys.Clock.wall())),
-                    sealed_access_token: sealed_acc,
-                    sealed_refresh_token: sealed_ref,
-                    sealed_id_token: sealed_id,
-                }
+            let sealed_acc = match cgpt_seal_opt(access_tok) {
+                .Ok(v) => v
+                .Err(m) => return http.Response.error_json(500u16, "DPAPI_ERROR", m)
+            }
+            let sealed_ref = match cgpt_seal_opt(refresh_tok) {
+                .Ok(v) => v
+                .Err(m) => return http.Response.error_json(500u16, "DPAPI_ERROR", m)
+            }
+            let sealed_id = match cgpt_seal_opt(id_tok) {
+                .Ok(v) => v
+                .Err(m) => return http.Response.error_json(500u16, "DPAPI_ERROR", m)
+            }
+            let scopes_vec: Vec<str> = scope_str.split(" ")
+            let lbl = match email {
+                .Some(e) => e.clone()
+                .None => match name { .Some(n) => n.clone(), .None => "ChatGPT (${assigned_cid})" }
+            }
+            let acct = StoredChatGptAccount {
+                client_id: assigned_cid.clone(),
+                issuer: att.issuer,
+                token_endpoint: att.token_endpoint,
+                api_base: att.api_base,
+                subject,
+                email,
+                email_verified,
+                name,
+                label: lbl,
+                selected_model: "gpt-5",
+                selected_model_name: "GPT-5",
+                cached_models: [],
+                usage_paused: false,
+                scopes: scopes_vec,
+                expires_at: .Some(now_sec + expires_in),
+                saved_at: .Some(std.time.format_rfc3339(std.sys.Clock.wall())),
+                sealed_access_token: sealed_acc,
+                sealed_refresh_token: sealed_ref,
+                sealed_id_token: sealed_id,
+            }
+            return std.sync.Shared.with_mutex(shared) { mut st =>
+                cgpt_ensure_loaded(mut st)
                 let replaced = for i in 0u64..st.store.accounts.len() {
                     if st.store.accounts[i].client_id == assigned_cid {
                         st.store.accounts[i] = acct.clone()
@@ -601,77 +626,114 @@ pub layer ChatGptOAuthService.Live: ChatGptOAuthService needs { std.sys.Fs, std.
                 st.last_completed = true
                 cgpt_save_disk(st)
                 ControlLogService.push("info", "chatgpt-oauth", "Signed in ChatGPT account ${assigned_cid} (DPAPI sealed)")
-                return ws_json_response(200u16, cgpt_format_public_status(st))
+                ws_json_response(200u16, cgpt_format_public_status(st))
             }
+        }
 
-            if route_id == ROUTE_CHAT_CHATGPT_MODELS {
-                let force_refresh = ws_query_param(query, "refresh") == .Some("1") || ws_query_param(query, "refresh") == .Some("true")
+        if route_id == ROUTE_CHAT_CHATGPT_MODELS {
+            let force_refresh = ws_query_param(query, "refresh") == .Some("1") || ws_query_param(query, "refresh") == .Some("true")
+            let snap: Result<(str, str, str, str), http.Response> = std.sync.Shared.with_mutex(shared) { mut st =>
+                cgpt_ensure_loaded(mut st)
                 let .Some(active_id) = st.store.active_client_id.clone() else {
-                    return ws_json_response(200u16, "{\"ok\":true,\"clientId\":\"\",\"models\":[],\"selectedModel\":\"gpt-5\",\"selectedModelName\":\"GPT-5\",\"signedIn\":false}")
+                    return .Err(ws_json_response(200u16, "{\"ok\":true,\"clientId\":\"\",\"models\":[],\"selectedModel\":\"gpt-5\",\"selectedModelName\":\"GPT-5\",\"signedIn\":false}"))
                 }
                 let acc_idx = for i in 0u64..st.store.accounts.len() {
                     if st.store.accounts[i].client_id == active_id { break i }
                 } else {
-                    return ws_json_response(200u16, "{\"ok\":true,\"clientId\":\"\",\"models\":[],\"selectedModel\":\"gpt-5\",\"selectedModelName\":\"GPT-5\",\"signedIn\":false}")
+                    return .Err(ws_json_response(200u16, "{\"ok\":true,\"clientId\":\"\",\"models\":[],\"selectedModel\":\"gpt-5\",\"selectedModelName\":\"GPT-5\",\"signedIn\":false}"))
                 }
                 let sel_m = st.store.accounts[acc_idx].selected_model.clone()
                 let sel_mn = st.store.accounts[acc_idx].selected_model_name.clone()
                 if !force_refresh && !st.store.accounts[acc_idx].cached_models.is_empty() {
-                    return ws_json_response(200u16, "{\"ok\":true,\"cached\":true,\"clientId\":${std.json.encode(active_id)},\"models\":${std.json.encode(st.store.accounts[acc_idx].cached_models)},\"selectedModel\":${std.json.encode(sel_m)},\"selectedModelName\":${std.json.encode(sel_mn)}}")
+                    return .Err(ws_json_response(200u16, "{\"ok\":true,\"cached\":true,\"clientId\":${std.json.encode(active_id)},\"models\":${std.json.encode(st.store.accounts[acc_idx].cached_models)},\"selectedModel\":${std.json.encode(sel_m)},\"selectedModelName\":${std.json.encode(sel_mn)}}"))
                 }
-                let token = match cgpt_refresh_account_locked(mut st, active_id.clone(), now_sec) {
-                    .Ok(t) => t
-                    .Err((sc, code, msg)) => return http.Response.error_json(sc, code, msg)
-                }
-                let models_url = "${st.store.accounts[acc_idx].api_base}/models"
-                let allow_local = models_url.starts_with("http://127.0.0.1") || models_url.starts_with("http://localhost")
-                let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
-                    Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
-                        method: "GET",
-                        url: models_url,
-                        headers: "Authorization: Bearer ${token}\r\nAccept: application/json\r\n",
-                        connect_timeout_ms: 10000i32,
-                        recv_timeout_ms: 15000i32,
-                        allow_loopback_http: allow_local,
-                    }, 524288u64)?)
-                } catch {
-                    e => Result.Err(e)
-                }
-                match res_pair {
-                    .Ok((200u16, mjson)) => {
-                        let parsed_models: Vec<ChatGptModelWire> = []
-                        let data_raw = extract_raw_json_field(mjson, "data") ?? (extract_raw_json_field(mjson, "models") ?? "[]")
-                        let segs = data_raw.split("}")
-                        for si in 0u64..segs.len() {
-                            let seg = "${segs[si]}}"
-                            let b_opt: Option<u64> = try { .Some(seg.find("{")?) } catch { NotFound { .. } => .None }
-                            if b_opt is .Some(bp) {
-                                let obj = seg[bp..seg.len()]
-                                let slug_opt = match extract_json_str_field(obj, "slug") {
-                                    .Some(v) => Option.Some(v)
-                                    .None => extract_json_str_field(obj, "id")
-                                }
-                                if slug_opt is .Some(mid) {
-                                    let mname = extract_json_str_field(obj, "display_name")
-                                        ?? extract_json_str_field(obj, "displayName")
-                                        ?? extract_json_str_field(obj, "name")
-                                        ?? mid.clone()
-                                    parsed_models.push(ChatGptModelWire {
-                                        slug: mid.clone(),
-                                        display_name: mname.clone(),
-                                        id: mid,
-                                        name: mname,
-                                    })
-                                }
+                .Ok((active_id, st.store.accounts[acc_idx].api_base.clone(), sel_m, sel_mn))
+            }
+            let (active_id, api_base, sel_m, sel_mn) = match snap {
+                .Ok(v) => v
+                .Err(resp) => return resp
+            }
+            let token = match cgpt_refresh_account(shared, active_id.clone(), now_sec) {
+                .Ok(t) => t
+                .Err((sc, code, msg)) => return http.Response.error_json(sc, code, msg)
+            }
+            let models_url = "${api_base}/models"
+            let allow_local = is_loopback_http_url(models_url)
+            let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+                Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                    method: "GET",
+                    url: models_url,
+                    headers: "Authorization: Bearer ${token}\r\nAccept: application/json\r\n",
+                    connect_timeout_ms: 10000i32,
+                    recv_timeout_ms: 15000i32,
+                    allow_loopback_http: allow_local,
+                }, 524288u64)?)
+            } catch {
+                e => Result.Err(e)
+            }
+            match res_pair {
+                .Ok((200u16, mjson)) => {
+                    let parsed_models: Vec<ChatGptModelWire> = []
+                    let data_raw = extract_raw_json_field(mjson, "data") ?? (extract_raw_json_field(mjson, "models") ?? "[]")
+                    let segs = data_raw.split("}")
+                    for si in 0u64..segs.len() {
+                        let seg = "${segs[si]}}"
+                        let b_opt: Option<u64> = try { .Some(seg.find("{")?) } catch { NotFound { .. } => .None }
+                        if b_opt is .Some(bp) {
+                            let obj = seg[bp..seg.len()]
+                            let slug_opt = match extract_json_str_field(obj, "slug") {
+                                .Some(v) => Option.Some(v)
+                                .None => extract_json_str_field(obj, "id")
+                            }
+                            if slug_opt is .Some(mid) {
+                                let mname = extract_json_str_field(obj, "display_name")
+                                    ?? extract_json_str_field(obj, "displayName")
+                                    ?? extract_json_str_field(obj, "name")
+                                    ?? mid.clone()
+                                parsed_models.push(ChatGptModelWire {
+                                    slug: mid.clone(),
+                                    display_name: mname.clone(),
+                                    id: mid,
+                                    name: mname,
+                                })
                             }
                         }
-                        st.store.accounts[acc_idx].cached_models = parsed_models.clone()
-                        cgpt_save_disk(st)
-                        return ws_json_response(200u16, "{\"ok\":true,\"cached\":false,\"clientId\":${std.json.encode(active_id)},\"models\":${std.json.encode(parsed_models)},\"selectedModel\":${std.json.encode(sel_m)},\"selectedModelName\":${std.json.encode(sel_mn)}}")
                     }
-                    .Ok((sc, _)) => return http.Response.error_json(502u16, "CHATGPT_MODELS_FAILED", "获取模型列表失败（HTTP ${sc}）")
-                    .Err(err) => return http.Response.error_json(502u16, "CHATGPT_MODELS_FAILED", err.message)
+                    std.sync.Shared.with_mutex(shared) { mut st =>
+                        for i in 0u64..st.store.accounts.len() {
+                            if st.store.accounts[i].client_id == active_id {
+                                st.store.accounts[i].cached_models = parsed_models.clone()
+                                cgpt_save_disk(st)
+                                break
+                            }
+                        }
+                    }
+                    return ws_json_response(200u16, "{\"ok\":true,\"cached\":false,\"clientId\":${std.json.encode(active_id)},\"models\":${std.json.encode(parsed_models)},\"selectedModel\":${std.json.encode(sel_m)},\"selectedModelName\":${std.json.encode(sel_mn)}}")
                 }
+                .Ok((sc, _)) => return http.Response.error_json(502u16, "CHATGPT_MODELS_FAILED", "获取模型列表失败（HTTP ${sc}）")
+                .Err(err) => return http.Response.error_json(502u16, "CHATGPT_MODELS_FAILED", err.message)
+            }
+        }
+
+        std.sync.Shared.with_mutex(shared) { mut st =>
+            cgpt_ensure_loaded(mut st)
+
+            if route_id == ROUTE_CHAT_CHATGPT_STATUS {
+                return ws_json_response(200u16, cgpt_format_public_status(st))
+            }
+
+            if route_id == ROUTE_CGPT_WELCOME {
+                st.store.welcome_confirmed = true
+                cgpt_save_disk(st)
+                return ws_json_response(200u16, cgpt_format_public_status(st))
+            }
+
+            if route_id == ROUTE_CGPT_AUTH_CANCEL {
+                st.pending = .None
+                st.last_error = .None
+                st.last_error_code = .None
+                st.last_completed = false
+                return ws_json_response(200u16, cgpt_format_public_status(st))
             }
 
             if route_id == ROUTE_CGPT_ACCT_SELECT {

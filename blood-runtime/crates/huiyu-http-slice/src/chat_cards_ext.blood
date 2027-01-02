@@ -612,7 +612,7 @@ pub fn handle_chat_summarize(body_str: str) -> http.Response needs { ChatHostSer
     }
 }
 
-priv fn clean_ascii_visual(raw: str) -> str {
+pub fn clean_ascii_visual(raw: str) -> str {
     let bs = std.bytes.of_str(raw.trim())
     let out = std.bytes.Bytes.with_capacity(bs.len())
     let prev_space = true
@@ -663,7 +663,7 @@ pub fn handle_chat_illustrate_prompt(body_str: str) -> http.Response needs { Cha
     }
 }
 
-priv fn url_encode_query(s: str) -> str {
+pub fn url_encode_query(s: str) -> str {
     let hex = std.bytes.of_str("0123456789ABCDEF")
     let bs = std.bytes.of_str(s)
     let out = std.bytes.Bytes.with_capacity(bs.len() * 2u64)
@@ -696,7 +696,7 @@ priv fn strip_html_tags(s: str) -> str {
     (out.to_str() ?? "").replace("&amp;", "&").replace("&quot;", "\"").replace("&#x27;", "'").replace("&lt;", "<").replace("&gt;", ">").trim()
 }
 
-priv fn parse_ddg_html_hits(html: str, max_hits: u64) -> str {
+pub fn parse_ddg_html_hits(html: str, max_hits: u64) -> str {
     let out = std.bytes.Bytes.with_capacity(512u64)
     out.push_byte('[')
     let cnt: u64 = 0u64
@@ -752,7 +752,7 @@ pub fn handle_chat_search(body_str: str) -> http.Response needs { huiyu_net_ffi.
         return http.Response.error_json(400u16, "INVALID_QUERY", "检索词不能为空、含控制字符或超过 400 字")
     }
     let custom_url = extract_json_str_field(body_str, "searchUrl") ?? ""
-    let allow_local = custom_url.starts_with("http://127.0.0.1") || custom_url.starts_with("http://localhost")
+    let allow_local = is_loopback_http_url(custom_url)
     let target_url = if !custom_url.is_empty() {
         "${custom_url}?q=${url_encode_query(query)}"
     } else {

@@ -183,6 +183,9 @@ async function runTauri(argv: string[]): Promise<number> {
   }
 
   const workspaceRoot = ROOT;
+  if (!fs.existsSync(path.join(workspaceRoot, 'desktop-tauri', 'src-tauri', 'Cargo.toml'))) {
+    throw new Error('Legacy Tauri shell (desktop-tauri/) has been replaced by blood-runtime/. Use `npm run build:blood` or `npm run package:blood` instead.');
+  }
   const separator = args.indexOf('--');
   const cliArgs = separator < 0 ? args : args.slice(0, separator);
   if (cliArgs.some(arg => arg === '--help' || arg === '-h')) {
