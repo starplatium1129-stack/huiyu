@@ -2721,6 +2721,7 @@ typedef struct {
 } L2dEvent;
 
 typedef struct {
+    volatile LONG refcount;
     HANDLE h_job;
     HANDLE h_proc;
     HANDLE h_stdin_wr;
@@ -2737,6 +2738,27 @@ typedef struct {
     int ev_head;
     int ev_tail;
 } L2dChild;
+
+static void l2d_child_release(L2dChild *c) {
+    if (!c) return;
+    if (InterlockedDecrement(&c->refcount) != 0) return;
+    if (c->h_stdout_rd) {
+        CloseHandle(c->h_stdout_rd);
+        c->h_stdout_rd = NULL;
+    }
+    if (c->h_proc) {
+        CloseHandle(c->h_proc);
+        c->h_proc = NULL;
+    }
+    while (c->ev_head != c->ev_tail) {
+        free(c->evs[c->ev_head].name);
+        free(c->evs[c->ev_head].payload);
+        c->ev_head = (c->ev_head + 1) % L2D_EV_CAP;
+    }
+    free(c->reply_json);
+    DeleteCriticalSection(&c->cs);
+    free(c);
+}
 
 static void l2d_push_event_locked(L2dChild *c, char *name_owned, char *payload_owned) {
     int next = (c->ev_tail + 1) % L2D_EV_CAP;
@@ -2779,7 +2801,14 @@ static DWORD WINAPI l2d_reader_thread(LPVOID param) {
     size_t cap = 65536;
     char *buf = (char *)malloc(cap);
     size_t len = 0;
-    if (!buf) return 0;
+    if (!buf) {
+        EnterCriticalSection(&c->cs);
+        c->alive = 0;
+        WakeAllConditionVariable(&c->cv);
+        LeaveCriticalSection(&c->cs);
+        l2d_child_release(c);
+        return 0;
+    }
 
     char chunk[4096];
     DWORD got = 0;
@@ -2851,6 +2880,7 @@ static DWORD WINAPI l2d_reader_thread(LPVOID param) {
     }
     WakeAllConditionVariable(&c->cv);
     LeaveCriticalSection(&c->cs);
+    l2d_child_release(c);
     return 0;
 }
 
@@ -2918,6 +2948,7 @@ int32_t huiyu_shell_l2d_start(const uint8_t *exe_ptr, int32_t exe_len, uint64_t 
         if (h_job) CloseHandle(h_job);
         return -5;
     }
+    c->refcount = 1;
     c->h_job = h_job;
     c->h_proc = pi.hProcess;
     c->h_stdin_wr = in_wr;
@@ -2925,7 +2956,11 @@ int32_t huiyu_shell_l2d_start(const uint8_t *exe_ptr, int32_t exe_len, uint64_t 
     c->alive = 1;
     InitializeCriticalSection(&c->cs);
     InitializeConditionVariable(&c->cv);
+    InterlockedIncrement(&c->refcount);
     c->h_thread = CreateThread(NULL, 0, l2d_reader_thread, c, 0, NULL);
+    if (!c->h_thread) {
+        InterlockedDecrement(&c->refcount);
+    }
 
     *out_handle = (uint64_t)(uintptr_t)c;
     return (int32_t)pi.dwProcessId;
@@ -3042,33 +3077,28 @@ void huiyu_shell_l2d_stop(uint64_t handle) {
         c->h_stdin_wr = NULL;
     }
     if (c->h_proc) {
-        WaitForSingleObject(c->h_proc, 1200);
+        if (WaitForSingleObject(c->h_proc, 1200) != WAIT_OBJECT_0) {
+            TerminateProcess(c->h_proc, 1);
+            WaitForSingleObject(c->h_proc, 500);
+        }
     }
     if (c->h_job) {
         CloseHandle(c->h_job);
         c->h_job = NULL;
     }
     if (c->h_stdout_rd) {
-        CloseHandle(c->h_stdout_rd);
-        c->h_stdout_rd = NULL;
+        CancelIoEx(c->h_stdout_rd, NULL);
     }
     if (c->h_thread) {
-        WaitForSingleObject(c->h_thread, 1500);
+        DWORD w = WaitForSingleObject(c->h_thread, 3000);
         CloseHandle(c->h_thread);
         c->h_thread = NULL;
+        if (w == WAIT_TIMEOUT && c->h_stdout_rd) {
+            CancelIoEx(c->h_stdout_rd, NULL);
+        }
     }
-    if (c->h_proc) {
-        CloseHandle(c->h_proc);
-        c->h_proc = NULL;
-    }
-    while (c->ev_head != c->ev_tail) {
-        free(c->evs[c->ev_head].name);
-        free(c->evs[c->ev_head].payload);
-        c->ev_head = (c->ev_head + 1) % L2D_EV_CAP;
-    }
-    free(c->reply_json);
-    DeleteCriticalSection(&c->cs);
-    free(c);
+    // Release caller's reference; if reader thread timed out, it safely tears down L2dChild on exit.
+    l2d_child_release(c);
 }
 
 // ---------------------------------------------------------------------------

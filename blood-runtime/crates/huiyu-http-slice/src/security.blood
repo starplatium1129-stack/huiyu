@@ -206,8 +206,28 @@ pub struct SecurityCheckPass {
     pub desktop_secret_present: bool
 }
 
+priv fn security_is_model_family_data_plane(path: str, family_prefix: str) -> bool {
+    if !path.starts_with(family_prefix) {
+        return false
+    }
+    let rest = path[family_prefix.len()..path.len()].clone()
+    rest == "status"
+        || rest.starts_with("status?")
+        || rest.starts_with("jobs/")
+        || rest.starts_with("requests/")
+}
+
 priv fn security_is_remote_data_plane_path(path: str) -> bool {
     if path.starts_with("/api/muse/") || path == "/api/muse" {
+        return true
+    }
+    if security_is_model_family_data_plane(path, "/api/anima/")
+        || security_is_model_family_data_plane(path, "/api/moss/")
+        || security_is_model_family_data_plane(path, "/api/qwen/")
+        || security_is_model_family_data_plane(path, "/api/creative/")
+        || security_is_model_family_data_plane(path, "/api/keyframe/")
+        || security_is_model_family_data_plane(path, "/api/manga/")
+    {
         return true
     }
     if path.starts_with("/api/remote/v1/") {
