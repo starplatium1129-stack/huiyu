@@ -182,6 +182,7 @@ priv fn mime_for_path(path: str) -> str {
 @derive(Eq, Show)
 pub struct StaticServeReq {
     pub path: str
+    pub query: str = ""
     pub accept_encoding: str = ""
     pub if_none_match: str = ""
     pub range_header: str = ""
@@ -501,9 +502,23 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req: StaticServeReq) -> O
     }
     if clean.starts_with("scene-showcase/") {
         let rel = clean[15u64..clean.len()].clone()
-        if try_read_static_file_ex(cfg.showcase_root, rel, false, req) is .Some(r) { return .Some(r) }
-        if try_read_static_file_ex(cfg.showcase_fallback_root, rel, false, req) is .Some(r) { return .Some(r) }
-        return .None
+        let is_ver_asset = (rel.starts_with("thumbs/") || rel.starts_with("images/")) && showcase_has_version_param(req.query)
+        let res_opt: Option<http.Response> = match try_read_static_file_ex(cfg.showcase_root, rel, is_ver_asset, req) {
+            .Some(r) => .Some(move r)
+            .None => try_read_static_file_ex(cfg.showcase_fallback_root, rel, is_ver_asset, req)
+        }
+        if rel == "manifest.json" {
+            return match move res_opt {
+                .Some(r) => .Some(http.Response {
+                    status: r.status,
+                    content_type: r.content_type,
+                    headers: "${r.headers}X-Huiyu-Preview-Support: 1\r\nAccess-Control-Expose-Headers: ETag, X-Huiyu-Preview-Support\r\n",
+                    body: move r.body,
+                })
+                .None => .None
+            }
+        }
+        return res_opt
     }
     if clean.starts_with("character-references/") {
         let rel = clean[21u64..clean.len()].clone()
@@ -541,13 +556,13 @@ const ROUTE_STATIC_HEAD_SHOWCASE_IMG: u32 = 10506u32
 pub service StaticDist {
     fn try_serve(req_path: str) -> Option<http.Response>
     fn try_serve_req(req: StaticServeReq) -> Option<http.Response>
-    fn resolve_showcase_image(rel: str) -> Option<str>
+    fn resolve_showcase_image(rel: str) -> Option<(str, u64, u64)>
 }
 
 pub layer StaticDist.None: StaticDist {
     fn try_serve(_req_path: str) -> Option<http.Response> { .None }
     fn try_serve_req(_req: StaticServeReq) -> Option<http.Response> { .None }
-    fn resolve_showcase_image(_rel: str) -> Option<str> { .None }
+    fn resolve_showcase_image(_rel: str) -> Option<(str, u64, u64)> { .None }
 }
 
 pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
@@ -557,7 +572,7 @@ pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs, huiyu_n
     fn try_serve_req(req: StaticServeReq) -> Option<http.Response> {
         serve_from_assets_cfg(StaticAssetsConfig { dist_root: dist_root.clone() }, req)
     }
-    fn resolve_showcase_image(_rel: str) -> Option<str> { .None }
+    fn resolve_showcase_image(_rel: str) -> Option<(str, u64, u64)> { .None }
 }
 
 pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
@@ -567,18 +582,18 @@ pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.F
     fn try_serve_req(req: StaticServeReq) -> Option<http.Response> {
         serve_from_assets_cfg(cfg, req)
     }
-    fn resolve_showcase_image(rel: str) -> Option<str> {
+    fn resolve_showcase_image(rel: str) -> Option<(str, u64, u64)> {
         if !is_safe_asset_rel_path(rel) { return .None }
         if !cfg.showcase_root.is_empty() {
             let p1 = std.path.join(cfg.showcase_root, rel)
-            if huiyu_net_ffi.NetRuntime.file_stat_mtime(p1) is .Some(_) {
-                return .Some(p1)
+            if huiyu_net_ffi.NetRuntime.file_stat_mtime(p1) is .Some((sz, mt)) {
+                return .Some((p1, sz, mt))
             }
         }
         if !cfg.showcase_fallback_root.is_empty() {
             let p2 = std.path.join(cfg.showcase_fallback_root, rel)
-            if huiyu_net_ffi.NetRuntime.file_stat_mtime(p2) is .Some(_) {
-                return .Some(p2)
+            if huiyu_net_ffi.NetRuntime.file_stat_mtime(p2) is .Some((sz, mt)) {
+                return .Some((p2, sz, mt))
             }
         }
         .None
@@ -773,11 +788,19 @@ pub fn parse_showcase_preview_width(query: str) -> Option<u32> {
     }
 }
 
+pub fn showcase_has_version_param(query: str) -> bool {
+    if ws_query_param(query, "v") is .Some(raw) {
+        return !raw.trim().is_empty()
+    }
+    false
+}
+
 pub struct ShowcasePreviewResizePlan {
     pub file_path: str
     pub req_width: u32
     pub etag: str
     pub head_only: bool
+    pub immutable: bool
 }
 
 pub enum ShowcasePreviewFastOutcome {
@@ -786,8 +809,9 @@ pub enum ShowcasePreviewFastOutcome {
     NeedResize(ShowcasePreviewResizePlan)
 }
 
-pub fn showcase_preview_headers(etag: str, provided_width: u32) -> str {
-    "Cache-Control: private, no-cache\r\nETag: ${etag}\r\nX-Huiyu-Preview-Width: ${provided_width}\r\nAccess-Control-Expose-Headers: ETag, X-Huiyu-Preview-Width\r\n"
+pub fn showcase_preview_headers(etag: str, provided_width: u32, immutable: bool) -> str {
+    let cc = if immutable { "private, max-age=604800, immutable" } else { "private, no-cache" }
+    "Cache-Control: ${cc}\r\nETag: ${etag}\r\nX-Huiyu-Preview-Width: ${provided_width}\r\nAccess-Control-Expose-Headers: ETag, X-Huiyu-Preview-Width\r\n"
 }
 
 /// Fast-path handler for `GET/HEAD /scene-showcase/images/<file>?preview=<W>`:
@@ -808,31 +832,43 @@ pub fn try_showcase_preview_fast(
     if !is_safe_asset_rel_path(rel) {
         return .Ready(http.Response.error_json(400u16, "BAD_ASSET_PATH", "invalid showcase preview path"))
     }
-    let .Some(full_path) = StaticDist.resolve_showcase_image(rel) else { return .NotPreview }
-    let .Some((total_size, mtime)) = huiyu_net_ffi.NetRuntime.file_stat_mtime(full_path) else {
-        return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "showcase image not found"))
-    }
+    let .Some((full_path, total_size, mtime)) = StaticDist.resolve_showcase_image(rel) else { return .NotPreview }
     if total_size == 0u64 || total_size > 33_554_432u64 {
         return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "showcase image size out of bounds"))
     }
+    let immutable = showcase_has_version_param(query)
     let etag = "\"hy-prev-${total_size}-${mtime}-${req_w}\""
     let mime = mime_for_path(rel)
     if !if_none_match.is_empty() && if_none_match.trim() == etag {
+        let cc = if immutable { "private, max-age=604800, immutable" } else { "private, no-cache" }
         return .Ready(http.Response {
             status: 304u16,
             content_type: mime,
-            headers: "Cache-Control: private, no-cache\r\nETag: ${etag}\r\nAccess-Control-Expose-Headers: ETag, X-Huiyu-Preview-Width\r\n",
+            headers: "Cache-Control: ${cc}\r\nETag: ${etag}\r\nAccess-Control-Expose-Headers: ETag, X-Huiyu-Preview-Width\r\n",
             body: http.Body.Bytes([]),
         })
     }
 
-    // Single-read optimization: for GET on files <= 2 MiB (covers 100% of showcase JPEGs),
-    // read once from OS page cache; for HEAD or larger files, read only the first 64 KiB header.
-    let read_full_inline = !head_only && total_size <= 2_097_152u64
+    // Case B downscale fast-offload: for GET requests with req_w < 1120, skip reactor-side
+    // file open/read completely so concurrent batches never serialize 12 CreateFileW syscalls
+    // on the reactor thread; workers open once in parallel and handle passthrough if orig_w <= req_w.
+    if !head_only && req_w < 1120u32 {
+        return .NeedResize(ShowcasePreviewResizePlan {
+            file_path: full_path,
+            req_width: req_w,
+            etag,
+            head_only,
+            immutable,
+        })
+    }
+
+    // Read full file inline when Case A passthrough is expected (req_w >= 1120);
+    // for HEAD requests, read only a 16 KiB header window on the reactor.
+    let read_full_inline = !head_only && req_w >= 1120u32 && total_size <= 2_097_152u64
     let probe_bytes: Vec<u8> = if read_full_inline {
         try { std.sys.Fs.read(full_path)? } catch { std.sys.IoError { .. } => return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "read failed")) }
     } else {
-        let cap = if total_size < 65536u64 { total_size } else { 65536u64 }
+        let cap = if total_size < 16384u64 { total_size } else { 16384u64 }
         try {
             let (chunk, _) = huiyu_net_ffi.NetRuntime.read_file_range(full_path, 0u64, cap)?
             chunk
@@ -843,7 +879,7 @@ pub fn try_showcase_preview_fast(
 
     if probe_image_header(probe_bytes.view_of()) is .Some(hdr) {
         if hdr.width > 0u32 && hdr.width <= req_w && hdr.orientation == 1u8 && !hdr.has_icc {
-            let hdrs = showcase_preview_headers(etag, hdr.width)
+            let hdrs = showcase_preview_headers(etag, hdr.width, immutable)
             if head_only {
                 return .Ready(http.Response {
                     status: 200u16,
@@ -878,6 +914,7 @@ pub fn try_showcase_preview_fast(
         req_width: req_w,
         etag,
         head_only,
+        immutable,
     })
 }
 
@@ -931,9 +968,12 @@ pub fn handle_static_route(
     let ae = req.header("accept-encoding") ?? ""
     let inm = req.header("if-none-match") ?? ""
     let rng = req.header("range") ?? ""
+    let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+    let q_str = q_opt ?? ""
     if meta.route_id == ROUTE_STATIC_ROOT || meta.route_id == ROUTE_STATIC_HEAD_ROOT {
         let sreq = StaticServeReq {
             path: "/",
+            query: q_str,
             accept_encoding: ae,
             if_none_match: inm,
             range_header: rng,
@@ -950,6 +990,7 @@ pub fn handle_static_route(
         let rel_path = if file.starts_with("/") { "scene-showcase/images${file}" } else { "scene-showcase/images/${file}" }
         let sreq = StaticServeReq {
             path: rel_path,
+            query: q_str,
             accept_encoding: ae,
             if_none_match: inm,
             range_header: rng,
@@ -968,6 +1009,7 @@ pub fn handle_static_route(
         }
         let sreq = StaticServeReq {
             path: rel,
+            query: q_str,
             accept_encoding: ae,
             if_none_match: inm,
             range_header: rng,
@@ -1033,6 +1075,11 @@ test "showcase_preview_width_and_header_probe_invariants" (seed: u64, mut random
     assert parse_showcase_preview_width("preview=1680") == .Some(1680u32)
     assert parse_showcase_preview_width("preview=999") == .None
     assert parse_showcase_preview_width("v=123") == .None
+    assert showcase_has_version_param("v=123&preview=1280")
+    assert !showcase_has_version_param("preview=1280")
+    assert !showcase_has_version_param("v=&preview=1280")
+    assert showcase_preview_headers("\"e\"", 1216u32, true).contains("immutable")
+    assert showcase_preview_headers("\"e\"", 1216u32, false).contains("no-cache")
 
     // Minimal SOF2 1216x832 progressive JPEG header
     let jpg: [u8; 16] = [

@@ -6,6 +6,22 @@ namespace huiyu_sd_cpp_ffi
 pub const SD_STATUS_OK: i32 = 0i32
 pub const SD_STATUS_CANCELLED: i32 = 10i32
 
+pub shareable extern service PreviewNative {
+    fn render_sync(
+        file_path: std.ffi.CStr,
+        max_width: u32,
+        quality: i32,
+        @ptr mut out_buf: [u8],
+        out_cap: u64,
+        @ptr mut out_meta_2: [u64],
+    ) -> i32 = "huiyu_sd_preview_render_sync"
+    fn take_tls(
+        @ptr mut out_buf: [u8],
+        out_cap: u64,
+        @ptr mut out_len: [u64],
+    ) -> i32 = "huiyu_sd_preview_take_tls"
+}
+
 pub extern service SdCppNative {
     fn shm_create(map_name: std.ffi.CStr, ev_name: std.ffi.CStr, pixel_bytes: u64, @ptr mut out_handle: [u64]) -> i32 = "huiyu_sd_shm_create"
     fn shm_open(map_name: std.ffi.CStr, ev_name: std.ffi.CStr, pixel_bytes: u64, @ptr mut out_handle: [u64]) -> i32 = "huiyu_sd_shm_open"
@@ -206,23 +222,6 @@ pub extern service SdCppNative {
         @ptr mut out_w: [u32],
         @ptr mut out_h: [u32],
     ) -> i32 = "huiyu_sd_decode_jpeg_rgb8"
-    fn preview_async_start(
-        file_path: std.ffi.CStr,
-        max_width: u32,
-        quality: i32,
-        @ptr mut out_handle: [u64],
-    ) -> i32 = "huiyu_sd_preview_async_start"
-    fn preview_async_poll(
-        handle: u64,
-        @ptr mut out_u64_3: [u64],
-    ) -> i32 = "huiyu_sd_preview_async_poll"
-    fn preview_async_take(
-        handle: u64,
-        @ptr mut out_buf: [u8],
-        out_cap: u64,
-        @ptr mut out_len: [u64],
-    ) -> i32 = "huiyu_sd_preview_async_take"
-    fn preview_async_close(handle: u64) = "huiyu_sd_preview_async_close"
     fn encode_png_rgb8_alloc(
         @ptr rgb: [u8],
         width: u32,

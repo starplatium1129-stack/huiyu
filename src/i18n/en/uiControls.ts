@@ -34,6 +34,4 @@ export default {
   compareLoadFailed: 'Unable to load {label}',
   compareLoading: 'Loading {label}…',
   compareNoImage: 'No image available for {label}',
-
-  previewUnavailable: 'Preview unavailable',
 } satisfies Readonly<Record<UiControlsMessageKey, string>>

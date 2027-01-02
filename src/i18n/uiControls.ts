@@ -40,9 +40,6 @@ const messages = {
   compareLoadFailed: '{label}暂时无法读取',
   compareLoading: '正在读取{label}…',
   compareNoImage: '{label}暂无可用图片',
-
-  // ShowcasePreviewSource
-  previewUnavailable: '样张预览暂不可用',
 } as const
 
 export type UiControlsMessageKey = keyof typeof messages

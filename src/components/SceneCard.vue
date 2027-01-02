@@ -8,7 +8,7 @@
   >
     <div class="sc-band">
       <ShowcasePreviewSource :src="thumbSource" :full-src="imageUrl" :fit="completePreview ? 'contain' : 'cover'"
-        :responsive-landscape="completePreview && mode === 'grid'"
+        responsive-landscape
         v-slot="{ image: thumbImage, loaded: thumbLoaded, failed: thumbFailed, preview, previewReady }" @load="measurePreview">
       <div v-if="thumbId && thumbImage.src" class="sc-thumb-skeleton" :class="{ visible: !thumbLoaded && !thumbFailed }" aria-hidden="true"></div>
       <img

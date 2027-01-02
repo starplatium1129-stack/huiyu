@@ -34,6 +34,4 @@ export default {
   compareLoadFailed: '{label}を読み込めませんでした',
   compareLoading: '{label}を読み込み中…',
   compareNoImage: '{label}の画像がありません',
-
-  previewUnavailable: 'プレビューは利用できません',
 } satisfies Readonly<Record<UiControlsMessageKey, string>>

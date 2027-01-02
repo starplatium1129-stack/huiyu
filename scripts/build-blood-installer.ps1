@@ -48,7 +48,7 @@ if (-not $SkipBuild) {
     Write-Host "[Production Blood] Building Blood gateway & desktop shell..." -ForegroundColor Cyan
     Push-Location $BloodRoot
     try {
-        blood build --release --lto thin crates/huiyu-http-slice -o target/bench/huiyu_http_slice.exe
+        blood build --release --opt 3 --lto thin crates/huiyu-http-slice -o target/bench/huiyu_http_slice.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_http_slice failed" }
         blood build --release --lto thin crates/huiyu-desktop-shell -o target/bench/huiyu_desktop_shell.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_desktop_shell failed" }

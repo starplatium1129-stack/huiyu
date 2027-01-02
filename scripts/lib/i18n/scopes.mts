@@ -261,7 +261,6 @@ export const completed: readonly string[] = [
   'src/components/director/HistoryRestoreNotice.vue',
   'src/components/director/usePromptCompareActions.ts',
   'src/components/studio/useGuidedKeyframes.ts',
-  'src/components/showcase/ShowcasePreviewSource.vue',
   'src/components/visual/ImageCompareSlider.vue',
   // P1 Batch 3: top-level small/medium components (excluding brand mark BrandLogo.vue,
   //   decorative seal AppLayout.vue, and backend label marker LocalSetupAutomation.vue).

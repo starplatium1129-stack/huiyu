@@ -10,6 +10,7 @@ Package {
         symbols: ["huiyu_sd_*"]
         windows: Link {
             c_sources: ["src/sd_cpp_shim.c"]
+            c_flags: ["-O3"]
             libs: ["kernel32"]
         }
     }

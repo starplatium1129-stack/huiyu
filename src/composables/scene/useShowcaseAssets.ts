@@ -2,6 +2,7 @@ import { showcaseText as t } from '@/i18n/showcase'
 import { computed, markRaw, onActivated, onDeactivated, onScopeDispose, readonly, ref, shallowRef, watch } from 'vue'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { readResponse } from '@/api/client'
+import { markShowcasePreviewSupported } from '@/components/showcase/ShowcasePreviewSource.vue'
 import { canonicalShowcaseId, parseShowcaseManifest, showcasePreviewDimensions, type ShowcaseEntry } from '@/utils/showcaseManifest'
 
 // Keep catalogue identity across page visits, without retaining images or page instances.
@@ -87,6 +88,9 @@ async function readCatalogue(signal: AbortSignal, fresh: boolean, refreshImages:
       signal.throwIfAborted()
       return null // Some static hosts allow GET only.
     })
+    if (head?.ok && head.headers.get('X-Huiyu-Preview-Support') === '1' && source) {
+      markShowcasePreviewSupported(source)
+    }
     if (head?.ok && head.headers.get('etag') === previous.etag) {
       signal.throwIfAborted()
       if (source !== identity || !snapshot) throw new DOMException(t('sampleSourceChanged'), 'AbortError')
@@ -95,6 +99,9 @@ async function readCatalogue(signal: AbortSignal, fresh: boolean, refreshImages:
     }
   }
   const response = await runtimeFetch(fresh ? path + '&refresh=1' : path, { signal, cache: 'no-cache' })
+  if (response.ok && response.headers.get('X-Huiyu-Preview-Support') === '1' && source) {
+    markShowcasePreviewSupported(source)
+  }
   const raw = await readResponse(response, signal)
   if (source !== identity) throw new DOMException(t('sampleSourceChanged'), 'AbortError')
   if (revision < publishedRequest) {
