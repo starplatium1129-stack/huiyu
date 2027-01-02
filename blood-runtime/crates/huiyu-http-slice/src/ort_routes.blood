@@ -362,11 +362,46 @@ pub service OrtService {
     fn status() -> OrtStatusResponse
     fn run_manga_line(req: OrtMangaLineRequest) -> OrtMangaLineResponse fails { huiyu_ort_ffi.OrtError }
     fn run_pixai_tag(req: OrtPixaiTagRequest) -> OrtPixaiTagResponse fails { huiyu_ort_ffi.OrtError }
+    fn run_pixai_tag_rgb(
+        rgb: [u8],
+        width: u32,
+        height: u32,
+        threshold: f64,
+        runtime_dir: str,
+        model_path: str,
+        tags_path: str,
+    ) -> huiyu_ort_ffi.PixaiRankResult fails { huiyu_ort_ffi.OrtError }
     fn run_clipseg_mask(req: OrtClipsegMaskRequest) -> OrtClipsegMaskResponse fails { huiyu_ort_ffi.OrtError }
     fn run_clipseg_mask_rgb(req: OrtClipsegRgbInput, rgb: [u8]) -> OrtClipsegRgbOutput fails { huiyu_ort_ffi.OrtError }
     fn load_pixai_tags_cached(tags_path: str) -> huiyu_ort_ffi.PixaiTags fails { huiyu_ort_ffi.OrtError }
     fn load_clipseg_tokenizer_cached(tok_dir: str) -> huiyu_ort_ffi.ClipBpeTokenizer fails { huiyu_ort_ffi.OrtError }
     fn unload_all() -> OrtUnloadResponse
+}
+
+priv fn load_pixai_tags_cached_with_store(
+    store: std.sync.Shared<std.sync.Mutex<OrtStore>>,
+    tags_path: str,
+) -> huiyu_ort_ffi.PixaiTags needs { std.sys.Fs } fails { huiyu_ort_ffi.OrtError } {
+    if tags_path.trim().is_empty() {
+        fail huiyu_ort_ffi.OrtError.invalid("tagsPath 不能为空")
+    }
+    std.sync.Shared.with_mutex(store) { mut st =>
+        if st.pixai_tags_path == tags_path {
+            if st.pixai_tags is .Some(t) {
+                return t.clone()
+            }
+        }
+        let raw_tags = try {
+            std.sys.Fs.read_text(tags_path)?
+        } catch {
+            std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.invalid("无法读取 tags.json：${tags_path}")
+            std.Malformed { .. } => fail huiyu_ort_ffi.OrtError.bad_output("tags.json 含非法 UTF-8")
+        }
+        let parsed = huiyu_ort_ffi.parse_pixai_tags_json(raw_tags)?
+        st.pixai_tags = .Some(parsed.clone())
+        st.pixai_tags_path = tags_path.clone()
+        parsed
+    }
 }
 
 priv fn run_clipseg_mask_rgb_with_store(
@@ -485,26 +520,7 @@ pub layer OrtService.Live: OrtService needs { std.sys.Fs, huiyu_gpu_ffi.GpuRunti
     }
 
     fn load_pixai_tags_cached(tags_path: str) -> huiyu_ort_ffi.PixaiTags fails { huiyu_ort_ffi.OrtError } {
-        if tags_path.trim().is_empty() {
-            fail huiyu_ort_ffi.OrtError.invalid("tagsPath 不能为空")
-        }
-        std.sync.Shared.with_mutex(store) { mut st =>
-            if st.pixai_tags_path == tags_path {
-                if st.pixai_tags is .Some(t) {
-                    return t.clone()
-                }
-            }
-            let raw_tags = try {
-                std.sys.Fs.read_text(tags_path)?
-            } catch {
-                std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.invalid("无法读取 tags.json：${tags_path}")
-                std.Malformed { .. } => fail huiyu_ort_ffi.OrtError.bad_output("tags.json 含非法 UTF-8")
-            }
-            let parsed = huiyu_ort_ffi.parse_pixai_tags_json(raw_tags)?
-            st.pixai_tags = .Some(parsed.clone())
-            st.pixai_tags_path = tags_path.clone()
-            parsed
-        }
+        load_pixai_tags_cached_with_store(store, tags_path)?
     }
 
     fn load_clipseg_tokenizer_cached(tok_dir: str) -> huiyu_ort_ffi.ClipBpeTokenizer fails { huiyu_ort_ffi.OrtError } {
@@ -648,6 +664,55 @@ pub layer OrtService.Live: OrtService needs { std.sys.Fs, huiyu_gpu_ffi.GpuRunti
             active_leases: stats.active_leases,
             result: ranked,
         }
+    }
+
+    fn run_pixai_tag_rgb(
+        rgb: [u8],
+        width: u32,
+        height: u32,
+        threshold: f64,
+        runtime_dir: str,
+        model_path: str,
+        tags_path: str,
+    ) -> huiyu_ort_ffi.PixaiRankResult fails { huiyu_ort_ffi.OrtError } {
+        if threshold < 0.01 || threshold > 0.99 {
+            fail huiyu_ort_ffi.OrtError.invalid("threshold 须位于 [0.01, 0.99]")
+        }
+        let lease = try {
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Interrogate, 1610612736u64)?
+        } catch {
+            huiyu_gpu_ffi.GpuError { message, .. } => fail huiyu_ort_ffi.OrtError.runtime("显存租约申请失败：${message}")
+        }
+        defer huiyu_gpu_ffi.VramLease.release(move lease)
+        let jid = huiyu_ort_ffi.OrtRuntime.submit_pixai_async(
+            huiyu_ort_ffi.OrtAsyncJobSpec {
+                runtime_dir: runtime_dir.clone(),
+                model_path: model_path.clone(),
+                pref: .WebGpuThenCpu,
+                width,
+                height,
+            },
+            rgb,
+        )?
+        let done = huiyu_ort_ffi.OrtRuntime.wait_async(jid, 120000u32)
+        if !done {
+            let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(jid)
+            huiyu_ort_ffi.OrtRuntime.discard_async(jid)
+            fail huiyu_ort_ffi.OrtError.runtime("PixAI 推理等待超时")
+        }
+        let poll = huiyu_ort_ffi.OrtRuntime.poll_async(jid)
+        if poll.state == .Cancelled {
+            huiyu_ort_ffi.OrtRuntime.discard_async(jid)
+            fail huiyu_ort_ffi.OrtError.cancelled()
+        }
+        if poll.state != .Completed {
+            huiyu_ort_ffi.OrtRuntime.discard_async(jid)
+            let msg = if poll.error.is_empty() { "ONNX 推理失败" } else { poll.error }
+            fail huiyu_ort_ffi.OrtError.runtime(msg)
+        }
+        let logits = huiyu_ort_ffi.OrtRuntime.take_f32_async(jid, huiyu_ort_ffi.PIXAI_CLASSES)?
+        let tags = load_pixai_tags_cached_with_store(store, tags_path)?
+        huiyu_ort_ffi.rank_pixai_logits(tags, logits.view_of(), threshold)?
     }
 
     fn run_clipseg_mask_rgb(req: OrtClipsegRgbInput, rgb: [u8]) -> OrtClipsegRgbOutput fails { huiyu_ort_ffi.OrtError } {

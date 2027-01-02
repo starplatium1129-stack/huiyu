@@ -12,7 +12,7 @@
         @cancel.prevent="closeRoomPanel" @close="onRoomPanelClosed" @click="closeRoomPanelFromBackdrop">
         <!-- Keep conditional content separate from Reka's sibling portal anchors. -->
         <div class="room-panel-content">
-        <AsyncPanel v-if="roomPanel && roomPanel !== 'settings'" :key="roomPanelGeneration" :loader="roomToolLoaders[roomPanel]" :label="cs(roomPanelLabels[roomPanel])">
+        <AsyncPanel v-if="roomPanel" :key="roomPanelGeneration" :loader="roomToolLoaders[roomPanel]" :label="cs(roomPanelLabels[roomPanel])">
           <template #default="{ component }">
             <component :is="component" v-if="roomPanel === 'archive'" :storage="storage" :active-char="activeChar"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel" @notice="(message: string, kind?: 'info' | 'warning' | 'error') => setError(message, kind || 'info', 4500)" />
@@ -41,6 +41,31 @@
             <component :is="component" v-else-if="roomPanel === 'voice'" :character-id="activeChar"
               :character-name="currentCharacter.name" :character-voice="currentCharacter.voice"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel" @changed="onVoiceConfigChanged" />
+            <component :is="component" v-else-if="roomPanel === 'settings'"
+              :active-char="activeChar" :chat-provider="chatProvider" :chat-ready="chatReady" :busy="busy"
+              :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText" :checking-muse="checkingMuse"
+              :chat-gpt="chatGpt" :ollama-online="ollamaOnline" :local-status-text="localStatusText" :checking-local="checkingChatStatus"
+              :models="models" :current-model="currentModel" :reasoning="reasoning" :companion-tools="companionTools" :web-search-enabled="webSearchEnabled"
+              :api-settings-open="apiSettingsOpen" :api-vendor="apiVendor" :api-base-url="apiBaseUrl" :api-model="apiModel" :api-key="apiKey"
+              :credentials-loading="storage.credentialsLoading.value" :api-config-hint="apiConfigHint"
+              :use-host-config="useHostConfig" :host-api-configured="hostApiConfigured" :host-api-model="hostApiModel" :host-api-base-url="hostApiBaseUrl"
+              :api-configured="apiConfigured" :has-character-voice="Boolean(currentCharacter.voice)" :auto-voice="autoVoice" :volume="volume"
+              :voice-engine-summary="voiceEngineSummary" :voice-capability-label="cs(voiceCapabilityText)"
+              :speech-settings-open="speechSettingsOpen" :room-background-entry="roomBackground.entry.value" :room-background-missing="roomBackground.imageMissing.value"
+              :card-import-locked="cardImportLocked"
+              @vue:mounted="focusRoomPanel" @close="closeRoomPanel"
+              @set-provider="setChatProvider" @update:current-model="currentModel = $event"
+              @refresh-local="refreshChatStatus" @refresh-muse="refreshMuseStatus"
+              @toggle-api-settings="apiSettingsOpen = !apiSettingsOpen"
+              @update:api-vendor="apiVendor = $event" @update:api-base-url="apiBaseUrl = $event" @update:api-model="apiModel = $event" @update:api-key="apiKey = $event"
+              @save-api="saveApiSettings" @clear-api-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh"
+              @reasoning-change="onReasoningChange" @update:web-search-enabled="webSearchEnabled = $event" @update:companion-tools="companionTools = $event"
+              @update:auto-voice="autoVoice = $event; onAutoVoiceChange()" @update:volume="volume = $event; onVolumeChange()"
+              @open-voice="openRoomPanel('voice')" @update:speech-settings-open="speechSettingsOpen = $event"
+              @focus-speech-popover="focusSpeechPopover" @return-speech-focus="returnSpeechFocus"
+              @focus-speech-settings="focusSpeechSettings" @speech-settings-saved="onSpeechSettingsSaved"
+              @toggle-background="toggleCurrentRoomBackground($event)" @clear-background="clearCurrentRoomBackground"
+              @import-card="cardFile?.click()" @card-dragover="cardImport.dragOver" @card-drop="cardImport.drop" />
           </template>
           <template #feedback="{ failed, retried, retry, reload }">
             <section class="room-tool-panel room-panel-loading" aria-labelledby="roomPanelLoadingTitle">
@@ -52,70 +77,6 @@
             </section>
           </template>
         </AsyncPanel>
-        <section v-else-if="roomPanel === 'settings'" class="room-chat-settings chat-page room-tool-panel" aria-labelledby="roomChatSettingsTitle">
-          <header class="room-tool-heading"><h2 id="roomChatSettingsTitle">{{ c('settings') }}</h2><button class="btn btn-quiet btn-icon" type="button" :aria-label="c('closeSettings')" @click="closeRoomPanel"><ArchiveIcon name="close" /></button></header>
-          <div class="room-tool-body">
-            <AsyncPanel :loader="loadChatModelControls" :label="c('modelSettings')" v-slot="{ component }"><component :is="component" :chat-provider="chatProvider" :busy="busy"
-              :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText"
-              :checking-muse="checkingMuse" @refresh-muse="refreshMuseStatus" :chat-gpt="chatGpt"
-              :ollama-online="ollamaOnline" :local-status-text="localStatusText" :checking-local="checkingChatStatus"
-              :models="models" :current-model="currentModel" :reasoning="reasoning" :companion-tools="companionTools" :web-search-enabled="webSearchEnabled"
-              :api-settings-open="apiSettingsOpen" :use-host-config="useHostConfig" :host-api-model="hostApiModel" :host-api-base-url="hostApiBaseUrl"
-              :api-configured="apiConfigured" :api-model="apiModel" :api-base-url="apiBaseUrl"
-              @set-provider="setChatProvider" @refresh-local="refreshChatStatus"
-              @update:current-model="currentModel = $event" @reasoning-change="onReasoningChange" @update:companion-tools="companionTools = $event" @toggle-api-settings="apiSettingsOpen = !apiSettingsOpen">
-              <template #api-editor>
-                <AsyncPanel v-if="chatProvider === 'api' && apiSettingsOpen" :loader="loadChatApiSettings" :label="c('apiModelSettings')" v-slot="{ component: apiComponent }"><component :is="apiComponent"
-                  :vendor="apiVendor" :base-url="apiBaseUrl" :model="apiModel" :api-key="apiKey"
-                  :credentials-loading="storage.credentialsLoading.value" :busy="busy" :hint="apiConfigHint"
-                  :is-local-host="isLocalHost" :host-configured="hostApiConfigured" :host-model="hostApiModel"
-                  @update:vendor="apiVendor = $event" @update:base-url="apiBaseUrl = $event" @update:model="apiModel = $event" @update:api-key="apiKey = $event"
-                  @save="saveApiSettings" @clear-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh" /></AsyncPanel>
-              </template>
-              <template #after-provider>
-                <div class="room-settings-options">
-                  <ToggleSwitch v-if="supportsRoomTools(chatProvider) && isLocalHost" v-model="webSearchEnabled" :label="c('webSearch')">{{ c('webSearch') }}</ToggleSwitch>
-                  <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" :label="c('autoVoice')" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
-                    {{ c(currentCharacter.voice ? 'autoVoice' : 'autoVoiceUnavailable') }}
-                  </ToggleSwitch>
-                  <div class="room-volume"><span>{{ c('voiceVolume') }} <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" :aria-label="c('voiceVolume')" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
-                </div>
-                <div v-if="roomBackground.entry.value" class="room-settings-bg-card">
-                  <div class="room-settings-bg-head">
-                    <strong>{{ c('background') }}</strong>
-                    <span class="room-settings-bg-name">{{ roomBackground.entry.value.image.name }}</span>
-                  </div>
-                  <p v-if="roomBackground.imageMissing.value" class="room-settings-bg-warn" role="status">
-                    {{ c('backgroundMissing') }}
-                  </p>
-                  <div class="room-settings-bg-actions">
-                    <ToggleSwitch :model-value="roomBackground.entry.value.enabled" :label="c('showBackground')" @update:model-value="toggleCurrentRoomBackground($event)">
-                      {{ c('backgroundToggle') }}
-                    </ToggleSwitch>
-                    <button class="btn btn-quiet btn-sm" type="button" @click="clearCurrentRoomBackground">{{ c('resetBackground') }}</button>
-                  </div>
-                </div>
-                <div class="room-settings-voice">
-                  <span class="room-settings-voice-summary">{{ c('voiceSummary', { engine: voiceEngineSummary, status: cs(voiceCapabilityText) }) }}</span>
-                  <div class="room-settings-voice-actions">
-                    <button v-if="isLocalHost" class="btn btn-ghost btn-sm" type="button" @click="openRoomPanel('voice')">{{ c('setupVoice') }}</button>
-                    <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">{{ c('advancedVoiceControl') }}</RouterLink>
-                    <AsyncPanel class="room-speech-popover-loader" :loader="loadSpeechPopover" :label="c('micSettings')" v-slot="{ component: popoverComponent }">
-                    <component :is="popoverComponent" v-model:open="speechSettingsOpen" :label="c('micSettings')" side="top" prioritize-position content-class="chat-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover" @close-auto-focus="returnSpeechFocus">
-                      <template #trigger><button class="btn btn-ghost btn-sm" type="button">{{ c('microphone') }}</button></template>
-                      <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" :label="c('micSettings')" v-slot="{ component: speechComponent }"><component :is="speechComponent" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
-                    </component>
-                    </AsyncPanel>
-                    <button v-if="isLocalHost" class="btn btn-quiet btn-sm" type="button" :disabled="cardImportLocked" @click="cardFile?.click()" @dragover="cardImport.dragOver" @drop="cardImport.drop">
-                      <ArchiveIcon name="character" />{{ c('importCard') }}
-                    </button>
-                  </div>
-                </div>
-              </template>
-              <p v-if="supportsRoomTools(chatProvider) && isLocalHost" class="room-settings-meta-note">{{ c('thirdPartySearch') }}<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" :aria-label="c('sourceAndLicenseLink')">{{ c('sourceAndLicense') }}</a></p>
-            </component></AsyncPanel>
-          </div>
-        </section>
         </div>
       </dialog>
     </Teleport>
@@ -359,7 +320,6 @@ import { voiceEngineLabels } from '@/application/voice/enginePolicy'
 import { chatRoomText as c, chatRoomStatus as cs } from '@/i18n/chatRoom'
 import { chatViewFeedbackText as feedback } from '@/i18n/chatViewFeedback'
 import { drawingConversationStarter } from '@/application/chat/drawingConversationStarter'
-import { supportsRoomTools } from '@/config/chatApi'
 import { StudioSlider, ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import ConversationComposer from '@/components/ConversationComposer.vue'
@@ -391,10 +351,7 @@ import { useChatSpeechInteraction } from '@/composables/chat/useChatSpeechIntera
 import { copyText } from '@/utils/clipboard'
 import { buildChatExtraPayload, useChatAutoSummary } from '@/composables/chat/useChatAutoSummary'
 import {
-  loadChatApiSettings,
-  loadChatModelControls,
   loadChatReadingControls,
-  loadSpeechInputSettings,
   loadSpeechPopover,
   roomToolLoaders,
   useChatCardImport,

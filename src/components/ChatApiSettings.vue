@@ -401,17 +401,21 @@ function handleSubmit(event: Event) {
 </script>
 
 <style scoped>
-.api-settings { container:chat-api / inline-size; gap:var(--s-3); }
-.api-key-storage-inline { display:inline-flex; align-items:center; gap:4px; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; cursor:help; }
+.api-settings { container:chat-api / inline-size; display:grid; position:relative; gap:var(--s-3); min-width:0; margin:0; padding:0; border:0; background:transparent; }
+.api-field { display:grid; align-content:start; gap:var(--s-2); min-width:0; }
+.api-field > :is(span, label) { display:flex; align-items:center; gap:var(--s-2); color:var(--text-secondary); font:600 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
+.api-field small { color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.4; }
+.api-key-field { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--s-2); }
+.api-key-storage-inline { display:inline-flex; align-items:center; gap:4px; color:var(--text-secondary); font-size:var(--fs-label-xs); font-weight:400; cursor:help; }
 .api-key-storage-inline .archive-icon { width:12px; height:12px; }
 .api-secondary-group { display:grid; border-top:1px solid var(--border-soft); margin-top:var(--s-1); padding-top:var(--s-1); }
-.api-disclosure-meta { margin-inline-start:auto; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; font-family:var(--font-mono); }
+.api-disclosure-meta { margin-inline-start:auto; color:var(--text-secondary); font-size:var(--fs-label-xs); font-weight:400; font-family:var(--font-mono); }
 .api-disclosure-meta[data-error='true'] { color:var(--danger-text); font-family:var(--font-sans); }
 .api-disclosure-meta[data-active='true'] { color:var(--success-text); font-family:var(--font-sans); }
 .api-disclosure-meta + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .api-field-head { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); width:100%; }
 .api-field-label-group { display:inline-flex; align-items:center; gap:var(--s-1); }
-.api-help-dot { display:inline-grid; place-items:center; width:16px; height:16px; padding:0; border:1px solid var(--border-strong); border-radius:var(--r-pill); background:transparent; color:var(--text-muted); font-size:10px; line-height:1; cursor:help; }
+.api-help-dot { display:inline-grid; place-items:center; width:16px; height:16px; padding:0; border:1px solid var(--border-strong); border-radius:var(--r-pill); background:transparent; color:var(--text-secondary); font-size:10px; line-height:1; cursor:help; }
 .api-help-dot:hover, .api-help-dot:focus-visible { color:var(--text-primary); border-color:var(--text-secondary); outline:none; }
 .api-provider-head { min-height:20px; }
 .api-host-advanced { color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.5; border-top:1px solid var(--border-soft); }
@@ -427,7 +431,12 @@ function handleSubmit(event: Event) {
 .api-settings-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
 .api-status-stack { display:grid; gap:2px; min-width:0; flex:1 1 12rem; }
 .api-settings-buttons { display:flex; align-items:center; justify-content:flex-end; margin-inline-start:auto; }
-.api-guest-note { margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.5; }
+.api-guest-note, .api-host-hint { margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.5; }
+.api-host-hint { display:inline-flex; align-items:center; gap:var(--s-1); }
+.api-test-status { margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.5; overflow-wrap:anywhere; }
+.api-test-status[data-state="loading"] { color:var(--warning-text); }
+.api-test-status[data-state="success"] { color:var(--success-text); }
+.api-test-status[data-state="error"] { color:var(--danger-text); }
 .api-test-status[data-state="warning"] { color:var(--warning-text); }
 .api-field .api-address-error { color:var(--danger-text); }
 .api-field > label small { font-weight:400; }

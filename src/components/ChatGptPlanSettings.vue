@@ -221,10 +221,9 @@ onMounted(() => {
   gap: var(--s-3);
   width: 100%;
   min-inline-size: 0;
-  padding: var(--s-3);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-md);
-  background: var(--bg-surface);
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 .chatgpt-head {
   display: flex;

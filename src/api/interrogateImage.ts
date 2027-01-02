@@ -68,6 +68,29 @@ function interrogateFailure(status: number): string {
     : tApiRuntime('interrogateFailed')
 }
 
+/** Convert non-PNG browser images (JPEG/WebP) to PNG so the native PNG decoder never rejects them. */
+async function normalizeInterrogateBlob(file: Blob, signal: AbortSignal): Promise<Blob> {
+  if (file.type === 'image/png' || typeof createImageBitmap !== 'function' || typeof document === 'undefined') return file
+  let bitmap: ImageBitmap | null = null
+  try {
+    bitmap = await createImageBitmap(file)
+    signal.throwIfAborted()
+    const canvas = document.createElement('canvas')
+    canvas.width = bitmap.width
+    canvas.height = bitmap.height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return file
+    ctx.drawImage(bitmap, 0, 0)
+    const png = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'))
+    return png && png.size ? png : file
+  } catch (error) {
+    if (signal.aborted) throw error
+    return file
+  } finally {
+    bitmap?.close()
+  }
+}
+
 /** Both callers have checked readiness and own cancellation before reaching image I/O. */
 export async function interrogateImageFile(file: Blob, signal: AbortSignal,
   mode: InterrogateMode = 'tag', threshold = 0.17, assist = false,
@@ -77,7 +100,10 @@ export async function interrogateImageFile(file: Blob, signal: AbortSignal,
   if (file.size > 20 * 1024 * 1024) throw new Error(tApiRuntime('imageOver20Mb'))
   if (!file.type.startsWith('image/')) throw new Error(tApiRuntime('imagesOnly'))
   const query = new URLSearchParams({ mode, threshold: String(threshold) })
-  const personal = assist ? await (await import('./interrogateChatSettings')).interrogateRoomHeaders(signal, true) : {}
+  const [payload, personal] = await Promise.all([
+    normalizeInterrogateBlob(file, signal),
+    assist ? (await import('./interrogateChatSettings')).interrogateRoomHeaders(signal, true) : Promise.resolve({}),
+  ])
   signal.throwIfAborted()
   // Older runtimes only enable external assistance for assist=1. They
   // safely keep the local result instead of picking a provider on our behalf.
@@ -89,7 +115,7 @@ export async function interrogateImageFile(file: Blob, signal: AbortSignal,
   if (options.noCache) query.set('noCache', '1')
   const response = await runtimeFetch(`/api/interrogate/raw?${query}`, { method: 'POST', signal,
     ...(assist ? { redirect: 'error' } : {}),
-    headers: { 'Content-Type': 'application/octet-stream', ...personal }, body: file })
+    headers: { 'Content-Type': 'application/octet-stream', ...personal }, body: payload })
   const result = await readResult(response, signal, mode)
   if (assist && !result.assistUsed && !result.warning) {
     return { ...result, warning: tApiRuntime('assistFallbackWarning') }

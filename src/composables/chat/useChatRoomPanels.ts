@@ -19,9 +19,6 @@ import { tComposablesChat } from '@/i18n/composablesChat'
 type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'voice' | 'settings'
 
 // The local boundary mounts portal controls in the visible dialog and owns import recovery.
-export const loadChatModelControls = () => import('@/components/ChatModelControls.vue')
-export const loadChatApiSettings = () => import('@/components/ChatApiSettings.vue')
-export const loadSpeechInputSettings = () => import('@/components/SpeechInputSettings.vue')
 export const loadSpeechPopover = () => import('@/components/ui/StudioPopover.vue')
 export const loadChatReadingControls = () => import('@/components/ChatReadingControls.vue')
 
@@ -35,6 +32,7 @@ export const roomToolLoaders = {
   rp: () => import('@/components/ChatRpPanel.vue'),
   sprites: () => import('@/components/ChatCardSpritesPanel.vue'),
   voice: () => import('@/components/ChatVoiceConfigPanel.vue'),
+  settings: () => import('@/components/RoomChatSettingsPanel.vue'),
 }
 
 export const roomPanelLabels: Record<RoomPanel, string> = {
