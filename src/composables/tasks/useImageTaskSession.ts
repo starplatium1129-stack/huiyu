@@ -1,4 +1,4 @@
-import { computed, onScopeDispose, shallowRef } from 'vue'
+import { computed, onScopeDispose, shallowRef, toRaw } from 'vue'
 import { drawingPreviewUrl, nextDrawingProgress } from '@/utils/drawingFeedback'
 import type { TaskRecord, TaskSummary } from '../../../types/tasks'
 import type { AnimaPublicJob } from '@/types/anima'
@@ -199,9 +199,9 @@ export function createImageTaskArchiver(check: () => void, signal: AbortSignal) 
       const image = blob || await fetchImageTaskResult(task, signal, index); check()
       const bitmap = await createImageBitmap(image)
       const width = bitmap.width, height = bitmap.height; bitmap.close(); check()
-      const input = { ...task.input, ...task.metadata }, manga = task.kind === 'manga' || task.kind === 'lineart'
+      const input = JSON.parse(JSON.stringify({ ...toRaw(task.input), ...toRaw(task.metadata) })) as Record<string, unknown>, manga = task.kind === 'manga' || task.kind === 'lineart'
       const line = task.kind === 'lineart' || index === 1
-      const context = task.metadata.context as Record<string, unknown> | undefined
+      const context = input.context as Record<string, unknown> | undefined
       const source = parent ?? context?.mangaSource as Partial<ArtworkRecord> | undefined
       const record: ArtworkRecord = { id, timestamp: task.createdAt, image_url: '', favorite: false, version: 1,
         engine: manga ? 'manga-screen' : task.kind === 'moss' ? 'moss-image' : 'qwen-image', provider: 'native',
@@ -212,7 +212,7 @@ export function createImageTaskArchiver(check: () => void, signal: AbortSignal) 
         outfitId: source?.outfitId, blueprintId: source?.blueprintId, project: source?.project || '',
         // i18n-ignore: persisted artwork tag identifiers
         width, height, size: `${width} × ${height}`, manual_tags: manga ? [line ? '线稿' : '漫画'] : [],
-        postprocess: { ...structuredClone(input), directJobId: task.taskId }, checkpoint: typeof input.modelId === 'string' ? input.modelId : undefined }
+        postprocess: { ...input, directJobId: task.taskId }, checkpoint: typeof input.modelId === 'string' ? input.modelId : undefined }
       for (const key of ['prompt', 'negative', 'sampler', 'scheduler']) if (typeof input[key] === 'string') record[key] = input[key]
       for (const key of ['seed', 'steps', 'cfg']) if (typeof input[key] === 'number') record[key] = input[key]
       if (!manga) for (const key of ['character', 'characterId', 'outfitId', 'blueprintId', 'story', 'visualDescription']) {

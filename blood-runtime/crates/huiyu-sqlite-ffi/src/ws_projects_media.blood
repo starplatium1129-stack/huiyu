@@ -326,12 +326,63 @@ pub fn WorkspaceDb.put_media(
     committed = true
 }
 
+priv fn parse_task_output_alias(alias: str) -> Option<(str, i64)> {
+    if !alias.starts_with("task-") || alias.len() <= 7u64 { return .None }
+    let bs = std.bytes.of_str(alias)
+    let last_dash: i64 = -1i64
+    for i in 5u64..bs.len() {
+        if bs[i] == '-' { last_dash = i.to_i64() }
+    }
+    if last_dash <= 5i64 || (last_dash + 1i64).to_u64() >= bs.len() { return .None }
+    let ld = last_dash.to_u64()
+    let task_id = alias[5u64..ld].clone()
+    let idx_str = alias[(ld + 1u64)..bs.len()].clone()
+    let idx = try { std.num.parse_i64(idx_str)? } catch { std.Malformed { .. } => return .None, std.Overflow { .. } => return .None }
+    if idx < 0i64 { return .None }
+    .Some((task_id, idx))
+}
+
+priv fn get_task_output_media_fallback(mut ws: WorkspaceDb, alias: str) -> Option<WsMediaRow> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let .Some((task_id, idx)) = parse_task_output_alias(alias) else { return .None }
+    if ws.legacy_v9 {
+        let s = ws.db.prepare("SELECT media_json FROM task_outputs WHERE task_id = ?1 AND output_index = ?2") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        s.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
+        s.bind_i64(2i32, idx) catch { e => fail map_sql_err(e) }
+        if (s.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+        let mj = s.col_text(0i32) catch { e => fail map_sql_err(e) }
+        let hash = huiyu_workspace_core.extract_str_field(mj, "sha256")
+            ?? huiyu_workspace_core.extract_str_field(mj, "hash")
+            ?? alias.clone()
+        let mime = huiyu_workspace_core.extract_str_field(mj, "mime") ?? "image/png"
+        let bytes = huiyu_workspace_core.extract_u64_field(mj, "bytes") ?? 0u64
+        let rel_path = huiyu_workspace_core.extract_str_field(mj, "relPath")
+            ?? "task_outputs/${task_id}-${idx}.png"
+        return .Some(WsMediaRow { alias: alias.clone(), hash, bytes, mime, rel_path })
+    }
+    let s = ws.db.prepare("SELECT media_json, rel_path FROM task_outputs WHERE task_id = ?1 AND output_index = ?2") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move s)
+    s.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
+    s.bind_i64(2i32, idx) catch { e => fail map_sql_err(e) }
+    if (s.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+    let mj = s.col_text(0i32) catch { e => fail map_sql_err(e) }
+    let rel_path = s.col_text(1i32) catch { e => fail map_sql_err(e) }
+    let hash = huiyu_workspace_core.extract_str_field(mj, "sha256")
+        ?? huiyu_workspace_core.extract_str_field(mj, "hash")
+        ?? alias.clone()
+    let mime = huiyu_workspace_core.extract_str_field(mj, "mime") ?? "image/png"
+    let bytes = huiyu_workspace_core.extract_u64_field(mj, "bytes") ?? 0u64
+    .Some(WsMediaRow { alias: alias.clone(), hash, bytes, mime, rel_path })
+}
+
 pub fn WorkspaceDb.get_media_by_alias(mut ws: WorkspaceDb, alias: str) -> Option<WsMediaRow> needs { Sqlite3Native } fails { WorkspaceDbError } {
     if ws.legacy_v9 {
         let stmt = ws.db.prepare("SELECT a.alias, o.hash, o.bytes, o.mime FROM media_aliases a JOIN media_objects o ON o.hash = a.hash WHERE a.alias = ?1") catch { e => fail map_sql_err(e) }
         defer SqliteStmt.finalize(move stmt)
         stmt.bind_text(1i32, alias) catch { e => fail map_sql_err(e) }
-        if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+        if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW {
+            return get_task_output_media_fallback(mut ws, alias)?
+        }
         let hash = stmt.col_text(1i32) catch { e => fail map_sql_err(e) }
         return .Some(WsMediaRow {
             alias: stmt.col_text(0i32) catch { e => fail map_sql_err(e) },
@@ -344,7 +395,9 @@ pub fn WorkspaceDb.get_media_by_alias(mut ws: WorkspaceDb, alias: str) -> Option
     let stmt = ws.db.prepare("SELECT a.alias, o.hash, o.bytes, o.mime, o.rel_path FROM media_aliases a JOIN media_objects o ON o.hash = a.hash WHERE a.alias = ?1") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     stmt.bind_text(1i32, alias) catch { e => fail map_sql_err(e) }
-    if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+    if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW {
+        return get_task_output_media_fallback(mut ws, alias)?
+    }
     .Some(WsMediaRow {
         alias: stmt.col_text(0i32) catch { e => fail map_sql_err(e) },
         hash: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },

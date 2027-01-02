@@ -62,18 +62,39 @@ priv fn push_task_sse_events(mut st: StudioTaskRuntimeState, task_id: str, rev: 
     })
 }
 
-priv fn persist_task_png_at(task_id: str, idx: i64, png: Vec<u8>) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
+priv fn persist_task_png_at(task_id: str, idx: i64, png: Vec<u8>, sha: str) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
     let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
     let out_dir = std.path.join(root, "task_outputs")
     let _ = ws_try_mkdir(out_dir)
     let rel = "task_outputs/${task_id}-${idx}.png"
     let abs = std.path.join(root, rel)
+    let png_len = png.len()
     if !ws_try_write_bytes(abs, png) {
         return .None
     }
-    let media_json = "{\"alias\":\"task-${task_id}-${idx}\",\"bytes\":${png.len()},\"mime\":\"image/png\",\"index\":${idx}}"
+    let eff_sha = if sha.is_empty() { "task-${task_id}-${idx}" } else { sha.clone() }
+    if eff_sha.len() >= 2u64 {
+        let v9_objects_dir = std.path.join(std.path.join(root, "media"), "objects")
+        if ws_path_exists(v9_objects_dir) {
+            let pfx = eff_sha[0u64..2u64].clone()
+            let pfx_dir = std.path.join(v9_objects_dir, pfx)
+            let _ = ws_try_mkdir(pfx_dir)
+            let obj_abs = std.path.join(pfx_dir, eff_sha)
+            if !ws_path_exists(obj_abs) {
+                let _ = try { std.sys.Fs.copy_file(abs, obj_abs)?; true } catch { std.sys.IoError { .. } => false }
+            }
+        }
+    }
+    let alias = "task-${task_id}-${idx}"
+    let media_json = "{\"alias\":${std.json.encode(alias)},\"sha256\":${std.json.encode(eff_sha)},\"bytes\":${png_len},\"mime\":\"image/png\",\"index\":${idx}}"
     let _ = try {
         huiyu_sqlite_ffi.WorkspaceStore.save_task_output(task_id, idx, media_json, rel)?
+        true
+    } catch {
+        huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+    }
+    let _ = try {
+        huiyu_sqlite_ffi.WorkspaceStore.put_media(alias, eff_sha, "image/png", png_len, rel)?
         true
     } catch {
         huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
@@ -81,8 +102,8 @@ priv fn persist_task_png_at(task_id: str, idx: i64, png: Vec<u8>) -> Option<str>
     .Some(rel)
 }
 
-priv fn persist_task_png(task_id: str, png: Vec<u8>) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
-    persist_task_png_at(task_id, 0i64, png)
+priv fn persist_task_png(task_id: str, png: Vec<u8>, sha: str) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
+    persist_task_png_at(task_id, 0i64, png, sha)
 }
 
 priv fn task_family_for_kind(kind: str) -> str {
@@ -522,7 +543,7 @@ priv fn sync_active_tasks_and_batches(
                         if primary_png is .Some(png0) {
                             let n0 = png0.len()
                             let sha0 = try { huiyu_net_ffi.NetRuntime.sha256_hex(png0.view_of())? } catch { huiyu_net_ffi.NetError { .. } => "0000000000000000000000000000000000000000000000000000000000000000" }
-                            let _ = persist_task_png_at(b.task_id, 0i64, png0)
+                            let _ = persist_task_png_at(b.task_id, 0i64, png0, sha0)
                             refs.push_str("{\"alias\":\"task-${b.task_id}-0\",\"sha256\":${std.json.encode(sha0)},\"bytes\":${n0},\"mime\":\"image/png\",\"index\":0}")
                             ref_cnt += 1u64
                         }
@@ -531,7 +552,7 @@ priv fn sync_active_tasks_and_batches(
                             if MangaJobService.get_lineart_png(b.sd_job_id) is .Some(png1) {
                                 let n1 = png1.len()
                                 let sha1 = try { huiyu_net_ffi.NetRuntime.sha256_hex(png1.view_of())? } catch { huiyu_net_ffi.NetError { .. } => "0000000000000000000000000000000000000000000000000000000000000000" }
-                                let _ = persist_task_png_at(b.task_id, 1i64, png1)
+                                let _ = persist_task_png_at(b.task_id, 1i64, png1, sha1)
                                 if ref_cnt > 0u64 { refs.push_byte(',') }
                                 refs.push_str("{\"alias\":\"task-${b.task_id}-1\",\"sha256\":${std.json.encode(sha1)},\"bytes\":${n1},\"mime\":\"image/png\",\"index\":1}")
                                 has_lineart_aux = true
@@ -643,7 +664,7 @@ priv fn sync_active_tasks_and_batches(
                             let n = png.len()
                             let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
                             let sha = sha_opt ?? "0000000000000000000000000000000000000000000000000000000000000000"
-                            let _ = persist_task_png(b.task_id, png)
+                            let _ = persist_task_png(b.task_id, png, sha)
                             (n, sha)
                         }
                         .None => (0u64, "")

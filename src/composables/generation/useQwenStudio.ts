@@ -1,6 +1,6 @@
 import { drawingDraftStatusText as draftText } from '@/i18n/drawingDraftStatus'
 import { buildDirectImageRequest, directImageEngines } from '@/application/engines/directImageRequest'
-import { computed, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
+import { computed, onScopeDispose, reactive, ref, shallowRef, toRaw, watch } from 'vue'
 import { qwenStatus, uploadQwenImage, readQwenTaskInput, mossStatusWithRuntime, releaseVoiceForMoss } from '@/api/directModelApi'
 import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossSamplingDefaults, qwenModels, qwenFixedSampling, qwenSteps, qwenStandardSteps,
   isMossAcceleration, isMossMemoryMode, isMossSampler, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossMemoryMode, type MossRuntimeStatus, type MossSampler } from '@/config/directImageModels'
@@ -517,14 +517,15 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
     finally { busy.value = false }
   }
-  async function archiveSnapshot(snapshotTask: ImageTask, blob: Blob) {
+  async function archiveSnapshot(snapshotTask: ImageTask, blob: Blob | null) {
     check()
+    const rawTask = JSON.parse(JSON.stringify(toRaw(snapshotTask))) as ImageTask
     try {
-      return await archiveImage(snapshotTask, blob)
+      return await archiveImage(rawTask, blob)
     } catch (cause) {
-      if (!snapshotTask.runtimeTask) throw cause
+      if (!rawTask.runtimeTask || !blob) throw cause
       check()
-      const detached: ImageTask = { ...snapshotTask, runtimeTask: undefined }
+      const detached: ImageTask = { ...rawTask, runtimeTask: undefined }
       return await archiveImage(detached, blob)
     }
   }

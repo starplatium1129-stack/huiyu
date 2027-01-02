@@ -475,10 +475,17 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
     }
     mossCompareSaving.value = { ...mossCompareSaving.value, [side]: true }
     try {
-      const response = await runtimeFetch(snap.url, { cache: 'no-store' })
-      if (!response.ok) throw new Error(tComposablesPrompt('ndCompareReadFailed'))
-      const blob = await response.blob()
-      if (!blob.size) throw new Error(tComposablesPrompt('ndCompareDataExpired'))
+      let blob: Blob | null = null
+      try {
+        const response = await runtimeFetch(snap.url, { cache: 'no-store' })
+        if (response.ok) {
+          const nextBlob = await response.blob()
+          if (nextBlob.size) blob = nextBlob
+        }
+      } catch {
+        // Runtime tasks can still archive by taskId even if the transient compare blob URL expired.
+      }
+      if (!blob && !archive.task.runtimeTask) throw new Error(tComposablesPrompt('ndCompareDataExpired'))
       const saved = await state.value.archiveSnapshot(archive.task, blob)
       usePromptHistoryStore().rememberArtwork(saved)
       mossCompare.markSideArchived(side, saved.id)

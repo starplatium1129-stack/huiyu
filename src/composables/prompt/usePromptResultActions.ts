@@ -45,8 +45,8 @@ export function useCompareSnapshots<T extends { url: string; sourceKey?: string;
   /** 同步冻结当前结果的业务元数据；轮转时再替换为保活 URL。 */
   build: (sourceUrl: string) => T
 }) {
-  const prevResult = ref<T | null>(null)
-  const lastResult = ref<T | null>(null)
+  const prevResult = shallowRef<T | null>(null)
+  const lastResult = shallowRef<T | null>(null)
   const compareOpen = ref(false)
 
   const cloneUrls = new Set<string>()
