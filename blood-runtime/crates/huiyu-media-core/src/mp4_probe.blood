@@ -476,3 +476,31 @@ pub fn probe_mp4_bytes(bytes: [u8]) -> Option<Mp4Sig> {
     }
     probe_mp4_moov(bytes[moov_start..moov_end])
 }
+
+test "probe_mp4_bytes_never_traps_on_arbitrary_or_extreme_box_headers" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let n = random.uint_span(0u64, 96u64)
+    let buf = Vec.with_capacity<u8>(n + 16u64)
+    let mode = random.pick(4u64)
+    if mode == 0u64 {
+        // Prepend a synthetic ftyp + malformed moov box header with adversarial size.
+        let hdr: [u8; 16] = [
+            0u8, 0u8, 0u8, 16u8, 'f', 't', 'y', 'p',
+            'i', 's', 'o', 'm', 0u8, 0u8, 0u8, 0u8,
+        ]
+        for i in 0u64..16u64 { buf.push(hdr[i]) }
+    } else if mode == 1u64 {
+        // Zero-size box (runs to EOF) + moov tag
+        let hdr: [u8; 8] = [0u8, 0u8, 0u8, 0u8, 'm', 'o', 'o', 'v']
+        for i in 0u64..8u64 { buf.push(hdr[i]) }
+    } else if mode == 2u64 {
+        // 64-bit extended size box (`size == 1`) with huge length
+        let hdr: [u8; 16] = [0u8, 0u8, 0u8, 1u8, 'f', 't', 'y', 'p', 0xFFu8, 0xFFu8, 0xFFu8, 0xFFu8, 0xFFu8, 0xFFu8, 0xFFu8, 0xFFu8]
+        for i in 0u64..16u64 { buf.push(hdr[i]) }
+    }
+    for _ in 0u64..n {
+        buf.push(random.pick(256u64).to_u8())
+    }
+    let res = probe_mp4_bytes(buf.view_of())
+    assert res.is_none() || res.is_some()
+}

@@ -143,3 +143,49 @@ pub fn DrainRequest.new(move origin: str, move source_profile_id: str) -> DrainR
 pub struct DrainReceipt {
     pub closed: bool
 }
+
+priv fn gen_lower_hex_64(mut random: std.Tape) -> str {
+    let out = std.bytes.Bytes.with_capacity(64u64)
+    for _ in 0u64..64u64 {
+        let k = random.pick(16u64)
+        let b = if k < 10u64 { (48u64 + k).to_u8() } else { (97u64 + (k - 10u64)).to_u8() }
+        out.push_byte(b)
+    }
+    out.to_str() catch { std.Malformed { .. } => "0000000000000000000000000000000000000000000000000000000000000000" }
+}
+
+test "gateway_hmac_roundtrip_and_single_byte_tamper_fail_closed" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let secret = gen_lower_hex_64(mut random)
+    let nonce = gen_lower_hex_64(mut random)
+    let body_len = random.uint_span(1u64, 64u64)
+    let body = Vec.with_capacity<u8>(body_len)
+    for _ in 0u64..body_len {
+        body.push(random.pick(256u64).to_u8())
+    }
+
+    let tag = sign_host_body(secret, body.view_of())
+    assert is_lower_hex_32(tag)
+    assert verify_host_body(secret, body.view_of(), tag)
+
+    let resp_tag = sign_host_response(secret, nonce, body.view_of())
+    assert is_lower_hex_32(resp_tag)
+    assert verify_host_response(secret, nonce, body.view_of(), resp_tag)
+    assert !verify_host_response(secret, "", body.view_of(), resp_tag)
+
+    // Flipping any single payload byte must fail closed.
+    let flip_idx = random.pick(body_len)
+    let tampered = body.clone()
+    tampered[flip_idx] = tampered[flip_idx] ^ 0x01u8
+    assert !verify_host_body(secret, tampered.view_of(), tag)
+    assert !verify_host_response(secret, nonce, tampered.view_of(), resp_tag)
+
+    // HealthReply JSON roundtrip and challenge authentication.
+    let proof_opt = health_proof(secret, nonce)
+    assert proof_opt.is_some()
+    let reply = HealthReply.new(move proof_opt)
+    let encoded = std.json.encode(reply)
+    let decoded = std.json.decode<HealthReply>(encoded)?
+    assert decoded == reply
+    assert HealthReply.authenticates(decoded, secret, nonce)
+}

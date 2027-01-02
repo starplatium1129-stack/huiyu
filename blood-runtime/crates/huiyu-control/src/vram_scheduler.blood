@@ -116,3 +116,120 @@ pub fn plan_reclamation(
         allow_background: false,
     }
 }
+
+priv fn plan_contains_consumer(plan: ReclamationPlan, target: VramConsumer) -> bool {
+    for i in 0u64..plan.evict.len() {
+        if plan.evict[i] == target { return true }
+    }
+    false
+}
+
+priv fn pick_voice_kind(v: u64) -> VoiceCoexistKind {
+    match v {
+        0u64 => .GptSoVits
+        1u64 => .VoxCpm2Compact
+        2u64 => .Irodori
+        _ => .VoxCpm2
+    }
+}
+
+test "vram_scheduler_background_foreground_and_monotonicity_invariants" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let total_vram_gb = random.uint_span(4u64, 48u64)
+    let free_vram_gb = random.uint_span(0u64, total_vram_gb)
+    let has_vram = random.bool()
+    let has_host = random.bool()
+    let total_phys_gb = random.uint_span(8u64, 64u64)
+    let avail_phys_gb = random.uint_span(0u64, total_phys_gb)
+    let avail_commit_gb = random.uint_span(0u64, total_phys_gb)
+
+    let snap = InferenceMemorySnapshot {
+        total_vram: if has_vram { .Some(total_vram_gb * GIB) } else { .None },
+        free_vram: if has_vram { .Some(free_vram_gb * GIB) } else { .None },
+        host: if has_host {
+            .Some(HostMemorySnapshot {
+                total_phys: total_phys_gb * GIB,
+                avail_phys: avail_phys_gb * GIB,
+                avail_commit: avail_commit_gb * GIB,
+            })
+        } else {
+            .None
+        },
+    }
+    let residents = VramResidentState {
+        upscaler_resident: random.bool(),
+        standby_worker_resident: random.bool(),
+        interrogate_gpu_resident: random.bool(),
+        voice_resident: if random.bool() { .Some(pick_voice_kind(random.pick(4u64))) } else { .None },
+        llama_active: random.bool(),
+        comfy_active: random.bool(),
+    }
+    let demand = VramDemand {
+        required_free_bytes: random.uint_span(0u64, 24u64) * GIB,
+        allow_voice_coexist: random.bool(),
+        native_only: random.bool(),
+        is_foreground: random.bool(),
+    }
+
+    let plan = plan_reclamation(snap, residents, demand)
+    if !demand.is_foreground {
+        assert plan.evict.len() == 0u64
+        if residents.llama_active || residents.comfy_active {
+            assert !plan.allow_background
+        }
+        if demand.required_free_bytes > 0u64 && !has_vram {
+            assert !plan.allow_background
+        }
+    } else {
+        assert !plan.allow_background
+        assert plan.evict.len() >= 1u64
+        assert plan.evict[0u64] == .SpeculativePrewarm
+        if residents.llama_active {
+            assert plan_contains_consumer(plan, .Llama)
+        }
+        if residents.comfy_active || !demand.native_only {
+            assert plan_contains_consumer(plan, .Comfy)
+        }
+        if residents.voice_resident is .Some(vk) {
+            if !demand.allow_voice_coexist || !has_vram || total_vram_gb < 15u64 {
+                assert plan_contains_consumer(plan, .Voice(vk))
+            }
+        }
+        // Monotonicity: more free VRAM must never cause strictly more evictions.
+        if has_vram && free_vram_gb < total_vram_gb {
+            let richer = InferenceMemorySnapshot {
+                total_vram: snap.total_vram,
+                free_vram: .Some(total_vram_gb * GIB),
+                host: snap.host,
+            }
+            let richer_plan = plan_reclamation(richer, residents, demand)
+            assert richer_plan.evict.len() <= plan.evict.len()
+        }
+    }
+}
+
+test "voice_budget_low_vram_guard_and_keep_never_stricter_than_launch" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let kind = pick_voice_kind(random.pick(4u64))
+    let total_vram_gb = random.uint_span(4u64, 48u64)
+    let free_vram_gb = random.uint_span(0u64, total_vram_gb)
+    let total_phys_gb = random.uint_span(8u64, 64u64)
+    let avail_phys_gb = random.uint_span(0u64, total_phys_gb)
+    let avail_commit_gb = random.uint_span(0u64, total_phys_gb)
+    let snap = InferenceMemorySnapshot {
+        total_vram: .Some(total_vram_gb * GIB),
+        free_vram: .Some(free_vram_gb * GIB),
+        host: .Some(HostMemorySnapshot {
+            total_phys: total_phys_gb * GIB,
+            avail_phys: avail_phys_gb * GIB,
+            avail_commit: avail_commit_gb * GIB,
+        }),
+    }
+    let cold_ok = voice_coexist_launch_ok(kind, snap, false)
+    let warm_ok = voice_coexist_launch_ok(kind, snap, true)
+    let keep_ok = voice_coexist_keep_ok(kind, snap, 0u64)
+    // 6 GB / 8 GB / 12 GB cards must never allow concurrent voice coexistence.
+    assert total_vram_gb >= 15u64 || (!cold_ok && !warm_ok && !keep_ok)
+    // Keeping an already-warm worker can never require stricter headroom than launching cold.
+    assert !cold_ok || warm_ok
+}

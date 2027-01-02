@@ -405,3 +405,35 @@ pub fn finish_fast(rgb: [u8], size: Size, options: FinishOptions, pen: Option<[f
     }
     page
 }
+
+test "manga_screen_pool_tasks_matches_deterministic_bit_exact" {
+    let size = Size { w: 256u64, h: 192u64 }
+    let rgb = synthetic_manga_rgb(size)
+    let opts = FinishOptions.default()
+    let lv_opts = LevelsOptions { black: 0.08f64, white: 0.92f64, gamma: 1.05f64 }
+
+    let (det_lv, det_page, det_print): (Vec<f32>, Vec<u8>, Vec<u8>) = provide { std.tasks.Tasks.Deterministic } {
+        let lv = levels_adjust(rgb.view_of(), size, lv_opts)
+        let pg = finish_fast(rgb.view_of(), size, opts, .None)
+        let crop = panel_crop_size(size, "4:3")
+        let (framed, out_sz) = cut_panel(pg.view_of(), size, crop, 0.5f64, 0.5f64, 4u64, 8u64)
+        let pr = print_look_rgb8(framed.view_of(), out_sz, "warm", 0.92f32, size.scale())
+        (lv, pg, pr)
+    }
+
+    let (pool_lv, pool_page, pool_print): (Vec<f32>, Vec<u8>, Vec<u8>) = provide { std.tasks.PoolTasks } {
+        let lv = levels_adjust(rgb.view_of(), size, lv_opts)
+        let pg = finish_fast(rgb.view_of(), size, opts, .None)
+        let crop = panel_crop_size(size, "4:3")
+        let (framed, out_sz) = cut_panel(pg.view_of(), size, crop, 0.5f64, 0.5f64, 4u64, 8u64)
+        let pr = print_look_rgb8(framed.view_of(), out_sz, "warm", 0.92f32, size.scale())
+        (lv, pg, pr)
+    }
+
+    assert det_lv.len() == pool_lv.len()
+    assert fnv1a64_f32(det_lv.view_of()) == fnv1a64_f32(pool_lv.view_of())
+    assert det_page.len() == pool_page.len()
+    assert fnv1a64_u8(det_page.view_of()) == fnv1a64_u8(pool_page.view_of())
+    assert det_print.len() == pool_print.len()
+    assert fnv1a64_u8(det_print.view_of()) == fnv1a64_u8(pool_print.view_of())
+}

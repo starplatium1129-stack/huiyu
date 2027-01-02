@@ -147,7 +147,7 @@ priv fn run_manga_screen_png(
     white_point: f64,
     black_point: f64,
     screen_lines: f64,
-) -> Result<(u32, u32, Vec<u8>, u64), str> needs { std.sys.Clock, huiyu_sd_cpp_ffi.SdRuntime } {
+) -> Result<(u32, u32, Vec<u8>, u64), str> needs { std.sys.Clock, std.tasks.Tasks, huiyu_sd_cpp_ffi.SdRuntime } {
     let dec = try {
         huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(png_bytes)?
     } catch {
@@ -159,14 +159,12 @@ priv fn run_manga_screen_png(
         black_point,
         screen_lines,
     }
-    let page = provide { std.tasks.Tasks.Deterministic } {
-        huiyu_manga_screen.finish_fast(
-            dec.rgb.view_of(),
-            huiyu_manga_screen.Size { w: dec.width.to_u64(), h: dec.height.to_u64() },
-            opts,
-            .None,
-        )
-    }
+    let page = huiyu_manga_screen.finish_fast(
+        dec.rgb.view_of(),
+        huiyu_manga_screen.Size { w: dec.width.to_u64(), h: dec.height.to_u64() },
+        opts,
+        .None,
+    )
     let screen_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
     let rgb_out = Vec.with_capacity<u8>(page.len() * 3u64)
     for i in 0u64..page.len() {
@@ -602,8 +600,19 @@ priv fn multi_model_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown studio models route")
 }
 
-pub fn handle_manga_screen_request(body: Vec<u8>) -> http.Response needs { std.sys.Fs, std.sys.Clock, huiyu_sd_cpp_ffi.SdRuntime } {
-    let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MangaScreenReply {
+    pub ok: bool
+    pub width: u32
+    pub height: u32
+    pub screen_ms: u64
+    pub png_bytes: u64
+    pub out_png_path: str
+}
+
+pub fn handle_manga_screen_request(body: [u8]) -> http.Response needs { std.sys.Fs, std.sys.Clock, std.tasks.Tasks, huiyu_sd_cpp_ffi.SdRuntime } {
+    let body_str = try { std.text.from_utf8_slice(body)? } catch { std.Malformed { .. } => "{}" }
     let .Some(in_path) = extract_json_str_field(body_str, "imagePath") else {
         return http.Response.error_json(400u16, "MISSING_IMAGE_PATH", "missing imagePath")
     }
@@ -623,7 +632,14 @@ pub fn handle_manga_screen_request(body: Vec<u8>) -> http.Response needs { std.s
             if !out_path.is_empty() {
                 let _ = ws_try_write_bytes(out_path, out_png)
             }
-            return ws_json_response(200u16, "{\"ok\":true,\"width\":${w},\"height\":${h},\"screenMs\":${screen_ms},\"pngBytes\":${nbytes},\"outPngPath\":${std.json.encode(out_path)}}")
+            return http.Response.json(200u16, MangaScreenReply {
+                ok: true,
+                width: w,
+                height: h,
+                screen_ms,
+                png_bytes: nbytes,
+                out_png_path: out_path,
+            })
         }
         .Err(msg) => return http.Response.error_json(400u16, "MANGA_SCREEN_FAILED", msg)
     }
@@ -657,7 +673,7 @@ pub fn register_studio_models_routes(mut b: http.RouterBuilder) fails { http.Rou
 pub fn handle_studio_models_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { MultiModelService, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, std.sys.Fs, std.sys.Clock } {
+) -> Option<http.Outcome> needs { MultiModelService, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, std.sys.Fs, std.sys.Clock, std.tasks.Tasks } {
     if meta.route_id < 11001u32 || meta.route_id > 11020u32 {
         return .None
     }
@@ -688,12 +704,12 @@ pub fn handle_studio_models_route(
         }
     }
     let body_slice = req.body_bytes()
+    if meta.route_id == ROUTE_MANGA_SCREEN {
+        return .Some(.Reply(handle_manga_screen_request(body_slice)))
+    }
     let body: Vec<u8> = Vec.with_capacity(body_slice.len())
     for i in 0u64..body_slice.len() {
         body.push(body_slice[i])
-    }
-    if meta.route_id == ROUTE_MANGA_SCREEN {
-        return .Some(.Reply(handle_manga_screen_request(body)))
     }
     .Some(.Reply(MultiModelService.handle_request(meta.route_id, body)))
 }

@@ -569,7 +569,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, std.tasks.Tasks, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -637,7 +637,7 @@ priv fn dispatch_catalog_exchange_inner(
     meta: http.RequestMeta,
     mut req: http.Request,
     _body: http.CompletedBody,
-) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
+) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, std.tasks.Tasks, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
         if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
             return sd_outcome
         }
@@ -773,14 +773,7 @@ priv fn dispatch_catalog_exchange_inner(
             // release VramLease & publish SSE 'cancelled' immediately without waiting for the
             // 15.6 ms Windows WSAPoll timer quantum; slower CUDA kernels fall back to GpuJobTicker.
             if GpuJobService.wait_job(job_id, 2u32) {
-                let events = GpuJobService.poll_and_collect_events()
-                for i in 0u64..events.len() {
-                    let _ = http.SseHub.publish(events[i].topic.clone(), http.SseFrame {
-                        event: events[i].frame.event.clone(),
-                        id: events[i].frame.id.clone(),
-                        data: events[i].frame.data.clone(),
-                    })
-                }
+                publish_sse_batch(GpuJobService.poll_and_collect_events())
             }
             return .Reply(http.Response.json(200u16, CancelGpuJobResponse {
                 ok: true,
@@ -792,52 +785,24 @@ priv fn dispatch_catalog_exchange_inner(
         .Reply(http.App.handle(mut req))
 }
 
+priv fn publish_sse_batch(batch: Vec<SseDispatch>) needs { http.SseHub } {
+    for i in 0u64..batch.len() {
+        let ev = batch[i]
+        let _ = http.SseHub.publish(ev.topic, ev.frame)
+    }
+}
+
 /// Reactor tick driver: polls active C/CUDA workers lock-free, releases linear `VramLease`
 /// + `NativeJob` on terminal states, and fans out SSE frames outside any tracked mutex.
-pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, OrtOffloadService, http.SseHub, std.sys.Clock } {
+pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, OrtOffloadService, http.SseHub, std.sys.Clock, std.tasks.Tasks } {
     fn on_tick(_now_ms: u64) -> http.TickAction {
         OrtOffloadService.tick_poll()
         tick_manga_jobs_parallel()
-        let manga_events = MangaJobService.poll_and_collect_events()
-        for mi in 0u64..manga_events.len() {
-            let _ = http.SseHub.publish(manga_events[mi].topic.clone(), http.SseFrame {
-                event: manga_events[mi].frame.event.clone(),
-                id: manga_events[mi].frame.id.clone(),
-                data: manga_events[mi].frame.data.clone(),
-            })
-        }
-        let events = GpuJobService.poll_and_collect_events()
-        for i in 0u64..events.len() {
-            let _ = http.SseHub.publish(events[i].topic.clone(), http.SseFrame {
-                event: events[i].frame.event.clone(),
-                id: events[i].frame.id.clone(),
-                data: events[i].frame.data.clone(),
-            })
-        }
-        let sd_events = SdRenderService.poll_and_collect_events()
-        for j in 0u64..sd_events.len() {
-            let _ = http.SseHub.publish(sd_events[j].topic.clone(), http.SseFrame {
-                event: sd_events[j].frame.event.clone(),
-                id: sd_events[j].frame.id.clone(),
-                data: sd_events[j].frame.data.clone(),
-            })
-        }
-        let dl_events = NetDownloadService.poll_and_collect_events()
-        for k in 0u64..dl_events.len() {
-            let _ = http.SseHub.publish(dl_events[k].topic.clone(), http.SseFrame {
-                event: dl_events[k].frame.event.clone(),
-                id: dl_events[k].frame.id.clone(),
-                data: dl_events[k].frame.data.clone(),
-            })
-        }
-        let task_events = StudioTaskService.poll_and_collect_events()
-        for m in 0u64..task_events.len() {
-            let _ = http.SseHub.publish(task_events[m].topic.clone(), http.SseFrame {
-                event: task_events[m].frame.event.clone(),
-                id: task_events[m].frame.id.clone(),
-                data: task_events[m].frame.data.clone(),
-            })
-        }
+        publish_sse_batch(MangaJobService.poll_and_collect_events())
+        publish_sse_batch(GpuJobService.poll_and_collect_events())
+        publish_sse_batch(SdRenderService.poll_and_collect_events())
+        publish_sse_batch(NetDownloadService.poll_and_collect_events())
+        publish_sse_batch(StudioTaskService.poll_and_collect_events())
         .Continue
     }
 }

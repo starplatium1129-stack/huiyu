@@ -748,3 +748,32 @@ pub fn ResponsesDecoder.decode(mut d: ResponsesDecoder, event_json: str) -> Vec<
     }
     out
 }
+
+test "sse_frame_parser_bom_multiline_and_done_invariants" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let val = random.uint_span(1u64, 999_999u64)
+    let with_bom = random.bool()
+    let p = SseFrameParser.new()
+    let first_line = if with_bom {
+        "\u{FEFF}data: {\"delta\":"
+    } else {
+        "data: {\"delta\":"
+    }
+    assert p.push(first_line)?.is_none()
+    assert p.push(": keep-alive comment")?.is_none()
+    assert p.push("data: ${val}}")?.is_none()
+    let frame_opt = p.push("")?
+    assert frame_opt == .Some(.Event { raw_json: "{\"delta\":\n${val}}" })
+    let done_opt = p.push("data: [DONE]")?
+    assert done_opt == .Some(.Done)
+    p.end(true)?
+
+    // Non-terminal EOF must fail closed.
+    let err_non_terminal = try {
+        p.end(false)?
+        false
+    } catch {
+        ChatError { .. } => true
+    }
+    assert err_non_terminal
+}

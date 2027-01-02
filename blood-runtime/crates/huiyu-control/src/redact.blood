@@ -365,3 +365,48 @@ pub fn redact(message: str, secrets: [str]) -> str {
     }
     redact_patterns(cur)
 }
+
+priv fn gen_alnum_token(mut random: std.Tape, len: u64) -> str {
+    let out = std.bytes.Bytes.with_capacity(len)
+    for _ in 0u64..len {
+        let k = random.pick(36u64)
+        let b = if k < 10u64 { (48u64 + k).to_u8() } else { (97u64 + (k - 10u64)).to_u8() }
+        out.push_byte(b)
+    }
+    out.to_str() catch { std.Malformed { .. } => "fallbacktok0" }
+}
+
+priv fn gen_hex_secret(mut random: std.Tape, len: u64) -> str {
+    let out = std.bytes.Bytes.with_capacity(len)
+    for _ in 0u64..len {
+        let k = random.pick(16u64)
+        let b = if k < 10u64 { (48u64 + k).to_u8() } else { (97u64 + (k - 10u64)).to_u8() }
+        out.push_byte(b)
+    }
+    out.to_str() catch { std.Malformed { .. } => "0123456789abcdef0123456789abcdef" }
+}
+
+test "redact_strips_random_secrets_and_is_idempotent" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let sub = gen_alnum_token(mut random, 10u64)
+    let bearer = gen_alnum_token(mut random, 16u64)
+    let pass = gen_alnum_token(mut random, 12u64)
+    let kv_val = gen_alnum_token(mut random, 14u64)
+    let hex_len = random.uint_span(32u64, 48u64)
+    let hex_key = gen_hex_secret(mut random, hex_len)
+    let explicit = gen_alnum_token(mut random, 12u64)
+
+    let msg = "tunnel=https://${sub}.trycloudflare.com/ws auth=Bearer ${bearer} proxy=https://u:${pass}@host/p api_key=${kv_val} sig=${hex_key} extra=${explicit}"
+    let extra_secrets: [str; 1] = [explicit]
+    let out1 = redact(msg, extra_secrets)
+    assert !out1.contains(sub)
+    assert !out1.contains(bearer)
+    assert !out1.contains(pass)
+    assert !out1.contains(kv_val)
+    assert !out1.contains(hex_key)
+    assert !out1.contains(extra_secrets[0u64])
+    assert out1.contains("[redacted]")
+    // Idempotence: redacting an already-redacted string is a fixpoint.
+    let out2 = redact(out1, extra_secrets)
+    assert out2 == out1
+}

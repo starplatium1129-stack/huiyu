@@ -484,22 +484,64 @@ priv fn db_err(e: bsqlite.Error) -> StorageUnavailable {
     StorageUnavailable { detail: bsqlite.error_text(e) }
 }
 
+priv linear struct PooledBsqlite {
+    pub db_path: str
+    pub db: Option<bsqlite.Database>
+}
+
+priv fn close_bsqlite_opt(move d: Option<bsqlite.Database>) needs { std.sys.Fs } {
+    match move d {
+        .Some(conn) => bsqlite.Database.close(move conn)
+        .None => ()
+    }
+}
+
+priv fn new_pooled_bsqlite(move db_path: str) -> std.sync.Shared<std.sync.Mutex<PooledBsqlite>> {
+    std.sync.Shared.new_mutex<PooledBsqlite>(PooledBsqlite { db_path, db: .None })
+}
+
+priv fn release_pooled_bsqlite(move shared: std.sync.Shared<std.sync.Mutex<PooledBsqlite>>) needs { std.sys.Fs } {
+    std.sync.Shared.release_mutex_with(move shared) { move state =>
+        let PooledBsqlite { db, .. } = state
+        close_bsqlite_opt(move db)
+    }
+}
+
+priv fn put_bsqlite_db(mut slot: Option<bsqlite.Database>, move conn: bsqlite.Database) needs { std.sys.Fs } {
+    let old = std.mem.replace(mut slot, .Some(move conn))
+    close_bsqlite_opt(move old)
+}
+
+priv fn take_bsqlite_db(mut st: PooledBsqlite) -> bsqlite.Database needs { std.sys.Fs } fails { bsqlite.Error } {
+    let cur = std.mem.replace(mut st.db, .None)
+    match move cur {
+        .Some(c) => c
+        .None => bsqlite.Database.open(st.db_path)?
+    }
+}
+
 /// Real SQLite-backed implementation of the exact same `CatalogApi` service contract.
 /// Swaps into `CatalogApi.Http.App` via `provide { CatalogApi.Bsqlite(db_path), CatalogApi.Http.App }`
 /// without changing a single HTTP route, JSON codec, or client signature.
+/// Holds a linear `PooledBsqlite` handle across requests for zero per-request open/close overhead.
 pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs } {
+    let pool: std.sync.Shared<std.sync.Mutex<PooledBsqlite>> = new_pooled_bsqlite(move db_path)
+    defer release_pooled_bsqlite(move pool)
+
     fn health() -> HealthStatus fails { StorageUnavailable } {
-        let count = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            let counts = huiyu_catalog_sqlite.query_kind_counts(mut db)?
-            let sum: u64 = 0u64
-            for c in counts {
-                if c.deleted == 0i64 { sum += c.count.to_u64() }
+        let count = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                let counts = huiyu_catalog_sqlite.query_kind_counts(mut db)?
+                let sum: u64 = 0u64
+                for c in counts {
+                    if c.deleted == 0i64 { sum += c.count.to_u64() }
+                }
+                sum
+            } catch {
+                e => fail db_err(e)
             }
-            sum
-        } catch {
-            e => fail db_err(e)
         }
         HealthStatus {
             ok: true,
@@ -510,50 +552,54 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
     }
 
     fn stats() -> CatalogStats fails { StorageUnavailable } {
-        try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            let counts = huiyu_catalog_sqlite.query_kind_counts(mut db)?
-            let total: u64 = 0u64
-            let chars: u64 = 0u64
-            let outfits: u64 = 0u64
-            let scenes: u64 = 0u64
-            let bps: u64 = 0u64
-            let docs: u64 = 0u64
-            for c in counts {
-                if c.deleted == 0i64 {
-                    let n = c.count.to_u64()
-                    total += n
-                    if c.kind == "character" { chars = n }
-                    else if c.kind == "outfit" { outfits = n }
-                    else if c.kind == "scene" { scenes = n }
-                    else if c.kind == "blueprint" { bps = n }
-                    else if c.kind == "document" { docs = n }
+        std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                let counts = huiyu_catalog_sqlite.query_kind_counts(mut db)?
+                let total: u64 = 0u64
+                let chars: u64 = 0u64
+                let outfits: u64 = 0u64
+                let scenes: u64 = 0u64
+                let bps: u64 = 0u64
+                let docs: u64 = 0u64
+                for c in counts {
+                    if c.deleted == 0i64 {
+                        let n = c.count.to_u64()
+                        total += n
+                        if c.kind == "character" { chars = n }
+                        else if c.kind == "outfit" { outfits = n }
+                        else if c.kind == "scene" { scenes = n }
+                        else if c.kind == "blueprint" { bps = n }
+                        else if c.kind == "document" { docs = n }
+                    }
                 }
+                CatalogStats {
+                    ok: true,
+                    version: 1u64,
+                    counts: CatalogKindCounts { character: chars, outfit: outfits, scene: scenes, blueprint: bps, document: docs },
+                    next_scene_id: "scene-${scenes + 1u64}",
+                    total_records: total,
+                    characters: chars,
+                    scenes,
+                    blueprints: bps,
+                    revision: 20261227u64,
+                }
+            } catch {
+                e => fail db_err(e)
             }
-            CatalogStats {
-                ok: true,
-                version: 1u64,
-                counts: CatalogKindCounts { character: chars, outfit: outfits, scene: scenes, blueprint: bps, document: docs },
-                next_scene_id: "scene-${scenes + 1u64}",
-                total_records: total,
-                characters: chars,
-                scenes,
-                blueprints: bps,
-                revision: 20261227u64,
-            }
-        } catch {
-            e => fail db_err(e)
         }
     }
 
     fn character(id: str) -> CharacterSummary fails { std.NotFound, StorageUnavailable } {
-        let rec_opt = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            huiyu_catalog_sqlite.query_record_by_pk(mut db, "character", id)?
-        } catch {
-            e => fail db_err(e)
+        let rec_opt = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                huiyu_catalog_sqlite.query_record_by_pk(mut db, "character", id)?
+            } catch {
+                e => fail db_err(e)
+            }
         }
         match rec_opt {
             .Some(r) => CharacterSummary {
@@ -572,12 +618,14 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
         if page > 10_000u64 {
             fail std.Malformed { at: 0u64 }
         }
-        let rows = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            huiyu_catalog_sqlite.query_character_page(mut db, page_size.to_i64(), (page * page_size).to_i64())?
-        } catch {
-            e => fail db_err(e)
+        let rows = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                huiyu_catalog_sqlite.query_character_page(mut db, page_size.to_i64(), (page * page_size).to_i64())?
+            } catch {
+                e => fail db_err(e)
+            }
         }
         let items = Vec.with_capacity<CharacterSummary>(rows.len())
         for r in move rows {
@@ -598,12 +646,14 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
     }
 
     fn validate(req: ValidateRequest) -> ValidateResponse fails { StorageUnavailable } {
-        let exists = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            huiyu_catalog_sqlite.query_record_by_pk(mut db, "character", req.character_id)?.is_some()
-        } catch {
-            e => fail db_err(e)
+        let exists = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                huiyu_catalog_sqlite.query_record_by_pk(mut db, "character", req.character_id)?.is_some()
+            } catch {
+                e => fail db_err(e)
+            }
         }
         let accepted: u64 = 0u64
         let rejected: u64 = 0u64
@@ -631,17 +681,19 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
             fail std.Malformed { at: 0u64 }
         }
         let cap = if params.limit == 0u64 || params.limit > 100u64 { 20i64 } else { params.limit.to_i64() }
-        let rows = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            let like_pat = "%${q}%"
-            let sql_params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(like_pat), bsqlite.OwnedVal.Int(cap)]
-            db.query_params(
-                "SELECT kind, id, title FROM content_records WHERE deleted = 0 AND search_text LIKE ? ORDER BY sort_order, id LIMIT ?",
-                sql_params.view_of(),
-            )?
-        } catch {
-            e => fail db_err(e)
+        let rows = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                let like_pat = "%${q}%"
+                let sql_params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(like_pat), bsqlite.OwnedVal.Int(cap)]
+                db.query_params(
+                    "SELECT kind, id, title FROM content_records WHERE deleted = 0 AND search_text LIKE ? ORDER BY sort_order, id LIMIT ?",
+                    sql_params.view_of(),
+                )?
+            } catch {
+                e => fail db_err(e)
+            }
         }
         let hits = Vec.with_capacity<SearchHit>(rows.len())
         for i in 0u64..rows.len() {
@@ -659,15 +711,17 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
     }
 
     fn seed_record(kind: str, id: str) -> SeedRecordView fails { std.NotFound, StorageUnavailable } {
-        let rec_opt = try {
-            let fmt = huiyu_catalog_sqlite.inspect_seed_file(db_path)?
-            let db = bsqlite.Database.open(db_path) catch {
-                e => fail huiyu_catalog_sqlite.SeedError.Db(bsqlite.error_text(e))
+        let rec_opt = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let fmt = huiyu_catalog_sqlite.inspect_seed_file(st.db_path)?
+                let db = take_bsqlite_db(mut st) catch {
+                    e => fail huiyu_catalog_sqlite.SeedError.Db(bsqlite.error_text(e))
+                }
+                defer put_bsqlite_db(mut st.db, move db)
+                huiyu_catalog_sqlite.find_seed_record(mut db, fmt, kind, id)?
+            } catch {
+                e => fail StorageUnavailable { detail: "${e}" }
             }
-            defer bsqlite.Database.close(move db)
-            huiyu_catalog_sqlite.find_seed_record(mut db, fmt, kind, id)?
-        } catch {
-            e => fail StorageUnavailable { detail: "${e}" }
         }
         match rec_opt {
             .Some(r) => SeedRecordView {
@@ -686,20 +740,22 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
         validate_browse_query(params)?
         let page = if params.page < 1u64 { 1u64 } else { params.page }
         let size = if params.page_size < 1u64 { 1u64 } else if params.page_size > 100u64 { 100u64 } else { params.page_size }
-        let rows = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            let sql_params: Vec<bsqlite.OwnedVal> = [
-                bsqlite.OwnedVal.text(params.kind),
-                bsqlite.OwnedVal.Int(size.to_i64()),
-                bsqlite.OwnedVal.Int(((page - 1u64) * size).to_i64()),
-            ]
-            db.query_params(
-                "SELECT kind, id, revision, sort_order, title, character_id, category, rating FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?",
-                sql_params.view_of(),
-            )?
-        } catch {
-            e => fail db_err(e)
+        let rows = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                let sql_params: Vec<bsqlite.OwnedVal> = [
+                    bsqlite.OwnedVal.text(params.kind),
+                    bsqlite.OwnedVal.Int(size.to_i64()),
+                    bsqlite.OwnedVal.Int(((page - 1u64) * size).to_i64()),
+                ]
+                db.query_params(
+                    "SELECT kind, id, revision, sort_order, title, character_id, category, rating FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?",
+                    sql_params.view_of(),
+                )?
+            } catch {
+                e => fail db_err(e)
+            }
         }
         let items = Vec.with_capacity<CatalogBrowseItem>(rows.len())
         for i in 0u64..rows.len() {
@@ -738,19 +794,21 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
 
     fn record_detail(params: RecordKeyQuery) -> RecordDetailResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
         validate_catalog_key(params.kind, params.id)?
-        let rows = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            let sql_params: Vec<bsqlite.OwnedVal> = [
-                bsqlite.OwnedVal.text(params.kind),
-                bsqlite.OwnedVal.text(params.id),
-            ]
-            db.query_params(
-                "SELECT revision, sort_order, payload FROM content_records WHERE kind = ? AND id = ? AND deleted = 0",
-                sql_params.view_of(),
-            )?
-        } catch {
-            e => fail db_err(e)
+        let rows = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                let sql_params: Vec<bsqlite.OwnedVal> = [
+                    bsqlite.OwnedVal.text(params.kind),
+                    bsqlite.OwnedVal.text(params.id),
+                ]
+                db.query_params(
+                    "SELECT revision, sort_order, payload FROM content_records WHERE kind = ? AND id = ? AND deleted = 0",
+                    sql_params.view_of(),
+                )?
+            } catch {
+                e => fail db_err(e)
+            }
         }
         if rows.len() == 0u64 {
             fail std.NotFound {}
@@ -779,16 +837,18 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
 
     fn character_blueprints(params: CharacterIdQuery) -> BlueprintsResponse fails { std.Malformed, StorageUnavailable } {
         validate_catalog_key("character", params.id)?
-        let rows = try {
-            let db = bsqlite.Database.open(db_path)?
-            defer bsqlite.Database.close(move db)
-            let sql_params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(params.id)]
-            db.query_params(
-                "SELECT payload FROM content_records WHERE kind = 'blueprint' AND character_id = ? AND deleted = 0 ORDER BY sort_order, id",
-                sql_params.view_of(),
-            )?
-        } catch {
-            e => fail db_err(e)
+        let rows = std.sync.Shared.with_mutex(pool) { mut st =>
+            try {
+                let db = take_bsqlite_db(mut st)?
+                defer put_bsqlite_db(mut st.db, move db)
+                let sql_params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(params.id)]
+                db.query_params(
+                    "SELECT payload FROM content_records WHERE kind = 'blueprint' AND character_id = ? AND deleted = 0 ORDER BY sort_order, id",
+                    sql_params.view_of(),
+                )?
+            } catch {
+                e => fail db_err(e)
+            }
         }
         let raw_list = Vec.with_capacity<str>(rows.len())
         for i in 0u64..rows.len() {
@@ -1251,5 +1311,37 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
             stmt_cache_misses: st.stmt_cache_misses,
             seed_opens: pooled_seed_opens(seed_pool),
         }
+    }
+}
+
+test "catalog_api_fixture_service_contract_and_validation_invariants" {
+    provide { CatalogApi.Fixture } {
+        let h = CatalogApi.health()?
+        assert h.ok
+        assert h.runtime == "blood-0.0.30"
+        assert h.record_count == 1000u64
+
+        let st = CatalogApi.stats()?
+        assert st.characters == 1000u64
+        assert st.total_records == 3000u64
+
+        let c0 = CatalogApi.character("char_0000")?
+        assert c0.id == "char_0000"
+
+        let page0 = CatalogApi.list_page(0u64)?
+        assert page0.page == 0u64
+        assert page0.items.len() == 20u64
+
+        let val = CatalogApi.validate(ValidateRequest {
+            character_id: "char_0000",
+            tags: [" 1girl ", "", "solo"],
+        })?
+        assert val.exists
+        assert val.accepted == 2u64
+        assert val.rejected == 1u64
+        assert val.normalized_tags.len() == 2u64
+
+        let found = CatalogApi.search(SearchQuery { q: "char_000", limit: 5u64 })?
+        assert found.total == 5u64
     }
 }

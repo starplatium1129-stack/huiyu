@@ -240,7 +240,11 @@ pub fn parse_http_byte_range(raw_range: str, total_size: u64) -> ByteRangeSpec {
     }
     if right.is_empty() {
         // Open-ended range `bytes=start-`: cap chunk at 4 MiB for smooth browser video seeking
-        let max_end = s + 4194303u64
+        let max_end = try {
+            s.checked_add(4194303u64)?
+        } catch {
+            std.Overflow { .. } => total_size - 1u64
+        }
         let e = if max_end >= total_size { total_size - 1u64 } else { max_end }
         return ByteRangeSpec { start: s, end: e, valid: true, satisfiable: true }
     }
@@ -640,4 +644,48 @@ pub fn handle_static_route(
         }
     }
     .None
+}
+
+test "parse_http_byte_range_overflow_safe_and_in_bounds" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let total_size = match random.pick(4u64) {
+        0u64 => 0u64
+        1u64 => random.uint_span(1u64, 16_777_216u64)
+        2u64 => 18_446_744_073_709_551_615u64
+        _ => 18_446_744_073_709_000_000u64
+    }
+    let mode = random.pick(5u64)
+    let hdr = if mode == 0u64 {
+        let s = if total_size > 0u64 { random.uint_span(0u64, total_size) } else { 0u64 }
+        "bytes=${s}-"
+    } else if mode == 1u64 {
+        let s = random.uint_span(0u64, 10_000u64)
+        let e = random.uint_span(0u64, 10_000u64)
+        "bytes=${s}-${e}"
+    } else if mode == 2u64 {
+        let suffix = random.uint_span(0u64, 10_000u64)
+        "bytes=-${suffix}"
+    } else if mode == 3u64 {
+        "bytes=0-1, 2-3"
+    } else {
+        "items=0-5"
+    }
+    let spec = parse_http_byte_range(hdr, total_size)
+    assert !spec.satisfiable || (spec.valid && total_size > 0u64 && spec.start <= spec.end && spec.end < total_size)
+}
+
+test "memfs_static_path_traversal_guard_and_root_resolution" {
+    assert !is_safe_asset_rel_path("")
+    assert !is_safe_asset_rel_path("../secret.txt")
+    assert !is_safe_asset_rel_path("sub/../../etc/passwd")
+    assert !is_safe_asset_rel_path("win\\path.png")
+    assert !is_safe_asset_rel_path("C:evil.png")
+    assert is_safe_asset_rel_path("assets/ch01/portrait.avif")
+
+    provide { std.sys.MemFs(), std.sys.Env.Empty } {
+        std.sys.Fs.create_dir("/rt")?
+        std.sys.Fs.create_dir("/rt/media-packs")?
+        let resolved = resolve_media_packs_root("/rt")
+        assert resolved == "/rt/media-packs"
+    }
 }

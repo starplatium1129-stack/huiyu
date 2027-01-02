@@ -365,8 +365,8 @@ pub struct MangaCpuResult {
     pub created_at: i64
 }
 
-/// Pure Blood MangaScreen CPU stage (needs ONLY Clock; zero FFI!).
-pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std.sys.Clock } {
+/// Pure Blood MangaScreen CPU stage (needs ONLY Clock + Tasks; zero FFI!).
+pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std.sys.Clock, std.tasks.Tasks } {
     let t0 = std.sys.Clock.now()
     let MangaCpuWork {
         job_id, request_key, spec, src_rgb, src_w, src_h, pen_map, lineart_png, device, lineart_ms, started_ns, created_at,
@@ -375,9 +375,8 @@ pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std
     let n = size.len()
     let k = size.scale()
 
-    let (ow, oh, out_rgb): (u32, u32, Vec<u8>) = provide { std.tasks.Tasks.Deterministic } {
-        let work_rgb = Vec.with_capacity<u8>(src_rgb.len())
-        for i in 0u64..src_rgb.len() { work_rgb.push(src_rgb[i]) }
+    let (ow, oh, out_rgb): (u32, u32, Vec<u8>) = {
+        let work_rgb = move src_rgb
         let grey_only: Option<Vec<f32>> = .None
 
         if spec.has_levels {
@@ -488,7 +487,7 @@ pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std
     }
 }
 
-pub fn tick_manga_jobs_parallel() needs { MangaJobService, std.sys.Clock } {
+pub fn tick_manga_jobs_parallel() needs { MangaJobService, std.sys.Clock, std.tasks.Tasks } {
     if MangaJobService.poll_next_cpu_work() is .Some(work) {
         let res = run_manga_cpu_work(move work)
         MangaJobService.commit_cpu_result(move res)

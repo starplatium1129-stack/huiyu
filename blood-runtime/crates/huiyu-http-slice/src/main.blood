@@ -10,6 +10,7 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
         std.sys.Poll.Live,
         std.sys.Clock.Live,
         std.sys.Random.Live,
+        std.tasks.PoolTasks,
         huiyu_sqlite_ffi.Sqlite3Native,
         huiyu_gpu_ffi.GpuNative,
         huiyu_gpu_ffi.GpuRuntime.Native,

@@ -340,6 +340,28 @@ pub fn security_apply_headers(
     http.Response { status, content_type, headers: next_headers, body }
 }
 
+@derive(std.Json, Copy, Eq, Show)
+pub struct HealthProofCapabilities {
+    pub chat: bool
+    pub tts: bool
+    pub translation: bool
+    pub live2d: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct HealthProofReply {
+    pub ok: bool
+    pub app: str
+    pub gateway: bool
+    pub desktop_protocol: u64
+    pub port: u64
+    pub runtime: str
+    pub capabilities: HealthProofCapabilities
+    @std.Json(omit_empty: true)
+    pub desktop_proof: Option<str> = .None
+}
+
 /// Builds a `HealthReply`-compatible JSON response for `GET /api/health` when desktop
 /// challenge header `X-AICS-Desktop-Challenge` is supplied (exact `huiyu-desktop-protocol` v1).
 pub fn security_build_health_proof_response(
@@ -357,13 +379,75 @@ pub fn security_build_health_proof_response(
     } else {
         Option.None
     }
-    let proof_part = match proof_opt {
-        .Some(p) => ",\"desktopProof\":${std.json.encode(p)}"
-        .None => ""
+    http.Response.json(200u16, HealthProofReply {
+        ok: true,
+        app: "ai-cg-studio",
+        gateway: true,
+        desktop_protocol: 1u64,
+        port: cfg.port.to_u64(),
+        runtime: "blood-0.0.30",
+        capabilities: HealthProofCapabilities {
+            chat: true,
+            tts: true,
+            translation: false,
+            live2d: true,
+        },
+        desktop_proof: proof_opt,
+    })
+}
+
+test "health_proof_reply_derived_json_contract_and_security_headers" {
+    let with_proof = HealthProofReply {
+        ok: true,
+        app: "ai-cg-studio",
+        gateway: true,
+        desktop_protocol: 1u64,
+        port: 18765u64,
+        runtime: "blood-0.0.30",
+        capabilities: HealthProofCapabilities {
+            chat: true,
+            tts: true,
+            translation: false,
+            live2d: true,
+        },
+        desktop_proof: .Some("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"),
     }
-    let port_u64 = cfg.port.to_u64()
-    ws_json_response(
-        200u16,
-        "{\"ok\":true,\"app\":\"ai-cg-studio\",\"gateway\":true,\"desktopProtocol\":1,\"port\":${port_u64},\"runtime\":\"blood-0.0.30\",\"capabilities\":{\"chat\":true,\"tts\":true,\"translation\":false,\"live2d\":true}${proof_part}}",
+    let j1 = std.json.encode(with_proof)
+    assert j1.contains("\"desktopProtocol\":1")
+    assert j1.contains("\"desktopProof\":\"0123456789abcdef")
+    assert j1.contains("\"live2d\":true")
+    let decoded = std.json.decode<HealthProofReply>(j1)?
+    assert decoded == with_proof
+
+    let without_proof = HealthProofReply {
+        ok: true,
+        app: "ai-cg-studio",
+        gateway: true,
+        desktop_protocol: 1u64,
+        port: 18765u64,
+        runtime: "blood-0.0.30",
+        capabilities: HealthProofCapabilities {
+            chat: true,
+            tts: true,
+            translation: false,
+            live2d: true,
+        },
+        desktop_proof: .None,
+    }
+    let j2 = std.json.encode(without_proof)
+    assert !j2.contains("desktopProof")
+
+    assert security_host_allowed("127.0.0.1:18765")
+    assert security_host_allowed("localhost:18765")
+    assert !security_host_allowed("evil.example.com")
+
+    let base = http.Response.json(200u16, without_proof)
+    let secured = security_apply_headers(
+        move base,
+        SecurityCheckPass { cors_origin: .None, desktop_secret_present: false },
+        false,
     )
+    assert secured.headers.contains("X-Content-Type-Options: nosniff")
+    assert secured.headers.contains("X-Frame-Options: DENY")
+    assert secured.headers.contains("Cache-Control: no-store")
 }

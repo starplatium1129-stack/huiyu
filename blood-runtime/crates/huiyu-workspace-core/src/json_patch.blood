@@ -337,3 +337,32 @@ pub fn normalize_id_key(id_raw: str) -> (str, str, bool) {
         ("n:${trimmed}", trimmed.clone(), true)
     }
 }
+
+test "merge_json_objects_preserves_unknown_legacy_fields_and_emits_valid_json" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let legacy_num = random.uint_span(1u64, 999_999u64)
+    let updated_num = random.uint_span(1u64, 999_999u64)
+    let delete_nulls = random.bool()
+    let base = "{\"id\":\"art-1\",\"count\":1,\"legacyUnknown\":\"verbatim-keep\",\"legacyNested\":{\"z\":${legacy_num},\"arr\":[true,null]},\"dropMe\":\"old\"}"
+    let patch = "{\"count\":${updated_num},\"dropMe\":null,\"added\":true,\"legacyNested\":{\"extra\":42}}"
+    let merged = merge_json_objects(base, patch, delete_nulls)
+
+    let parsed_ok = try {
+        let _ = std.json.Doc.parse(merged)?
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    assert parsed_ok
+    assert extract_str_field(merged, "id") == .Some("art-1")
+    assert extract_u64_field(merged, "count") == .Some(updated_num)
+    assert extract_str_field(merged, "legacyUnknown") == .Some("verbatim-keep")
+    assert extract_bool_field(merged, "added") == .Some(true)
+    assert merged.contains("\"z\":${legacy_num}")
+    assert merged.contains("\"extra\":42")
+    if delete_nulls {
+        assert extract_raw_field(merged, "dropMe").is_none()
+    } else {
+        assert extract_raw_field(merged, "dropMe") == .Some("null")
+    }
+}

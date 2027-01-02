@@ -186,3 +186,78 @@ pub fn apply_batch_control(
     }
     .Err("UNKNOWN_BATCH_ACTION")
 }
+
+test "boot_recovery_never_auto_resubmits_unsettled_cross_epoch_tasks" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let statuses: [str; 5] = ["queued", "running", "succeeded", "failed", "cancelled"]
+    let st = statuses[random.pick(5u64)]
+    let settled = random.bool()
+    let same_epoch = random.bool()
+    let stored = if same_epoch { "epoch-2" } else { "epoch-1" }
+    let mark = should_mark_interrupted_on_boot(st, settled, stored, "epoch-2")
+    let is_terminal = st == "succeeded" || st == "failed" || st == "cancelled"
+    if settled || is_terminal || same_epoch {
+        assert !mark
+    } else {
+        assert mark
+    }
+}
+
+test "batch_state_machine_conserves_counts_and_single_running_step" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    let n_steps = random.uint_span(1u64, 6u64)
+    let steps = Vec.with_capacity<BatchStepState>(n_steps)
+    for i in 0u64..n_steps {
+        steps.push(BatchStepState {
+            index: i,
+            request_key: "b1-step-${i}",
+        })
+    }
+    let plan = ImageBatchPlan {
+        id: "b1",
+        total_steps: n_steps,
+        steps,
+    }
+    let now_ms: i64 = 1_700_000_000_000i64
+
+    for _ in 0u64..12u64 {
+        now_ms += 1000i64
+        let op = random.pick(7u64)
+        if op == 0u64 {
+            if next_runnable_batch_step(plan) is .Some(idx) {
+                plan.steps[idx].state = "running"
+                recompute_batch_summary(mut plan, now_ms)
+                assert next_runnable_batch_step(plan).is_none()
+            }
+        } else if op == 1u64 {
+            let idx = random.pick(n_steps)
+            if plan.steps[idx].state == "running" {
+                plan.steps[idx].state = if random.bool() { "succeeded" } else { "failed" }
+                recompute_batch_summary(mut plan, now_ms)
+            }
+        } else if op == 2u64 {
+            let _ = apply_batch_control(mut plan, "pause", .Some(plan.revision), now_ms)
+        } else if op == 3u64 {
+            let _ = apply_batch_control(mut plan, "resume", .Some(plan.revision), now_ms)
+        } else if op == 4u64 {
+            let _ = apply_batch_control(mut plan, "cancel", .Some(plan.revision), now_ms)
+        } else if op == 5u64 {
+            let _ = apply_batch_control(mut plan, "retry", .Some(plan.revision), now_ms)
+        } else {
+            // Stale expected_revision must always fail with conflict without mutating plan.
+            let stale_rev = plan.revision + 99u64
+            let res = apply_batch_control(mut plan, "pause", .Some(stale_rev), now_ms)
+            assert res == .Err("BATCH_REVISION_CONFLICT")
+        }
+        assert plan.total_steps == n_steps
+        assert plan.completed_steps + plan.failed_steps <= plan.total_steps
+        let running_cnt: u64 = 0u64
+        for i in 0u64..n_steps {
+            if plan.steps[i].state == "running" { running_cnt += 1u64 }
+        }
+        assert running_cnt <= 1u64
+        if running_cnt == 1u64 || plan.state != "running" {
+            assert next_runnable_batch_step(plan).is_none()
+        }
+    }
+}
