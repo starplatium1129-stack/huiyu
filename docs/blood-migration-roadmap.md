@@ -1,7 +1,7 @@
 # 绘遇 · AI-CG-Studio Blood 迁移与原生化路线图
 
 > **基线日期**：2026-12-29（`main` 已完成 Phase C 零 Rust 切换，只读归档 tag：`archive/rust-tauri-final`）  
-> **工具链**：`blood 0.0.27`（`#7bcb4607`，2026-12-30 于 Phase C/D 交界完成 `0.0.25 → 0.0.26 → 0.0.27` 升级）  
+> **工具链**：`blood 0.0.30`（`c28f09053cb2`，2027-01-01 完成 `0.0.27 → 0.0.30` 升级）  
 > **实测主机**：Windows 11（i5-12600KF / 32 GB RAM / RTX 4070 Ti SUPER 16 GB SM89 / CUDA 12.8），全部性能基线归档于 [benchmarks.md](benchmarks.md)。
 
 ---
@@ -92,5 +92,5 @@ flowchart LR
 ## 五、持续执行的工程卫生规范
 
 1. **兼容与安全**：保留既有用户数据与无法识别的原始字段；网络/推理任务超时一律不自动重发；纯逻辑库坚持 `caps: []`，资源句柄使用 `linear struct`，HTTP 处理器严禁未捕获 runtime trap（exit 101）。
-2. **工具链治理**：钉死 `blood 0.0.27` 推进 Phase D 开发，仅在阶段边界评估上游升级与 `blood rewrite`，不在功能期频繁追新。
+2. **工具链治理**：钉死 `blood 0.0.30` 推进开发，仅在阶段边界评估上游升级与 `blood rewrite`，不在功能期频繁追新。
 3. **单一实测真相源**：不新增零散进度/性能日志文档，所有核验后的真机实测数据统一归入 [benchmarks.md](benchmarks.md)。

@@ -76,7 +76,7 @@ pub layer DailyCompatService.Live: DailyCompatService
                 model_count: m_cnt,
                 lora_count: l_cnt,
                 missing,
-                runtime_receipt: .Some("blood-0.0.27-native"),
+                runtime_receipt: .Some("blood-0.0.30-native"),
                 preserves_saved_settings: true,
                 python_candidates: [],
                 scope: "local-files-only",
@@ -140,7 +140,7 @@ pub layer DailyCompatService.Live: DailyCompatService
                 lora_count: l_cnt,
                 sd_cpp_ready: sd_ready,
                 ort_ready,
-                runtime: "blood-0.0.27",
+                runtime: "blood-0.0.30",
             },
         }
     }
@@ -290,7 +290,7 @@ pub layer DailyCompatService.Live: DailyCompatService
             timestamp: std.time.format_rfc3339(std.sys.Clock.wall()),
             uptime: uptime_sec,
             port: cfg.port.to_u64(),
-            node_version: "blood-0.0.27",
+            node_version: "blood-0.0.30",
             platform: "win32",
             runtime: "blood-native",
             vram_free_bytes: dev.free_vram,

@@ -1,6 +1,6 @@
 namespace huiyu_ui_kit
 
-// Production multiline Chinese/Japanese/English IME rich editor built on Blood 0.0.27
+// Production multiline Chinese/Japanese/English IME rich editor built on Blood 0.0.30
 // native IMM32 `ui.TextField` + `v.text_field` + `v.on_key`.
 // - Every line is a real IMM32-capable `ui.TextField` (native Pinyin/Wubi/Kana preedit,
 //   selection, copy/cut/paste, caret navigation).

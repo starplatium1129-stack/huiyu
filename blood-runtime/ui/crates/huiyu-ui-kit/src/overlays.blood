@@ -1,6 +1,6 @@
 namespace huiyu_ui_kit
 
-// Production HUIYU-themed overlay & form widgets built over Blood 0.0.27 `ui.View` & `ui.kit`:
+// Production HUIYU-themed overlay & form widgets built over Blood 0.0.30 `ui.View` & `ui.kit`:
 // - Dropdown Select (`huiyu_select`)
 // - Popover (`huiyu_popover`)
 // - Modal Dialog (`huiyu_modal`)

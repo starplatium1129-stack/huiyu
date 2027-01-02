@@ -489,7 +489,7 @@ pub fn fts5_trigram_clause(term: str) -> Option<str> {
 }
 
 /// FTS5 `trigram` full-text search against production `catalog_search` virtual table
-/// (not supported by pure-Blood `bsqlite 0.0.27`).
+/// (not supported by pure-Blood `bsqlite 0.0.30`).
 pub fn query_fts_trigram(mut db: SqliteDb, term: str, limit: i64) -> Vec<FtsMatch> needs { Sqlite3Native } fails { SqliteError } {
     let stmt = db.prepare(
         "SELECT cr.kind, cr.id, cr.title FROM catalog_search JOIN content_records cr ON cr.rowid = catalog_search.rowid WHERE catalog_search MATCH ? AND cr.deleted = 0 LIMIT ?",

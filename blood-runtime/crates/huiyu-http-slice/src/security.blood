@@ -364,6 +364,6 @@ pub fn security_build_health_proof_response(
     let port_u64 = cfg.port.to_u64()
     ws_json_response(
         200u16,
-        "{\"ok\":true,\"app\":\"ai-cg-studio\",\"gateway\":true,\"desktopProtocol\":1,\"port\":${port_u64},\"runtime\":\"blood-0.0.27\",\"capabilities\":{\"chat\":true,\"tts\":true,\"translation\":false,\"live2d\":true}${proof_part}}",
+        "{\"ok\":true,\"app\":\"ai-cg-studio\",\"gateway\":true,\"desktopProtocol\":1,\"port\":${port_u64},\"runtime\":\"blood-0.0.30\",\"capabilities\":{\"chat\":true,\"tts\":true,\"translation\":false,\"live2d\":true}${proof_part}}",
     )
 }

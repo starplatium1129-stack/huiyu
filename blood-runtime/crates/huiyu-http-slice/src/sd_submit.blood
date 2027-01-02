@@ -520,7 +520,7 @@ priv fn sd_submit_impl(
     let (sess_cfg, spec) = match resolve_session_config_strict(
         eff_models_root,
         req.model_id,
-        gpu_backend.clone(),
+        gpu_backend,
         lora_count > 0u64,
         req.moss_memory_mode,
         dev.total_vram,

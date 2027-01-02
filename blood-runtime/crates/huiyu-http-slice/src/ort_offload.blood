@@ -1721,7 +1721,7 @@ priv fn is_offload_http_route(route_id: u32) -> bool {
 priv fn submit_offload_http_route(
     conn: http.ConnId,
     route_id: u32,
-    pass: SecurityCheckPass,
+    move pass: SecurityCheckPass,
     req: http.Request,
     relay_creds: Option<(str, str)>,
 ) -> Result<PendingHttpOffload, http.Response> needs {
@@ -1820,17 +1820,20 @@ priv fn submit_offload_http_route(
         let lines_cnt: u64 = 0u64
         for i in 0u64..input.messages.len() {
             let m = input.messages[i]
-            let speaker = if m.role == "user" {
-                user_lbl.clone()
-            } else if m.role == "assistant" {
-                char_lbl.clone()
-            } else {
+            let is_user = m.role == "user"
+            if !is_user && m.role != "assistant" {
                 continue
             }
             let txt = m.content.trim()
             if txt.is_empty() { continue }
             if lines_cnt > 0u64 { transcript.push_byte('\n') }
-            transcript.push_str("${speaker}：${txt}")
+            if is_user {
+                transcript.push_str(user_lbl)
+            } else {
+                transcript.push_str(char_lbl)
+            }
+            transcript.push_str("：")
+            transcript.push_str(txt)
             lines_cnt += 1u64
         }
         let tr_str = transcript.to_str() ?? ""
@@ -2084,7 +2087,7 @@ priv fn submit_offload_http_route(
             max_bytes: 16384u64,
             body_buf: std.bytes.Bytes.with_capacity(4096u64),
             http_status: 0u16,
-            meta_a: relay_url,
+            meta_a: relay_url.clone(),
         })
     }
 
@@ -2321,7 +2324,8 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
                         return .Ok(())
                     }
                 }
-                match submit_offload_http_route(conn, meta.route_id, pass, r, relay_creds) {
+                let pass_for_submit = pass.clone()
+                match submit_offload_http_route(conn, meta.route_id, move pass_for_submit, r, relay_creds) {
                     .Ok(pending_job) => {
                         std.sync.Shared.with_mutex(pending_store) { mut pst =>
                             pst.pending_http.push_linear(move pending_job)
