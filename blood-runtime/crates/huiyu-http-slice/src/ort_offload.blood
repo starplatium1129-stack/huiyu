@@ -103,6 +103,14 @@ priv linear struct PendingHttpOffload {
     pub meta_flag: bool = false
 }
 
+priv linear struct PendingPreviewOffload {
+    pub conn: http.ConnId
+    pub preview_handle: u64
+    pub pass: SecurityCheckPass
+    pub etag: str
+    pub head_only: bool
+}
+
 priv linear struct OrtReadyStore {
     pub wake: Option<http.OffloadWake>
     pub ready: Vec<http.OffloadResult<http.Outcome>>
@@ -113,6 +121,7 @@ priv linear struct OrtPendingStore {
     pub pending_exec: Vec<PendingExecOffload>
     pub pending_upscale: Vec<PendingUpscaleOffload>
     pub pending_http: Vec<PendingHttpOffload>
+    pub pending_preview: Vec<PendingPreviewOffload>
 }
 
 priv fn new_ort_ready_shared() -> std.sync.Shared<std.sync.Mutex<OrtReadyStore>> {
@@ -140,6 +149,7 @@ priv fn new_ort_pending_shared() -> std.sync.Shared<std.sync.Mutex<OrtPendingSto
         pending_exec: Vec.new_linear<PendingExecOffload>(),
         pending_upscale: Vec.new_linear<PendingUpscaleOffload>(),
         pending_http: Vec.new_linear<PendingHttpOffload>(),
+        pending_preview: Vec.new_linear<PendingPreviewOffload>(),
     })
 }
 
@@ -147,7 +157,7 @@ priv fn release_ort_pending_shared(
     move shared: std.sync.Shared<std.sync.Mutex<OrtPendingStore>>,
 ) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
     std.sync.Shared.release_mutex_with(move shared) { move st =>
-        let OrtPendingStore { pending, pending_exec, pending_upscale, pending_http } = st
+        let OrtPendingStore { pending, pending_exec, pending_upscale, pending_http, pending_preview } = st
         Vec.drain_with(move pending) { move p =>
             let PendingOrtOffload { ort_job_id, lease, .. } = p
             let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
@@ -170,6 +180,10 @@ priv fn release_ort_pending_shared(
             let PendingHttpOffload { stream_handle, .. } = ph
             let _ = huiyu_net_ffi.NetRuntime.async_stream_cancel(stream_handle)
             huiyu_net_ffi.NetRuntime.async_stream_close(stream_handle)
+        }
+        Vec.drain_with(move pending_preview) { move pp =>
+            let PendingPreviewOffload { preview_handle, .. } = pp
+            huiyu_sd_cpp_ffi.SdRuntime.close_preview_async(preview_handle)
         }
     }
 }
@@ -1703,6 +1717,54 @@ priv fn poll_pending_offloads_locked(
             huiyu_net_ffi.NetRuntime.async_stream_close(stream_handle)
         }
     }
+    if st.pending_preview.len() > 0u64 {
+        let old_p = std.mem.replace(mut st.pending_preview, Vec.new_linear<PendingPreviewOffload>())
+        let kept_p = Vec.new_linear<PendingPreviewOffload>()
+        Vec.drain_with(move old_p) { move item =>
+            let poll = huiyu_sd_cpp_ffi.SdRuntime.poll_preview_async(item.preview_handle)
+            if poll.is_terminal() {
+                let PendingPreviewOffload { conn, preview_handle, pass, etag, head_only } = item
+                let resp: http.Response = if poll.state == 1u64 && poll.width > 0u32 && poll.byte_len > 0u64 {
+                    let hdrs = showcase_preview_headers(etag, poll.width)
+                    if head_only {
+                        http.Response {
+                            status: 200u16,
+                            content_type: "image/jpeg",
+                            headers: hdrs,
+                            body: http.Body.Bytes([]),
+                        }
+                    } else {
+                        let bytes_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                            Result.Ok(huiyu_sd_cpp_ffi.SdRuntime.take_preview_async(preview_handle, poll.byte_len)?)
+                        } catch {
+                            e => Result.Err(e)
+                        }
+                        match bytes_res {
+                            .Ok(jpg_bytes) => http.Response {
+                                status: 200u16,
+                                content_type: "image/jpeg",
+                                headers: hdrs,
+                                body: http.Body.Bytes(move jpg_bytes),
+                            }
+                            .Err(_) => http.Response.error_json(404u16, "PREVIEW_UNAVAILABLE", "preview take failed")
+                        }
+                    }
+                } else {
+                    http.Response.error_json(404u16, "PREVIEW_UNAVAILABLE", "preview resize failed")
+                }
+                huiyu_sd_cpp_ffi.SdRuntime.close_preview_async(preview_handle)
+                ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
+                completed_any = true
+            } else {
+                kept_p.push_linear(move item)
+            }
+        }
+        let prev_empty_p = std.mem.replace(mut st.pending_preview, move kept_p)
+        Vec.drain_with(move prev_empty_p) { move pp =>
+            let PendingPreviewOffload { preview_handle, .. } = pp
+            huiyu_sd_cpp_ffi.SdRuntime.close_preview_async(preview_handle)
+        }
+    }
     completed_any
 }
 
@@ -2213,6 +2275,7 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
     MainParityService,
     ChatHostService,
     ControlLogService,
+    StaticDist,
 } {
     // Decoupled ready/pending locks: fast-path routes (`/api/health`, `/api/sd/*`) only touch
     // `ready_store` for nanoseconds and never block behind offload polling, PNG encoding, or I/O.
@@ -2251,6 +2314,73 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
         let r = move req
         let req_q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(r.query())?) } catch { std.Malformed { .. } => .None }
         let req_q = req_q_opt ?? ""
+        if (meta.route_id == ROUTE_STATIC_SHOWCASE_IMG || meta.route_id == ROUTE_STATIC_HEAD_SHOWCASE_IMG) && req_q.contains("preview=") {
+            let file = r.param(0u64) ?? ""
+            let rel = if file.starts_with("/") { "scene-showcase/images${file}" } else { "scene-showcase/images/${file}" }
+            let is_head = meta.route_id == ROUTE_STATIC_HEAD_SHOWCASE_IMG
+            let inm = r.header("if-none-match") ?? ""
+            let pass_res = security_guard_request(r)
+            match pass_res {
+                .Err(err_resp) => {
+                    let wrapped = security_apply_headers(
+                        move err_resp,
+                        SecurityCheckPass { cors_origin: .None, desktop_secret_present: false },
+                        false,
+                    )
+                    std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                        rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(wrapped) })
+                        signal_wake_locked(rst)
+                    }
+                    return .Ok(())
+                }
+                .Ok(pass) => {
+                    match try_showcase_preview_fast(rel, req_q, inm, is_head) {
+                        .Ready(resp) => {
+                            let wrapped = security_apply_headers(move resp, pass, false)
+                            std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                                rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(wrapped) })
+                                signal_wake_locked(rst)
+                            }
+                            return .Ok(())
+                        }
+                        .NeedResize(plan) => {
+                            let h_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
+                                Result.Ok(huiyu_sd_cpp_ffi.SdRuntime.start_preview_async(plan.file_path, plan.req_width, 88i32)?)
+                            } catch {
+                                e => Result.Err(e)
+                            }
+                            match h_res {
+                                .Ok(ph) => {
+                                    std.sync.Shared.with_mutex(pending_store) { mut pst =>
+                                        pst.pending_preview.push_linear(PendingPreviewOffload {
+                                            conn,
+                                            preview_handle: ph,
+                                            pass,
+                                            etag: plan.etag,
+                                            head_only: plan.head_only,
+                                        })
+                                    }
+                                    return .Ok(())
+                                }
+                                .Err(_) => {
+                                    let err_r = security_apply_headers(
+                                        http.Response.error_json(503u16, "PREVIEW_BUSY", "preview worker busy"),
+                                        pass,
+                                        false,
+                                    )
+                                    std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                                        rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_r) })
+                                        signal_wake_locked(rst)
+                                    }
+                                    return .Ok(())
+                                }
+                            }
+                        }
+                        .NotPreview => {}
+                    }
+                }
+            }
+        }
         if is_offload_ort_route(meta.route_id, req_q, r.body_bytes()) {
             match submit_offload_ort_route(conn, meta, mut r) {
                 .Ok(pending_job) => {
@@ -2379,7 +2509,7 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
 
     fn in_flight() -> u64 {
         let p_cnt = std.sync.Shared.with_mutex(pending_store) { pst =>
-            pst.pending.len() + pst.pending_exec.len() + pst.pending_upscale.len() + pst.pending_http.len()
+            pst.pending.len() + pst.pending_exec.len() + pst.pending_upscale.len() + pst.pending_http.len() + pst.pending_preview.len()
         }
         let r_cnt = std.sync.Shared.with_mutex(ready_store) { rst =>
             rst.ready.len()

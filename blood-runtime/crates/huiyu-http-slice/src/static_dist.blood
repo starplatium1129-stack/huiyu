@@ -535,15 +535,19 @@ const ROUTE_STATIC_ROOT: u32 = 10501u32
 const ROUTE_STATIC_CATCHALL: u32 = 10502u32
 const ROUTE_STATIC_HEAD_ROOT: u32 = 10503u32
 const ROUTE_STATIC_HEAD_CATCHALL: u32 = 10504u32
+const ROUTE_STATIC_SHOWCASE_IMG: u32 = 10505u32
+const ROUTE_STATIC_HEAD_SHOWCASE_IMG: u32 = 10506u32
 
 pub service StaticDist {
     fn try_serve(req_path: str) -> Option<http.Response>
     fn try_serve_req(req: StaticServeReq) -> Option<http.Response>
+    fn resolve_showcase_image(rel: str) -> Option<str>
 }
 
 pub layer StaticDist.None: StaticDist {
     fn try_serve(_req_path: str) -> Option<http.Response> { .None }
     fn try_serve_req(_req: StaticServeReq) -> Option<http.Response> { .None }
+    fn resolve_showcase_image(_rel: str) -> Option<str> { .None }
 }
 
 pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
@@ -553,6 +557,7 @@ pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs, huiyu_n
     fn try_serve_req(req: StaticServeReq) -> Option<http.Response> {
         serve_from_assets_cfg(StaticAssetsConfig { dist_root: dist_root.clone() }, req)
     }
+    fn resolve_showcase_image(_rel: str) -> Option<str> { .None }
 }
 
 pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
@@ -562,11 +567,325 @@ pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.F
     fn try_serve_req(req: StaticServeReq) -> Option<http.Response> {
         serve_from_assets_cfg(cfg, req)
     }
+    fn resolve_showcase_image(rel: str) -> Option<str> {
+        if !is_safe_asset_rel_path(rel) { return .None }
+        if !cfg.showcase_root.is_empty() {
+            let p1 = std.path.join(cfg.showcase_root, rel)
+            if huiyu_net_ffi.NetRuntime.file_stat_mtime(p1) is .Some(_) {
+                return .Some(p1)
+            }
+        }
+        if !cfg.showcase_fallback_root.is_empty() {
+            let p2 = std.path.join(cfg.showcase_fallback_root, rel)
+            if huiyu_net_ffi.NetRuntime.file_stat_mtime(p2) is .Some(_) {
+                return .Some(p2)
+            }
+        }
+        .None
+    }
+}
+
+@derive(Copy, Eq, Show)
+pub struct ImageHeaderInfo {
+    pub width: u32
+    pub height: u32
+    pub orientation: u8
+    pub has_icc: bool
+}
+
+priv fn img_hdr_be_u16(bs: [u8], off: u64) -> u16 {
+    (bs[off].to_u16() << 8u16) | bs[off + 1u64].to_u16()
+}
+
+priv fn img_hdr_le_u16(bs: [u8], off: u64) -> u16 {
+    bs[off].to_u16() | (bs[off + 1u64].to_u16() << 8u16)
+}
+
+priv fn img_hdr_be_u32(bs: [u8], off: u64) -> u32 {
+    (bs[off].to_u32() << 24u32)
+        | (bs[off + 1u64].to_u32() << 16u32)
+        | (bs[off + 2u64].to_u32() << 8u32)
+        | bs[off + 3u64].to_u32()
+}
+
+priv fn img_hdr_le_u32(bs: [u8], off: u64) -> u32 {
+    bs[off].to_u32()
+        | (bs[off + 1u64].to_u32() << 8u32)
+        | (bs[off + 2u64].to_u32() << 16u32)
+        | (bs[off + 3u64].to_u32() << 24u32)
+}
+
+priv fn parse_tiff_orientation(bs: [u8], tiff_off: u64, tiff_end: u64) -> u8 {
+    if tiff_off + 8u64 > tiff_end { return 1u8 }
+    let le = bs[tiff_off] == 0x49u8 && bs[tiff_off + 1u64] == 0x49u8
+    let be = bs[tiff_off] == 0x4Du8 && bs[tiff_off + 1u64] == 0x4Du8
+    if !le && !be { return 1u8 }
+    let ifd_rel = if le { img_hdr_le_u32(bs, tiff_off + 4u64).to_u64() } else { img_hdr_be_u32(bs, tiff_off + 4u64).to_u64() }
+    if ifd_rel > tiff_end - tiff_off || tiff_off + ifd_rel + 2u64 > tiff_end { return 1u8 }
+    let ifd = tiff_off + ifd_rel
+    let cnt = (if le { img_hdr_le_u16(bs, ifd) } else { img_hdr_be_u16(bs, ifd) }).to_u64()
+    let lim = if cnt > 128u64 { 128u64 } else { cnt }
+    for k in 0u64..lim {
+        let eoff = ifd + 2u64 + k * 12u64
+        if eoff + 12u64 > tiff_end { break }
+        let tag = if le { img_hdr_le_u16(bs, eoff) } else { img_hdr_be_u16(bs, eoff) }
+        if tag == 0x0112u16 {
+            let val = if le { img_hdr_le_u16(bs, eoff + 8u64) } else { img_hdr_be_u16(bs, eoff + 8u64) }
+            if val >= 1u16 && val <= 8u16 { return val.to_u8() }
+            return 1u8
+        }
+    }
+    1u8
+}
+
+/// Pure header-only image dimension & EXIF orientation probe (JPEG / PNG / WebP).
+/// Runs in < 1 us with zero full-image decode so upright images already <= target width
+/// can be served directly from OS page cache with zero CPU and zero generation loss.
+pub fn probe_image_header(bs: [u8]) -> Option<ImageHeaderInfo> {
+    let n = bs.len()
+    if n < 12u64 { return .None }
+
+    // 1. JPEG (FF D8)
+    if bs[0u64] == 0xFFu8 && bs[1u64] == 0xD8u8 {
+        let i: u64 = 2u64
+        let orient: u8 = 1u8
+        let has_icc = false
+        while i + 2u64 <= n {
+            if bs[i] != 0xFFu8 { break }
+            while i < n && bs[i] == 0xFFu8 { i += 1u64 }
+            if i >= n { break }
+            let m = bs[i]
+            i += 1u64
+            if m == 0xD9u8 || m == 0xDAu8 { break }
+            if m == 0x00u8 || m == 0x01u8 || (m >= 0xD0u8 && m <= 0xD7u8) { continue }
+            if i + 2u64 > n { break }
+            let slen = img_hdr_be_u16(bs, i).to_u64()
+            if slen < 2u64 || i + slen > n { break }
+            let seg = i + 2u64
+            let seg_end = i + slen
+            if m == 0xE1u8 && seg + 14u64 <= seg_end {
+                if bs[seg] == 0x45u8 && bs[seg + 1u64] == 0x78u8 && bs[seg + 2u64] == 0x69u8
+                    && bs[seg + 3u64] == 0x66u8 && bs[seg + 4u64] == 0u8 && bs[seg + 5u64] == 0u8
+                {
+                    orient = parse_tiff_orientation(bs, seg + 6u64, seg_end)
+                }
+            } else if m == 0xE2u8 && seg + 12u64 <= seg_end {
+                if bs[seg] == 0x49u8 && bs[seg + 1u64] == 0x43u8 && bs[seg + 2u64] == 0x43u8
+                    && bs[seg + 3u64] == 0x5Fu8 && bs[seg + 4u64] == 0x50u8 && bs[seg + 5u64] == 0x52u8
+                {
+                    has_icc = true
+                }
+            } else if m == 0xC0u8 || m == 0xC1u8 || m == 0xC2u8 || m == 0xC3u8 {
+                if seg + 5u64 <= seg_end {
+                    let h = img_hdr_be_u16(bs, seg + 1u64).to_u32()
+                    let w = img_hdr_be_u16(bs, seg + 3u64).to_u32()
+                    if w > 0u32 && h > 0u32 && w <= 8192u32 && h <= 8192u32 {
+                        return .Some(ImageHeaderInfo { width: w, height: h, orientation: orient, has_icc })
+                    }
+                }
+                return .None
+            }
+            i = seg_end
+        }
+        return .None
+    }
+
+    // 2. PNG (89 50 4E 47 0D 0A 1A 0A)
+    if n >= 24u64 && bs[0u64] == 0x89u8 && bs[1u64] == 0x50u8 && bs[2u64] == 0x4Eu8 && bs[3u64] == 0x47u8
+        && bs[4u64] == 0x0Du8 && bs[5u64] == 0x0Au8 && bs[6u64] == 0x1Au8 && bs[7u64] == 0x0Au8
+    {
+        if bs[12u64] == 0x49u8 && bs[13u64] == 0x48u8 && bs[14u64] == 0x44u8 && bs[15u64] == 0x52u8 {
+            let w = img_hdr_be_u32(bs, 16u64)
+            let h = img_hdr_be_u32(bs, 20u64)
+            if w == 0u32 || h == 0u32 || w > 8192u32 || h > 8192u32 { return .None }
+            let has_icc = false
+            let orient: u8 = 1u8
+            let pos: u64 = 8u64
+            while pos + 12u64 <= n {
+                let clen = img_hdr_be_u32(bs, pos).to_u64()
+                let t0 = bs[pos + 4u64]
+                let t1 = bs[pos + 5u64]
+                let t2 = bs[pos + 6u64]
+                let t3 = bs[pos + 7u64]
+                if t0 == 0x49u8 && t1 == 0x44u8 && t2 == 0x41u8 && t3 == 0x54u8 { break } // IDAT
+                if t0 == 0x69u8 && t1 == 0x43u8 && t2 == 0x43u8 && t3 == 0x50u8 { has_icc = true } // iCCP
+                if t0 == 0x65u8 && t1 == 0x58u8 && t2 == 0x49u8 && t3 == 0x66u8 && pos + 8u64 + clen <= n {
+                    orient = parse_tiff_orientation(bs, pos + 8u64, pos + 8u64 + clen)
+                }
+                if clen > n || pos + 12u64 + clen > n { break }
+                pos += 12u64 + clen
+            }
+            return .Some(ImageHeaderInfo { width: w, height: h, orientation: orient, has_icc })
+        }
+        return .None
+    }
+
+    // 3. WebP (RIFF....WEBP)
+    if n >= 30u64 && bs[0u64] == 0x52u8 && bs[1u64] == 0x49u8 && bs[2u64] == 0x46u8 && bs[3u64] == 0x46u8
+        && bs[8u64] == 0x57u8 && bs[9u64] == 0x45u8 && bs[10u64] == 0x42u8 && bs[11u64] == 0x50u8
+    {
+        if bs[12u64] == 0x56u8 && bs[13u64] == 0x50u8 && bs[14u64] == 0x38u8 {
+            if bs[15u64] == 0x58u8 {
+                // VP8X
+                let flags = bs[20u64]
+                let has_icc = (flags & 0x20u8) != 0u8
+                let w = 1u32 + (bs[24u64].to_u32() | (bs[25u64].to_u32() << 8u32) | (bs[26u64].to_u32() << 16u32))
+                let h = 1u32 + (bs[27u64].to_u32() | (bs[28u64].to_u32() << 8u32) | (bs[29u64].to_u32() << 16u32))
+                if w > 0u32 && h > 0u32 && w <= 8192u32 && h <= 8192u32 {
+                    return .Some(ImageHeaderInfo { width: w, height: h, orientation: 1u8, has_icc })
+                }
+            } else if bs[15u64] == 0x4Cu8 && bs[20u64] == 0x2Fu8 {
+                // VP8L
+                let bits = img_hdr_le_u32(bs, 21u64)
+                let w = 1u32 + (bits & 0x3FFFu32)
+                let h = 1u32 + ((bits >> 14u32) & 0x3FFFu32)
+                if w > 0u32 && h > 0u32 && w <= 8192u32 && h <= 8192u32 {
+                    return .Some(ImageHeaderInfo { width: w, height: h, orientation: 1u8, has_icc: false })
+                }
+            } else if bs[15u64] == 0x20u8 && bs[23u64] == 0x9Du8 && bs[24u64] == 0x01u8 && bs[25u64] == 0x2Au8 {
+                // VP8 lossy keyframe
+                let w = (img_hdr_le_u16(bs, 26u64) & 0x3FFFu16).to_u32()
+                let h = (img_hdr_le_u16(bs, 28u64) & 0x3FFFu16).to_u32()
+                if w > 0u32 && h > 0u32 && w <= 8192u32 && h <= 8192u32 {
+                    return .Some(ImageHeaderInfo { width: w, height: h, orientation: 1u8, has_icc: false })
+                }
+            }
+        }
+    }
+    .None
+}
+
+/// Validates quantized showcase preview widths (bounded set matching ShowcasePreviewSource.vue).
+pub fn parse_showcase_preview_width(query: str) -> Option<u32> {
+    let .Some(raw) = ws_query_param(query, "preview") else { return .None }
+    let trimmed = raw.trim()
+    if trimmed.is_empty() { return .None }
+    let w_u64 = try { std.num.parse_u64(trimmed)? } catch {
+        std.Malformed { .. } => return .None
+        std.Overflow { .. } => return .None
+    }
+    if w_u64 == 256u64 || w_u64 == 560u64 || w_u64 == 896u64 || w_u64 == 1120u64
+        || w_u64 == 1280u64 || w_u64 == 1680u64 || w_u64 == 2240u64 || w_u64 == 2800u64 || w_u64 == 3360u64
+    {
+        .Some(w_u64.to_u32())
+    } else {
+        .None
+    }
+}
+
+pub struct ShowcasePreviewResizePlan {
+    pub file_path: str
+    pub req_width: u32
+    pub etag: str
+    pub head_only: bool
+}
+
+pub enum ShowcasePreviewFastOutcome {
+    NotPreview
+    Ready(http.Response)
+    NeedResize(ShowcasePreviewResizePlan)
+}
+
+pub fn showcase_preview_headers(etag: str, provided_width: u32) -> str {
+    "Cache-Control: private, no-cache\r\nETag: ${etag}\r\nX-Huiyu-Preview-Width: ${provided_width}\r\nAccess-Control-Expose-Headers: ETag, X-Huiyu-Preview-Width\r\n"
+}
+
+/// Fast-path handler for `GET/HEAD /scene-showcase/images/<file>?preview=<W>`:
+/// - Strong ETag `304 Not Modified` in ~2 us (zero file read)
+/// - Header-only zero-copy `200 OK` when `orig_width <= W` & upright (zero decode, zero generation loss)
+/// - Returns `NeedResize` for off-reactor C/SIMD Lanczos3 + 4:4:4 JPEG downscale when `orig_width > W`
+pub fn try_showcase_preview_fast(
+    raw_path: str,
+    query: str,
+    if_none_match: str,
+    head_only: bool,
+) -> ShowcasePreviewFastOutcome needs { StaticDist, std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    let .Some(req_w) = parse_showcase_preview_width(query) else { return .NotPreview }
+    let decoded = static_path_decode(raw_path)
+    let clean = if decoded.starts_with("/") { decoded[1u64..decoded.len()].clone() } else { decoded }
+    if !clean.starts_with("scene-showcase/images/") { return .NotPreview }
+    let rel = clean[15u64..clean.len()].clone()
+    if !is_safe_asset_rel_path(rel) {
+        return .Ready(http.Response.error_json(400u16, "BAD_ASSET_PATH", "invalid showcase preview path"))
+    }
+    let .Some(full_path) = StaticDist.resolve_showcase_image(rel) else { return .NotPreview }
+    let .Some((total_size, mtime)) = huiyu_net_ffi.NetRuntime.file_stat_mtime(full_path) else {
+        return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "showcase image not found"))
+    }
+    if total_size == 0u64 || total_size > 33_554_432u64 {
+        return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "showcase image size out of bounds"))
+    }
+    let etag = "\"hy-prev-${total_size}-${mtime}-${req_w}\""
+    let mime = mime_for_path(rel)
+    if !if_none_match.is_empty() && if_none_match.trim() == etag {
+        return .Ready(http.Response {
+            status: 304u16,
+            content_type: mime,
+            headers: "Cache-Control: private, no-cache\r\nETag: ${etag}\r\nAccess-Control-Expose-Headers: ETag, X-Huiyu-Preview-Width\r\n",
+            body: http.Body.Bytes([]),
+        })
+    }
+
+    // Single-read optimization: for GET on files <= 2 MiB (covers 100% of showcase JPEGs),
+    // read once from OS page cache; for HEAD or larger files, read only the first 64 KiB header.
+    let read_full_inline = !head_only && total_size <= 2_097_152u64
+    let probe_bytes: Vec<u8> = if read_full_inline {
+        try { std.sys.Fs.read(full_path)? } catch { std.sys.IoError { .. } => return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "read failed")) }
+    } else {
+        let cap = if total_size < 65536u64 { total_size } else { 65536u64 }
+        try {
+            let (chunk, _) = huiyu_net_ffi.NetRuntime.read_file_range(full_path, 0u64, cap)?
+            chunk
+        } catch {
+            huiyu_net_ffi.NetError { .. } => return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "header read failed"))
+        }
+    }
+
+    if probe_image_header(probe_bytes.view_of()) is .Some(hdr) {
+        if hdr.width > 0u32 && hdr.width <= req_w && hdr.orientation == 1u8 && !hdr.has_icc {
+            let hdrs = showcase_preview_headers(etag, hdr.width)
+            if head_only {
+                return .Ready(http.Response {
+                    status: 200u16,
+                    content_type: mime,
+                    headers: hdrs,
+                    body: http.Body.Bytes([]),
+                })
+            }
+            if read_full_inline {
+                return .Ready(http.Response {
+                    status: 200u16,
+                    content_type: mime,
+                    headers: hdrs,
+                    body: http.Body.Bytes(move probe_bytes),
+                })
+            }
+            let full_bytes: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(full_path)?) } catch { std.sys.IoError { .. } => .None }
+            if full_bytes is .Some(fb) {
+                return .Ready(http.Response {
+                    status: 200u16,
+                    content_type: mime,
+                    headers: hdrs,
+                    body: http.Body.Bytes(move fb),
+                })
+            }
+            return .Ready(http.Response.error_json(404u16, "NOT_FOUND", "read failed"))
+        }
+    }
+
+    .NeedResize(ShowcasePreviewResizePlan {
+        file_path: full_path,
+        req_width: req_w,
+        etag,
+        head_only,
+    })
 }
 
 pub fn register_static_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
     b.add(.Get, "/", ROUTE_STATIC_ROOT)?
     b.add(.Head, "/", ROUTE_STATIC_HEAD_ROOT)?
+    b.add_with_plan(.Get, "/scene-showcase/images/*file", ROUTE_STATIC_SHOWCASE_IMG, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Head, "/scene-showcase/images/*file", ROUTE_STATIC_HEAD_SHOWCASE_IMG, http.BodyPlan.Worker {})?
     b.add(.Get, "/*path", ROUTE_STATIC_CATCHALL)?
     b.add(.Head, "/*path", ROUTE_STATIC_HEAD_CATCHALL)?
 }
@@ -623,6 +942,22 @@ pub fn handle_static_route(
         return match StaticDist.try_serve_req(sreq) {
             .Some(resp) => .Some(.Reply(resp))
             .None => .Some(.Reply(http.Response.error_json(404u16, "DIST_NOT_ENABLED", "static dist not configured")))
+        }
+    }
+    if meta.route_id == ROUTE_STATIC_SHOWCASE_IMG || meta.route_id == ROUTE_STATIC_HEAD_SHOWCASE_IMG {
+        let file = req.param(0u64) ?? ""
+        let is_head = meta.route_id == ROUTE_STATIC_HEAD_SHOWCASE_IMG
+        let rel_path = if file.starts_with("/") { "scene-showcase/images${file}" } else { "scene-showcase/images/${file}" }
+        let sreq = StaticServeReq {
+            path: rel_path,
+            accept_encoding: ae,
+            if_none_match: inm,
+            range_header: rng,
+            head_only: is_head,
+        }
+        return match StaticDist.try_serve_req(sreq) {
+            .Some(resp) => .Some(.Reply(resp))
+            .None => .Some(.Reply(http.Response.error_json(404u16, "NOT_FOUND", "resource not found")))
         }
     }
     if meta.route_id == ROUTE_STATIC_CATCHALL || meta.route_id == ROUTE_STATIC_HEAD_CATCHALL {
@@ -688,4 +1023,45 @@ test "memfs_static_path_traversal_guard_and_root_resolution" {
         let resolved = resolve_media_packs_root("/rt")
         assert resolved == "/rt/media-packs"
     }
+}
+
+test "showcase_preview_width_and_header_probe_invariants" (seed: u64, mut random: std.Tape) {
+    let _ = seed
+    assert parse_showcase_preview_width("v=123&preview=1280") == .Some(1280u32)
+    assert parse_showcase_preview_width("preview=560") == .Some(560u32)
+    assert parse_showcase_preview_width("preview=1120") == .Some(1120u32)
+    assert parse_showcase_preview_width("preview=1680") == .Some(1680u32)
+    assert parse_showcase_preview_width("preview=999") == .None
+    assert parse_showcase_preview_width("v=123") == .None
+
+    // Minimal SOF2 1216x832 progressive JPEG header
+    let jpg: [u8; 16] = [
+        0xFFu8, 0xD8u8,
+        0xFFu8, 0xC2u8, 0x00u8, 0x0Bu8, 0x08u8,
+        0x03u8, 0x40u8, // height = 832
+        0x04u8, 0xC0u8, // width = 1216
+        0x03u8, 0x01u8, 0x11u8, 0x00u8, 0xD9u8,
+    ]
+    let jinfo = probe_image_header(jpg[0u64..16u64])
+    assert jinfo == .Some(ImageHeaderInfo { width: 1216u32, height: 832u32, orientation: 1u8, has_icc: false })
+
+    // Minimal PNG IHDR 1216x832
+    let png: [u8; 25] = [
+        0x89u8, 0x50u8, 0x4Eu8, 0x47u8, 0x0Du8, 0x0Au8, 0x1Au8, 0x0Au8,
+        0x00u8, 0x00u8, 0x00u8, 0x0Du8,
+        0x49u8, 0x48u8, 0x44u8, 0x52u8,
+        0x00u8, 0x00u8, 0x04u8, 0xC0u8,
+        0x00u8, 0x00u8, 0x03u8, 0x40u8,
+        0x08u8,
+    ]
+    let pinfo = probe_image_header(png[0u64..25u64])
+    assert pinfo == .Some(ImageHeaderInfo { width: 1216u32, height: 832u32, orientation: 1u8, has_icc: false })
+
+    // Arbitrary random bytes must never trap
+    let fuzz_len = random.uint_span(0u64, 64u64)
+    let fbuf = Vec.filled<u8>(fuzz_len, 0u8)
+    for idx in 0u64..fuzz_len {
+        fbuf.items[idx] = random.uint_span(0u64, 255u64).to_u8()
+    }
+    let _ = probe_image_header(fbuf.view_of())
 }

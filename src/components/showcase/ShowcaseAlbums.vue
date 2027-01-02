@@ -11,7 +11,7 @@
         :data-album-id="album.id" :aria-pressed="selected === album.id" :aria-label="t('albumAria', { title: album.title, count: album.count })" @click="emit('select', album.id)">
         <span class="album-cover artwork-album-cover" :data-covers="album.covers.length" aria-hidden="true">
           <span v-for="cover in album.covers" :key="cover.id" class="album-picture artwork-album-picture">
-            <ShowcasePreviewSource :src="thumbSrc(cover)" :full-src="imageSrc(cover)" v-slot="{ image, failed, preview, previewReady }">
+            <ShowcasePreviewSource :src="thumbSrc(cover)" :full-src="imageSrc(cover)" fit="cover" responsive-landscape v-slot="{ image, failed, preview, previewReady }">
               <img v-if="image.src && !failed" v-bind="image" alt="" loading="lazy" decoding="async" />
               <span v-else class="album-placeholder tw:flex tw:items-center tw:justify-center tw:text-secondary"><ArchiveIcon name="image" /></span>
               <img v-if="preview.src && !failed" v-bind="preview" class="album-cover-hd" :class="{ 'is-ready': previewReady }" alt="" decoding="async" draggable="false" />

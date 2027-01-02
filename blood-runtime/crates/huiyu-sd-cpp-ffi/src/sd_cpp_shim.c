@@ -11,8 +11,14 @@
 #include <string.h>
 
 #ifdef _WIN32
+#define COBJMACROS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <objbase.h>
+#include <wincodec.h>
+#ifdef small
+#undef small
+#endif
 #if defined(_M_X64) || defined(__x86_64__)
 #include <immintrin.h>
 #include <intrin.h>
@@ -10583,3 +10589,1685 @@ int32_t huiyu_sd_encode_rgb8_jpeg(
     *out_len = w.len;
     return 0;
 }
+
+/* =========================================================================
+ * Self-contained Baseline (SOF0/SOF1) + Progressive (SOF2) JPEG Decoder
+ * with SWAR 4-byte 0xFF-free bit refill, 10-bit Huffman LUT, nz_mask AC
+ * refinement, parallel 4-stream progressive scan decode, AVX2 LLM 2D IDCT,
+ * and persistent 4-thread off-reactor showcase preview worker pool.
+ * ========================================================================= */
+
+#define HUIYU_JDEC_FAST_BITS 10
+#define HUIYU_JDEC_MAX_DIM 8192u
+#define HUIYU_JDEC_MAX_PIXELS (32ULL * 1024ULL * 1024ULL)
+
+typedef struct {
+    int valid;
+    uint16_t fast[1 << HUIYU_JDEC_FAST_BITS];
+    uint32_t maxcode[18];
+    int32_t valoffset[18];
+    uint8_t vals[256];
+} HuiyuJdecHuff;
+
+typedef struct {
+    const uint8_t *ptr;
+    const uint8_t *end;
+    uint64_t bit_buf;
+    int bit_cnt;
+    uint8_t marker;
+} HuiyuJdecBits;
+
+typedef struct {
+    int id;
+    int h;
+    int v;
+    int tq;
+    uint32_t bx;
+    uint32_t by;
+    int16_t *coefs;
+    uint64_t *nz_masks;
+} HuiyuJdecComp;
+
+typedef struct {
+    int ns;
+    int order[3];
+    int td[3];
+    int ta[3];
+    int ss;
+    int se;
+    int ah;
+    int al;
+    int restart_interval;
+    const uint8_t *scan_ptr;
+    const uint8_t *scan_end;
+    HuiyuJdecHuff dc_snap[4];
+    HuiyuJdecHuff ac_snap[4];
+} HuiyuJdecScan;
+
+static const uint8_t HUIYU_JDEC_UNZIG[64] = {
+     0,  1,  8, 16,  9,  2,  3, 10,
+    17, 24, 32, 25, 18, 11,  4,  5,
+    12, 19, 26, 33, 40, 48, 41, 34,
+    27, 20, 13,  6,  7, 14, 21, 28,
+    35, 42, 49, 56, 57, 50, 43, 36,
+    29, 22, 15, 23, 30, 37, 44, 51,
+    58, 59, 52, 45, 38, 31, 39, 46,
+    53, 60, 61, 54, 47, 55, 62, 63
+};
+
+static inline uint32_t jdec_bswap32(uint32_t x) {
+#if defined(__clang__) || defined(__GNUC__)
+    return __builtin_bswap32(x);
+#else
+    return _byteswap_ulong(x);
+#endif
+}
+
+static inline int jdec_ctz64(uint64_t x) {
+#if defined(__clang__) || defined(__GNUC__)
+    return __builtin_ctzll(x);
+#else
+    unsigned long idx = 0;
+    _BitScanForward64(&idx, x);
+    return (int)idx;
+#endif
+}
+
+static inline uint8_t jdec_clamp8(int v) {
+    return (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
+}
+
+static int jdec_build_huff(HuiyuJdecHuff *h, const uint8_t bits[17], const uint8_t *vals, int total) {
+    memset(h, 0, sizeof(*h));
+    if (total < 0 || total > 256) return -1;
+    if (total > 0) memcpy(h->vals, vals, (size_t)total);
+    uint32_t code = 0;
+    int idx = 0;
+    for (int len = 1; len <= 16; ++len) {
+        int count = bits[len];
+        if (count > 0) {
+            h->valoffset[len] = idx - (int)code;
+            for (int j = 0; j < count; ++j) {
+                if (idx >= total) return -1;
+                if (len <= HUIYU_JDEC_FAST_BITS) {
+                    uint32_t shift = (uint32_t)(HUIYU_JDEC_FAST_BITS - len);
+                    uint32_t base = code << shift;
+                    uint32_t fill = 1u << shift;
+                    if (base + fill <= (1u << HUIYU_JDEC_FAST_BITS)) {
+                        uint16_t entry = (uint16_t)((len << 8) | vals[idx]);
+                        for (uint32_t k = 0; k < fill; ++k) h->fast[base + k] = entry;
+                    }
+                }
+                code++;
+                idx++;
+            }
+        }
+        h->maxcode[len] = (len == 16) ? code : (code << (16 - len));
+        code <<= 1;
+    }
+    h->maxcode[17] = 0xFFFFFFFFu;
+    h->valid = 1;
+    return 0;
+}
+
+static void jdec_refill_slow(HuiyuJdecBits *b) {
+    while (b->bit_cnt <= 56) {
+        if (b->marker || b->ptr >= b->end) {
+            b->bit_cnt += 8;
+            continue;
+        }
+        uint8_t c = *b->ptr++;
+        if (c == 0xFF) {
+            while (b->ptr < b->end && *b->ptr == 0xFF) b->ptr++;
+            if (b->ptr >= b->end) {
+                b->marker = 0xD9;
+                b->bit_cnt += 8;
+                continue;
+            }
+            uint8_t m = *b->ptr++;
+            if (m != 0x00) {
+                b->marker = m;
+                b->bit_cnt += 8;
+                continue;
+            }
+        }
+        b->bit_buf |= (uint64_t)c << (56 - b->bit_cnt);
+        b->bit_cnt += 8;
+    }
+}
+
+static int jdec_huff_slow(const HuiyuJdecHuff *h, uint64_t *pbb, int *pbc) {
+    uint32_t code16 = (uint32_t)(*pbb >> 48);
+    int k = HUIYU_JDEC_FAST_BITS + 1;
+    while (k <= 16 && code16 >= h->maxcode[k]) k++;
+    if (k > 16) return -1;
+    uint32_t code = (uint32_t)(*pbb >> (64 - k));
+    *pbb <<= k;
+    *pbc -= k;
+    int idx = (int)code + h->valoffset[k];
+    if (idx < 0 || idx >= 256) return -1;
+    return h->vals[idx];
+}
+
+#define HUIYU_JREG_LOAD(bs) \
+    uint64_t _bb = (bs).bit_buf; int _bc = (bs).bit_cnt; \
+    const uint8_t *_bp = (bs).ptr; const uint8_t *_be = (bs).end; uint8_t _bm = (bs).marker;
+
+#define HUIYU_JREG_STORE(bs) do { \
+    (bs).bit_buf = _bb; (bs).bit_cnt = _bc; (bs).ptr = _bp; (bs).marker = _bm; \
+} while (0)
+
+#define HUIYU_JREG_REFILL() do { \
+    if (_bc <= 32) { \
+        if (!_bm && _bp + 4 <= _be) { \
+            uint32_t _w; memcpy(&_w, _bp, 4); \
+            uint32_t _inv = ~_w; \
+            if (!(((_inv - 0x01010101u) & ~_inv) & 0x80808080u)) { \
+                _bp += 4; \
+                _bb |= (uint64_t)jdec_bswap32(_w) << (32 - _bc); \
+                _bc += 32; \
+                break; \
+            } \
+        } \
+        HuiyuJdecBits _tb = { _bp, _be, _bb, _bc, _bm }; \
+        jdec_refill_slow(&_tb); \
+        _bp = _tb.ptr; _bb = _tb.bit_buf; _bc = _tb.bit_cnt; _bm = _tb.marker; \
+    } \
+} while (0)
+
+#define HUIYU_JREG_HUFF(dst, h) do { \
+    HUIYU_JREG_REFILL(); \
+    uint16_t _e = (h)->fast[(uint32_t)(_bb >> (64 - HUIYU_JDEC_FAST_BITS))]; \
+    if (_e != 0) { \
+        int _l = _e >> 8; _bb <<= _l; _bc -= _l; (dst) = _e & 0xFF; \
+    } else { \
+        (dst) = jdec_huff_slow((h), &_bb, &_bc); \
+    } \
+} while (0)
+
+#define HUIYU_JREG_EXTEND(dst, nbits) do { \
+    int _nb = (nbits); \
+    if (_nb == 0) { (dst) = 0; } \
+    else if (_nb > 15) { (dst) = 0; } \
+    else { \
+        HUIYU_JREG_REFILL(); \
+        int32_t _v = (int32_t)(_bb >> (64 - _nb)); \
+        _bb <<= _nb; _bc -= _nb; \
+        int32_t _m = 1 << (_nb - 1); \
+        (dst) = (_v < _m) ? (_v + (-1 << _nb) + 1) : _v; \
+    } \
+} while (0)
+
+#define HUIYU_JREG_BIT(dst) do { \
+    HUIYU_JREG_REFILL(); \
+    (dst) = (int)(_bb >> 63); \
+    _bb <<= 1; _bc -= 1; \
+} while (0)
+
+static int jdec_decode_baseline_scan(
+    HuiyuJdecComp *comp,
+    const HuiyuJdecScan *sc,
+    uint32_t width,
+    uint32_t height,
+    uint32_t mcu_w,
+    uint32_t mcu_h,
+    int hmax,
+    int vmax
+) {
+    int ns = sc->ns;
+    int dc_pred[3] = { 0, 0, 0 };
+    int restart_interval = sc->restart_interval;
+    int rst_todo = restart_interval;
+    HuiyuJdecBits bs = { sc->scan_ptr, sc->scan_end, 0, 0, 0 };
+    HUIYU_JREG_LOAD(bs);
+
+    if (ns == 1) {
+        int ci = sc->order[0];
+        HuiyuJdecComp *cp = &comp[ci];
+        const HuiyuJdecHuff *dh = &sc->dc_snap[sc->td[0]];
+        const HuiyuJdecHuff *ah = &sc->ac_snap[sc->ta[0]];
+        if (!dh->valid || !ah->valid) return -10;
+        uint32_t img_bx = (width * (uint32_t)cp->h + (uint32_t)(hmax * 8 - 1)) / (uint32_t)(hmax * 8);
+        uint32_t img_by = (height * (uint32_t)cp->v + (uint32_t)(vmax * 8 - 1)) / (uint32_t)(vmax * 8);
+        for (uint32_t by = 0; by < img_by; ++by) {
+            for (uint32_t bx = 0; bx < img_bx; ++bx) {
+                size_t bi = (size_t)by * cp->bx + bx;
+                int16_t *blk = cp->coefs + bi * 64u;
+                int s, diff;
+                HUIYU_JREG_HUFF(s, dh);
+                if (s < 0 || s > 15) return -10;
+                HUIYU_JREG_EXTEND(diff, s);
+                dc_pred[ci] += diff;
+                blk[0] = (int16_t)dc_pred[ci];
+                uint64_t nz = (blk[0] != 0) ? 1ULL : 0ULL;
+                int k = 1;
+                while (k <= 63) {
+                    int rs;
+                    HUIYU_JREG_HUFF(rs, ah);
+                    if (rs < 0) return -10;
+                    int r = rs >> 4, sz = rs & 15;
+                    if (sz == 0) {
+                        if (r == 15) { k += 16; continue; }
+                        break;
+                    }
+                    k += r;
+                    if (k > 63) break;
+                    int v;
+                    HUIYU_JREG_EXTEND(v, sz);
+                    blk[k] = (int16_t)v;
+                    if (v != 0) nz |= (1ULL << k);
+                    k++;
+                }
+                cp->nz_masks[bi] = nz;
+                if (restart_interval && --rst_todo == 0) {
+                    rst_todo = restart_interval;
+                    _bb = 0; _bc = 0; _bm = 0;
+                    dc_pred[ci] = 0;
+                }
+            }
+        }
+        HUIYU_JREG_STORE(bs);
+        return 0;
+    }
+
+    for (int i = 0; i < ns; ++i) {
+        if (!sc->dc_snap[sc->td[i]].valid || !sc->ac_snap[sc->ta[i]].valid) return -10;
+    }
+    for (uint32_t my = 0; my < mcu_h; ++my) {
+        for (uint32_t mx = 0; mx < mcu_w; ++mx) {
+            for (int i = 0; i < ns; ++i) {
+                int ci = sc->order[i];
+                HuiyuJdecComp *cp = &comp[ci];
+                const HuiyuJdecHuff *dh = &sc->dc_snap[sc->td[i]];
+                const HuiyuJdecHuff *ah = &sc->ac_snap[sc->ta[i]];
+                for (int bv = 0; bv < cp->v; ++bv) {
+                    for (int bh = 0; bh < cp->h; ++bh) {
+                        uint32_t bx = mx * (uint32_t)cp->h + (uint32_t)bh;
+                        uint32_t by = my * (uint32_t)cp->v + (uint32_t)bv;
+                        size_t bi = (size_t)by * cp->bx + bx;
+                        int16_t *blk = cp->coefs + bi * 64u;
+                        int s, diff;
+                        HUIYU_JREG_HUFF(s, dh);
+                        if (s < 0 || s > 15) return -10;
+                        HUIYU_JREG_EXTEND(diff, s);
+                        dc_pred[ci] += diff;
+                        blk[0] = (int16_t)dc_pred[ci];
+                        uint64_t nz = (blk[0] != 0) ? 1ULL : 0ULL;
+                        int k = 1;
+                        while (k <= 63) {
+                            int rs;
+                            HUIYU_JREG_HUFF(rs, ah);
+                            if (rs < 0) return -10;
+                            int r = rs >> 4, sz = rs & 15;
+                            if (sz == 0) {
+                                if (r == 15) { k += 16; continue; }
+                                break;
+                            }
+                            k += r;
+                            if (k > 63) break;
+                            int v;
+                            HUIYU_JREG_EXTEND(v, sz);
+                            blk[k] = (int16_t)v;
+                            if (v != 0) nz |= (1ULL << k);
+                            k++;
+                        }
+                        cp->nz_masks[bi] = nz;
+                    }
+                }
+            }
+            if (restart_interval && --rst_todo == 0) {
+                rst_todo = restart_interval;
+                _bb = 0; _bc = 0; _bm = 0;
+                dc_pred[0] = dc_pred[1] = dc_pred[2] = 0;
+            }
+        }
+    }
+    HUIYU_JREG_STORE(bs);
+    return 0;
+}
+
+static int jdec_decode_prog_dc_scan(
+    HuiyuJdecComp *comp,
+    const HuiyuJdecScan *sc,
+    uint32_t width,
+    uint32_t height,
+    uint32_t mcu_w,
+    uint32_t mcu_h,
+    int hmax,
+    int vmax
+) {
+    int ns = sc->ns, ah = sc->ah, al = sc->al;
+    if (al > 13) return -11;
+    int restart_interval = sc->restart_interval, rst_todo = restart_interval;
+    int dc_pred[3] = { 0, 0, 0 };
+    HuiyuJdecBits bs = { sc->scan_ptr, sc->scan_end, 0, 0, 0 };
+    HUIYU_JREG_LOAD(bs);
+
+    if (ns > 1) {
+        if (ah == 0) {
+            for (int i = 0; i < ns; ++i) {
+                if (!sc->dc_snap[sc->td[i]].valid) return -11;
+            }
+        }
+        for (uint32_t my = 0; my < mcu_h; ++my) {
+            for (uint32_t mx = 0; mx < mcu_w; ++mx) {
+                for (int i = 0; i < ns; ++i) {
+                    int ci = sc->order[i];
+                    HuiyuJdecComp *cp = &comp[ci];
+                    const HuiyuJdecHuff *dh = &sc->dc_snap[sc->td[i]];
+                    for (int bv = 0; bv < cp->v; ++bv) {
+                        for (int bh = 0; bh < cp->h; ++bh) {
+                            uint32_t bx = mx * (uint32_t)cp->h + (uint32_t)bh;
+                            uint32_t by = my * (uint32_t)cp->v + (uint32_t)bv;
+                            int16_t *blk = cp->coefs + ((size_t)by * cp->bx + bx) * 64u;
+                            if (ah == 0) {
+                                int s, diff;
+                                HUIYU_JREG_HUFF(s, dh);
+                                if (s < 0 || s > 15) return -11;
+                                HUIYU_JREG_EXTEND(diff, s);
+                                dc_pred[ci] += diff;
+                                blk[0] = (int16_t)(dc_pred[ci] << al);
+                            } else {
+                                int bit;
+                                HUIYU_JREG_BIT(bit);
+                                if (bit) blk[0] = (int16_t)(blk[0] | (1 << al));
+                            }
+                        }
+                    }
+                }
+                if (restart_interval && --rst_todo == 0) {
+                    rst_todo = restart_interval;
+                    _bb = 0; _bc = 0; _bm = 0;
+                    dc_pred[0] = dc_pred[1] = dc_pred[2] = 0;
+                }
+            }
+        }
+    } else {
+        int ci = sc->order[0];
+        HuiyuJdecComp *cp = &comp[ci];
+        const HuiyuJdecHuff *dh = &sc->dc_snap[sc->td[0]];
+        if (ah == 0 && !dh->valid) return -11;
+        uint32_t img_bx = (width * (uint32_t)cp->h + (uint32_t)(hmax * 8 - 1)) / (uint32_t)(hmax * 8);
+        uint32_t img_by = (height * (uint32_t)cp->v + (uint32_t)(vmax * 8 - 1)) / (uint32_t)(vmax * 8);
+        for (uint32_t by = 0; by < img_by; ++by) {
+            for (uint32_t bx = 0; bx < img_bx; ++bx) {
+                int16_t *blk = cp->coefs + ((size_t)by * cp->bx + bx) * 64u;
+                if (ah == 0) {
+                    int s, diff;
+                    HUIYU_JREG_HUFF(s, dh);
+                    if (s < 0 || s > 15) return -11;
+                    HUIYU_JREG_EXTEND(diff, s);
+                    dc_pred[ci] += diff;
+                    blk[0] = (int16_t)(dc_pred[ci] << al);
+                } else {
+                    int bit;
+                    HUIYU_JREG_BIT(bit);
+                    if (bit) blk[0] = (int16_t)(blk[0] | (1 << al));
+                }
+                if (restart_interval && --rst_todo == 0) {
+                    rst_todo = restart_interval;
+                    _bb = 0; _bc = 0; _bm = 0;
+                    dc_pred[ci] = 0;
+                }
+            }
+        }
+    }
+    HUIYU_JREG_STORE(bs);
+    return 0;
+}
+
+static int jdec_decode_prog_ac_scan(
+    HuiyuJdecComp *cp,
+    const HuiyuJdecScan *sc,
+    uint32_t width,
+    uint32_t height,
+    int hmax,
+    int vmax
+) {
+    const HuiyuJdecHuff *ahf = &sc->ac_snap[sc->ta[0]];
+    if (!ahf->valid || sc->ss < 1 || sc->se > 63 || sc->ss > sc->se || sc->al > 13) return -12;
+    uint32_t img_bx = (width * (uint32_t)cp->h + (uint32_t)(hmax * 8 - 1)) / (uint32_t)(hmax * 8);
+    uint32_t img_by = (height * (uint32_t)cp->v + (uint32_t)(vmax * 8 - 1)) / (uint32_t)(vmax * 8);
+    int ss = sc->ss, se = sc->se, ah = sc->ah, al = sc->al;
+    int16_t p1 = (int16_t)(1 << al);
+    int16_t m1 = (int16_t)(-1 << al);
+    int restart_interval = sc->restart_interval;
+    int rst_todo = restart_interval;
+    int eobrun = 0;
+
+    HuiyuJdecBits bs = { sc->scan_ptr, sc->scan_end, 0, 0, 0 };
+    HUIYU_JREG_LOAD(bs);
+
+    if (ah == 0) {
+        for (uint32_t by = 0; by < img_by; ++by) {
+            int16_t *row_blk = cp->coefs + (size_t)by * cp->bx * 64u;
+            uint64_t *row_nz = cp->nz_masks + (size_t)by * cp->bx;
+            for (uint32_t bx = 0; bx < img_bx; ++bx) {
+                int16_t *blk = row_blk + (size_t)bx * 64u;
+                if (eobrun > 0) {
+                    eobrun--;
+                } else {
+                    uint64_t nz = row_nz[bx];
+                    int k = ss;
+                    while (k <= se) {
+                        int rs;
+                        HUIYU_JREG_HUFF(rs, ahf);
+                        if (rs < 0) return -12;
+                        int r = rs >> 4, sz = rs & 15;
+                        if (sz == 0) {
+                            if (r == 15) { k += 16; continue; }
+                            eobrun = (1 << r) - 1;
+                            if (r > 0) {
+                                HUIYU_JREG_REFILL();
+                                eobrun += (int)(_bb >> (64 - r));
+                                _bb <<= r; _bc -= r;
+                            }
+                            break;
+                        }
+                        k += r;
+                        if (k > se) break;
+                        int v;
+                        HUIYU_JREG_EXTEND(v, sz);
+                        int16_t sv = (int16_t)(v << al);
+                        blk[k] = sv;
+                        if (sv != 0) nz |= (1ULL << k);
+                        k++;
+                    }
+                    row_nz[bx] = nz;
+                }
+                if (restart_interval && --rst_todo == 0) {
+                    rst_todo = restart_interval;
+                    _bb = 0; _bc = 0; _bm = 0; eobrun = 0;
+                }
+            }
+        }
+    } else {
+        uint64_t band_mask = ((se == 63 ? ~0ULL : ((1ULL << (se + 1)) - 1ULL)) & ~((1ULL << ss) - 1ULL));
+        for (uint32_t by = 0; by < img_by; ++by) {
+            int16_t *row_blk = cp->coefs + (size_t)by * cp->bx * 64u;
+            uint64_t *row_nz = cp->nz_masks + (size_t)by * cp->bx;
+            for (uint32_t bx = 0; bx < img_bx; ++bx) {
+                int16_t *blk = row_blk + (size_t)bx * 64u;
+                uint64_t nz = row_nz[bx];
+                int k = ss;
+                if (eobrun == 0) {
+                    while (k <= se) {
+                        int rs;
+                        HUIYU_JREG_HUFF(rs, ahf);
+                        if (rs < 0) return -13;
+                        int r = rs >> 4, sz = rs & 15;
+                        int16_t val = 0;
+                        if (sz != 0) {
+                            if (sz != 1) return -13;
+                            int bit;
+                            HUIYU_JREG_BIT(bit);
+                            val = bit ? p1 : m1;
+                        } else if (r != 15) {
+                            eobrun = 1 << r;
+                            if (r > 0) {
+                                HUIYU_JREG_REFILL();
+                                eobrun += (int)(_bb >> (64 - r));
+                                _bb <<= r; _bc -= r;
+                            }
+                            break;
+                        }
+                        while (k <= se) {
+                            if ((nz >> k) & 1ULL) {
+                                int bit;
+                                HUIYU_JREG_BIT(bit);
+                                if (bit) {
+                                    int16_t cv = blk[k];
+                                    if ((cv & p1) == 0) blk[k] = (int16_t)(cv + ((cv >= 0) ? p1 : m1));
+                                }
+                            } else {
+                                if (r == 0) {
+                                    if (val) { blk[k] = val; nz |= (1ULL << k); }
+                                    k++;
+                                    break;
+                                }
+                                r--;
+                            }
+                            k++;
+                        }
+                    }
+                    row_nz[bx] = nz;
+                }
+                if (eobrun > 0) {
+                    if (k <= se) {
+                        uint64_t rem = nz & band_mask & (~0ULL << k);
+                        while (rem) {
+                            int idx = jdec_ctz64(rem);
+                            rem &= rem - 1ULL;
+                            int bit;
+                            HUIYU_JREG_BIT(bit);
+                            if (bit) {
+                                int16_t cv = blk[idx];
+                                if ((cv & p1) == 0) blk[idx] = (int16_t)(cv + ((cv >= 0) ? p1 : m1));
+                            }
+                        }
+                    }
+                    eobrun--;
+                }
+                if (restart_interval && --rst_todo == 0) {
+                    rst_todo = restart_interval;
+                    _bb = 0; _bc = 0; _bm = 0; eobrun = 0;
+                }
+            }
+        }
+    }
+    HUIYU_JREG_STORE(bs);
+    return 0;
+}
+
+#define HUIYU_F2F(x) ((int32_t)((x) * 4096.0 + 0.5))
+
+static void jdec_idct_block_scalar(uint8_t out[64], const int16_t zz[64], const uint16_t qt_zz[64], uint64_t nz) {
+    if ((nz & ~1ULL) == 0) {
+        int32_t v = (((int32_t)zz[0] * (int32_t)qt_zz[0]) + 4) >> 3;
+        memset(out, jdec_clamp8(v + 128), 64);
+        return;
+    }
+    int32_t dq[64];
+    memset(dq, 0, sizeof(dq));
+    dq[0] = (int32_t)zz[0] * (int32_t)qt_zz[0];
+    uint64_t m = nz & ~1ULL;
+    while (m) {
+        int k = jdec_ctz64(m);
+        m &= m - 1ULL;
+        dq[HUIYU_JDEC_UNZIG[k]] = (int32_t)zz[k] * (int32_t)qt_zz[k];
+    }
+    int32_t tmp[64];
+    for (int i = 0; i < 8; ++i) {
+        int32_t s0 = dq[i], s1 = dq[i + 8], s2 = dq[i + 16], s3 = dq[i + 24];
+        int32_t s4 = dq[i + 32], s5 = dq[i + 40], s6 = dq[i + 48], s7 = dq[i + 56];
+        if ((s1 | s2 | s3 | s4 | s5 | s6 | s7) == 0) {
+            int32_t dc = s0 << 2;
+            tmp[i] = tmp[i+8] = tmp[i+16] = tmp[i+24] = tmp[i+32] = tmp[i+40] = tmp[i+48] = tmp[i+56] = dc;
+            continue;
+        }
+        int32_t p1 = (s2 + s6) * HUIYU_F2F(0.5411961);
+        int32_t t2 = p1 + s6 * HUIYU_F2F(-1.847759065);
+        int32_t t3 = p1 + s2 * HUIYU_F2F(0.765366865);
+        int32_t t0 = (s0 + s4) * 4096;
+        int32_t t1 = (s0 - s4) * 4096;
+        int32_t x0 = t0 + t3 + 512, x3 = t0 - t3 + 512;
+        int32_t x1 = t1 + t2 + 512, x2 = t1 - t2 + 512;
+        int32_t p3 = s7 + s3, p4 = s5 + s1, q1 = s7 + s1, q2 = s5 + s3;
+        int32_t p5 = (p3 + p4) * HUIYU_F2F(1.175875602);
+        int32_t u0 = s7 * HUIYU_F2F(0.298631336);
+        int32_t u1 = s5 * HUIYU_F2F(2.053119869);
+        int32_t u2 = s3 * HUIYU_F2F(3.072711026);
+        int32_t u3 = s1 * HUIYU_F2F(1.501321110);
+        q1 = p5 + q1 * HUIYU_F2F(-0.899976223);
+        q2 = p5 + q2 * HUIYU_F2F(-2.562915447);
+        p3 = p3 * HUIYU_F2F(-1.961570560);
+        p4 = p4 * HUIYU_F2F(-0.390180644);
+        u3 += q1 + p4; u2 += q2 + p3; u1 += q2 + p4; u0 += q1 + p3;
+        tmp[i +  0] = (x0 + u3) >> 10; tmp[i + 56] = (x0 - u3) >> 10;
+        tmp[i +  8] = (x1 + u2) >> 10; tmp[i + 48] = (x1 - u2) >> 10;
+        tmp[i + 16] = (x2 + u1) >> 10; tmp[i + 40] = (x2 - u1) >> 10;
+        tmp[i + 24] = (x3 + u0) >> 10; tmp[i + 32] = (x3 - u0) >> 10;
+    }
+    for (int i = 0; i < 8; ++i) {
+        const int32_t *r = tmp + i * 8;
+        int32_t p1 = (r[2] + r[6]) * HUIYU_F2F(0.5411961);
+        int32_t t2 = p1 + r[6] * HUIYU_F2F(-1.847759065);
+        int32_t t3 = p1 + r[2] * HUIYU_F2F(0.765366865);
+        int32_t t0 = (r[0] + r[4]) * 4096;
+        int32_t t1 = (r[0] - r[4]) * 4096;
+        int32_t bias = 65536 + (128 << 17);
+        int32_t x0 = t0 + t3 + bias, x3 = t0 - t3 + bias;
+        int32_t x1 = t1 + t2 + bias, x2 = t1 - t2 + bias;
+        int32_t p3 = r[7] + r[3], p4 = r[5] + r[1], q1 = r[7] + r[1], q2 = r[5] + r[3];
+        int32_t p5 = (p3 + p4) * HUIYU_F2F(1.175875602);
+        int32_t u0 = r[7] * HUIYU_F2F(0.298631336);
+        int32_t u1 = r[5] * HUIYU_F2F(2.053119869);
+        int32_t u2 = r[3] * HUIYU_F2F(3.072711026);
+        int32_t u3 = r[1] * HUIYU_F2F(1.501321110);
+        q1 = p5 + q1 * HUIYU_F2F(-0.899976223);
+        q2 = p5 + q2 * HUIYU_F2F(-2.562915447);
+        p3 = p3 * HUIYU_F2F(-1.961570560);
+        p4 = p4 * HUIYU_F2F(-0.390180644);
+        u3 += q1 + p4; u2 += q2 + p3; u1 += q2 + p4; u0 += q1 + p3;
+        uint8_t *o = out + i * 8;
+        o[0] = jdec_clamp8((x0 + u3) >> 17); o[7] = jdec_clamp8((x0 - u3) >> 17);
+        o[1] = jdec_clamp8((x1 + u2) >> 17); o[6] = jdec_clamp8((x1 - u2) >> 17);
+        o[2] = jdec_clamp8((x2 + u1) >> 17); o[5] = jdec_clamp8((x2 - u1) >> 17);
+        o[3] = jdec_clamp8((x3 + u0) >> 17); o[4] = jdec_clamp8((x3 - u0) >> 17);
+    }
+}
+
+#if HUIYU_JPG_HAS_AVX2
+static HUIYU_TARGET_AVX2 void jdec_idct_1d_avx2(
+    __m256i s0, __m256i s1, __m256i s2, __m256i s3,
+    __m256i s4, __m256i s5, __m256i s6, __m256i s7,
+    __m256i *o0, __m256i *o1, __m256i *o2, __m256i *o3,
+    __m256i *o4, __m256i *o5, __m256i *o6, __m256i *o7,
+    int bias, int shift
+) {
+    __m256i p1 = _mm256_mullo_epi32(_mm256_add_epi32(s2, s6), _mm256_set1_epi32(HUIYU_F2F(0.5411961)));
+    __m256i t2 = _mm256_add_epi32(p1, _mm256_mullo_epi32(s6, _mm256_set1_epi32(HUIYU_F2F(-1.847759065))));
+    __m256i t3 = _mm256_add_epi32(p1, _mm256_mullo_epi32(s2, _mm256_set1_epi32(HUIYU_F2F(0.765366865))));
+    __m256i t0 = _mm256_slli_epi32(_mm256_add_epi32(s0, s4), 12);
+    __m256i t1 = _mm256_slli_epi32(_mm256_sub_epi32(s0, s4), 12);
+    __m256i vb = _mm256_set1_epi32(bias);
+    __m256i x0 = _mm256_add_epi32(_mm256_add_epi32(t0, t3), vb);
+    __m256i x3 = _mm256_add_epi32(_mm256_sub_epi32(t0, t3), vb);
+    __m256i x1 = _mm256_add_epi32(_mm256_add_epi32(t1, t2), vb);
+    __m256i x2 = _mm256_add_epi32(_mm256_sub_epi32(t1, t2), vb);
+
+    __m256i p3 = _mm256_add_epi32(s7, s3);
+    __m256i p4 = _mm256_add_epi32(s5, s1);
+    __m256i q1 = _mm256_add_epi32(s7, s1);
+    __m256i q2 = _mm256_add_epi32(s5, s3);
+    __m256i p5 = _mm256_mullo_epi32(_mm256_add_epi32(p3, p4), _mm256_set1_epi32(HUIYU_F2F(1.175875602)));
+    __m256i u0 = _mm256_mullo_epi32(s7, _mm256_set1_epi32(HUIYU_F2F(0.298631336)));
+    __m256i u1 = _mm256_mullo_epi32(s5, _mm256_set1_epi32(HUIYU_F2F(2.053119869)));
+    __m256i u2 = _mm256_mullo_epi32(s3, _mm256_set1_epi32(HUIYU_F2F(3.072711026)));
+    __m256i u3 = _mm256_mullo_epi32(s1, _mm256_set1_epi32(HUIYU_F2F(1.501321110)));
+    q1 = _mm256_add_epi32(p5, _mm256_mullo_epi32(q1, _mm256_set1_epi32(HUIYU_F2F(-0.899976223))));
+    q2 = _mm256_add_epi32(p5, _mm256_mullo_epi32(q2, _mm256_set1_epi32(HUIYU_F2F(-2.562915447))));
+    p3 = _mm256_mullo_epi32(p3, _mm256_set1_epi32(HUIYU_F2F(-1.961570560)));
+    p4 = _mm256_mullo_epi32(p4, _mm256_set1_epi32(HUIYU_F2F(-0.390180644)));
+    u3 = _mm256_add_epi32(u3, _mm256_add_epi32(q1, p4));
+    u2 = _mm256_add_epi32(u2, _mm256_add_epi32(q2, p3));
+    u1 = _mm256_add_epi32(u1, _mm256_add_epi32(q2, p4));
+    u0 = _mm256_add_epi32(u0, _mm256_add_epi32(q1, p3));
+
+    *o0 = _mm256_srai_epi32(_mm256_add_epi32(x0, u3), shift);
+    *o7 = _mm256_srai_epi32(_mm256_sub_epi32(x0, u3), shift);
+    *o1 = _mm256_srai_epi32(_mm256_add_epi32(x1, u2), shift);
+    *o6 = _mm256_srai_epi32(_mm256_sub_epi32(x1, u2), shift);
+    *o2 = _mm256_srai_epi32(_mm256_add_epi32(x2, u1), shift);
+    *o5 = _mm256_srai_epi32(_mm256_sub_epi32(x2, u1), shift);
+    *o3 = _mm256_srai_epi32(_mm256_add_epi32(x3, u0), shift);
+    *o4 = _mm256_srai_epi32(_mm256_sub_epi32(x3, u0), shift);
+}
+
+static HUIYU_TARGET_AVX2 void jdec_transpose_8x8_epi32(
+    __m256i *r0, __m256i *r1, __m256i *r2, __m256i *r3,
+    __m256i *r4, __m256i *r5, __m256i *r6, __m256i *r7
+) {
+    __m256i t0 = _mm256_unpacklo_epi32(*r0, *r1), t1 = _mm256_unpackhi_epi32(*r0, *r1);
+    __m256i t2 = _mm256_unpacklo_epi32(*r2, *r3), t3 = _mm256_unpackhi_epi32(*r2, *r3);
+    __m256i t4 = _mm256_unpacklo_epi32(*r4, *r5), t5 = _mm256_unpackhi_epi32(*r4, *r5);
+    __m256i t6 = _mm256_unpacklo_epi32(*r6, *r7), t7 = _mm256_unpackhi_epi32(*r6, *r7);
+    __m256i s0 = _mm256_unpacklo_epi64(t0, t2), s1 = _mm256_unpackhi_epi64(t0, t2);
+    __m256i s2 = _mm256_unpacklo_epi64(t1, t3), s3 = _mm256_unpackhi_epi64(t1, t3);
+    __m256i s4 = _mm256_unpacklo_epi64(t4, t6), s5 = _mm256_unpackhi_epi64(t4, t6);
+    __m256i s6 = _mm256_unpacklo_epi64(t5, t7), s7 = _mm256_unpackhi_epi64(t5, t7);
+    *r0 = _mm256_permute2x128_si256(s0, s4, 0x20);
+    *r1 = _mm256_permute2x128_si256(s1, s5, 0x20);
+    *r2 = _mm256_permute2x128_si256(s2, s6, 0x20);
+    *r3 = _mm256_permute2x128_si256(s3, s7, 0x20);
+    *r4 = _mm256_permute2x128_si256(s0, s4, 0x31);
+    *r5 = _mm256_permute2x128_si256(s1, s5, 0x31);
+    *r6 = _mm256_permute2x128_si256(s2, s6, 0x31);
+    *r7 = _mm256_permute2x128_si256(s3, s7, 0x31);
+}
+
+static HUIYU_TARGET_AVX2 void jdec_idct_block_avx2(uint8_t out[64], const int16_t zz[64], const uint16_t qt_zz[64], uint64_t nz) {
+    if ((nz & ~1ULL) == 0) {
+        int32_t v = (((int32_t)zz[0] * (int32_t)qt_zz[0]) + 4) >> 3;
+        memset(out, jdec_clamp8(v + 128), 64);
+        return;
+    }
+    int32_t dq[64];
+    memset(dq, 0, sizeof(dq));
+    dq[0] = (int32_t)zz[0] * (int32_t)qt_zz[0];
+    uint64_t m = nz & ~1ULL;
+    while (m) {
+        int k = jdec_ctz64(m);
+        m &= m - 1ULL;
+        dq[HUIYU_JDEC_UNZIG[k]] = (int32_t)zz[k] * (int32_t)qt_zz[k];
+    }
+    __m256i r0 = _mm256_loadu_si256((const __m256i *)(dq + 0));
+    __m256i r1 = _mm256_loadu_si256((const __m256i *)(dq + 8));
+    __m256i r2 = _mm256_loadu_si256((const __m256i *)(dq + 16));
+    __m256i r3 = _mm256_loadu_si256((const __m256i *)(dq + 24));
+    __m256i r4 = _mm256_loadu_si256((const __m256i *)(dq + 32));
+    __m256i r5 = _mm256_loadu_si256((const __m256i *)(dq + 40));
+    __m256i r6 = _mm256_loadu_si256((const __m256i *)(dq + 48));
+    __m256i r7 = _mm256_loadu_si256((const __m256i *)(dq + 56));
+    __m256i c0, c1, c2, c3, c4, c5, c6, c7;
+    jdec_idct_1d_avx2(r0, r1, r2, r3, r4, r5, r6, r7, &c0, &c1, &c2, &c3, &c4, &c5, &c6, &c7, 512, 10);
+    jdec_transpose_8x8_epi32(&c0, &c1, &c2, &c3, &c4, &c5, &c6, &c7);
+    jdec_idct_1d_avx2(c0, c1, c2, c3, c4, c5, c6, c7, &r0, &r1, &r2, &r3, &r4, &r5, &r6, &r7, 65536 + (128 << 17), 17);
+    jdec_transpose_8x8_epi32(&r0, &r1, &r2, &r3, &r4, &r5, &r6, &r7);
+    __m128i lo0 = _mm256_castsi256_si128(r0), hi0 = _mm256_extracti128_si256(r0, 1);
+    __m128i lo1 = _mm256_castsi256_si128(r1), hi1 = _mm256_extracti128_si256(r1, 1);
+    __m128i lo2 = _mm256_castsi256_si128(r2), hi2 = _mm256_extracti128_si256(r2, 1);
+    __m128i lo3 = _mm256_castsi256_si128(r3), hi3 = _mm256_extracti128_si256(r3, 1);
+    __m128i lo4 = _mm256_castsi256_si128(r4), hi4 = _mm256_extracti128_si256(r4, 1);
+    __m128i lo5 = _mm256_castsi256_si128(r5), hi5 = _mm256_extracti128_si256(r5, 1);
+    __m128i lo6 = _mm256_castsi256_si128(r6), hi6 = _mm256_extracti128_si256(r6, 1);
+    __m128i lo7 = _mm256_castsi256_si128(r7), hi7 = _mm256_extracti128_si256(r7, 1);
+    _mm_storeu_si128((__m128i *)(out +  0), _mm_packus_epi16(_mm_packs_epi32(lo0, hi0), _mm_packs_epi32(lo1, hi1)));
+    _mm_storeu_si128((__m128i *)(out + 16), _mm_packus_epi16(_mm_packs_epi32(lo2, hi2), _mm_packs_epi32(lo3, hi3)));
+    _mm_storeu_si128((__m128i *)(out + 32), _mm_packus_epi16(_mm_packs_epi32(lo4, hi4), _mm_packs_epi32(lo5, hi5)));
+    _mm_storeu_si128((__m128i *)(out + 48), _mm_packus_epi16(_mm_packs_epi32(lo6, hi6), _mm_packs_epi32(lo7, hi7)));
+}
+
+static HUIYU_TARGET_AVX2 const uint8_t *jdec_find_scan_end_avx2(const uint8_t *p, const uint8_t *end) {
+    const __m256i vff = _mm256_set1_epi8((char)0xFF);
+    while (p + 33 <= end) {
+        uint32_t mask = (uint32_t)_mm256_movemask_epi8(
+            _mm256_cmpeq_epi8(_mm256_loadu_si256((const __m256i *)p), vff)
+        );
+        if (!mask) { p += 32; continue; }
+        while (mask) {
+            int bit = jdec_ctz64((uint64_t)mask);
+            mask &= mask - 1u;
+            uint8_t next = p[bit + 1];
+            if (next != 0x00 && next != 0xFF && !(next >= 0xD0 && next <= 0xD7)) {
+                return p + bit;
+            }
+        }
+        p += 32;
+    }
+    while (p + 1 < end) {
+        if (p[0] == 0xFF && p[1] != 0x00 && p[1] != 0xFF && !(p[1] >= 0xD0 && p[1] <= 0xD7)) return p;
+        p++;
+    }
+    return end;
+}
+#endif
+
+static const uint8_t *jdec_find_scan_end(const uint8_t *p, const uint8_t *end, int use_avx2) {
+#if HUIYU_JPG_HAS_AVX2
+    if (use_avx2) return jdec_find_scan_end_avx2(p, end);
+#else
+    (void)use_avx2;
+#endif
+    while (p + 1 < end) {
+        if (p[0] == 0xFF && p[1] != 0x00 && p[1] != 0xFF && !(p[1] >= 0xD0 && p[1] <= 0xD7)) return p;
+        p++;
+    }
+    return end;
+}
+
+typedef struct {
+    HuiyuJdecComp *comp;
+    const HuiyuJdecScan *scans;
+    int nscans;
+    uint32_t width, height, mcu_w, mcu_h;
+    int hmax, vmax;
+    volatile int32_t rc[4];
+} HuiyuJdecProgPoolCtx;
+
+static void jdec_prog_pool_task(uint32_t worker_idx, void *arg) {
+    HuiyuJdecProgPoolCtx *ctx = (HuiyuJdecProgPoolCtx *)arg;
+    int kind = (int)worker_idx;
+    int rc = 0;
+    for (int i = 0; i < ctx->nscans; ++i) {
+        const HuiyuJdecScan *sc = &ctx->scans[i];
+        if (kind == 0) {
+            if (sc->ss == 0) {
+                rc = jdec_decode_prog_dc_scan(ctx->comp, sc, ctx->width, ctx->height, ctx->mcu_w, ctx->mcu_h, ctx->hmax, ctx->vmax);
+                if (rc != 0) break;
+            }
+        } else {
+            int target_c = kind - 1;
+            if (sc->ss > 0 && sc->ns == 1 && sc->order[0] == target_c) {
+                rc = jdec_decode_prog_ac_scan(&ctx->comp[target_c], sc, ctx->width, ctx->height, ctx->hmax, ctx->vmax);
+                if (rc != 0) break;
+            }
+        }
+    }
+    ctx->rc[kind] = rc;
+}
+
+typedef struct {
+    HuiyuJdecComp *comp;
+    uint16_t (*qt_zz)[64];
+    uint8_t *rgb;
+    uint32_t width, height, mcu_w, mcu_h;
+    int ncomp, hmax, vmax, is_rgb, use_avx2;
+    uint32_t workers;
+} HuiyuJdecIdctPoolCtx;
+
+static void jdec_idct_pool_task(uint32_t worker_idx, void *arg) {
+    HuiyuJdecIdctPoolCtx *j = (HuiyuJdecIdctPoolCtx *)arg;
+    uint32_t my0 = (j->mcu_h * worker_idx) / j->workers;
+    uint32_t my1 = (j->mcu_h * (worker_idx + 1u)) / j->workers;
+    uint32_t mcu_px_w = (uint32_t)(j->hmax * 8);
+    uint32_t mcu_px_h = (uint32_t)(j->vmax * 8);
+
+    if (j->ncomp == 3 && j->hmax == 1 && j->vmax == 1) {
+        const uint16_t *qt0 = j->qt_zz[j->comp[0].tq];
+        const uint16_t *qt1 = j->qt_zz[j->comp[1].tq];
+        const uint16_t *qt2 = j->qt_zz[j->comp[2].tq];
+        for (uint32_t by = my0; by < my1; ++by) {
+            uint32_t y0 = by * 8u;
+            uint32_t y_lim = (y0 + 8u <= j->height) ? 8u : (j->height - y0);
+            for (uint32_t bx = 0; bx < j->mcu_w; ++bx) {
+                uint8_t yb[64], cbb[64], crb[64];
+                size_t bi = (size_t)by * j->mcu_w + bx;
+#if HUIYU_JPG_HAS_AVX2
+                if (j->use_avx2) {
+                    jdec_idct_block_avx2(yb,  j->comp[0].coefs + bi * 64u, qt0, j->comp[0].nz_masks[bi]);
+                    jdec_idct_block_avx2(cbb, j->comp[1].coefs + bi * 64u, qt1, j->comp[1].nz_masks[bi]);
+                    jdec_idct_block_avx2(crb, j->comp[2].coefs + bi * 64u, qt2, j->comp[2].nz_masks[bi]);
+                } else
+#endif
+                {
+                    jdec_idct_block_scalar(yb,  j->comp[0].coefs + bi * 64u, qt0, j->comp[0].nz_masks[bi]);
+                    jdec_idct_block_scalar(cbb, j->comp[1].coefs + bi * 64u, qt1, j->comp[1].nz_masks[bi]);
+                    jdec_idct_block_scalar(crb, j->comp[2].coefs + bi * 64u, qt2, j->comp[2].nz_masks[bi]);
+                }
+                uint32_t x0 = bx * 8u;
+                uint32_t x_lim = (x0 + 8u <= j->width) ? 8u : (j->width - x0);
+                for (uint32_t py = 0; py < y_lim; ++py) {
+                    uint8_t *dst = j->rgb + ((size_t)(y0 + py) * j->width + x0) * 3u;
+                    if (j->is_rgb) {
+                        for (uint32_t px = 0; px < x_lim; ++px) {
+                            dst[px * 3 + 0] = yb[py * 8 + px];
+                            dst[px * 3 + 1] = cbb[py * 8 + px];
+                            dst[px * 3 + 2] = crb[py * 8 + px];
+                        }
+                    } else {
+                        for (uint32_t px = 0; px < x_lim; ++px) {
+                            int Y = yb[py * 8 + px];
+                            int Cb = cbb[py * 8 + px] - 128;
+                            int Cr = crb[py * 8 + px] - 128;
+                            dst[px * 3 + 0] = jdec_clamp8(Y + ((91881 * Cr + 32768) >> 16));
+                            dst[px * 3 + 1] = jdec_clamp8(Y - ((22554 * Cb + 46802 * Cr + 32768) >> 16));
+                            dst[px * 3 + 2] = jdec_clamp8(Y + ((116130 * Cb + 32768) >> 16));
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    /* General path: 4:2:0, 4:2:2, 4:4:0, or 1-component grayscale */
+    for (uint32_t my = my0; my < my1; ++my) {
+        uint32_t y0 = my * mcu_px_h;
+        uint32_t y_lim = (y0 + mcu_px_h <= j->height) ? mcu_px_h : (j->height - y0);
+        for (uint32_t mx = 0; mx < j->mcu_w; ++mx) {
+            uint8_t plane[3][256]; /* up to 16x16 per component */
+            for (int c = 0; c < j->ncomp; ++c) {
+                HuiyuJdecComp *cp = &j->comp[c];
+                const uint16_t *qt = j->qt_zz[cp->tq];
+                int cw = cp->h * 8;
+                for (int bv = 0; bv < cp->v; ++bv) {
+                    for (int bh = 0; bh < cp->h; ++bh) {
+                        uint8_t blk[64];
+                        uint32_t bx = mx * (uint32_t)cp->h + (uint32_t)bh;
+                        uint32_t by = my * (uint32_t)cp->v + (uint32_t)bv;
+                        size_t bi = (size_t)by * cp->bx + bx;
+#if HUIYU_JPG_HAS_AVX2
+                        if (j->use_avx2) jdec_idct_block_avx2(blk, cp->coefs + bi * 64u, qt, cp->nz_masks[bi]);
+                        else
+#endif
+                        jdec_idct_block_scalar(blk, cp->coefs + bi * 64u, qt, cp->nz_masks[bi]);
+                        for (int r = 0; r < 8; ++r) {
+                            memcpy(&plane[c][(bv * 8 + r) * cw + bh * 8], blk + r * 8, 8);
+                        }
+                    }
+                }
+            }
+            uint32_t x0 = mx * mcu_px_w;
+            uint32_t x_lim = (x0 + mcu_px_w <= j->width) ? mcu_px_w : (j->width - x0);
+            for (uint32_t py = 0; py < y_lim; ++py) {
+                uint8_t *dst = j->rgb + ((size_t)(y0 + py) * j->width + x0) * 3u;
+                if (j->ncomp == 1) {
+                    int cw0 = j->comp[0].h * 8;
+                    uint32_t sy = (py * (uint32_t)j->comp[0].v) / (uint32_t)j->vmax;
+                    for (uint32_t px = 0; px < x_lim; ++px) {
+                        uint32_t sx = (px * (uint32_t)j->comp[0].h) / (uint32_t)j->hmax;
+                        uint8_t g = plane[0][sy * (uint32_t)cw0 + sx];
+                        dst[px * 3 + 0] = g; dst[px * 3 + 1] = g; dst[px * 3 + 2] = g;
+                    }
+                } else {
+                    int cw0 = j->comp[0].h * 8, cw1 = j->comp[1].h * 8, cw2 = j->comp[2].h * 8;
+                    uint32_t sy0 = (py * (uint32_t)j->comp[0].v) / (uint32_t)j->vmax;
+                    uint32_t sy1 = (py * (uint32_t)j->comp[1].v) / (uint32_t)j->vmax;
+                    uint32_t sy2 = (py * (uint32_t)j->comp[2].v) / (uint32_t)j->vmax;
+                    for (uint32_t px = 0; px < x_lim; ++px) {
+                        uint32_t sx0 = (px * (uint32_t)j->comp[0].h) / (uint32_t)j->hmax;
+                        uint32_t sx1 = (px * (uint32_t)j->comp[1].h) / (uint32_t)j->hmax;
+                        uint32_t sx2 = (px * (uint32_t)j->comp[2].h) / (uint32_t)j->hmax;
+                        uint8_t v0 = plane[0][sy0 * (uint32_t)cw0 + sx0];
+                        uint8_t v1 = plane[1][sy1 * (uint32_t)cw1 + sx1];
+                        uint8_t v2 = plane[2][sy2 * (uint32_t)cw2 + sx2];
+                        if (j->is_rgb) {
+                            dst[px * 3 + 0] = v0; dst[px * 3 + 1] = v1; dst[px * 3 + 2] = v2;
+                        } else {
+                            int Y = v0, Cb = (int)v1 - 128, Cr = (int)v2 - 128;
+                            dst[px * 3 + 0] = jdec_clamp8(Y + ((91881 * Cr + 32768) >> 16));
+                            dst[px * 3 + 1] = jdec_clamp8(Y - ((22554 * Cb + 46802 * Cr + 32768) >> 16));
+                            dst[px * 3 + 2] = jdec_clamp8(Y + ((116130 * Cb + 32768) >> 16));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+typedef struct {
+    int16_t *coef_buf;
+    size_t coef_cap;
+    uint64_t *nz_buf;
+    size_t nz_cap;
+} HuiyuJdecScratch;
+
+static int32_t huiyu_sd_decode_jpeg_rgb8_ex(
+    const uint8_t *data,
+    uint64_t len,
+    uint8_t **out_rgb_alloc,
+    uint8_t *out_rgb_fixed,
+    uint64_t out_rgb_cap,
+    uint32_t *out_w,
+    uint32_t *out_h,
+    int allow_pool,
+    HuiyuJdecScratch *scratch
+) {
+    if (!data || len < 4u || data[0] != 0xFFu || data[1] != 0xD8u || !out_w || !out_h) return -1;
+    uint16_t qt_zz[4][64];
+    int qvalid[4] = { 0, 0, 0, 0 };
+    HuiyuJdecHuff dc_huff[4], ac_huff[4];
+    memset(dc_huff, 0, sizeof(dc_huff));
+    memset(ac_huff, 0, sizeof(ac_huff));
+    HuiyuJdecComp comp[3];
+    memset(comp, 0, sizeof(comp));
+    HuiyuJdecScan scans[32];
+    int nscans = 0;
+    int ncomp = 0, progressive = 0, restart_interval = 0, adobe_transform = -1;
+    uint32_t width = 0, height = 0, mcu_w = 0, mcu_h = 0;
+    int hmax = 1, vmax = 1;
+    int use_avx2 = 0;
+#if HUIYU_JPG_HAS_AVX2
+    use_avx2 = huiyu_cpu_has_avx2();
+#endif
+
+    const uint8_t *p = data + 2;
+    const uint8_t *end = data + len;
+    while (p < end) {
+        while (p < end && *p != 0xFFu) p++;
+        while (p < end && *p == 0xFFu) p++;
+        if (p >= end) break;
+        uint8_t m = *p++;
+        if (m == 0xD9u) break;
+        if (m == 0x00u || (m >= 0xD0u && m <= 0xD7u) || m == 0x01u) continue;
+        if (p + 2 > end) return -2;
+        uint16_t seg_len = (uint16_t)((p[0] << 8) | p[1]);
+        if (seg_len < 2 || p + seg_len > end) return -3;
+        const uint8_t *seg = p + 2;
+        const uint8_t *seg_end = p + seg_len;
+        p = seg_end;
+
+        if (m == 0xDBu) {
+            while (seg < seg_end) {
+                uint8_t pq_tq = *seg++;
+                int pq = pq_tq >> 4, tq = pq_tq & 15;
+                if (tq > 3) return -4;
+                if (pq == 0) {
+                    if (seg + 64 > seg_end) return -4;
+                    for (int i = 0; i < 64; ++i) qt_zz[tq][i] = seg[i];
+                    seg += 64;
+                } else {
+                    if (seg + 128 > seg_end) return -4;
+                    for (int i = 0; i < 64; ++i) qt_zz[tq][i] = (uint16_t)((seg[2 * i] << 8) | seg[2 * i + 1]);
+                    seg += 128;
+                }
+                qvalid[tq] = 1;
+            }
+        } else if (m == 0xC4u) {
+            while (seg < seg_end) {
+                if (seg + 17 > seg_end) return -5;
+                uint8_t tc_th = *seg++;
+                int tc = tc_th >> 4, th = tc_th & 15;
+                if (th > 3 || tc > 1) return -5;
+                uint8_t bits[17];
+                bits[0] = 0;
+                int total = 0;
+                for (int i = 1; i <= 16; ++i) { bits[i] = *seg++; total += bits[i]; }
+                if (seg + total > seg_end) return -5;
+                if (jdec_build_huff(tc ? &ac_huff[th] : &dc_huff[th], bits, seg, total) != 0) return -5;
+                seg += total;
+            }
+        } else if (m == 0xDDu) {
+            if (seg + 2 > seg_end) return -6;
+            restart_interval = (seg[0] << 8) | seg[1];
+        } else if (m == 0xEEu && seg_end - seg >= 12) {
+            if (memcmp(seg, "Adobe", 5) == 0) adobe_transform = seg[11];
+        } else if (m == 0xC0u || m == 0xC1u || m == 0xC2u) {
+            if (width != 0) return -7;
+            progressive = (m == 0xC2u);
+            if (seg + 6 > seg_end || seg[0] != 8) return -7;
+            height = (uint32_t)((seg[1] << 8) | seg[2]);
+            width = (uint32_t)((seg[3] << 8) | seg[4]);
+            ncomp = seg[5];
+            if (width == 0 || height == 0 || width > HUIYU_JDEC_MAX_DIM || height > HUIYU_JDEC_MAX_DIM) return -7;
+            if ((uint64_t)width * (uint64_t)height > HUIYU_JDEC_MAX_PIXELS) return -7;
+            if (ncomp != 1 && ncomp != 3) return -7;
+            seg += 6;
+            if (seg + ncomp * 3 > seg_end) return -7;
+            for (int c = 0; c < ncomp; ++c) {
+                comp[c].id = seg[0];
+                comp[c].h = seg[1] >> 4;
+                comp[c].v = seg[1] & 15;
+                comp[c].tq = seg[2];
+                if (comp[c].h < 1 || comp[c].h > 2 || comp[c].v < 1 || comp[c].v > 2 || comp[c].tq > 3) return -7;
+                if (comp[c].h > hmax) hmax = comp[c].h;
+                if (comp[c].v > vmax) vmax = comp[c].v;
+                seg += 3;
+            }
+            mcu_w = (width + (uint32_t)(hmax * 8 - 1)) / (uint32_t)(hmax * 8);
+            mcu_h = (height + (uint32_t)(vmax * 8 - 1)) / (uint32_t)(vmax * 8);
+        } else if (m == 0xDAu) {
+            if (width == 0 || nscans >= 32 || seg + 1 > seg_end) return -9;
+            HuiyuJdecScan *sc = &scans[nscans++];
+            sc->ns = *seg++;
+            if (sc->ns < 1 || sc->ns > ncomp || seg + sc->ns * 2 + 3 > seg_end) return -9;
+            for (int i = 0; i < sc->ns; ++i) {
+                int cid = seg[0];
+                int found = -1;
+                for (int c = 0; c < ncomp; ++c) if (comp[c].id == cid) { found = c; break; }
+                int td = seg[1] >> 4, ta = seg[1] & 15;
+                if (found < 0 || td > 3 || ta > 3) return -9;
+                sc->order[i] = found;
+                sc->td[i] = td;
+                sc->ta[i] = ta;
+                seg += 2;
+            }
+            sc->ss = seg[0]; sc->se = seg[1]; sc->ah = seg[2] >> 4; sc->al = seg[2] & 15;
+            sc->restart_interval = restart_interval;
+            sc->scan_ptr = p;
+            memcpy(sc->dc_snap, dc_huff, sizeof(dc_huff));
+            memcpy(sc->ac_snap, ac_huff, sizeof(ac_huff));
+            p = jdec_find_scan_end(p, end, use_avx2);
+            sc->scan_end = p;
+        }
+    }
+
+    if (width == 0 || nscans == 0) return -9;
+    for (int c = 0; c < ncomp; ++c) {
+        if (!qvalid[comp[c].tq]) return -4;
+    }
+
+    uint64_t rgb_bytes = (uint64_t)width * (uint64_t)height * 3ULL;
+    if (out_rgb_fixed && rgb_bytes > out_rgb_cap) {
+        *out_w = width;
+        *out_h = height;
+        return -20;
+    }
+
+    size_t total_blocks = 0;
+    for (int c = 0; c < ncomp; ++c) {
+        comp[c].bx = mcu_w * (uint32_t)comp[c].h;
+        comp[c].by = mcu_h * (uint32_t)comp[c].v;
+        total_blocks += (size_t)comp[c].bx * (size_t)comp[c].by;
+    }
+    size_t need_coefs = total_blocks * 64u;
+    int16_t *coef_mem = NULL;
+    uint64_t *nz_mem = NULL;
+    int own_mem = 0;
+    if (scratch) {
+        if (scratch->coef_cap < need_coefs) {
+            int16_t *nc = (int16_t *)realloc(scratch->coef_buf, need_coefs * sizeof(int16_t));
+            if (!nc) return -8;
+            scratch->coef_buf = nc;
+            scratch->coef_cap = need_coefs;
+        }
+        if (scratch->nz_cap < total_blocks) {
+            uint64_t *nn = (uint64_t *)realloc(scratch->nz_buf, total_blocks * sizeof(uint64_t));
+            if (!nn) return -8;
+            scratch->nz_buf = nn;
+            scratch->nz_cap = total_blocks;
+        }
+        coef_mem = scratch->coef_buf;
+        nz_mem = scratch->nz_buf;
+        memset(coef_mem, 0, need_coefs * sizeof(int16_t));
+        memset(nz_mem, 0, total_blocks * sizeof(uint64_t));
+    } else {
+        coef_mem = (int16_t *)calloc(need_coefs, sizeof(int16_t));
+        nz_mem = (uint64_t *)calloc(total_blocks, sizeof(uint64_t));
+        own_mem = 1;
+        if (!coef_mem || !nz_mem) {
+            free(coef_mem); free(nz_mem);
+            return -8;
+        }
+    }
+    size_t off_blk = 0;
+    for (int c = 0; c < ncomp; ++c) {
+        size_t nb = (size_t)comp[c].bx * (size_t)comp[c].by;
+        comp[c].coefs = coef_mem + off_blk * 64u;
+        comp[c].nz_masks = nz_mem + off_blk;
+        off_blk += nb;
+    }
+
+    int rc = 0;
+    if (!progressive) {
+        for (int i = 0; i < nscans; ++i) {
+            rc = jdec_decode_baseline_scan(comp, &scans[i], width, height, mcu_w, mcu_h, hmax, vmax);
+            if (rc != 0) break;
+        }
+    } else {
+        HuiyuJdecProgPoolCtx pctx;
+        memset(&pctx, 0, sizeof(pctx));
+        pctx.comp = comp;
+        pctx.scans = scans;
+        pctx.nscans = nscans;
+        pctx.width = width; pctx.height = height;
+        pctx.mcu_w = mcu_w; pctx.mcu_h = mcu_h;
+        pctx.hmax = hmax; pctx.vmax = vmax;
+        uint32_t lanes = (uint32_t)(ncomp + 1);
+#if defined(_WIN32) || defined(HUIYU_HAS_CPU_POOL)
+        if (allow_pool && lanes > 1u && total_blocks >= 1024u) {
+            huiyu_cpu_pool_run(jdec_prog_pool_task, &pctx, lanes);
+        } else
+#endif
+        {
+            for (uint32_t k = 0; k < lanes; ++k) jdec_prog_pool_task(k, &pctx);
+        }
+        for (uint32_t k = 0; k < lanes; ++k) {
+            if (pctx.rc[k] != 0) { rc = pctx.rc[k]; break; }
+        }
+    }
+
+    if (rc != 0) {
+        if (own_mem) { free(coef_mem); free(nz_mem); }
+        return rc;
+    }
+
+    uint8_t *rgb = out_rgb_fixed ? out_rgb_fixed : (uint8_t *)malloc((size_t)rgb_bytes);
+    if (!rgb) {
+        if (own_mem) { free(coef_mem); free(nz_mem); }
+        return -14;
+    }
+
+    int is_rgb = 0;
+    if (ncomp == 3) {
+        if (adobe_transform == 0) is_rgb = 1;
+        else if (adobe_transform < 0 && comp[0].id == 'R' && comp[1].id == 'G' && comp[2].id == 'B') is_rgb = 1;
+    }
+
+    HuiyuJdecIdctPoolCtx ictx;
+    ictx.comp = comp;
+    ictx.qt_zz = qt_zz;
+    ictx.rgb = rgb;
+    ictx.width = width; ictx.height = height;
+    ictx.mcu_w = mcu_w; ictx.mcu_h = mcu_h;
+    ictx.ncomp = ncomp; ictx.hmax = hmax; ictx.vmax = vmax;
+    ictx.is_rgb = is_rgb; ictx.use_avx2 = use_avx2;
+    ictx.workers = 1u;
+#if defined(_WIN32) || defined(HUIYU_HAS_CPU_POOL)
+    if (allow_pool && mcu_h >= 8u && total_blocks >= 512u) {
+        uint32_t nw = huiyu_cpu_pool_max_parallelism();
+        if (nw > 12u) nw = 12u;
+        if (nw > mcu_h / 2u) nw = mcu_h / 2u;
+        if (nw < 1u) nw = 1u;
+        ictx.workers = nw;
+    }
+    if (ictx.workers > 1u) {
+        huiyu_cpu_pool_run(jdec_idct_pool_task, &ictx, ictx.workers);
+    } else
+#endif
+    {
+        jdec_idct_pool_task(0u, &ictx);
+    }
+
+    if (own_mem) { free(coef_mem); free(nz_mem); }
+    *out_w = width;
+    *out_h = height;
+    if (out_rgb_alloc) *out_rgb_alloc = rgb;
+    return 0;
+}
+
+int32_t huiyu_sd_decode_jpeg_rgb8(
+    const uint8_t *jpg,
+    uint64_t jpg_len,
+    uint8_t *out_rgb,
+    uint64_t out_cap,
+    uint32_t *out_w,
+    uint32_t *out_h
+) {
+    return huiyu_sd_decode_jpeg_rgb8_ex(jpg, jpg_len, NULL, out_rgb, out_cap, out_w, out_h, 1, NULL);
+}
+
+#ifdef _WIN32
+/* =========================================================================
+ * Persistent 4-thread Off-Reactor Showcase Preview Resize Engine (Windows)
+ * - 0 Hz idle via SRWLOCK + CONDITION_VARIABLE
+ * - Per-worker reusable JPEG decode scratch buffers (zero page-fault storms)
+ * - Fast path: custom AVX2 Baseline/Progressive JPEG decoder
+ * - Universal fallback: dynamic ole32 + WIC with EXIF orientation support
+ * - Sharp downscale: AVX2 huiyu_sd_resize_lanczos3_rgb8 + AVX2 4:4:4 JPEG
+ * ========================================================================= */
+
+#define HUIYU_PREV_SLOTS 64
+#define HUIYU_PREV_WORKERS 4
+#define HUIYU_PREV_MAX_FILE_BYTES (32ULL * 1024ULL * 1024ULL)
+
+typedef struct {
+    int in_use;
+    uint64_t id;
+    uint64_t state; /* 0=queued/running, 1=done, 2=error */
+    char path[1024];
+    uint32_t max_width;
+    int32_t quality;
+    uint32_t out_width;
+    uint8_t *out_bytes;
+    uint64_t out_len;
+} HuiyuPreviewSlot;
+
+typedef struct {
+    SRWLOCK lock;
+    CONDITION_VARIABLE cv;
+    int initialized;
+    uint64_t next_id;
+    int queue[HUIYU_PREV_SLOTS];
+    int q_head;
+    int q_tail;
+    int q_count;
+    volatile LONG active_jobs;
+    HuiyuPreviewSlot slots[HUIYU_PREV_SLOTS];
+} HuiyuPreviewPool;
+
+static HuiyuPreviewPool g_prev_pool;
+static INIT_ONCE g_prev_pool_once = INIT_ONCE_STATIC_INIT;
+
+/* Inline standard Windows WIC GUIDs (zero extra .lib dependency) */
+static const GUID HUIYU_CLSID_WICImagingFactory = {
+    0xcacaf262u, 0x9370u, 0x4615u, { 0xa1u, 0x3bu, 0x9fu, 0x55u, 0x39u, 0xdau, 0x4cu, 0x0au }
+};
+static const GUID HUIYU_IID_IWICImagingFactory = {
+    0xec5ec8a9u, 0xc395u, 0x4314u, { 0x9cu, 0x77u, 0x54u, 0xd7u, 0xa9u, 0x35u, 0xffu, 0x70u }
+};
+static const GUID HUIYU_GUID_WICPixelFormat24bppRGB = {
+    0x6fddc324u, 0x4e03u, 0x4bfbu, { 0xb1u, 0x85u, 0x3du, 0x77u, 0x76u, 0x8du, 0xc9u, 0x0du }
+};
+
+typedef HRESULT (WINAPI *PFN_HuiyuCoInitializeEx)(LPVOID, DWORD);
+typedef HRESULT (WINAPI *PFN_HuiyuCoCreateInstance)(REFCLSID, LPUNKNOWN, DWORD, REFIID, LPVOID *);
+
+static int prev_read_exif_orientation(const uint8_t *buf, size_t len) {
+    if (len < 16 || buf[0] != 0xFFu || buf[1] != 0xD8u) return 1;
+    size_t i = 2;
+    while (i + 4 < len) {
+        if (buf[i] != 0xFFu) break;
+        while (i < len && buf[i] == 0xFFu) i++;
+        if (i >= len) break;
+        uint8_t m = buf[i++];
+        if (m == 0xDAu || m == 0xD9u) break;
+        if (m == 0x00u || (m >= 0xD0u && m <= 0xD7u) || m == 0x01u) continue;
+        if (i + 2 > len) break;
+        uint16_t slen = (uint16_t)((buf[i] << 8) | buf[i + 1]);
+        if (slen < 2 || i + slen > len) break;
+        if (m == 0xE1u && slen >= 16 && memcmp(buf + i + 2, "Exif\0\0", 6) == 0) {
+            const uint8_t *tiff = buf + i + 8;
+            size_t tlen = (size_t)slen - 8;
+            if (tlen < 8) break;
+            int le = (tiff[0] == 'I' && tiff[1] == 'I');
+            int be = (tiff[0] == 'M' && tiff[1] == 'M');
+            if (!le && !be) break;
+            uint32_t ifd_off = le
+                ? ((uint32_t)tiff[4] | ((uint32_t)tiff[5] << 8) | ((uint32_t)tiff[6] << 16) | ((uint32_t)tiff[7] << 24))
+                : (((uint32_t)tiff[4] << 24) | ((uint32_t)tiff[5] << 16) | ((uint32_t)tiff[6] << 8) | (uint32_t)tiff[7]);
+            if (ifd_off + 2 > tlen) break;
+            uint16_t cnt = le
+                ? (uint16_t)(tiff[ifd_off] | (tiff[ifd_off + 1] << 8))
+                : (uint16_t)((tiff[ifd_off] << 8) | tiff[ifd_off + 1]);
+            for (uint16_t k = 0; k < cnt; ++k) {
+                size_t eoff = (size_t)ifd_off + 2u + (size_t)k * 12u;
+                if (eoff + 12u > tlen) break;
+                uint16_t tag = le
+                    ? (uint16_t)(tiff[eoff] | (tiff[eoff + 1] << 8))
+                    : (uint16_t)((tiff[eoff] << 8) | tiff[eoff + 1]);
+                if (tag == 0x0112u) {
+                    uint16_t val = le
+                        ? (uint16_t)(tiff[eoff + 8] | (tiff[eoff + 9] << 8))
+                        : (uint16_t)((tiff[eoff + 8] << 8) | tiff[eoff + 9]);
+                    if (val >= 1 && val <= 8) return (int)val;
+                    return 1;
+                }
+            }
+            return 1;
+        }
+        i += slen;
+    }
+    return 1;
+}
+
+static int prev_wic_decode_rgb8(
+    IWICImagingFactory **pfactory,
+    const uint8_t *buf,
+    size_t len,
+    int orient,
+    uint8_t **out_rgb,
+    uint32_t *out_w,
+    uint32_t *out_h
+) {
+    if (!*pfactory) {
+        HMODULE hOle = LoadLibraryExA("ole32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if (!hOle) return -1;
+        PFN_HuiyuCoInitializeEx pCoInit = (PFN_HuiyuCoInitializeEx)(void *)GetProcAddress(hOle, "CoInitializeEx");
+        PFN_HuiyuCoCreateInstance pCoCreate = (PFN_HuiyuCoCreateInstance)(void *)GetProcAddress(hOle, "CoCreateInstance");
+        if (!pCoInit || !pCoCreate) return -1;
+        pCoInit(NULL, COINIT_MULTITHREADED);
+        HRESULT hr = pCoCreate(
+            &HUIYU_CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER,
+            &HUIYU_IID_IWICImagingFactory, (void **)pfactory
+        );
+        if (FAILED(hr) || !*pfactory) return -1;
+    }
+    IWICImagingFactory *factory = *pfactory;
+    IWICStream *stream = NULL;
+    IWICBitmapDecoder *dec = NULL;
+    IWICBitmapFrameDecode *frame = NULL;
+    IWICBitmapFlipRotator *rot = NULL;
+    IWICFormatConverter *conv = NULL;
+    int rc = -1;
+    if (SUCCEEDED(IWICImagingFactory_CreateStream(factory, &stream)) &&
+        SUCCEEDED(IWICStream_InitializeFromMemory(stream, (WICInProcPointer)buf, (DWORD)len)) &&
+        SUCCEEDED(IWICImagingFactory_CreateDecoderFromStream(factory, (IStream *)stream, NULL, WICDecodeMetadataCacheOnDemand, &dec)) &&
+        SUCCEEDED(IWICBitmapDecoder_GetFrame(dec, 0, &frame))) {
+        IWICBitmapSource *src = (IWICBitmapSource *)frame;
+        if (orient >= 2 && orient <= 8) {
+            WICBitmapTransformOptions opt = WICBitmapTransformRotate0;
+            switch (orient) {
+                case 2: opt = WICBitmapTransformFlipHorizontal; break;
+                case 3: opt = WICBitmapTransformRotate180; break;
+                case 4: opt = WICBitmapTransformFlipVertical; break;
+                case 5: opt = (WICBitmapTransformOptions)(WICBitmapTransformRotate90 | WICBitmapTransformFlipHorizontal); break;
+                case 6: opt = WICBitmapTransformRotate90; break;
+                case 7: opt = (WICBitmapTransformOptions)(WICBitmapTransformRotate270 | WICBitmapTransformFlipHorizontal); break;
+                case 8: opt = WICBitmapTransformRotate270; break;
+                default: break;
+            }
+            if (SUCCEEDED(IWICImagingFactory_CreateBitmapFlipRotator(factory, &rot)) &&
+                SUCCEEDED(IWICBitmapFlipRotator_Initialize(rot, src, opt))) {
+                src = (IWICBitmapSource *)rot;
+            }
+        }
+        UINT w = 0, h = 0;
+        if (SUCCEEDED(IWICBitmapSource_GetSize(src, &w, &h)) &&
+            w > 0 && h > 0 && w <= HUIYU_JDEC_MAX_DIM && h <= HUIYU_JDEC_MAX_DIM &&
+            (uint64_t)w * (uint64_t)h <= HUIYU_JDEC_MAX_PIXELS &&
+            SUCCEEDED(IWICImagingFactory_CreateFormatConverter(factory, &conv)) &&
+            SUCCEEDED(IWICFormatConverter_Initialize(
+                conv, src, &HUIYU_GUID_WICPixelFormat24bppRGB,
+                WICBitmapDitherTypeNone, NULL, 0.0, WICBitmapPaletteTypeCustom
+            ))) {
+            uint64_t nbytes = (uint64_t)w * (uint64_t)h * 3ULL;
+            uint8_t *rgb = (uint8_t *)malloc((size_t)nbytes);
+            if (rgb && SUCCEEDED(IWICFormatConverter_CopyPixels(conv, NULL, w * 3u, (UINT)nbytes, rgb))) {
+                *out_rgb = rgb;
+                *out_w = (uint32_t)w;
+                *out_h = (uint32_t)h;
+                rc = 0;
+            } else {
+                free(rgb);
+            }
+        }
+    }
+    if (conv) IWICFormatConverter_Release(conv);
+    if (rot) IWICBitmapFlipRotator_Release(rot);
+    if (frame) IWICBitmapFrameDecode_Release(frame);
+    if (dec) IWICBitmapDecoder_Release(dec);
+    if (stream) IWICStream_Release(stream);
+    return rc;
+}
+
+static uint8_t *prev_read_file_utf8(const char *path_utf8, size_t *out_len) {
+    *out_len = 0;
+    int wlen = MultiByteToWideChar(CP_UTF8, 0, path_utf8, -1, NULL, 0);
+    if (wlen <= 0 || wlen > 4096) return NULL;
+    wchar_t wpath[4096];
+    if (MultiByteToWideChar(CP_UTF8, 0, path_utf8, -1, wpath, wlen) <= 0) return NULL;
+    HANDLE hf = CreateFileW(wpath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                            NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN, NULL);
+    if (hf == INVALID_HANDLE_VALUE) return NULL;
+    LARGE_INTEGER fsz;
+    if (!GetFileSizeEx(hf, &fsz) || fsz.QuadPart <= 0 || (uint64_t)fsz.QuadPart > HUIYU_PREV_MAX_FILE_BYTES) {
+        CloseHandle(hf);
+        return NULL;
+    }
+    size_t sz = (size_t)fsz.QuadPart;
+    uint8_t *buf = (uint8_t *)malloc(sz);
+    if (!buf) { CloseHandle(hf); return NULL; }
+    size_t got = 0;
+    while (got < sz) {
+        DWORD chunk = (DWORD)((sz - got) > 0x40000000u ? 0x40000000u : (sz - got));
+        DWORD rd = 0;
+        if (!ReadFile(hf, buf + got, chunk, &rd, NULL) || rd == 0) {
+            free(buf);
+            CloseHandle(hf);
+            return NULL;
+        }
+        got += rd;
+    }
+    CloseHandle(hf);
+    *out_len = sz;
+    return buf;
+}
+
+static DWORD WINAPI huiyu_preview_worker_thread(LPVOID arg) {
+    (void)arg;
+    HuiyuJdecScratch scratch;
+    memset(&scratch, 0, sizeof(scratch));
+    IWICImagingFactory *wic_factory = NULL;
+
+    for (;;) {
+        AcquireSRWLockExclusive(&g_prev_pool.lock);
+        while (g_prev_pool.q_count == 0) {
+            SleepConditionVariableSRW(&g_prev_pool.cv, &g_prev_pool.lock, INFINITE, 0);
+        }
+        int idx = g_prev_pool.queue[g_prev_pool.q_head];
+        g_prev_pool.q_head = (g_prev_pool.q_head + 1) % HUIYU_PREV_SLOTS;
+        g_prev_pool.q_count--;
+        char local_path[1024];
+        memcpy(local_path, g_prev_pool.slots[idx].path, sizeof(local_path));
+        uint32_t max_width = g_prev_pool.slots[idx].max_width;
+        int32_t quality = g_prev_pool.slots[idx].quality;
+        uint64_t job_id = g_prev_pool.slots[idx].id;
+        ReleaseSRWLockExclusive(&g_prev_pool.lock);
+
+        LONG concurrent = InterlockedIncrement(&g_prev_pool.active_jobs);
+        int allow_pool = (concurrent <= 1) ? 1 : 0;
+
+        uint8_t *enc_buf = NULL;
+        uint64_t enc_len = 0;
+        uint32_t final_w = 0;
+        int ok = 0;
+
+        size_t flen = 0;
+        uint8_t *fbytes = prev_read_file_utf8(local_path, &flen);
+        if (fbytes && flen >= 4u) {
+            uint8_t *rgb = NULL;
+            uint32_t sw = 0, sh = 0;
+            int is_jpeg = (fbytes[0] == 0xFFu && fbytes[1] == 0xD8u);
+            int orient = is_jpeg ? prev_read_exif_orientation(fbytes, flen) : 1;
+            int dec_rc = -1;
+            if (is_jpeg && orient == 1) {
+                dec_rc = huiyu_sd_decode_jpeg_rgb8_ex(
+                    fbytes, (uint64_t)flen, &rgb, NULL, 0, &sw, &sh, allow_pool, &scratch
+                );
+            }
+            if (dec_rc != 0) {
+                dec_rc = prev_wic_decode_rgb8(&wic_factory, fbytes, flen, orient, &rgb, &sw, &sh);
+            }
+            free(fbytes);
+            fbytes = NULL;
+
+            if (dec_rc == 0 && rgb && sw > 0 && sh > 0) {
+                uint8_t *work_rgb = rgb;
+                uint32_t dw = sw, dh = sh;
+                if (sw > max_width && max_width >= 16u) {
+                    dw = max_width;
+                    uint64_t h64 = ((uint64_t)sh * (uint64_t)dw + (uint64_t)(sw / 2u)) / (uint64_t)sw;
+                    dh = (h64 < 1ULL) ? 1u : (uint32_t)h64;
+                    uint8_t *resized = (uint8_t *)malloc((size_t)dw * (size_t)dh * 3u);
+                    if (resized && huiyu_sd_resize_lanczos3_rgb8(rgb, sw, sh, resized, dw, dh) == 0) {
+                        free(rgb);
+                        work_rgb = resized;
+                    } else {
+                        free(resized);
+                        free(rgb);
+                        work_rgb = NULL;
+                    }
+                }
+                if (work_rgb) {
+                    uint64_t out_cap = (uint64_t)dw * (uint64_t)dh * 3ULL + 65536ULL;
+                    if (out_cap < 524288ULL) out_cap = 524288ULL;
+                    enc_buf = (uint8_t *)malloc((size_t)out_cap);
+                    if (enc_buf && huiyu_sd_encode_rgb8_jpeg(work_rgb, dw, dh, quality, enc_buf, out_cap, &enc_len) == 0 && enc_len > 0) {
+                        final_w = dw;
+                        ok = 1;
+                    } else {
+                        free(enc_buf);
+                        enc_buf = NULL;
+                        enc_len = 0;
+                    }
+                    free(work_rgb);
+                }
+            } else {
+                free(rgb);
+            }
+        } else {
+            free(fbytes);
+        }
+
+        InterlockedDecrement(&g_prev_pool.active_jobs);
+
+        AcquireSRWLockExclusive(&g_prev_pool.lock);
+        if (g_prev_pool.slots[idx].in_use && g_prev_pool.slots[idx].id == job_id) {
+            if (ok) {
+                g_prev_pool.slots[idx].out_width = final_w;
+                g_prev_pool.slots[idx].out_bytes = enc_buf;
+                g_prev_pool.slots[idx].out_len = enc_len;
+                g_prev_pool.slots[idx].state = 1ULL;
+            } else {
+                free(enc_buf);
+                g_prev_pool.slots[idx].state = 2ULL;
+            }
+        } else {
+            free(enc_buf);
+        }
+        ReleaseSRWLockExclusive(&g_prev_pool.lock);
+    }
+    return 0;
+}
+
+static BOOL CALLBACK huiyu_prev_pool_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+    (void)once; (void)param; (void)ctx;
+    memset(&g_prev_pool, 0, sizeof(g_prev_pool));
+    InitializeSRWLock(&g_prev_pool.lock);
+    InitializeConditionVariable(&g_prev_pool.cv);
+    g_prev_pool.next_id = 1ULL;
+    for (int i = 0; i < HUIYU_PREV_WORKERS; ++i) {
+        HANDLE h = CreateThread(NULL, 0, huiyu_preview_worker_thread, NULL, 0, NULL);
+        if (h) CloseHandle(h);
+    }
+    g_prev_pool.initialized = 1;
+    return TRUE;
+}
+
+int32_t huiyu_sd_preview_async_start(
+    const char *file_path,
+    uint32_t max_width,
+    int32_t quality,
+    uint64_t *out_handle
+) {
+    if (!file_path || !file_path[0] || !out_handle || max_width < 16u || max_width > HUIYU_JDEC_MAX_DIM) return -1;
+    *out_handle = 0;
+    size_t plen = strlen(file_path);
+    if (plen >= 1024u) return -2;
+    InitOnceExecuteOnce(&g_prev_pool_once, huiyu_prev_pool_init_cb, NULL, NULL);
+
+    AcquireSRWLockExclusive(&g_prev_pool.lock);
+    int slot = -1;
+    for (int i = 0; i < HUIYU_PREV_SLOTS; ++i) {
+        if (!g_prev_pool.slots[i].in_use) { slot = i; break; }
+    }
+    if (slot < 0 || g_prev_pool.q_count >= HUIYU_PREV_SLOTS) {
+        ReleaseSRWLockExclusive(&g_prev_pool.lock);
+        return -3;
+    }
+    uint64_t id = g_prev_pool.next_id++;
+    HuiyuPreviewSlot *s = &g_prev_pool.slots[slot];
+    memset(s, 0, sizeof(*s));
+    s->in_use = 1;
+    s->id = id;
+    s->state = 0ULL;
+    memcpy(s->path, file_path, plen + 1u);
+    s->max_width = max_width;
+    s->quality = (quality < 50 || quality > 95) ? 88 : quality;
+    g_prev_pool.queue[g_prev_pool.q_tail] = slot;
+    g_prev_pool.q_tail = (g_prev_pool.q_tail + 1) % HUIYU_PREV_SLOTS;
+    g_prev_pool.q_count++;
+    WakeConditionVariable(&g_prev_pool.cv);
+    ReleaseSRWLockExclusive(&g_prev_pool.lock);
+    *out_handle = id;
+    return 0;
+}
+
+int32_t huiyu_sd_preview_async_poll(uint64_t handle, uint64_t *out_u64_3) {
+    if (!handle || !out_u64_3) return -1;
+    out_u64_3[0] = 2ULL; out_u64_3[1] = 0ULL; out_u64_3[2] = 0ULL;
+    InitOnceExecuteOnce(&g_prev_pool_once, huiyu_prev_pool_init_cb, NULL, NULL);
+    AcquireSRWLockShared(&g_prev_pool.lock);
+    int found = 0;
+    for (int i = 0; i < HUIYU_PREV_SLOTS; ++i) {
+        if (g_prev_pool.slots[i].in_use && g_prev_pool.slots[i].id == handle) {
+            out_u64_3[0] = g_prev_pool.slots[i].state;
+            out_u64_3[1] = (uint64_t)g_prev_pool.slots[i].out_width;
+            out_u64_3[2] = g_prev_pool.slots[i].out_len;
+            found = 1;
+            break;
+        }
+    }
+    ReleaseSRWLockShared(&g_prev_pool.lock);
+    return found ? 0 : -2;
+}
+
+int32_t huiyu_sd_preview_async_take(uint64_t handle, uint8_t *out_buf, uint64_t out_cap, uint64_t *out_len) {
+    if (!handle || !out_buf || !out_len) return -1;
+    *out_len = 0;
+    InitOnceExecuteOnce(&g_prev_pool_once, huiyu_prev_pool_init_cb, NULL, NULL);
+    AcquireSRWLockExclusive(&g_prev_pool.lock);
+    int rc = -2;
+    for (int i = 0; i < HUIYU_PREV_SLOTS; ++i) {
+        HuiyuPreviewSlot *s = &g_prev_pool.slots[i];
+        if (s->in_use && s->id == handle) {
+            if (s->state == 1ULL && s->out_bytes && s->out_len <= out_cap) {
+                memcpy(out_buf, s->out_bytes, (size_t)s->out_len);
+                *out_len = s->out_len;
+                free(s->out_bytes);
+                s->out_bytes = NULL;
+                s->out_len = 0;
+                rc = 0;
+            } else {
+                rc = -3;
+            }
+            break;
+        }
+    }
+    ReleaseSRWLockExclusive(&g_prev_pool.lock);
+    return rc;
+}
+
+void huiyu_sd_preview_async_close(uint64_t handle) {
+    if (!handle) return;
+    InitOnceExecuteOnce(&g_prev_pool_once, huiyu_prev_pool_init_cb, NULL, NULL);
+    AcquireSRWLockExclusive(&g_prev_pool.lock);
+    for (int i = 0; i < HUIYU_PREV_SLOTS; ++i) {
+        HuiyuPreviewSlot *s = &g_prev_pool.slots[i];
+        if (s->in_use && s->id == handle) {
+            free(s->out_bytes);
+            memset(s, 0, sizeof(*s));
+            break;
+        }
+    }
+    ReleaseSRWLockExclusive(&g_prev_pool.lock);
+}
+#else
+int32_t huiyu_sd_preview_async_start(const char *a, uint32_t b, int32_t c, uint64_t *d) { (void)a;(void)b;(void)c; if (d) *d = 0; return -1; }
+int32_t huiyu_sd_preview_async_poll(uint64_t a, uint64_t *b) { (void)a; if (b) { b[0] = 2; b[1] = 0; b[2] = 0; } return -1; }
+int32_t huiyu_sd_preview_async_take(uint64_t a, uint8_t *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if (d) *d = 0; return -1; }
+void huiyu_sd_preview_async_close(uint64_t a) { (void)a; }
+#endif

@@ -16,14 +16,20 @@ interface ImageObserver {
 // A page can contain many cards, so share observers and the image-work budget.
 const CARD_WIDTH = 560
 const MAX_PREVIEW_WIDTH = 3360
+const PREVIEW_TIERS = [256, 560, 1280, 1680, 2240, 2800, 3360] as const
+const MAX_CONCURRENT_WORKERS = 6
+const SCROLL_ACTIVE_WINDOW_MS = 80
+const SCROLL_SETTLE_MS = 48
 const observed = new Map<Element, ImageObserver>()
 const inViewport = new Set<Element>()
 let intersection: IntersectionObserver | undefined, resize: ResizeObserver | undefined
 let densityQuery: MediaQueryList | undefined, workers = 0
+let lastScrollAt = -Infinity
 const waiting = new Set<() => void>()
 interface CachedPreview { url: string; width: number; bytes: number; readers: number }
 const previewCache = new Map<string, CachedPreview>()
 let cacheBytes = 0
+function onPageScroll() { lastScrollAt = performance.now() }
 function evictPreview(key: string, entry: CachedPreview) {
   if (previewCache.get(key) !== entry) return
   previewCache.delete(key); cacheBytes -= entry.bytes
@@ -31,7 +37,7 @@ function evictPreview(key: string, entry: CachedPreview) {
 }
 function trimPreviews() {
   for (const [key, entry] of previewCache) {
-    if (previewCache.size <= 32 && cacheBytes <= 16 * 1024 * 1024) break
+    if (previewCache.size <= 48 && cacheBytes <= 24 * 1024 * 1024) break
     if (!entry.readers) evictPreview(key, entry)
   }
 }
@@ -75,7 +81,10 @@ function visibilityChanged() {
   for (const element of inViewport) observed.get(element)?.visible(!document.hidden)
 }
 function observeImage(element: HTMLImageElement, observer: ImageObserver) {
-  if (!observed.size) document.addEventListener('visibilitychange', visibilityChanged)
+  if (!observed.size) {
+    document.addEventListener('visibilitychange', visibilityChanged)
+    window.addEventListener('scroll', onPageScroll, { passive: true, capture: true })
+  }
   observed.set(element, observer)
   intersection ??= new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -96,15 +105,16 @@ function unobserveImage(element: HTMLImageElement) {
   observed.delete(element); inViewport.delete(element); intersection?.unobserve(element); resize?.unobserve(element)
   if (observed.size) return
   document.removeEventListener('visibilitychange', visibilityChanged)
+  window.removeEventListener('scroll', onPageScroll, true)
   intersection?.disconnect(); resize?.disconnect(); intersection = undefined; resize = undefined
   densityQuery?.removeEventListener('change', densityChanged); densityQuery = undefined
 }
 async function acquire(signal: AbortSignal) {
   signal.throwIfAborted()
-  if (workers < 2) { workers++; return }
+  if (workers < MAX_CONCURRENT_WORKERS) { workers++; return }
   await new Promise<void>((resolve, reject) => {
     const cleanup = () => { waiting.delete(ready); signal.removeEventListener('abort', abort) }
-    const ready = () => { if (workers < 2) { cleanup(); workers++; resolve() } }
+    const ready = () => { if (workers < MAX_CONCURRENT_WORKERS) { cleanup(); workers++; resolve() } }
     const abort = () => { cleanup(); reject(signal.reason) }
     waiting.add(ready); signal.addEventListener('abort', abort, { once: true })
   })
@@ -170,11 +180,13 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
     const pixels = width * (window.devicePixelRatio || 1)
     const required = pixels * 1.06 // Keep room for the card's hover zoom.
     if (required <= image.naturalWidth) return 0
-    if (required <= 256) return 256
-    // Ratio-weighted browse rows opt in via responsiveLandscape so wide cards get sharp previews.
-    // Hover alone should not promote an ordinary card to a larger tier.
-    if (!responsiveLandscape() || ratio <= 1 || pixels <= CARD_WIDTH) return CARD_WIDTH
-    return Math.min(MAX_PREVIEW_WIDTH, Math.ceil(required / CARD_WIDTH) * CARD_WIDTH)
+    if (!responsiveLandscape()) {
+      return required <= 256 ? 256 : CARD_WIDTH
+    }
+    for (const tier of PREVIEW_TIERS) {
+      if (required <= tier) return tier
+    }
+    return MAX_PREVIEW_WIDTH
   }
   function requestPreview() {
     if (!active || !visible || request || !image || !source.value) return
@@ -216,7 +228,12 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
         visible = value
         if (value) {
           cancelSettle()
-          settleTimer = setTimeout(() => { settleTimer = undefined; requestPreview() }, 100)
+          const scrolling = performance.now() - lastScrollAt < SCROLL_ACTIVE_WINDOW_MS
+          if (scrolling) {
+            settleTimer = setTimeout(() => { settleTimer = undefined; requestPreview() }, SCROLL_SETTLE_MS)
+          } else {
+            requestPreview()
+          }
         } else { failed = 0; clearPreview() }
       },
       resize(width, height) {

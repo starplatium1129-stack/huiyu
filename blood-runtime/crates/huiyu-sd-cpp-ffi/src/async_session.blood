@@ -220,6 +220,17 @@ pub fn AsyncUpscalePoll.is_terminal(p: AsyncUpscalePoll) -> bool {
     p.state == 1u64 || p.state == 2u64
 }
 
+@derive(Copy, Eq, Show)
+pub struct AsyncPreviewPoll {
+    pub state: u64
+    pub width: u32
+    pub byte_len: u64
+}
+
+pub fn AsyncPreviewPoll.is_terminal(p: AsyncPreviewPoll) -> bool {
+    p.state == 1u64 || p.state == 2u64
+}
+
 pub service SdRuntime {
     fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
     fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError }
@@ -248,6 +259,10 @@ pub service SdRuntime {
     fn encode_rgb8_jpeg(rgb: [u8], width: u32, height: u32, quality: i32) -> Vec<u8> fails { SdError }
     fn encode_rgb8_png(width: u32, height: u32, rgb: [u8]) -> Vec<u8> fails { SdError }
     fn decode_rgb8_png(png: [u8]) -> DecodedRgb8 fails { SdError }
+    fn start_preview_async(file_path: str, max_width: u32, quality: i32) -> u64 fails { SdError }
+    fn poll_preview_async(handle: u64) -> AsyncPreviewPoll
+    fn take_preview_async(handle: u64, byte_len: u64) -> Vec<u8> fails { SdError }
+    fn close_preview_async(handle: u64)
     fn start_upscale_async(req: AsyncUpscaleRequest, rgb_in: [u8]) -> u64 fails { SdError }
     fn poll_upscale_async(handle: u64) -> AsyncUpscalePoll
     fn take_upscale_png_async(handle: u64, poll: AsyncUpscalePoll) -> Vec<u8> fails { SdError }
@@ -797,6 +812,49 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         }
         // Graceful fallback to pure-Blood lossless PNG encoder
         encode_rgb8_png(width, height, rgb)?
+    }
+
+    fn start_preview_async(file_path: str, max_width: u32, quality: i32) -> u64 fails { SdError } {
+        let out_h: [u64; 1] = [0u64]
+        let rc = provide { std.mem.Arena } {
+            let c_path = try { std.ffi.CStr.from_str(file_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad preview path" } }
+            SdCppNative.preview_async_start(c_path, max_width, quality, mut out_h)
+        }
+        if rc != 0i32 || out_h[0] == 0u64 {
+            fail SdError { code: rc, message: "preview_async_start failed (rc=${rc})" }
+        }
+        out_h[0]
+    }
+
+    fn poll_preview_async(handle: u64) -> AsyncPreviewPoll {
+        let vals: [u64; 3] = [0u64; 3]
+        let rc = SdCppNative.preview_async_poll(handle, mut vals)
+        if rc != 0i32 {
+            return AsyncPreviewPoll { state: 2u64, width: 0u32, byte_len: 0u64 }
+        }
+        AsyncPreviewPoll {
+            state: vals[0],
+            width: vals[1].to_u32(),
+            byte_len: vals[2],
+        }
+    }
+
+    fn take_preview_async(handle: u64, byte_len: u64) -> Vec<u8> fails { SdError } {
+        if byte_len == 0u64 {
+            fail SdError { code: 500i32, message: "async preview produced empty output" }
+        }
+        let buf = Vec.filled<u8>(byte_len, 0u8)
+        let out_len: [u64; 1] = [0u64]
+        let rc = SdCppNative.preview_async_take(handle, mut buf.items.slice_mut(0u64, byte_len), byte_len, mut out_len)
+        if rc != 0i32 || out_len[0] == 0u64 {
+            fail SdError { code: rc, message: "preview_async_take failed (rc=${rc})" }
+        }
+        buf.truncate(out_len[0])
+        buf
+    }
+
+    fn close_preview_async(handle: u64) {
+        SdCppNative.preview_async_close(handle)
     }
 
     fn start_upscale_async(req: AsyncUpscaleRequest, rgb_in: [u8]) -> u64 fails { SdError } {

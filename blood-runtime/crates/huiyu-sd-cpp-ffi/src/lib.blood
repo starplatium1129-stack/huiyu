@@ -198,6 +198,31 @@ pub extern service SdCppNative {
         out_cap: u64,
         @ptr mut out_len: [u64],
     ) -> i32 = "huiyu_sd_encode_rgb8_jpeg"
+    fn decode_jpeg_rgb8(
+        @ptr jpg: [u8],
+        jpg_len: u64,
+        @ptr mut out_rgb: [u8],
+        out_cap: u64,
+        @ptr mut out_w: [u32],
+        @ptr mut out_h: [u32],
+    ) -> i32 = "huiyu_sd_decode_jpeg_rgb8"
+    fn preview_async_start(
+        file_path: std.ffi.CStr,
+        max_width: u32,
+        quality: i32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_sd_preview_async_start"
+    fn preview_async_poll(
+        handle: u64,
+        @ptr mut out_u64_3: [u64],
+    ) -> i32 = "huiyu_sd_preview_async_poll"
+    fn preview_async_take(
+        handle: u64,
+        @ptr mut out_buf: [u8],
+        out_cap: u64,
+        @ptr mut out_len: [u64],
+    ) -> i32 = "huiyu_sd_preview_async_take"
+    fn preview_async_close(handle: u64) = "huiyu_sd_preview_async_close"
     fn encode_png_rgb8_alloc(
         @ptr rgb: [u8],
         width: u32,
