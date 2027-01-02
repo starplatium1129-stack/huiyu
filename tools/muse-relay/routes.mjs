@@ -76,7 +76,10 @@ export async function readBody(request, limit) {
   return bytes.buffer
 }
 
-export const decode = bytes => JSON.parse(new TextDecoder().decode(bytes))
+const UTF8_DECODER = new TextDecoder()
+const UTF8_ENCODER = new TextEncoder()
+
+export const decode = bytes => JSON.parse(UTF8_DECODER.decode(bytes))
 
 export function validGalleryIdSegment(segment, maxEncodedLength = 512) {
   if (!segment || segment.length > maxEncodedLength || segment === '.' || segment === '..' || segment.includes('..')) return false
@@ -166,7 +169,7 @@ export function control(method, path) {
     const raw = galleryPreview[1]
     if (method !== 'GET' || !validGalleryIdSegment(raw, 3 * 256)) return false
     const id = decodeURIComponent(raw)
-    return !/\p{Cc}/u.test(id) && new TextEncoder().encode(id).byteLength <= 256
+    return !/\p{Cc}/u.test(id) && UTF8_ENCODER.encode(id).byteLength <= 256
   }
   if (batchPreviewRoute.test(path)) return method === 'GET'
   if (path === '/api/muse/desktop/inbox') return method === 'GET'

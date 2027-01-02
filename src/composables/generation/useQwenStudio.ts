@@ -220,12 +220,12 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     rememberDirectSlot(oldModelId, form.mossSampler, true)
     applyDirectSlot(next, form.mossSampler)
   }, { flush: 'sync' })
-  watch([form, randomSeed, resize, source, references, parentId, result], () => {
+  watch([() => Object.values(form), randomSeed, resize, source, references, parentId, result], () => {
     if (!draftActive) return
     if (ready.value && !reconcilingMemory && form.modelId === trackedModelId) rememberDirectSlot(form.modelId, form.mossSampler, false)
     clearTimeout(draftTimer); draftVersion++; draftState.value = { key: 'pendingDraft' }
     draftTimer = setTimeout(() => { void persistDraft() }, 400)
-  }, { deep: true, flush: 'sync' })
+  }, { flush: 'sync' })
   const selected = computed(() => models.value.find(model => model.id === form.modelId))
   function selectMossSampler(value: unknown) {
     if (!moss || locked.value || value === form.mossSampler || !isMossSampler(value)) return

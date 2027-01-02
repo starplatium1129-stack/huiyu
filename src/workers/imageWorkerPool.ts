@@ -21,7 +21,7 @@ interface Slot {
 }
 
 /** Two reusable codecs at most; a canceled owner never publishes a ready frame. */
-export function createImageWorkerPool(createWorker: () => ImageWorker, limit = 2, idleMs = 1200, timeoutMs = 30_000) {
+export function createImageWorkerPool(createWorker: () => ImageWorker, limit = 2, idleMs = 15_000, timeoutMs = 30_000) {
   const slots = new Set<Slot>()
   const queued: Request[] = []
   let sequence = 0, paused = false, unavailable = false
@@ -106,11 +106,7 @@ export function createImageWorkerPool(createWorker: () => ImageWorker, limit = 2
     setPaused(value: boolean) {
       if (paused === value) return
       paused = value
-      if (value) for (const slot of slots) {
-        if (slot.request) queued.unshift(slot.request)
-        retire(slot)
-      }
-      else pump()
+      if (!value) pump()
     },
     stop() {
       for (const slot of slots) {

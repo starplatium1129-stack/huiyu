@@ -145,11 +145,11 @@ function listStaleArtifacts(root: string, targetDirs: string[]) {
 export async function precompress(root = ROOT, argv = process.argv.slice(2), outputDirectory = 'dist') {
   const checkOnly = argv.includes('--check');
   const fast = !checkOnly && (argv.includes('--fast') || process.env.AICS_PRECOMPRESS_FAST === '1');
-  const maxJobs = fast ? 8 : 4;
+  const maxJobs = Math.min(16, Math.max(8, os.availableParallelism()));
   const defaultJobs = Math.min(maxJobs, Math.max(2, os.availableParallelism()));
   const configured = process.env.PRECOMPRESS_JOBS ?? String(defaultJobs);
   const jobs = Number(configured);
-  if (!checkOnly && (!/^[1-8]$/.test(configured) || jobs > maxJobs)) {
+  if (!checkOnly && (!/^\d+$/.test(configured) || jobs < 1 || jobs > maxJobs)) {
     throw Error('PRECOMPRESS_JOBS must be an integer from 1 to ' + maxJobs);
   }
   const dataOnly = argv.includes('--data-only');
@@ -209,7 +209,7 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
 
   if (checkOnly) {
     // check 模式三类失效全部拦截：源缺 .br、产物内容陈旧、孤儿产物（源已删除/低于阈值）
-    const checkJobs = Math.min(4, Math.max(2, os.cpus().length), pending.length || 1);
+    const checkJobs = Math.min(16, Math.max(2, os.availableParallelism()), pending.length || 1);
     const perFile: string[][] = new Array(pending.length);
     let checkCursor = 0;
     await Promise.all(Array.from({ length: checkJobs }, async () => {
@@ -236,6 +236,7 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
   }
 
   const dist = path.join(root, outputDirectory) + path.sep;
+  const isTransientStageDir = /(?:^|[/\\])ui-stage-[^/\\]+(?:[/\\]|$)/.test(outputDirectory);
   const cache = fast || dataOnly ? undefined : distCompressionCache(root);
   const verified = fast ? undefined : verifiedSidecarCache(root);
   const encodeQueue: string[] = [];
@@ -246,7 +247,8 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
     await Promise.all(Array.from({ length: statJobs }, async () => {
       while (statCursor < pending.length) {
         const file = pending[statCursor++];
-        const fastReused = existingFiles.has(file + '.br') && existingFiles.has(file + '.gz')
+        const fastReused = !(isTransientStageDir && file.startsWith(dist))
+          && existingFiles.has(file + '.br') && existingFiles.has(file + '.gz')
           ? await verified.tryReuseAsync(file, sourceStats.get(file))
           : null;
         if (fastReused) {
@@ -268,7 +270,9 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
     while (cursor < encodeQueue.length && !failed) {
       try {
         const file = encodeQueue[cursor++];
-        const result = await compressAsync(file, fast, file.startsWith(dist) ? cache : undefined, verified);
+        const inDist = file.startsWith(dist);
+        const fileVerified = (isTransientStageDir && inDist) ? undefined : verified;
+        const result = await compressAsync(file, fast, inDist ? cache : undefined, fileVerified, true);
         if (!result) continue;
         if (result.reused) reused++;
         files++; rawTotal += result.raw; brTotal += result.brotli; gzTotal += result.gzip;

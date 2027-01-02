@@ -19,6 +19,7 @@ const registry = new WeakMap<HTMLElement, CardLightEntry>()
 let registeredCount = 0
 let activeHost: HTMLElement | null = null
 let activeEntry: CardLightEntry | null = null
+let activeRect: DOMRect | null = null
 let x = 0, y = 0, transform = ''
 let releaseMotion: (() => void) | undefined
 let fineHoverQuery: MediaQueryList | undefined
@@ -34,6 +35,7 @@ function stopActive() {
   if (activeEntry) activeEntry.frame.style.opacity = '0'
   activeHost = null
   activeEntry = null
+  activeRect = null
   releaseMotion?.(); releaseMotion = undefined
   document.removeEventListener('pointermove', onPointerMove)
   document.removeEventListener('pointerout', onPointerOut)
@@ -47,7 +49,7 @@ function measure() {
   if (!activeHost || !activeEntry || !activeHost.isConnected || activeHost.closest('[inert], [hidden]')) {
     stopActive(); return
   }
-  const rect = activeHost.getBoundingClientRect()
+  const rect = activeRect ?? (activeRect = activeHost.getBoundingClientRect())
   if (!rect.width || !rect.height) { stopActive(); return }
   transform = `translate(${x - rect.left}px, ${y - rect.top}px) translate(-50%, -50%)`
   motionFrame.render(paint)

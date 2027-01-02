@@ -48,11 +48,13 @@ export class MuseRelay extends DurableObject {
     this.capabilities = defaultCapabilities()
     this.reconnectWaiters = new Set()
     this.receivers = new Set()
+    this.nextAlarmAt = null
   }
   unsupportedCapability(path) {
     return unsupportedCapability(this.capabilities, path)
   }
   async alarm() {
+    this.nextAlarmAt = null
     const now = Date.now()
     this.sql.exec('DELETE FROM batches WHERE expires<=?', now)
     this.results.cleanup(now)
@@ -62,7 +64,11 @@ export class MuseRelay extends DurableObject {
     const { expires } = this.sql.exec(`SELECT min(expires) AS expires FROM (
       SELECT min(expires) AS expires FROM batches UNION ALL SELECT ?
       UNION ALL SELECT min(expires) FROM discarded_results)`, this.results.expiry()).one()
-    if (expires !== null) await this.ctx.storage.setAlarm(Math.max(Date.now() + 1000, expires))
+    if (expires === null) return
+    const target = Math.max(Date.now() + 1000, expires)
+    if (this.nextAlarmAt !== null && this.nextAlarmAt <= target && this.nextAlarmAt > Date.now()) return
+    await this.ctx.storage.setAlarm(target)
+    this.nextAlarmAt = target
   }
   watch(key) {
     this.sql.exec('INSERT OR IGNORE INTO batches(key,due,expires) VALUES(?,?,?)', key, Date.now() + 5000, Date.now() + TTL)
@@ -269,7 +275,7 @@ export class MuseRelay extends DurableObject {
         }
         // A snapshot-only desktop needs a short pause. Event-capable gateways
         // can immediately hold the rest of the wait after a shorter native window.
-        if (snapshot) await new Promise(resolve => setTimeout(resolve, Math.min(remaining, LEGACY_INBOX_INTERVAL_MS)))
+        if (snapshot) await this.waitForChange(request.signal, Math.min(remaining, LEGACY_INBOX_INTERVAL_MS), null)
         if (request.signal.aborted) return new Response(null, { status: 204, headers })
         seconds = snapshot ? 0 : Math.max(0, Math.ceil((until - Date.now()) / 1000))
       }
@@ -341,9 +347,9 @@ export class MuseRelay extends DurableObject {
   waitForChange(signal, ms, waiters = this.receivers) {
     if (signal.aborted) return
     return new Promise(resolve => {
-      const wake = () => { clearTimeout(timer); waiters.delete(wake); signal.removeEventListener('abort', wake); resolve() }
+      const wake = () => { clearTimeout(timer); waiters?.delete(wake); signal.removeEventListener('abort', wake); resolve() }
       const timer = setTimeout(wake, ms)
-      waiters.add(wake)
+      waiters?.add(wake)
       signal.addEventListener('abort', wake, { once: true })
     })
   }

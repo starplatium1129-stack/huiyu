@@ -11,6 +11,7 @@ from huiyu_worker_lifecycle import load_sibling
 
 def driving_frames(path, data, control):
     """Decode a bounded local MP4 prefix, resampled to the requested FPS and canvas."""
+    import threading
     from PIL import Image
     error = load_sibling("adapter_contract").AdapterError
     width, height = data["width"], data["height"]
@@ -24,32 +25,75 @@ def driving_frames(path, data, control):
             "-use_absolute_path", "0", "-max_pixels", str(4096**2), "-c:v", "h264", "-i", path,
             "-map", "0:v:0", "-an", "-sn", "-dn", "-vf", filters, "-frames:v", str(count),
             "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"]
-    with tempfile.TemporaryFile() as raw, tempfile.TemporaryFile() as log:
-        process = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=raw, stderr=log,
+    with tempfile.TemporaryFile() as log:
+        process = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log,
+                                   bufsize=max(frame_size, 1024 * 1024),
                                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
-        try:
-            deadline = time.monotonic() + 120
-            while process.poll() is None:
-                control.check()
+        done = threading.Event()
+        abort_exc = []
+        deadline = time.monotonic() + 120
+
+        def watchdog():
+            while not done.wait(0.1):
+                try:
+                    control.check()
+                except BaseException as exc:
+                    abort_exc.append(exc)
+                    if process.poll() is None:
+                        process.kill()
+                    return
                 if time.monotonic() >= deadline:
-                    raise error("INVALID_MOTION_VIDEO", "动作视频解码超时，请缩短或压缩素材后重试。")
-                time.sleep(0.05)
+                    abort_exc.append(error("INVALID_MOTION_VIDEO", "动作视频解码超时，请缩短或压缩素材后重试。"))
+                    if process.poll() is None:
+                        process.kill()
+                    return
+
+        watcher = threading.Thread(target=watchdog, daemon=True)
+        watcher.start()
+        frames = []
+        try:
+            stdout = process.stdout
+            assert stdout is not None
+            short_read = False
+            for _ in range(count):
+                control.check()
+                buf = bytearray(frame_size)
+                view = memoryview(buf)
+                got = 0
+                while got < frame_size:
+                    n = stdout.readinto(view[got:])
+                    if not n:
+                        short_read = True
+                        break
+                    got += n
+                if short_read:
+                    break
+                frames.append(Image.frombytes("RGB", (width, height), bytes(buf)))
+            # Drain any trailing byte to confirm EOF and let ffmpeg exit cleanly.
+            extra = stdout.read(1) if not short_read else b""
         finally:
+            done.set()
+            if process.stdout is not None:
+                process.stdout.close()
             if process.poll() is None:
                 process.kill()
             process.wait()
+            watcher.join(timeout=1.0)
+        if abort_exc:
+            for frame in frames:
+                frame.close()
+            raise abort_exc[0]
         control.check()
         if process.returncode:
+            for frame in frames:
+                frame.close()
             log.seek(0)
             detail = log.read(1024).decode("utf-8", errors="replace").strip()
             raise error("INVALID_MOTION_VIDEO", f"无法解码 H.264 MP4 动作视频：{detail}")
-        if os.fstat(raw.fileno()).st_size != frame_size * count:
+        if len(frames) != count or extra:
+            for frame in frames:
+                frame.close()
             raise error("INVALID_MOTION_VIDEO", f"动作视频不足 {count / fps:g} 秒，请选择较短的时长或更长的素材。")
-        raw.seek(0)
-        frames = []
-        for _ in range(count):
-            control.check()
-            frames.append(Image.frombytes("RGB", (width, height), raw.read(frame_size)))
         return frames
 
 

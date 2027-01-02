@@ -112,10 +112,11 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     void focusInvalidField(field)
     return false
   }
+  const formattedRecordData = computed(() => selected.value ? JSON.stringify(selected.value.data, null, 2) : '')
   function updateAdvanced(text: string, owner: number) {
     const record = selected.value
     if (disposed || busy.value || detailLoading.value || owner !== editorSession.value || !record || !allowsAdvanced(record) || editorPendingNotice.value) return
-    advanced.value = text === JSON.stringify(record.data, null, 2) ? null : text
+    advanced.value = text === formattedRecordData.value ? null : text
     advancedError.value = ''
   }
   function discardAdvanced(owner: number) {
@@ -431,7 +432,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
         if ('editor' in value || 'advanced' in value || 'format' in value && value.format === 'huiyu-content-draft') throw new Error(catalogWorkflowText('mixed'))
         const snapshot = value as CatalogSnapshot
         if (snapshot.version !== 1 || !everyNonEmpty(snapshot.records, isCatalogRecord) || !Array.isArray(snapshot.retired)) throw new Error(catalogWorkflowText('invalidSnapshot'))
-        importSnapshot.value = clone(snapshot); importPreview.value = false; return true
+        importSnapshot.value = snapshot; importPreview.value = false; return true
       }
       if (!value || typeof value !== 'object' || !Array.isArray((value as { changes?: unknown }).changes)) throw new Error(catalogWorkflowText('missingChanges'))
       const file = value as { changes: CatalogChange[]; format?: unknown; version?: unknown; editor?: unknown; baseline?: unknown; advanced?: unknown }
@@ -447,11 +448,12 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
       if (draft && dirtyEditor.value) throw new Error(catalogWorkflowText('backupFirst'))
       const changes = file.changes
       if ((!changes.length && !draft) || changes.some(c => !c || !['character', 'outfit', 'scene', 'blueprint', 'document'].includes(c.kind) || typeof c.id !== 'string' || !Number.isSafeInteger(c.expectedRevision))) throw new Error(catalogWorkflowText('changeFormat'))
-      const keys = changes.map(c => key(c.kind, c.id)); if (new Set(keys).size !== keys.length) throw new Error(catalogWorkflowText('duplicate'))
-      const replacesEditor = !!selected.value && keys.includes(key(selected.value.kind, selected.value.id))
+      const keySet = new Set(changes.map(c => key(c.kind, c.id)))
+      if (keySet.size !== changes.length) throw new Error(catalogWorkflowText('duplicate'))
+      const replacesEditor = !!selected.value && keySet.has(key(selected.value.kind, selected.value.id))
       if (!draft && replacesEditor && dirtyEditor.value) throw new Error(catalogWorkflowText('overlap'))
       if (draft) {
-        resetEditor(clone(file.editor as CatalogRecord | null))
+        resetEditor(file.editor as CatalogRecord | null)
         baseline.value = file.baseline ? JSON.stringify(file.baseline) : ''
         advanced.value = file.version === 2 ? file.advanced as string | null : null
         if (selected.value) kind.value = selected.value.kind
@@ -460,7 +462,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
         resetEditor()
         hint.value = catalogWorkflowText('loaded')
       }
-      pending.value = [...pending.value.filter(c => !keys.includes(key(c.kind, c.id))), ...clone(changes)]; preview.value = null
+      pending.value = [...pending.value.filter(c => !keySet.has(key(c.kind, c.id))), ...changes]; preview.value = null
       if (draft && selected.value && !dirtyEditor.value) {
         const record = selected.value
         const change = pending.value.find(item => key(item.kind, item.id) === key(record.kind, record.id))

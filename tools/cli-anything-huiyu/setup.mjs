@@ -18,15 +18,19 @@ function assertLocalAllowed() {
   }
 }
 
-function localRequest(port, method, path, body, timeoutMs = 30_000) {
+function localRequest(port, method, path, body, timeoutMs = 30_000, signal) {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(problem('LOCAL_ABORTED', '本机网关探测已取消。'))
+      return
+    }
     const payload = body === undefined ? null : Buffer.from(JSON.stringify(body), 'utf8')
     const headers = { Accept: 'application/json', Host: `127.0.0.1:${port}` }
     if (payload) {
       headers['Content-Type'] = 'application/json; charset=utf-8'
       headers['Content-Length'] = String(payload.length)
     }
-    const req = httpRequest({ host: '127.0.0.1', port, method, path, headers, timeout: timeoutMs }, res => {
+    const req = httpRequest({ host: '127.0.0.1', port, method, path, headers, timeout: timeoutMs, signal }, res => {
       const chunks = []
       let total = 0
       res.on('data', chunk => {
@@ -58,9 +62,9 @@ function localRequest(port, method, path, body, timeoutMs = 30_000) {
   })
 }
 
-async function probePort(port) {
+async function probePort(port, signal) {
   try {
-    const health = await localRequest(port, 'GET', '/api/health', undefined, 900)
+    const health = await localRequest(port, 'GET', '/api/health', undefined, 900, signal)
     if (health?.ok === true && health?.app === 'ai-cg-studio') {
       return { port, endpoint: `http://127.0.0.1:${port}`, health }
     }
@@ -75,17 +79,20 @@ async function savedGatewayPorts() {
     process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'com.aics.studio'),
     join(homedir(), '.config', 'com.aics.studio'),
   ].filter(Boolean)
-  const ports = []
-  const seen = new Set()
-  for (const dir of dirs) {
+  const rawPorts = await Promise.all(dirs.map(async dir => {
     try {
       const data = JSON.parse(await readFile(join(dir, 'desktop-gateway.json'), 'utf8'))
       const p = Number(data?.port)
-      if (Number.isSafeInteger(p) && p >= 1024 && p <= 65535 && !seen.has(p)) {
-        seen.add(p)
-        ports.push(p)
-      }
-    } catch {}
+      return Number.isSafeInteger(p) && p >= 1024 && p <= 65535 ? p : null
+    } catch { return null }
+  }))
+  const ports = []
+  const seen = new Set()
+  for (const p of rawPorts) {
+    if (p !== null && !seen.has(p)) {
+      seen.add(p)
+      ports.push(p)
+    }
   }
   return ports
 }
@@ -105,8 +112,16 @@ export async function discoverLocalGateway(portOpt) {
     if (hit) return hit
   }
   const ports = Array.from({ length: DEFAULT_SCAN_COUNT }, (_, i) => DEFAULT_START_PORT + i).filter(p => !saved.includes(p))
-  const hits = await Promise.all(ports.map(probePort))
-  const found = hits.find(Boolean)
+  const controller = new AbortController()
+  let found = null
+  try {
+    found = await Promise.any(ports.map(async port => {
+      const hit = await probePort(port, controller.signal)
+      if (!hit) throw new Error('miss')
+      return hit
+    }))
+    controller.abort()
+  } catch {}
   if (!found) {
     throw problem('LOCAL_GATEWAY_UNAVAILABLE', '未在桌面配置端口或 127.0.0.1:3000–3015 检测到运行中的绘遇桌面端，请先启动绘遇桌面应用或用 --port 指定端口。')
   }

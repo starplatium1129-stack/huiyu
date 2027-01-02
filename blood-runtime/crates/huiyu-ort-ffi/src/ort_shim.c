@@ -5,11 +5,50 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
+
+#if defined(_M_X64) || defined(__x86_64__)
+#include <immintrin.h>
+#ifdef _WIN32
+#include <intrin.h>
+#endif
+#if defined(__clang__) || defined(__GNUC__)
+#define ORT_TARGET_AVX2 __attribute__((target("avx2")))
+#else
+#define ORT_TARGET_AVX2
+#endif
+
+static int ort_cpu_has_avx2(void) {
+    static int cached = -1;
+    if (cached >= 0) return cached;
+#ifdef _WIN32
+    int regs[4] = { 0, 0, 0, 0 };
+    __cpuid(regs, 0);
+    if (regs[0] < 7) { cached = 0; return 0; }
+    __cpuid(regs, 1);
+    int osxsave = (regs[2] & (1 << 27)) != 0;
+    int avx = (regs[2] & (1 << 28)) != 0;
+    if (!osxsave || !avx) { cached = 0; return 0; }
+    unsigned long long xcr0 = _xgetbv(0);
+    if ((xcr0 & 6ULL) != 6ULL) { cached = 0; return 0; }
+    __cpuidex(regs, 7, 0);
+    cached = ((regs[1] & (1 << 5)) != 0) ? 1 : 0;
+#elif defined(__clang__) || defined(__GNUC__)
+    cached = __builtin_cpu_supports("avx2") ? 1 : 0;
+#else
+    cached = 0;
+#endif
+    return cached;
+}
+#else
+#define ORT_TARGET_AVX2
+static int ort_cpu_has_avx2(void) { return 0; }
+#endif
 
 // ---------------------------------------------------------------------------
 // 1. Minimal Frozen ORT C API v17 Declarations (verified against ort-sys)
@@ -753,6 +792,200 @@ int32_t huiyu_ort_manga_line_rgb(
 //    normalized via `(v / 255.0 - 0.5) / 0.5` with -1.0 padding, NCHW `[1, 3, 1008, 1008]`
 // ---------------------------------------------------------------------------
 
+typedef struct {
+    uint32_t start;
+    uint32_t count;
+    uint32_t offset;
+} OrtTriSpan;
+
+static int ort_build_tri_spans(
+    uint32_t src_len,
+    uint32_t dst_len,
+    OrtTriSpan **out_spans,
+    float **out_weights,
+    uint32_t *out_max_count
+) {
+    double ratio = (double)src_len / (double)dst_len;
+    double scale = ratio > 1.0 ? ratio : 1.0;
+    double inv_scale = 1.0 / scale;
+    uint32_t max_taps = (uint32_t)ceil(2.0 * scale) + 3u;
+    OrtTriSpan *spans = (OrtTriSpan *)malloc((size_t)dst_len * sizeof(OrtTriSpan));
+    float *weights = (float *)malloc((size_t)dst_len * (size_t)max_taps * sizeof(float));
+    if (!spans || !weights) {
+        free(spans);
+        free(weights);
+        return -1;
+    }
+    uint32_t cursor = 0;
+    uint32_t max_cnt = 1u;
+    for (uint32_t d = 0; d < dst_len; d++) {
+        double center = ((double)d + 0.5) * ratio - 0.5;
+        int left = (int)floor(center - scale);
+        int right = (int)ceil(center + scale);
+        if (left < 0) left = 0;
+        if (right >= (int)src_len) right = (int)src_len - 1;
+        while (left < right && fabs(((double)left - center) * inv_scale) >= 1.0) left++;
+        while (right > left && fabs(((double)right - center) * inv_scale) >= 1.0) right--;
+        double wsum = 0.0;
+        uint32_t cnt = (uint32_t)(right - left + 1);
+        for (uint32_t k = 0; k < cnt; k++) {
+            double dist = fabs(((double)(left + (int)k) - center) * inv_scale);
+            double w = dist < 1.0 ? (1.0 - dist) : 0.0;
+            wsum += w;
+        }
+        double inv_w = wsum > 0.0 ? (1.0 / wsum) : 1.0;
+        spans[d].start = (uint32_t)left;
+        spans[d].count = cnt;
+        spans[d].offset = cursor;
+        for (uint32_t k = 0; k < cnt; k++) {
+            double dist = fabs(((double)(left + (int)k) - center) * inv_scale);
+            double w = (dist < 1.0 ? (1.0 - dist) : 0.0) * inv_w;
+            weights[cursor++] = (float)w;
+        }
+        if (cnt > max_cnt) max_cnt = cnt;
+    }
+    *out_spans = spans;
+    *out_weights = weights;
+    if (out_max_count) *out_max_count = max_cnt;
+    return 0;
+}
+
+#if defined(_M_X64) || defined(__x86_64__)
+static ORT_TARGET_AVX2 void ort_tri_horiz_row_avx2(
+    const uint8_t *srow,
+    float *drow,
+    uint32_t sw,
+    uint32_t dw,
+    const OrtTriSpan *x_spans,
+    const float *x_weights
+) {
+    // Safe 4-byte loads for all pixels except the very last pixel of the source row
+    const uint32_t safe_sw = (sw > 1u) ? (sw - 1u) : 0u;
+    for (uint32_t dx = 0; dx < dw; dx++) {
+        uint32_t start = x_spans[dx].start;
+        uint32_t count = x_spans[dx].count;
+        const float *w = x_weights + x_spans[dx].offset;
+        const uint8_t *p = srow + (size_t)start * 3u;
+        __m128 acc = _mm_setzero_ps();
+        uint32_t k = 0;
+        if (start + count <= safe_sw) {
+            for (; k + 1u < count; k += 2u) {
+                uint32_t px0, px1;
+                memcpy(&px0, p, 4u);
+                memcpy(&px1, p + 3u, 4u);
+                __m128 f0 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px0)));
+                __m128 f1 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px1)));
+                acc = _mm_add_ps(acc, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
+                acc = _mm_add_ps(acc, _mm_mul_ps(f1, _mm_set1_ps(w[k + 1u])));
+                p += 6u;
+            }
+            if (k < count) {
+                uint32_t px0;
+                memcpy(&px0, p, 4u);
+                __m128 f0 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px0)));
+                acc = _mm_add_ps(acc, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
+            }
+        } else {
+            for (; k < count; k++) {
+                __m128 f0 = _mm_set_ps(0.0f, (float)p[2], (float)p[1], (float)p[0]);
+                acc = _mm_add_ps(acc, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
+                p += 3u;
+            }
+        }
+        // Ring row has +4 float padding at end, so 16B store is always in-bounds;
+        // the 4th float is overwritten by dx+1.
+        _mm_storeu_ps(drow + (size_t)dx * 3u, acc);
+    }
+}
+#endif
+
+static void ort_tri_horiz_row(
+    const uint8_t *srow,
+    float *drow,
+    uint32_t dw,
+    const OrtTriSpan *x_spans,
+    const float *x_weights
+) {
+    for (uint32_t dx = 0; dx < dw; dx++) {
+        uint32_t start = x_spans[dx].start;
+        uint32_t count = x_spans[dx].count;
+        const float *w = x_weights + x_spans[dx].offset;
+        const uint8_t *p = srow + (size_t)start * 3u;
+        float r = 0.0f, g = 0.0f, b = 0.0f;
+        for (uint32_t k = 0; k < count; k++) {
+            float wk = w[k];
+            r += (float)p[0] * wk;
+            g += (float)p[1] * wk;
+            b += (float)p[2] * wk;
+            p += 3;
+        }
+        float *o = drow + (size_t)dx * 3u;
+        o[0] = r;
+        o[1] = g;
+        o[2] = b;
+    }
+}
+
+#if defined(_M_X64) || defined(__x86_64__)
+static ORT_TARGET_AVX2 void ort_tri_vert_row_avx2(
+    const float *const *rows,
+    const float *weights,
+    uint32_t count,
+    size_t row_floats,
+    uint8_t *drow
+) {
+    const __m256 v_zero = _mm256_setzero_ps();
+    const __m256 v_255 = _mm256_set1_ps(255.0f);
+    const __m256 v_half = _mm256_set1_ps(0.5f);
+    size_t i = 0;
+    for (; i + 16u <= row_floats; i += 16u) {
+        __m256 w0 = _mm256_set1_ps(weights[0]);
+        __m256 a0 = _mm256_mul_ps(_mm256_loadu_ps(rows[0] + i), w0);
+        __m256 a1 = _mm256_mul_ps(_mm256_loadu_ps(rows[0] + i + 8u), w0);
+        for (uint32_t k = 1; k < count; k++) {
+            __m256 wk = _mm256_set1_ps(weights[k]);
+            a0 = _mm256_add_ps(a0, _mm256_mul_ps(_mm256_loadu_ps(rows[k] + i), wk));
+            a1 = _mm256_add_ps(a1, _mm256_mul_ps(_mm256_loadu_ps(rows[k] + i + 8u), wk));
+        }
+        a0 = _mm256_min_ps(_mm256_max_ps(a0, v_zero), v_255);
+        a1 = _mm256_min_ps(_mm256_max_ps(a1, v_zero), v_255);
+        __m256i i0 = _mm256_cvttps_epi32(_mm256_add_ps(a0, v_half));
+        __m256i i1 = _mm256_cvttps_epi32(_mm256_add_ps(a1, v_half));
+        __m256i p16 = _mm256_packus_epi32(i0, i1);
+        p16 = _mm256_permute4x64_epi64(p16, _MM_SHUFFLE(3, 1, 2, 0));
+        __m128i lo = _mm256_castsi256_si128(p16);
+        __m128i hi = _mm256_extracti128_si256(p16, 1);
+        __m128i p8 = _mm_packus_epi16(lo, hi);
+        _mm_storeu_si128((__m128i *)(drow + i), p8);
+    }
+    for (; i < row_floats; i++) {
+        float acc = rows[0][i] * weights[0];
+        for (uint32_t k = 1; k < count; k++) acc += rows[k][i] * weights[k];
+        int vi = (int)(acc + 0.5f);
+        if (vi < 0) vi = 0;
+        if (vi > 255) vi = 255;
+        drow[i] = (uint8_t)vi;
+    }
+}
+#endif
+
+static void ort_tri_vert_row_scalar(
+    const float *const *rows,
+    const float *weights,
+    uint32_t count,
+    size_t row_floats,
+    uint8_t *drow
+) {
+    for (size_t i = 0; i < row_floats; i++) {
+        float acc = rows[0][i] * weights[0];
+        for (uint32_t k = 1; k < count; k++) acc += rows[k][i] * weights[k];
+        int vi = (int)(acc + 0.5f);
+        if (vi < 0) vi = 0;
+        if (vi > 255) vi = 255;
+        drow[i] = (uint8_t)vi;
+    }
+}
+
 static void resize_rgb_triangle(
     const uint8_t *src, uint32_t sw, uint32_t sh,
     uint8_t *dst, uint32_t dw, uint32_t dh
@@ -761,81 +994,67 @@ static void resize_rgb_triangle(
         memcpy(dst, src, (size_t)sw * (size_t)sh * 3u);
         return;
     }
-    // Separable horizontal -> intermediate float RGB -> vertical -> u8 RGB
-    float *tmp = (float *)malloc((size_t)sh * (size_t)dw * 3u * sizeof(float));
-    if (!tmp) return;
-
-    double sx_ratio = (double)sw / (double)dw;
-    double x_filter_scale = sx_ratio > 1.0 ? sx_ratio : 1.0;
-    double x_support = 1.0 * x_filter_scale;
-
-    for (uint32_t dx = 0; dx < dw; dx++) {
-        double center = ((double)dx + 0.5) * sx_ratio - 0.5;
-        int left = (int)floor(center - x_support);
-        int right = (int)ceil(center + x_support);
-        if (left < 0) left = 0;
-        if (right >= (int)sw) right = (int)sw - 1;
-        double wsum = 0.0;
-        for (int ix = left; ix <= right; ix++) {
-            double d = fabs(((double)ix - center) / x_filter_scale);
-            double w = d < 1.0 ? (1.0 - d) : 0.0;
-            wsum += w;
-        }
-        double inv_w = wsum > 0.0 ? (1.0 / wsum) : 1.0;
-        for (uint32_t y = 0; y < sh; y++) {
-            const uint8_t *srow = src + (size_t)y * sw * 3u;
-            double r = 0.0, g = 0.0, b = 0.0;
-            for (int ix = left; ix <= right; ix++) {
-                double d = fabs(((double)ix - center) / x_filter_scale);
-                double w = (d < 1.0 ? (1.0 - d) : 0.0) * inv_w;
-                r += srow[(size_t)ix * 3u + 0u] * w;
-                g += srow[(size_t)ix * 3u + 1u] * w;
-                b += srow[(size_t)ix * 3u + 2u] * w;
-            }
-            float *dpx = tmp + ((size_t)y * dw + dx) * 3u;
-            dpx[0] = (float)r;
-            dpx[1] = (float)g;
-            dpx[2] = (float)b;
-        }
+    OrtTriSpan *x_spans = NULL, *y_spans = NULL;
+    float *x_weights = NULL, *y_weights = NULL;
+    uint32_t max_y_count = 1u;
+    if (ort_build_tri_spans(sw, dw, &x_spans, &x_weights, NULL) != 0 ||
+        ort_build_tri_spans(sh, dh, &y_spans, &y_weights, &max_y_count) != 0) {
+        free(x_spans); free(x_weights); free(y_spans); free(y_weights);
+        return;
     }
+    size_t row_floats = (size_t)dw * 3u;
+    size_t ring_stride = row_floats + 4u;
+    size_t ring_cap = (size_t)max_y_count;
+    float *ring_buf = (float *)malloc(ring_cap * ring_stride * sizeof(float));
+    int64_t *ring_row_id = (int64_t *)malloc(ring_cap * sizeof(int64_t));
+    const float **row_ptrs = (const float **)malloc(ring_cap * sizeof(const float *));
+    if (!ring_buf || !ring_row_id || !row_ptrs) {
+        free(x_spans); free(x_weights); free(y_spans); free(y_weights);
+        free(ring_buf); free(ring_row_id); free(row_ptrs);
+        return;
+    }
+    for (size_t i = 0; i < ring_cap; i++) ring_row_id[i] = -1;
 
-    double sy_ratio = (double)sh / (double)dh;
-    double y_filter_scale = sy_ratio > 1.0 ? sy_ratio : 1.0;
-    double y_support = 1.0 * y_filter_scale;
-
+    int use_avx2 = ort_cpu_has_avx2();
     for (uint32_t dy = 0; dy < dh; dy++) {
-        double center = ((double)dy + 0.5) * sy_ratio - 0.5;
-        int top = (int)floor(center - y_support);
-        int bottom = (int)ceil(center + y_support);
-        if (top < 0) top = 0;
-        if (bottom >= (int)sh) bottom = (int)sh - 1;
-        double wsum = 0.0;
-        for (int iy = top; iy <= bottom; iy++) {
-            double d = fabs(((double)iy - center) / y_filter_scale);
-            double w = d < 1.0 ? (1.0 - d) : 0.0;
-            wsum += w;
-        }
-        double inv_w = wsum > 0.0 ? (1.0 / wsum) : 1.0;
-        uint8_t *drow = dst + (size_t)dy * dw * 3u;
-        for (uint32_t x = 0; x < dw; x++) {
-            double r = 0.0, g = 0.0, b = 0.0;
-            for (int iy = top; iy <= bottom; iy++) {
-                double d = fabs(((double)iy - center) / y_filter_scale);
-                double w = (d < 1.0 ? (1.0 - d) : 0.0) * inv_w;
-                const float *spx = tmp + ((size_t)iy * dw + x) * 3u;
-                r += spx[0] * w;
-                g += spx[1] * w;
-                b += spx[2] * w;
+        uint32_t top = y_spans[dy].start;
+        uint32_t count = y_spans[dy].count;
+        const float *yw = y_weights + y_spans[dy].offset;
+        for (uint32_t k = 0; k < count; k++) {
+            uint32_t iy = top + k;
+            size_t slot = (size_t)iy % ring_cap;
+            float *slot_buf = ring_buf + slot * ring_stride;
+            if (ring_row_id[slot] != (int64_t)iy) {
+#if defined(_M_X64) || defined(__x86_64__)
+                if (use_avx2) {
+                    ort_tri_horiz_row_avx2(src + (size_t)iy * sw * 3u, slot_buf, sw, dw, x_spans, x_weights);
+                } else
+#endif
+                {
+                    ort_tri_horiz_row(src + (size_t)iy * sw * 3u, slot_buf, dw, x_spans, x_weights);
+                }
+                ring_row_id[slot] = (int64_t)iy;
             }
-            int ri = (int)llround(r); if (ri < 0) ri = 0; if (ri > 255) ri = 255;
-            int gi = (int)llround(g); if (gi < 0) gi = 0; if (gi > 255) gi = 255;
-            int bi = (int)llround(b); if (bi < 0) bi = 0; if (bi > 255) bi = 255;
-            drow[(size_t)x * 3u + 0u] = (uint8_t)ri;
-            drow[(size_t)x * 3u + 1u] = (uint8_t)gi;
-            drow[(size_t)x * 3u + 2u] = (uint8_t)bi;
+            row_ptrs[k] = slot_buf;
+        }
+        uint8_t *drow = dst + (size_t)dy * row_floats;
+#if defined(_M_X64) || defined(__x86_64__)
+        if (use_avx2) {
+            ort_tri_vert_row_avx2(row_ptrs, yw, count, row_floats, drow);
+        } else
+#endif
+        {
+            ort_tri_vert_row_scalar(row_ptrs, yw, count, row_floats, drow);
         }
     }
-    free(tmp);
+
+    free(row_ptrs);
+    free(ring_row_id);
+    free(ring_buf);
+    free(y_weights);
+    free(y_spans);
+    free(x_weights);
+    free(x_spans);
 }
 
 int32_t huiyu_ort_pixai_tagger_rgb(
@@ -1152,84 +1371,177 @@ static size_t cs_reflect_index(ptrdiff_t idx, size_t len) {
     return u < m ? u : m;
 }
 
-static int cs_blur_h(const float *src, float *dst, size_t w, size_t h, size_t radius) {
-    size_t total = w + 2u * radius;
-    double window = (double)(2u * radius + 1u);
-    size_t *idx_map = (size_t *)malloc(total * sizeof(size_t));
-    double *prefix = (double *)malloc((total + 1u) * sizeof(double));
-    if (!idx_map || !prefix) {
-        free(idx_map); free(prefix);
-        return -1;
-    }
-    for (size_t i = 0; i < total; ++i) {
-        idx_map[i] = cs_reflect_index((ptrdiff_t)i - (ptrdiff_t)radius, w);
-    }
+static void cs_blur_h_slide(
+    const float *src,
+    float *dst,
+    size_t w,
+    size_t h,
+    size_t radius,
+    const size_t *idx_map
+) {
+    const size_t win = 2u * radius + 1u;
+    const double inv_window = 1.0 / (double)win;
+    const int fast_interior = (w > win);
     for (size_t y = 0; y < h; ++y) {
         const float *in_row = src + y * w;
         float *out_row = dst + y * w;
-        prefix[0] = 0.0;
-        for (size_t i = 0; i < radius; ++i) {
-            prefix[i + 1u] = prefix[i] + (double)in_row[idx_map[i]];
+        double acc = 0.0;
+        for (size_t k = 0; k < win; ++k) {
+            acc += (double)in_row[idx_map[k]];
         }
-        double acc = prefix[radius];
-        for (size_t x = 0; x < w; ++x) {
-            acc += (double)in_row[x];
-            prefix[radius + 1u + x] = acc;
-        }
-        for (size_t i = radius + w; i < total; ++i) {
-            acc += (double)in_row[idx_map[i]];
-            prefix[i + 1u] = acc;
-        }
-        for (size_t x = 0; x < w; ++x) {
-            out_row[x] = (float)((prefix[x + 2u * radius + 1u] - prefix[x]) / window);
+        out_row[0] = (float)(acc * inv_window);
+        if (fast_interior) {
+            for (size_t x = 1; x <= radius; ++x) {
+                acc += (double)in_row[x + radius] - (double)in_row[idx_map[x - 1u]];
+                out_row[x] = (float)(acc * inv_window);
+            }
+            size_t mid_end = w - radius;
+            for (size_t x = radius + 1u; x < mid_end; ++x) {
+                acc += (double)in_row[x + radius] - (double)in_row[x - radius - 1u];
+                out_row[x] = (float)(acc * inv_window);
+            }
+            for (size_t x = mid_end; x < w; ++x) {
+                acc += (double)in_row[idx_map[x + 2u * radius]] - (double)in_row[x - radius - 1u];
+                out_row[x] = (float)(acc * inv_window);
+            }
+        } else {
+            for (size_t x = 1; x < w; ++x) {
+                acc += (double)in_row[idx_map[x + 2u * radius]] - (double)in_row[idx_map[x - 1u]];
+                out_row[x] = (float)(acc * inv_window);
+            }
         }
     }
-    free(idx_map); free(prefix);
-    return 0;
 }
 
-static int cs_blur_v(const float *src, float *dst, size_t w, size_t h, size_t radius) {
-    const size_t STRIP = 64u;
-    size_t total = h + 2u * radius;
-    double window = (double)(2u * radius + 1u);
-    size_t *y_map = (size_t *)malloc(total * sizeof(size_t));
-    double *prefix = (double *)malloc((total + 1u) * STRIP * sizeof(double));
-    if (!y_map || !prefix) {
-        free(y_map); free(prefix);
-        return -1;
-    }
-    for (size_t i = 0; i < total; ++i) {
-        y_map[i] = cs_reflect_index((ptrdiff_t)i - (ptrdiff_t)radius, h);
-    }
-    for (size_t x0 = 0; x0 < w; x0 += STRIP) {
-        size_t cols = (w - x0 < STRIP) ? (w - x0) : STRIP;
-        memset(prefix, 0, cols * sizeof(double));
-        for (size_t i = 0; i < total; ++i) {
-            const float *srow = src + y_map[i] * w + x0;
-            const double *prev = prefix + i * STRIP;
-            double *curr = prefix + (i + 1u) * STRIP;
-            for (size_t c = 0; c < cols; ++c) {
-                curr[c] = prev[c] + (double)srow[c];
-            }
+#if defined(_M_X64) || defined(__x86_64__)
+static ORT_TARGET_AVX2 void cs_blur_v_slide_avx2(
+    const float *src,
+    float *dst,
+    size_t w,
+    size_t h,
+    size_t radius,
+    const size_t *y_map
+) {
+    const size_t win = 2u * radius + 1u;
+    const double inv_window = 1.0 / (double)win;
+    const __m256d v_inv = _mm256_set1_pd(inv_window);
+    size_t x0 = 0;
+    for (; x0 + 16u <= w; x0 += 16u) {
+        __m256d a0 = _mm256_setzero_pd();
+        __m256d a1 = _mm256_setzero_pd();
+        __m256d a2 = _mm256_setzero_pd();
+        __m256d a3 = _mm256_setzero_pd();
+        for (size_t k = 0; k < win; ++k) {
+            const float *r = src + y_map[k] * w + x0;
+            a0 = _mm256_add_pd(a0, _mm256_cvtps_pd(_mm_loadu_ps(r + 0)));
+            a1 = _mm256_add_pd(a1, _mm256_cvtps_pd(_mm_loadu_ps(r + 4)));
+            a2 = _mm256_add_pd(a2, _mm256_cvtps_pd(_mm_loadu_ps(r + 8)));
+            a3 = _mm256_add_pd(a3, _mm256_cvtps_pd(_mm_loadu_ps(r + 12)));
         }
-        for (size_t y = 0; y < h; ++y) {
-            const double *lo = prefix + y * STRIP;
-            const double *hi = prefix + (y + 2u * radius + 1u) * STRIP;
+        float *out0 = dst + x0;
+        _mm_storeu_ps(out0 + 0,  _mm256_cvtpd_ps(_mm256_mul_pd(a0, v_inv)));
+        _mm_storeu_ps(out0 + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
+        _mm_storeu_ps(out0 + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
+        _mm_storeu_ps(out0 + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
+        for (size_t y = 1; y < h; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
+            const float *sub_r = src + y_map[y - 1u] * w + x0;
+            a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
+            a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
+            a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
+            a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
+            float *out = dst + y * w + x0;
+            _mm_storeu_ps(out + 0,  _mm256_cvtpd_ps(_mm256_mul_pd(a0, v_inv)));
+            _mm_storeu_ps(out + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
+            _mm_storeu_ps(out + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
+            _mm_storeu_ps(out + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
+        }
+    }
+    if (x0 < w) {
+        size_t cols = w - x0;
+        double acc[16];
+        for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
+        for (size_t k = 0; k < win; ++k) {
+            const float *r = src + y_map[k] * w + x0;
+            for (size_t c = 0; c < cols; ++c) acc[c] += (double)r[c];
+        }
+        for (size_t c = 0; c < cols; ++c) dst[x0 + c] = (float)(acc[c] * inv_window);
+        for (size_t y = 1; y < h; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
+            const float *sub_r = src + y_map[y - 1u] * w + x0;
             float *out = dst + y * w + x0;
             for (size_t c = 0; c < cols; ++c) {
-                out[c] = (float)((hi[c] - lo[c]) / window);
+                acc[c] += (double)add_r[c] - (double)sub_r[c];
+                out[c] = (float)(acc[c] * inv_window);
             }
         }
     }
-    free(y_map); free(prefix);
-    return 0;
+}
+#endif
+
+static void cs_blur_v_slide_scalar(
+    const float *src,
+    float *dst,
+    size_t w,
+    size_t h,
+    size_t radius,
+    const size_t *y_map
+) {
+    const size_t STRIP = 32u;
+    const size_t win = 2u * radius + 1u;
+    const double inv_window = 1.0 / (double)win;
+    double acc[32];
+    for (size_t x0 = 0; x0 < w; x0 += STRIP) {
+        size_t cols = (w - x0 < STRIP) ? (w - x0) : STRIP;
+        for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
+        for (size_t k = 0; k < win; ++k) {
+            const float *r = src + y_map[k] * w + x0;
+            for (size_t c = 0; c < cols; ++c) acc[c] += (double)r[c];
+        }
+        for (size_t c = 0; c < cols; ++c) dst[x0 + c] = (float)(acc[c] * inv_window);
+        for (size_t y = 1; y < h; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
+            const float *sub_r = src + y_map[y - 1u] * w + x0;
+            float *out = dst + y * w + x0;
+            for (size_t c = 0; c < cols; ++c) {
+                acc[c] += (double)add_r[c] - (double)sub_r[c];
+                out[c] = (float)(acc[c] * inv_window);
+            }
+        }
+    }
 }
 
 static int cs_blur_3pass(float *mask, float *tmp, size_t w, size_t h, size_t radius) {
-    for (int p = 0; p < 3; ++p) {
-        if (cs_blur_h(mask, tmp, w, h, radius) != 0) return -1;
-        if (cs_blur_v(tmp, mask, w, h, radius) != 0) return -1;
+    if (w == 0 || h == 0 || radius == 0) return 0;
+    size_t total_x = w + 2u * radius;
+    size_t total_y = h + 2u * radius;
+    size_t *idx_map = (size_t *)malloc(total_x * sizeof(size_t));
+    size_t *y_map = (size_t *)malloc(total_y * sizeof(size_t));
+    if (!idx_map || !y_map) {
+        free(idx_map);
+        free(y_map);
+        return -1;
     }
+    for (size_t i = 0; i < total_x; ++i) {
+        idx_map[i] = cs_reflect_index((ptrdiff_t)i - (ptrdiff_t)radius, w);
+    }
+    for (size_t i = 0; i < total_y; ++i) {
+        y_map[i] = cs_reflect_index((ptrdiff_t)i - (ptrdiff_t)radius, h);
+    }
+    int use_avx2 = ort_cpu_has_avx2();
+    for (int p = 0; p < 3; ++p) {
+        cs_blur_h_slide(mask, tmp, w, h, radius, idx_map);
+#if defined(_M_X64) || defined(__x86_64__)
+        if (use_avx2) {
+            cs_blur_v_slide_avx2(tmp, mask, w, h, radius, y_map);
+        } else
+#endif
+        {
+            cs_blur_v_slide_scalar(tmp, mask, w, h, radius, y_map);
+        }
+    }
+    free(idx_map);
+    free(y_map);
     return 0;
 }
 

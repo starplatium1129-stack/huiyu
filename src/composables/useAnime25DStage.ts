@@ -119,6 +119,12 @@ export function useAnime25DStage(
   let currentEmotion = 'neutral'
   let globalPointerActive = false
   let pointerListenerBound = false
+  let cachedHostRect: DOMRect | null = null
+  let hostResizeObserver: ResizeObserver | null = null
+
+  function invalidateHostRect() {
+    cachedHostRect = null
+  }
 
   function updateCapabilities(nextExpressions: Anime25DCapabilityItem[], nextMotions: Anime25DCapabilityItem[]) {
     expressions.splice(0, expressions.length, ...(nextExpressions.length ? nextExpressions : ANIME_EXPRESSIONS))
@@ -127,8 +133,11 @@ export function useAnime25DStage(
 
   function handleWindowPointerMove(event: PointerEvent) {
     if (globalPointerActive || !runtime || !host.value || !visible) return
-    const rect = host.value.getBoundingClientRect()
-    if (!rect.width || !rect.height) return
+    const rect = cachedHostRect ?? (cachedHostRect = host.value.getBoundingClientRect())
+    if (!rect.width || !rect.height) {
+      cachedHostRect = null
+      return
+    }
     const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1
     const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1
     runtime.setGazeTarget(nx, ny)
@@ -142,15 +151,27 @@ export function useAnime25DStage(
   function bindPointerListeners() {
     if (pointerListenerBound || typeof window === 'undefined') return
     pointerListenerBound = true
+    cachedHostRect = null
     window.addEventListener('pointermove', handleWindowPointerMove, { passive: true })
     window.addEventListener('pointerleave', handleWindowPointerLeave)
+    window.addEventListener('resize', invalidateHostRect, { passive: true })
+    window.addEventListener('scroll', invalidateHostRect, { passive: true, capture: true })
+    if (host.value && typeof ResizeObserver !== 'undefined') {
+      hostResizeObserver = new ResizeObserver(invalidateHostRect)
+      hostResizeObserver.observe(host.value)
+    }
   }
 
   function unbindPointerListeners() {
     if (!pointerListenerBound || typeof window === 'undefined') return
     pointerListenerBound = false
+    cachedHostRect = null
+    hostResizeObserver?.disconnect()
+    hostResizeObserver = null
     window.removeEventListener('pointermove', handleWindowPointerMove)
     window.removeEventListener('pointerleave', handleWindowPointerLeave)
+    window.removeEventListener('resize', invalidateHostRect)
+    window.removeEventListener('scroll', invalidateHostRect, true)
   }
 
   function unmountRuntime() {

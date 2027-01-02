@@ -111,3 +111,41 @@
 | **⑧ 非阻塞/可取消超分底座 + `Kandinsky 2B` 同图实测**（Anima v1.6 `1024×1536→2048×3072` 同图对照，`BELOW_NORMAL` + Flash Attn + `--vae-tile-size 512`） | `SeedVR2 7B` 同步阻塞 **47,716 ms**（冻结主循环且不可取消）；`/api/sd/upscale` 同步阻塞 2.1 s | **`2x-AnimeSharpV2_MoSR_Sharp`**：冷 **2,241 ms** / 热 **1,774 ms**（`/api/sd/generate` 提交 **17.5 ms** 返 `202`，SSIM `0.9515` / PSNR `35.27 dB`）；**`Kandinsky ImageSR 2.0 Flash 2B`**：提交 **29.4 ms**、总耗时 **15,943 ms**（PSNR `29.72 dB` / SSIM `0.8420`）；**`SeedVR2 7B`（优化后）**：提交 **41.2 ms**、总耗时 **36,948 ms**（PSNR `29.47 dB` / SSIM `0.8674`） | Kandinsky 较旧 7B **2.99×（−66.6%）**；7B 优化后 **−22.6%**；取消 ACK **30.7 ms** | `POST /api/sd/upscale`、`is_pixel_only_standalone` 与 DGL 超分全部离主循环异步执行；74–170 次并发 `/api/health` 探针 **P50 = 13.9–15.9 ms / max ≤ 23.2 ms**（Node 本地 TCP），全程零阻塞且结束后 `activeLeases = 0`；1:1 局部对比确认 7B 会在动漫皮肤/衣领脑补粗颗粒，前台超分最终收口定型为 **`AnimeSharpV2 2×` + `Kandinsky 2B Flash` + `4x-UltraSharp`（Miaomiao 二采重绘）** |
 | **⑨ `Kandinsky 2B Flash` VAE 512 分块 + C 多线程低通 + C PNG 反滤波 + 锁外交付**（`1024×1536→2048×3072`，实编 `huiyu_http_slice.exe` E2E 3 轮中位数） | `tile=1024`（DGL `lowpass`）中位 **15,601 ms**（`15,478–16,719 ms`，其中 DGL `lowpass` 占 `2,448 ms`） | `tile=512` DGL `lowpass` 中位 `13,843 ms`；切至 **`tile=512` + C `HuiyuCpuPool` 低通 + C PNG 行反滤波（`huiyu_sd_png_unfilter_rgb8`）+ SIMD PNG 锁外交付**：3 轮 E2E 中位 **`11,710.4 ms`**（热态 `11,498.5 ms`，提交 `16.5–19.9 ms`，完整解码+低通+SIMD PNG 从 `150→133 ms`） | **−24.9%（−3.89 s）**；热态 **−26.3%**；后处理 **18.4×**；tile 显存 **−4×** | 与上游 DGL `flash_t512` 逐像素对照 **`max_diff=2` / MAE `0.2519` / PSNR `54.12 dB`**（与原 `t1024` 对照 PSNR `45.83 dB`），3 轮输出字节完全一致（`7,546,267 B`）；149–181 次并发 `/api/health` **P50 `15.83–15.93 ms`**、`saw404=0`、`activeLeases=0`；同批将 11 处截屏/漫画/ORT/缩略图路径统一接管至 C SIMD PNG、将 UltraSharp 放大移出 `SdRenderStore` 互斥锁 |
 | **⑩ 前端首屏包体瘦身与动效清零**（`npm run build` + `lint:animations` + `lint:contrast`） | 入口 CSS **`99.8 / 100.0 KiB`**；首页静态 JS **`778.7 KiB`**；首页壳+路由 **`1,085.2 KB`**；重绘型 `box-shadow` 过渡 **2** 处 | 入口 CSS **`93.9 / 100.0 KiB`**；首页静态 JS **`741.6 KiB`**；首页壳+路由 **`997.5 KB`**；重绘型 `box-shadow` 过渡 **0** 处 | 入口 CSS **−5.9 KiB**；首页 JS **−37.1 KiB**；首页总载 **−87.7 KB** | 异步延后加载非首屏交互/滚动条/表单 CSS（`control-feedback`/`studio-scrollbars`/`studio-fields`/`interaction-motion`），`DesktopTitleBar` 懒载 `runtimeTasks` 消除 `INEFFECTIVE_DYNAMIC_IMPORT`，`DirectorStagePanel` 阴影迁至 `::before` 改用 GPU `opacity` 过渡 |
+
+---
+
+## 7. 全仓热点路径硬件极限优化实测（2027-01-01，云端 Linux VM 口径）
+
+> **口径**：**Ubuntu 24.04 x86_64 / Intel Xeon Platinum 8581C 4 vCPU @ 2.10 GHz（AVX2 / PCLMULQDQ）/ 15 GiB RAM / 无 GPU / Node v22.23.5 / clang & gcc `-O3 -Wall`**；与上文 Windows RTX 4070 Ti SUPER 口径独立隔离。C 核改动需在 Windows 真机补跑 `blood:runtime` 与 GPU 端到端回归。
+
+### 7.1 A1：C/SIMD 图像与 ORT 核（`sd_cpp_shim.c` + `ort_shim.c`，15 核合计 **413.72 → 88.92 ms，4.65×**）
+
+| 核与测试规模 | 优化前 | 优化后 | 倍率 | 精度核验与关键改动 |
+| --- | ---: | ---: | ---: | --- |
+| `ort_triangle_2k_to_1008`（`2048×3072→1008×1008`） | 216.607 ms | **9.454 ms** | **22.9×** | `max_diff=1`（MAE `0.00009`）；L2 环形缓冲消 37 MB 中间图 + 预计算权表 + SSE4.1/AVX2 |
+| `nearest_gray8_832_to_1248` | 5.186 ms | **0.320 ms** | **16.2×** | `max_diff=0`；预计算 `sx_lut` + 重复行 `memcpy` |
+| `dilate_bin_1248x1824_p48`（二值遮罩） | 8.769 ms | **1.108 ms** | **7.91×** | `max_diff=0`；AVX2 边界/二值探测 + $O(W\cdot H)$ 2 遍曼哈顿距离变换 |
+| `jpeg_encode_512x768_q82` | 9.299 ms | **2.090 ms** | **4.45×** | PIL 回环 `max_diff=1`；AVX2 RGB→YCbCr + 单转置 AAN DCT + 倒数量化表 + 64-bit SWAR 写比特 |
+| `kandinsky_2048x3072`（色彩修正） | 65.732 ms | **15.464 ms** | **4.25×** | `max_diff=1`（MAE `0.00004`）；单遍 5 环缓冲 L2 流式融合，消 75.5 MiB `delta_h` 与 19k 缺页 |
+| `dilate_gray_1248x1824_p16` / `p48`（灰度） | 6.170 / 9.775 ms | **1.790 / 6.222 ms** | **3.45× / 1.57×** | `max_diff=0`；小半径 AVX2 迭代 + `passes≥24` 切 45° 旋转 2 遍 van Herk（`p<24` 证伪反慢已抬阈） |
+| `png_unfilter_mixed_2k` / `up_2k` | 23.805 / 1.711 ms | **7.177 / 1.363 ms** | **3.32× / 1.26×** | `max_diff=0`；AVX2 `Up` + 无分支 SSSE3 `Paeth`/`Sub`/`Avg`/RGBA 剥离 |
+| `rcas_1248x1824_rgb8` | 9.489 ms | **2.927 ms** | **3.24×** | `max_diff=0`；全 SIMD RGB24 解交织 + 位移邻域 + 精确 `/255`（证伪 `vgatherdps` 更慢） |
+| `composite_inpaint_1248x1824` | 1.103 ms | **0.349 ms** | **3.16×** | `max_diff=0`；AVX2 32B 零遮罩快筛 + 无分支精确 `/255` 混合 |
+| `png_encode_2048x3072`（12.89 MB 无损） | 17.188 ms | **7.662 ms** | **2.24×** | **逐字节一致**（`12,891,932 B`）；L1 单行融合 Up+Adler32+Huffman（消 18 MiB 缓冲）+ 分条 PCLMULQDQ CRC-32 合并 |
+| `lanczos3_down_2k_to_1248` / `gray8_832_to_1248` | 13.995 / 3.573 ms | **6.323 / 2.715 ms** | **2.21× / 1.32×** | `max_diff=0`；寄存器累加 AVX2 纵向 + 跨步直写居中 ROI（消临时图拷贝） |
+| `ort_cs_blur3_1248x1824_r12` | 21.922 ms | **12.356 ms** | **1.77×** | `max_diff=0`；滑动窗口双累加 + 外提索引映射 + AVX2 16 路纵向（证伪 4 行展开反慢至 16.23 ms） |
+
+- **线程池底座（`HuiyuCpuPool`）**：自旋改 acquire 只读加载消除 RFO 缓存行风暴，64B 缓存行对齐，上限扩展至 16 线程；`clang -O3 -Wall`（0 warning）与 `gcc -O3 -Wall` 双编译器核验通过。
+
+### 7.2 A2 / A3 / A4：构建脚本、CLI/中转与前端热路径实测
+
+| 域与指标 | 优化前 | 优化后 | 倍率 / 降幅 | 核验与关键改动 |
+| --- | ---: | ---: | ---: | --- |
+| 热态零改动 `npm run build`（4 vCPU） | 12.599 s | **10.637 s** | **−15.6%** | 预压缩并发抬至 `availableParallelism()`、跳过瞬态 `ui-stage-` 侧车 JSON 膨胀、同卷原子 `rename` 传递已验 SHA-256；`[desktop:sync]` 2,929 文件 **382 ms** |
+| 全量契约测试 `npm test` | 9.630 s | **9.021 s** | **−6.3%** | 33/33 pass（0 fail，3 skipped）；`content-history-snapshot` `WeakMap` 索引消 $O(N^2)$ |
+| `withinImageDecodeBudget`（12 MiB 复测 PNG） | 6.806 ms / 12.58 MB 读 | **0.049 ms / 64 KiB 读** | **139.6× / −192× 内存** | `imageThumb.ts` 改为渐进头部 `blob.slice`（PNG 遇 `IDAT` 止，JPEG 遇 `SOF`/`SOS` 止），APNG 与超限图拒绝不变 |
+| PSD 图层合成 `compositeLayerInto`（`2048²`） | 32.80 ms | **13.73 ms** | **2.39×** | `max_diff=0`；整型零 Alpha 快跳 + 空目标/不透明直拷 + `putImageData` 脏矩形 + `finally` 归零释放 64 MB 画布 |
+| 场景排序 `sortScenes`（2,000 场景） | 2.987 ms | **0.451 ms** | **6.62×** | 施瓦茨变换预提取序键，消除比较器内 $O(N\log N)$ 正则分配 |
+| `muse-relay` 分片读/头检 & `cli` 流式落盘 | 多片 $N$ 次查询 / `HEAD` 读 BLOB / 双次读盘 | 单条范围 `SELECT` / `HEAD` 仅查 `length(data)` / 单遍流式哈希 | 实测通过 | 内存 `node:sqlite` + 7B 分片 MCP 帧回归全绿；`waitInbox` 断连即时取消；`wan_motion.py` 去 224 MB 临时文件改 `PIPE` 直传；`prepare_musetalk.py` 去 `403` 重试与乱码 |
+| 前端去拐杖 & 布局抖动清零（`vue-tsc` + `eslint` 0 错） | `useQwenStudio` 同步深遍历大对象、`catalogParse.worker` 切回 `zh-CN` 卡旧语种、4 处 `pointermove` 每帧 `getBoundingClientRect` | 浅层追踪、语种状态机修复、悬停期缓存 `DOMRect`、`routeAtmospherePainter` 缓存径向渐变、`imageWorkerPool` 空闲 `15s` 不误杀在途 | `wf -- check` 14/14 Linux 项全绿 | 仅 `blood:runtime` 需 Windows 本机 `blood` 工具链复验 |
+

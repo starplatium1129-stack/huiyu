@@ -283,13 +283,21 @@ export async function buildBananaRigModel(
   if (layout.pageWidth > MAX_ATLAS || layout.pageHeight > MAX_ATLAS) throw new Error(tAnime25d('bananaAtlasOverflow'))
   const byId = new Map(layers.map(layer => [layer.id, layer]))
   const { source, partTextureAssignments } = await encodeAtlas(layout, byId, idFor, signal)
-  // Validate the IKI model schema with a tiny placeholder texture instead of re-parsing a multi-MB base64 JSON string.
-  const probe = new EditorDocument(structuredClone(model))
-  probe.applyAtlas({ textures: [{ source: 'data:image/webp;base64,AA==' }], partTextureAssignments })
-  loadIkiModel(probe.serialize())
+  // Validate the IKI model schema with a tiny placeholder texture instead of cloning the model or re-parsing a multi-MB base64 JSON string.
+  const placeholder = 'data:image/webp;base64,AA=='
   const doc = new EditorDocument(model)
-  doc.applyAtlas({ textures: [{ source }], partTextureAssignments })
-  const serialized = doc.serialize()
+  doc.applyAtlas({ textures: [{ source: placeholder }], partTextureAssignments })
+  const probeJson = doc.serialize()
+  loadIkiModel(probeJson)
+  const sentinel = `"source": "${placeholder}"`
+  const at = probeJson.indexOf(sentinel)
+  let serialized: string
+  if (at >= 0) {
+    serialized = probeJson.slice(0, at) + `"source": ${JSON.stringify(source)}` + probeJson.slice(at + sentinel.length)
+  } else {
+    doc.applyAtlas({ textures: [{ source }], partTextureAssignments })
+    serialized = doc.serialize()
+  }
   return {
     serialized, sourceKind: 'banana', layerCount: layers.length,
     warnings: [tAnime25d('bananaRigWarning')],

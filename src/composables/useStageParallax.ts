@@ -19,10 +19,15 @@ export function useStageParallax(hostRef: Ref<HTMLElement | null>) {
   let pointerX = 0
   let pointerY = 0
   let active = false
+  let cachedRect: DOMRect | null = null
   let windowVisible = typeof document === 'undefined' ? true : !document.hidden
   let fineHoverQuery: MediaQueryList | undefined
   let releaseMotion: (() => void) | undefined
   let stopVisibility: (() => void) | undefined
+
+  function invalidateRect() {
+    cachedRect = null
+  }
 
   function supportsFineHover(): boolean {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
@@ -40,6 +45,7 @@ export function useStageParallax(hostRef: Ref<HTMLElement | null>) {
 
   function stop(immediate = false) {
     active = false
+    cachedRect = null
     targetX = 0
     targetY = 0
     cancelFrame(measure)
@@ -61,6 +67,8 @@ export function useStageParallax(hostRef: Ref<HTMLElement | null>) {
     stopVisibility = undefined
     if (typeof window !== 'undefined') {
       window.removeEventListener('blur', onBlur)
+      window.removeEventListener('resize', invalidateRect)
+      window.removeEventListener('scroll', invalidateRect, true)
     }
   }
 
@@ -74,7 +82,7 @@ export function useStageParallax(hostRef: Ref<HTMLElement | null>) {
       stop(false)
       return
     }
-    const rect = el.getBoundingClientRect()
+    const rect = cachedRect ?? (cachedRect = el.getBoundingClientRect())
     if (!rect.width || !rect.height) {
       stop(true)
       return
@@ -122,6 +130,7 @@ export function useStageParallax(hostRef: Ref<HTMLElement | null>) {
     ) return
     if (!active) {
       active = true
+      cachedRect = null
       hostRef.value.setAttribute('data-parallax-active', 'true')
       releaseMotion = listenMotionChanges(() => {
         if (prefersReducedMotion() || document.hidden) stop(true)
@@ -131,6 +140,8 @@ export function useStageParallax(hostRef: Ref<HTMLElement | null>) {
         if (!visible) stop(true)
       })
       window.addEventListener('blur', onBlur)
+      window.addEventListener('resize', invalidateRect, { passive: true })
+      window.addEventListener('scroll', invalidateRect, { passive: true, capture: true })
     }
     move(event)
   }

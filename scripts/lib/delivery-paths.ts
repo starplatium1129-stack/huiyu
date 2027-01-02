@@ -55,8 +55,9 @@ function saveDiskHashes(files: Map<string, LocalHash>, disk: DiskHashes) {
     const fd = fs.openSync(candidate, 'wx', 0o600);
     temporary = candidate;
     try {
-      const checksum = sha256(JSON.stringify(entries));
-      fs.writeFileSync(fd, JSON.stringify({ version: HASH_CACHE_VERSION, checksum, entries }));
+      const entriesJson = JSON.stringify(entries);
+      const checksum = sha256(entriesJson);
+      fs.writeFileSync(fd, `{"version":${HASH_CACHE_VERSION},"checksum":${JSON.stringify(checksum)},"entries":${entriesJson}}`);
     } finally { fs.closeSync(fd); }
     cacheFs.noLinks(fs, candidate);
     cacheFs.noLinks(fs, disk.file, { missing: true });
@@ -170,8 +171,20 @@ function sameFile(a: FileStat, b: FileStat) {
   return a.dev === b.dev && a.ino === b.ino && a.size === b.size && a.mode === b.mode && a.nlink === b.nlink
     && a.mtimeNs === b.mtimeNs && a.ctimeNs === b.ctimeNs && a.birthtimeNs === b.birthtimeNs;
 }
+function sameInodeContent(a: FileStat, b: FileStat) {
+  return a.dev === b.dev && a.ino === b.ino && a.size === b.size && a.mode === b.mode
+    && a.nlink === 1n && b.nlink === 1n && a.mtimeNs === b.mtimeNs && a.birthtimeNs === b.birthtimeNs;
+}
 function cacheableFile(stat: FileStat) {
   return stat.isFile() && stat.nlink === 1n && stat.ino !== 0n && stat.ctimeNs !== 0n;
+}
+function rememberLocalFileHash(file: string, stat: FileStat, sha256: string) {
+  if (!cacheableFile(stat)) return;
+  const cache = localHashes.getStore();
+  if (!cache?.files) return;
+  const key = path.resolve(file);
+  cache.files.set(key, { stat, sha256 });
+  cache.disk?.dirty.add(key);
 }
 function cachedFileEntry(name: string, { file, stat }: CheckedPath): FileIdentity | undefined {
   const cache = cacheableFile(stat) ? localHashes.getStore() : undefined;
@@ -281,4 +294,4 @@ function saveJson(root: string, name: string, value: unknown) {
   // Exclusive creation preserves earlier evidence; an existing file is never overwritten.
   fs.writeFileSync(resolveSafe(root, name, true), `${JSON.stringify(value, null, 2)}\n`, { flag: 'wx' });
 }
-export { object, canonical, sha256, relative, within, excluded, evidencePath, rootPath, resolveSafe, pathScan, sameFile, cacheableFile, cachedFileEntry, forgetLocalFileHash, fileEntry, fileEntriesParallel, withLocalFileHashes, readJson, saveJson };
+export { object, canonical, sha256, relative, within, excluded, evidencePath, rootPath, resolveSafe, pathScan, sameFile, sameInodeContent, cacheableFile, rememberLocalFileHash, cachedFileEntry, forgetLocalFileHash, fileEntry, fileEntriesParallel, withLocalFileHashes, readJson, saveJson };

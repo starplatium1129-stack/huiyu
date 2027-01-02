@@ -204,6 +204,12 @@ export function verifiedSidecarCache(root: string) {
     };
   }
 
+  async function recordAsync(target: string, rawStat?: fs.BigIntStats) {
+    const rel = path.relative(root, target).replace(/\\/g, '/');
+    const current = await stampOfAsync(target, rawStat);
+    if (current) next.set(rel, current);
+  }
+
   return {
     tryReuse(target: string, rawStat?: fs.BigIntStats) {
       const rel = path.relative(root, target).replace(/\\/g, '/');
@@ -222,6 +228,7 @@ export function verifiedSidecarCache(root: string) {
       const current = stampOf(target);
       if (current) next.set(rel, current);
     },
+    recordAsync,
     commit() {
       if (next.size === previous.size && [...next].every(([k, v]) => {
         const p = previous.get(k);
@@ -233,14 +240,25 @@ export function verifiedSidecarCache(root: string) {
   };
 }
 
+async function writeArtifactsAsync(file: string, raw: Buffer, brotli: Buffer, gzip?: Buffer) {
+  const ops: Promise<unknown>[] = [];
+  if (brotli.length < raw.length) ops.push(fs.promises.writeFile(file + '.br', brotli));
+  else ops.push(fs.promises.unlink(file + '.br').catch(() => {}));
+  if (gzip && gzip.length < raw.length) ops.push(fs.promises.writeFile(file + '.gz', gzip));
+  else ops.push(fs.promises.unlink(file + '.gz').catch(() => {}));
+  await Promise.all(ops);
+  return { raw: raw.length, brotli: brotli.length, gzip: gzip?.length ?? 0, reused: false };
+}
+
 export async function compressAsync(
   file: string,
   fast = false,
   cache?: ReturnType<typeof distCompressionCache>,
   verified?: ReturnType<typeof verifiedSidecarCache>,
+  skipVerifiedPrecheck = false,
 ) {
-  if (!fast && verified) {
-    const fastReused = verified.tryReuse(file);
+  if (!fast && verified && !skipVerifiedPrecheck) {
+    const fastReused = await verified.tryReuseAsync(file);
     if (fastReused) return fastReused;
   }
   const raw = await fs.promises.readFile(file);
@@ -249,7 +267,7 @@ export async function compressAsync(
   const reused = !key || fs.existsSync(file + '.br') ? await reuseArtifactsAsync(file, raw, fast) : null;
   if (reused) {
     if (key) cache?.retain(key);
-    if (!fast) verified?.record(file);
+    if (!fast && verified) await verified.recordAsync(file);
     return reused;
   }
   // A cache hit is only a candidate: decode both streams against the exact
@@ -257,8 +275,8 @@ export async function compressAsync(
   const hit = key && cache?.get(key);
   if (hit && await matches(raw, hit.brotli, hit.gzip)) {
     cache?.retain(key);
-    const result = { ...writeArtifacts(file, raw, hit.brotli, hit.gzip), reused: true };
-    if (!fast) verified?.record(file);
+    const result = { ...(await writeArtifactsAsync(file, raw, hit.brotli, hit.gzip)), reused: true };
+    if (!fast && verified) await verified.recordAsync(file);
     return result;
   }
   const [brotli, gzip] = await Promise.all([
@@ -266,7 +284,7 @@ export async function compressAsync(
     fast ? undefined : gzipCompress(raw, GZIP_OPTIONS),
   ]);
   if (key && gzip && brotli.length < raw.length && gzip.length < raw.length) cache?.add(key, brotli, gzip);
-  const result = writeArtifacts(file, raw, brotli, gzip);
-  if (!fast) verified?.record(file);
+  const result = await writeArtifactsAsync(file, raw, brotli, gzip);
+  if (!fast && verified) await verified.recordAsync(file);
   return result;
 }

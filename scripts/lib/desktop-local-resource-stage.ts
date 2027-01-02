@@ -28,8 +28,16 @@ function verifyFile(root: string, name: string, scan: Scan, trace?: DesktopStage
 }
 
 function verifyBinding(root: string, scan: Scan, item: VerifiedFile, trace?: DesktopStageTrace, checked = scan(item.identity.path)) {
-  if (checked.file === item.checked.file && safe.cacheableFile(checked.stat)
-    && safe.sameFile(checked.stat, item.checked.stat)) return;
+  if (safe.cacheableFile(checked.stat) && (
+    (checked.file === item.checked.file && safe.sameFile(checked.stat, item.checked.stat))
+    || (checked.file !== item.checked.file && safe.sameInodeContent(checked.stat, item.checked.stat))
+  )) {
+    if (checked.file !== item.checked.file) {
+      safe.rememberLocalFileHash(checked.file, checked.stat, item.identity.sha256);
+      item.checked = checked;
+    }
+    return;
+  }
   const current = verifyFile(root, item.identity.path, scan, trace, checked);
   if (!same(current.identity, item.identity)) throw Error('Staged resource changed: ' + item.identity.path);
   item.checked = checked;
@@ -145,17 +153,17 @@ export class LocalResourceStage {
   /** The caller built this tree in a private sibling on this volume. Consume only
    * differing candidate files; identical output paths retain their file identity. */
   takeGenerated(source: string, destination: string, preverified?: BytesIdentity) {
+    const name = rel(this.root, source);
+    const checked = this.sourceScan(name);
     let identity: BytesIdentity;
     if (preverified) {
-      const name = rel(this.root, source);
-      const checked = this.sourceScan(name);
       if (!checked.stat.isFile() || checked.stat.nlink !== 1n) throw Error('Staging refuses non-regular or linked files: ' + source);
       if (checked.stat.size !== BigInt(preverified.bytes)) throw Error('Source changed during desktop staging: ' + name);
       identity = preverified;
     } else {
       identity = this.source(source);
     }
-    this.plan(destination, identity, candidate => fs.renameSync(source, candidate));
+    this.plan(destination, identity, candidate => fs.renameSync(source, candidate), checked.stat);
   }
 
   write(destination: string, data: Buffer) {
@@ -164,7 +172,7 @@ export class LocalResourceStage {
     });
   }
 
-  private plan(destination: string, expected: BytesIdentity, produce: (candidate: string) => void) {
+  private plan(destination: string, expected: BytesIdentity, produce: (candidate: string) => void, movedFromStat?: fs.BigIntStats) {
     const name = rel(this.stage, destination);
     if (this.files.has(name)) throw Error('Duplicate bundled resource: ' + name);
     this.includeDirectory(path.posix.dirname(name));
@@ -178,7 +186,11 @@ export class LocalResourceStage {
     const candidate = safe.resolveSafe(this.candidates, name, true);
     fs.mkdirSync(path.dirname(candidate), { recursive: true });
     produce(candidate);
-    const candidateFile = verifyFile(this.candidates, name, this.candidateScan, this.trace);
+    const candidateChecked = this.candidateScan(name);
+    if (movedFromStat && safe.cacheableFile(movedFromStat) && safe.sameInodeContent(movedFromStat, candidateChecked.stat)) {
+      safe.rememberLocalFileHash(candidateChecked.file, candidateChecked.stat, expected.sha256);
+    }
+    const candidateFile = verifyFile(this.candidates, name, this.candidateScan, this.trace, candidateChecked);
     if (!same(candidateFile.identity, expected)) throw Error('Copied resource differs from source: ' + name);
     this.files.set(name, { ...candidateFile, changed: true });
   }

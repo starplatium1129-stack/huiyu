@@ -34,22 +34,30 @@ export function toolTextReceipt(receipt, action) {
   return summary?.truncated && typeof receipt.preview?.available === 'boolean' ? { ...summary, preview: receipt.preview } : summary
 }
 
+let cachedAllTools = null
+let cachedScopedTools = null
+
 function visibleMcpTools() {
   const scoped = Boolean(process.env.HUIYU_CLI_SCOPE)
-  const described = mcpTools.map(describeMcpEngineParameters)
-  if (!scoped) return described
-  return described.flatMap(tool => {
-    const allowed = tool.inputSchema.properties.action.enum.filter(a => SCOPED_ACTIONS.has(a))
-    if (!allowed.length) return []
-    return [{
-      ...tool,
-      inputSchema: {
-        ...tool.inputSchema,
-        properties: { ...tool.inputSchema.properties, action: { type: 'string', enum: allowed } },
-      },
-    }]
-  })
+  if (!cachedAllTools) cachedAllTools = mcpTools.map(describeMcpEngineParameters)
+  if (!scoped) return cachedAllTools
+  if (!cachedScopedTools) {
+    cachedScopedTools = cachedAllTools.flatMap(tool => {
+      const allowed = tool.inputSchema.properties.action.enum.filter(a => SCOPED_ACTIONS.has(a))
+      if (!allowed.length) return []
+      return [{
+        ...tool,
+        inputSchema: {
+          ...tool.inputSchema,
+          properties: { ...tool.inputSchema.properties, action: { type: 'string', enum: allowed } },
+        },
+      }]
+    })
+  }
+  return cachedScopedTools
 }
+
+const MAX_MCP_FRAME_BYTES = 16 * 1024 * 1024
 
 // Zero-dependency stdio MCP Server (supports both NDJSON and Content-Length framing).
 export async function runMcpServer(dispatch, formatFailure) {
@@ -120,9 +128,25 @@ export async function runMcpServer(dispatch, formatFailure) {
     }
   }
 
+  let pendingChunks = []
+  let pendingBytes = 0
+  let expectedBytes = 0
   let buf = Buffer.alloc(0)
+  const materialize = () => {
+    if (!pendingChunks.length) return
+    buf = buf.length ? Buffer.concat([buf, ...pendingChunks], buf.length + pendingBytes)
+      : pendingChunks.length === 1 ? pendingChunks[0] : Buffer.concat(pendingChunks, pendingBytes)
+    pendingChunks = []
+    pendingBytes = 0
+  }
   for await (const chunk of process.stdin) {
-    buf = Buffer.concat([buf, chunk])
+    const part = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+    if (!part.length) continue
+    pendingChunks.push(part)
+    pendingBytes += part.length
+    if (expectedBytes > 0 && buf.length + pendingBytes < expectedBytes) continue
+    materialize()
+    expectedBytes = 0
     for (;;) {
       if (buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) buf = buf.subarray(3)
       let start = 0
@@ -131,26 +155,48 @@ export async function runMcpServer(dispatch, formatFailure) {
       if (!buf.length) break
       if (buf[0] === 0x7b) {
         const nl = buf.indexOf(0x0a)
-        if (nl < 0) break
+        if (nl < 0) {
+          if (buf.length > MAX_MCP_FRAME_BYTES) {
+            send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Frame exceeds maximum allowed size' } })
+            buf = Buffer.alloc(0)
+          }
+          break
+        }
         const line = buf.subarray(0, nl).toString('utf8').trim()
         buf = buf.subarray(nl + 1)
         if (!line) continue
         try { await handleMessage(JSON.parse(line)) } catch { send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) }
       } else {
         const sep = buf.indexOf('\r\n\r\n')
-        if (sep < 0) break
+        if (sep < 0) {
+          if (buf.length > 16 * 1024) {
+            send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Malformed header' } })
+            buf = Buffer.alloc(0)
+          }
+          break
+        }
         const header = buf.subarray(0, sep).toString('ascii')
         const m = /content-length:\s*(\d+)/i.exec(header)
         if (!m) { buf = buf.subarray(sep + 4); continue }
         const len = Number(m[1])
-        if (buf.length < sep + 4 + len) break
+        if (!Number.isSafeInteger(len) || len < 0 || len > MAX_MCP_FRAME_BYTES) {
+          send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Content-Length exceeds limit' } })
+          buf = Buffer.alloc(0)
+          break
+        }
+        const frameEnd = sep + 4 + len
+        if (buf.length < frameEnd) {
+          expectedBytes = frameEnd
+          break
+        }
         framed = true
-        const body = buf.subarray(sep + 4, sep + 4 + len).toString('utf8')
-        buf = buf.subarray(sep + 4 + len)
+        const body = buf.subarray(sep + 4, frameEnd).toString('utf8')
+        buf = buf.subarray(frameEnd)
         try { await handleMessage(JSON.parse(body)) } catch { send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) }
       }
     }
   }
+  materialize()
   const tail = buf.toString('utf8').replace(/^\uFEFF/, '').trim()
   if (tail.startsWith('{')) {
     try { await handleMessage(JSON.parse(tail)) } catch { send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) }

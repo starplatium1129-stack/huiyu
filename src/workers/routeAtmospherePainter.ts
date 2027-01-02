@@ -25,13 +25,32 @@ const MOTES = [
 const FRAME_MS = 50
 const FADE_MS = 480
 
-function paint(ctx: Context, scene: AtmosphereScene, colors: string[], elapsed: number, still: boolean) {
+const GLOW_SPECS: ReadonlyArray<readonly [number, number, number, number, number, number, number, number, number]> = [
+  [18, .1, .04, -.015, .032, -.01, .024, 1.06, 0],
+  [24, .92, .1, .018, -.034, -.012, .028, 1.07, 1],
+  [15, .50, -.02, 0, 0, 0, .015, 1.04, 2],
+]
+
+function paint(
+  ctx: Context,
+  scene: AtmosphereScene,
+  colors: string[],
+  gradients: readonly CanvasGradient[],
+  elapsed: number,
+  still: boolean,
+) {
   const { width: w, height: h, viewportHeight: vh, rem } = scene
   ctx.clearRect(0, 0, w, h)
   // Radial stops and transform origins follow the original CSS ellipses. Draw
   // only their bounding boxes instead of filling the entire surface three times.
-  function glow(index: number, seconds: number, x: number, y: number, rx: number, ry: number,
-    x0: number, x1: number, y0: number, y1: number, scale: number) {
+  const radii: ReadonlyArray<readonly [number, number]> = [
+    [.74 * Math.min(.50 * w, 48 * rem), .74 * Math.min(.40 * vh, 32 * rem)],
+    [.74 * Math.min(.42 * w, 38 * rem), .74 * Math.min(.36 * vh, 28 * rem)],
+    [scene.highlightStop * Math.min(.66 * w, 58 * rem), scene.highlightStop * Math.min(.24 * vh, 18 * rem)],
+  ]
+  for (let i = 0; i < GLOW_SPECS.length; i++) {
+    const [seconds, x, y, x0, x1, y0, y1, scale] = GLOW_SPECS[i]
+    const [rx, ry] = radii[i]
     const t = .5 - .5 * Math.cos(Math.PI * elapsed / (seconds * 1000))
     const s = 1 + (scale - 1) * t
     const cx = w * (.5 + (x - .5) * s + x0 + (x1 - x0) * t)
@@ -39,17 +58,11 @@ function paint(ctx: Context, scene: AtmosphereScene, colors: string[], elapsed: 
     ctx.save()
     ctx.translate(cx, cy)
     ctx.scale(rx * s, ry * s)
-    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
-    gradient.addColorStop(0, colors[index])
-    gradient.addColorStop(1, 'transparent')
-    ctx.fillStyle = gradient
+    ctx.fillStyle = gradients[i]
     ctx.globalAlpha = .78 + .22 * t
     ctx.fillRect(-1, -1, 2, 2)
     ctx.restore()
   }
-  glow(0, 18, .1, .04, .74 * Math.min(.50 * w, 48 * rem), .74 * Math.min(.40 * vh, 32 * rem), -.015, .032, -.01, .024, 1.06)
-  glow(1, 24, .92, .1, .74 * Math.min(.42 * w, 38 * rem), .74 * Math.min(.36 * vh, 28 * rem), .018, -.034, -.012, .028, 1.07)
-  glow(2, 15, .50, -.02, scene.highlightStop * Math.min(.66 * w, 58 * rem), scene.highlightStop * Math.min(.24 * vh, 18 * rem), 0, 0, 0, .015, 1.04)
   if (still) return
   for (let i = 0; i < MOTES.length; i++) {
     const [x, y, size, seconds, offset, dx, dy] = MOTES[i]
@@ -79,6 +92,21 @@ export function createAtmospherePainter(canvas: Surface) {
   let elapsed = 0, fadeStart = 0
   let previousTick: number | undefined
   let from: string[] = [], to: string[] = [], source: string[] = []
+  const cachedGradientColors: string[] = ['', '', '']
+  const cachedGradients: CanvasGradient[] = []
+  function resolveGradients(colors: string[]): readonly CanvasGradient[] {
+    for (let i = 0; i < 3; i++) {
+      const tone = colors[i]
+      if (!cachedGradients[i] || cachedGradientColors[i] !== tone) {
+        const gradient = ctx!.createRadialGradient(0, 0, 0, 0, 0, 1)
+        gradient.addColorStop(0, tone)
+        gradient.addColorStop(1, 'transparent')
+        cachedGradients[i] = gradient
+        cachedGradientColors[i] = tone
+      }
+    }
+    return cachedGradients
+  }
   function palette() {
     const t = Math.min(1, (elapsed - fadeStart) / FADE_MS)
     if (t >= 1 || from === to) return to
@@ -96,7 +124,8 @@ export function createAtmospherePainter(canvas: Surface) {
     const now = performance.now()
     if (previousTick !== undefined) elapsed += Math.min(2 * FRAME_MS, Math.max(0, now - previousTick))
     previousTick = now
-    paint(ctx!, state.scene, palette(), elapsed, false)
+    const colors = palette()
+    paint(ctx!, state.scene, colors, resolveGradients(colors), elapsed, false)
     timer = setTimeout(tick, FRAME_MS)
   }
   function pause() {
@@ -123,7 +152,7 @@ export function createAtmospherePainter(canvas: Surface) {
       }
       if (next.mode === 'still') {
         from = to; pause()
-        paint(ctx, scene, to, elapsed, true)
+        paint(ctx, scene, to, resolveGradients(to), elapsed, true)
       } else if (previous.mode !== 'animate') tick()
     },
     dispose: pause,

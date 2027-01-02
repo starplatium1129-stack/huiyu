@@ -16,10 +16,12 @@ export function useArtworkTilt(plane: Ref<HTMLElement | null>, enabled = () => t
   const maxTilt = options.maxTilt ?? 6
   const maxLift = options.maxLift ?? 6
   let host: HTMLElement | null = null
+  let cachedRect: DOMRect | null = null
   let x = 0, y = 0, transform = ''
   let release: (() => void) | undefined
   function reset() {
     host = null
+    cachedRect = null
     cancelFrame(measure); cancelFrame(paint)
     plane.value?.style.removeProperty('transform')
     release?.(); release = undefined
@@ -34,7 +36,7 @@ export function useArtworkTilt(plane: Ref<HTMLElement | null>, enabled = () => t
   }
   function measure() {
     if (!host?.isConnected || host.closest('[inert], [hidden]')) { reset(); return }
-    const rect = host.getBoundingClientRect()
+    const rect = cachedRect ?? (cachedRect = host.getBoundingClientRect())
     if (!rect.width || !rect.height) { reset(); return }
     const horizontal = Math.max(-.5, Math.min(.5, (x - rect.left) / rect.width - .5))
     const vertical = Math.max(-.5, Math.min(.5, (y - rect.top) / rect.height - .5))
@@ -79,10 +81,12 @@ export function useListArtworkTilt(planeSelector: string, enabled = () => true, 
   const maxTilt = options.maxTilt ?? 5
   const maxLift = options.maxLift ?? 4
   let host: HTMLElement | null = null
+  let cachedRect: DOMRect | null = null
   let x = 0, y = 0, transform = ''
   let release: (() => void) | undefined
   function reset() {
     host = null
+    cachedRect = null
     cancelFrame(measure); cancelFrame(paint)
     activePlane.value?.style.removeProperty('transform')
     activePlane.value = null
@@ -98,7 +102,7 @@ export function useListArtworkTilt(planeSelector: string, enabled = () => true, 
   }
   function measure() {
     if (!host?.isConnected || host.closest('[inert], [hidden]') || !activePlane.value?.isConnected) { reset(); return }
-    const rect = host.getBoundingClientRect()
+    const rect = cachedRect ?? (cachedRect = host.getBoundingClientRect())
     if (!rect.width || !rect.height) { reset(); return }
     const horizontal = Math.max(-.5, Math.min(.5, (x - rect.left) / rect.width - .5))
     const vertical = Math.max(-.5, Math.min(.5, (y - rect.top) / rect.height - .5))

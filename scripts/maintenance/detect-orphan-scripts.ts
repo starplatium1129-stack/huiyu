@@ -33,7 +33,7 @@ const SKIP_DIRS = new Set([
 ]);
 
 // 只扫这些根级子树 + 根级配置文件（覆盖所有可能引用维护脚本的地方）
-const SCAN_ROOTS = ['scripts', 'src', 'docs', 'tests', '.github', 'desktop-tauri', 'poc', 'tools', 'css', 'plans'];
+const SCAN_ROOTS = ['scripts', 'src', 'docs', 'tests', '.github', 'blood-runtime', 'poc', 'tools', 'css'];
 const SCAN_ROOT_FILES = new Set(['package.json', 'package-lock.json', 'eslint.config.mts', 'start.ps1', 'deploy-desktop.bat', 'control.bat', 'README.md', 'README_zh.md', 'README_ja.md', 'AGENTS.md', 'DESIGN.md', 'STARTUP.md']);
 
 function isGenerated(file: string): boolean {
@@ -121,10 +121,10 @@ function main() {
   const referenced = new Set<string>();
   let corpusCount = 0;
   for (const f of corpusFiles) {
+    if (referenced.size === scripts.length) break;
     const content = readText(f);
     if (content == null) continue;
     corpusCount++;
-    if (referenced.size === scripts.length) continue;
     const tokens = content.split(TOKEN_SPLIT_RE);
     for (let i = 0; i < tokens.length; i++) {
       const matched = tokenToScripts.get(tokens[i]!);

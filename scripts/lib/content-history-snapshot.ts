@@ -24,10 +24,11 @@ function validManifest(value: unknown): value is Record<string, unknown> & { fil
 
 function loadDomain(reader: ReturnType<typeof import('./content-history-reader.ts').reader>, domain: string) {
   const result: DomainSnapshot = { domain, complete: true, rows: [], groups: {}, metadata: {}, unknown: [], issues: [], checks: [], files: [] };
+  const seenFiles = new Set<string>();
   const issue = (file: string, reason: string) => result.issues.push({ file, reason });
   const unknown = (file: string, reason: string) => { result.complete = false; result.unknown.push(`${file}: ${reason}`); };
   const json = (file: string) => {
-    if (!result.files.includes(file)) result.files.push(file);
+    if (!seenFiles.has(file)) { seenFiles.add(file); result.files.push(file); }
     return reader.json(file);
   };
   const read = <T>(file: string, validate: (value: unknown) => value is T): T => {
@@ -180,12 +181,13 @@ function loadDomain(reader: ReturnType<typeof import('./content-history-reader.t
         metadata(file, value, ['records']);
       } else {
         if (!validCuration(value)) throw new Error('invalid curation tiers');
+        const tierSets = new Map(TIERS.map((tier) => [tier, new Set(value[tier])] as const));
         for (const id of new Set(TIERS.flatMap((tier) => value[tier]))) {
-          put(group, file, 'curation', id, { id, tiers: TIERS.filter((tier) => value[tier].includes(id)) });
+          put(group, file, 'curation', id, { id, tiers: TIERS.filter((tier) => tierSets.get(tier)!.has(id)) });
         }
         // Order and repeated members matter even when the per-ID membership is unchanged.
         result.metadata[file] = value;
-        for (const tier of TIERS) if (new Set(value[tier]).size !== value[tier].length) issue(file, `${tier}: duplicate member IDs`);
+        for (const tier of TIERS) if (tierSets.get(tier)!.size !== value[tier].length) issue(file, `${tier}: duplicate member IDs`);
       }
     } catch (error) { result.groups[group].complete = false; unknown(file, runtimeErrorMessage(error)); }
   } else if (domain === 'references') {
@@ -242,6 +244,52 @@ function target(kind: string, id: string, characterId: unknown = null) {
   return { kind, id, ...(characterId === null ? {} : { characterId }), key: keyFor(kind, id, characterId) };
 }
 
+type SnapshotIndex = {
+  popularCharsById: Map<string, Row[]>;
+  characterIds: Set<string>;
+  outfitKeys: Set<string>;
+  sceneIds: Set<string>;
+  perspectiveIds: Set<string>;
+};
+
+const snapshotIndexCache = new WeakMap<Snapshots, SnapshotIndex>();
+
+function getSnapshotIndex(snapshots: Snapshots): SnapshotIndex {
+  const cached = snapshotIndexCache.get(snapshots);
+  if (cached) return cached;
+  const popularCharsById = new Map<string, Row[]>();
+  const characterIds = new Set<string>(['triad']);
+  const outfitKeys = new Set<string>();
+  const sceneIds = new Set<string>();
+  const perspectiveIds = new Set<string>();
+  for (const row of snapshots.characters?.rows ?? []) {
+    if (row.role === 'source' && row.kind === 'profile') characterIds.add(row.id);
+  }
+  for (const row of snapshots.popular?.rows ?? []) {
+    if (row.role !== 'source') continue;
+    if (row.kind === 'character') {
+      characterIds.add(row.id);
+      let list = popularCharsById.get(row.id);
+      if (!list) { list = []; popularCharsById.set(row.id, list); }
+      list.push(row);
+    } else if (row.kind === 'outfit') {
+      outfitKeys.add(`${row.characterId ?? ''}\0${row.id}`);
+    }
+  }
+  for (const row of snapshots.references?.rows ?? []) {
+    if (row.role !== 'source') continue;
+    if (row.kind === 'reference-character') characterIds.add(row.id);
+    else if (row.kind === 'reference-outfit') outfitKeys.add(`${row.characterId ?? ''}\0${row.id}`);
+    else if (row.kind === 'perspective') perspectiveIds.add(row.id);
+  }
+  for (const row of snapshots.scenes?.rows ?? []) {
+    if (row.role === 'source' && row.kind === 'scene') sceneIds.add(row.id);
+  }
+  const index: SnapshotIndex = { popularCharsById, characterIds, outfitKeys, sceneIds, perspectiveIds };
+  snapshotIndexCache.set(snapshots, index);
+  return index;
+}
+
 function relations(row: Row, snapshots: Snapshots, unknown: string[]) {
   const value = row.value;
   const output: (ReturnType<typeof target> & { via: string })[] = [];
@@ -253,7 +301,9 @@ function relations(row: Row, snapshots: Snapshots, unknown: string[]) {
     if (!validId(value.characterId)) unknown.push(`${row.file}#${row.id}: characterId unknown`);
     if (validId(value.outfitId)) add('outfit', value.outfitId, value.characterId, 'outfitId');
     else {
-      const characters = snapshots.popular?.rows.filter(r => r.role === 'source' && r.kind === 'character' && r.id === value.characterId) || [];
+      const characters = typeof value.characterId === 'string'
+        ? (getSnapshotIndex(snapshots).popularCharsById.get(value.characterId) ?? [])
+        : [];
       const outfits = characters.length === 1 ? characters[0].value.outfits : null;
       const validOutfits = Array.isArray(outfits) && outfits.every(object) ? outfits : [];
       const defaults = validOutfits.filter(o => o.default === true);
@@ -294,29 +344,22 @@ function relations(row: Row, snapshots: Snapshots, unknown: string[]) {
   return output;
 }
 
-function targetExists(snapshots: Snapshots, relation: ReturnType<typeof target>): boolean {
-  const rows = (domain: string, kind: string) => snapshots[domain]?.rows.filter(row => row.role === 'source' && row.kind === kind) || [];
-  if (relation.kind === 'character') {
-    return relation.id === 'triad'
-      || rows('characters', 'profile').some(row => row.id === relation.id)
-      || rows('popular', 'character').some(row => row.id === relation.id)
-      || rows('references', 'reference-character').some(row => row.id === relation.id);
-  }
-  if (relation.kind === 'outfit') {
-    return rows('popular', 'outfit').some(row => row.id === relation.id && row.characterId === relation.characterId)
-      || rows('references', 'reference-outfit').some(row => row.id === relation.id && row.characterId === relation.characterId);
-  }
-  if (relation.kind === 'scene') return rows('scenes', 'scene').some(row => row.id === relation.id);
-  if (relation.kind === 'perspective') return rows('references', 'perspective').some(row => row.id === relation.id);
+function targetExists(index: SnapshotIndex, relation: ReturnType<typeof target>): boolean {
+  if (relation.kind === 'character') return index.characterIds.has(relation.id);
+  if (relation.kind === 'outfit') return index.outfitKeys.has(`${relation.characterId ?? ''}\0${relation.id}`);
+  if (relation.kind === 'scene') return index.sceneIds.has(relation.id);
+  if (relation.kind === 'perspective') return index.perspectiveIds.has(relation.id);
   return false;
 }
 
 function relationshipIssues(snapshots: Snapshots, { keys }: { keys?: ReadonlySet<string> } = {}) {
   const issues = [];
+  const index = getSnapshotIndex(snapshots);
   const selected = (row: Row) => !keys || keys.has(row.key);
   const popular = snapshots.popular?.groups['popular:source'];
   const blueprints = snapshots.blueprints?.groups['blueprints:source'];
-  if (popular?.complete) for (const character of popular.rows.filter(r => r.kind === 'character')) {
+  if (popular?.complete) for (const character of popular.rows) {
+    if (character.kind !== 'character') continue;
     const outfits = character.value.outfits;
     if (!Array.isArray(outfits) || !outfits.every(object)) continue;
     if (!selected(character) && !outfits.some(o => keys?.has(keyFor('outfit', o.id, character.id)))) continue;
@@ -328,25 +371,44 @@ function relationshipIssues(snapshots: Snapshots, { keys }: { keys?: ReadonlySet
     }
   }
   if (popular?.complete && blueprints?.complete) {
+    const popularById = new Map<string, Row[]>();
+    const outfitSetsByChar = new Map<string, Set<unknown>>();
+    for (const r of popular.rows) {
+      if (r.kind !== 'character') continue;
+      let list = popularById.get(r.id);
+      if (!list) { list = []; popularById.set(r.id, list); }
+      list.push(r);
+    }
+    for (const [charId, list] of popularById) {
+      if (list.length === 1 && Array.isArray(list[0].value.outfits)) {
+        const set = new Set<unknown>();
+        for (const o of list[0].value.outfits) if (object(o)) set.add(o.id);
+        outfitSetsByChar.set(charId, set);
+      }
+    }
     for (const bp of blueprints.rows) {
       if (!selected(bp)) continue;
-      const candidates = popular.rows.filter(r => r.kind === 'character' && r.id === bp.value.characterId);
+      const charId = typeof bp.value.characterId === 'string' ? bp.value.characterId : '';
+      const candidates = popularById.get(charId) ?? [];
       if (!candidates.length) issues.push({ domain: 'blueprints', file: bp.file, id: bp.id, reason: 'dangling characterId' });
-      else if (candidates.length === 1 && validId(bp.value.outfitId) && Array.isArray(candidates[0].value.outfits)
-        && !candidates[0].value.outfits.some((o: unknown) => object(o) && o.id === bp.value.outfitId)) {
+      else if (candidates.length === 1 && validId(bp.value.outfitId) && outfitSetsByChar.has(charId)
+        && !outfitSetsByChar.get(charId)!.has(bp.value.outfitId)) {
         issues.push({ domain: 'blueprints', file: bp.file, id: bp.id, reason: `dangling outfitId ${bp.value.characterId}/${bp.value.outfitId}` });
       }
     }
   }
   const scenes = snapshots.scenes?.groups['scenes:source'];
-  if (scenes?.complete) for (const domain of ['curation', 'retired']) {
-    const group = snapshots[domain]?.groups[`${domain}:source`];
-    if (!group?.complete) continue;
-    for (const row of group.rows) {
-      if (!selected(row)) continue;
-      const exists = scenes.rows.some(scene => scene.id === row.id);
-      if ((domain === 'curation' && !exists) || (domain === 'retired' && exists)) issues.push({ domain, file: row.file, id: row.id,
-        reason: domain === 'curation' ? 'curation references absent scene' : 'retired ID is still active' });
+  if (scenes?.complete) {
+    const sceneIdSet = new Set(scenes.rows.map(scene => scene.id));
+    for (const domain of ['curation', 'retired']) {
+      const group = snapshots[domain]?.groups[`${domain}:source`];
+      if (!group?.complete) continue;
+      for (const row of group.rows) {
+        if (!selected(row)) continue;
+        const exists = sceneIdSet.has(row.id);
+        if ((domain === 'curation' && !exists) || (domain === 'retired' && exists)) issues.push({ domain, file: row.file, id: row.id,
+          reason: domain === 'curation' ? 'curation references absent scene' : 'retired ID is still active' });
+      }
     }
   }
   const seen = new Set(issues.map(issue => `${issue.domain}|${issue.file}|${issue.id}|${issue.reason}`));
@@ -357,7 +419,7 @@ function relationshipIssues(snapshots: Snapshots, { keys }: { keys?: ReadonlySet
     for (const row of group.rows) {
       if (!selected(row) || snapshot.domain === 'retired') continue;
       for (const relation of relations(row, snapshots, [])) {
-        if (targetExists(snapshots, relation)) continue;
+        if (targetExists(index, relation)) continue;
         const issue = { domain: snapshot.domain, file: row.file, id: row.id,
           reason: `dangling ${relation.kind} ${relation.characterId ? `${relation.characterId}/` : ''}${relation.id} via ${relation.via}` };
         const key = `${issue.domain}|${issue.file}|${issue.id}|${issue.reason}`;

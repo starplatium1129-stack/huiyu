@@ -200,7 +200,14 @@ function sceneNumber(scene: Scene): number {
 }
 
 function sortScenes(list: Scene[]): Scene[] {
-  return list.toSorted((left, right) => (typeof left.sortOrder === 'number' ? left.sortOrder : sceneNumber(left)) - (typeof right.sortOrder === 'number' ? right.sortOrder : sceneNumber(right)) || String(left.id).localeCompare(String(right.id)))
+  if (list.length <= 1) return list.slice()
+  const decorated = list.map(scene => ({
+    scene,
+    order: typeof scene.sortOrder === 'number' ? scene.sortOrder : sceneNumber(scene),
+    id: String(scene.id),
+  }))
+  decorated.sort((left, right) => left.order - right.order || left.id.localeCompare(right.id))
+  return decorated.map(entry => entry.scene)
 }
 
 function mergeScenes(...lists: Array<Scene[] | undefined>): Scene[] {

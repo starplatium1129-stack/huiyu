@@ -192,6 +192,7 @@ function characterThemes(): Theme[] {
   const records: unknown = JSON.parse((require('node:fs') as typeof import('node:fs')).readFileSync('data/characters.json', 'utf8'));
   if (!Array.isArray(records) || !records.length || !records.every(object)) throw new Error('Invalid character theme records');
   const base = block('.pb', director);
+  const lightPb = block(':root[data-theme="light"] .pb', lightSurfaceCss);
   return themes.flatMap(([theme, tokens]) => records.map((record): Theme => {
     const id = String(record?.id || '');
     const inline: Tokens = {};
@@ -203,7 +204,7 @@ function characterThemes(): Theme[] {
       ...tokens,
       ...base,
       ...inline,
-      ...(theme.endsWith('light') ? block(':root[data-theme="light"] .pb', lightSurfaceCss) : {}),
+      ...(theme.endsWith('light') ? lightPb : {}),
     }];
   }));
 }

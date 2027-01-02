@@ -55,19 +55,28 @@ def matches(path, row):
 
 
 def fetch(url, part, expected, label):
-    """Append only a contiguous Content-Range. A full response restarts the file."""
+    """Append only a contiguous Content-Range. A full response restarts the file.
+
+    Returns the computed SHA-256 hex digest when the entire file was streamed
+    from offset 0 in one pass, or None when resumed from a prior partial file.
+    """
+    import hashlib
     from http.client import IncompleteRead
     from urllib.error import HTTPError, URLError
     from urllib.request import Request, urlopen
     failures = 0
     next_report = 0.0
+    inline_hash = None
     while True:
         offset = part.stat().st_size if part.exists() else 0
         if expected is not None and offset == expected:
-            return
+            return inline_hash.hexdigest() if inline_hash is not None else None
         if expected is not None and offset > expected:
             part.unlink()
+            inline_hash = None
             continue
+        if offset == 0 and inline_hash is None:
+            inline_hash = hashlib.sha256()
         end = offset + RANGE - 1
         if expected is not None:
             end = min(end, expected - 1)
@@ -76,6 +85,7 @@ def fetch(url, part, expected, label):
         request = Request(f"{url}{sep}huiyu_range={offset}-{time.time_ns()}",
                           headers={"Range": f"bytes={offset}-{end}", "Accept-Encoding": "identity",
                                    "User-Agent": "Huiyu-Keyframe-Setup/1"})
+        retry_after = None
         try:
             with urlopen(request, timeout=60) as response:
                 length = response.headers.get("Content-Length")
@@ -96,6 +106,7 @@ def fetch(url, part, expected, label):
                     count = length if length is not None else expected
                     mode = "wb"
                     offset = 0
+                    inline_hash = hashlib.sha256()
                 else:
                     raise ValueError(f"{label} 返回了 HTTP {response.status}。")
                 if expected is not None and total is not None and total != expected:
@@ -108,32 +119,39 @@ def fetch(url, part, expected, label):
                         if count is not None and received + len(block) > count:
                             raise ValueError(f"{label} 超过声明的下载长度。")
                         output.write(block)
+                        if inline_hash is not None:
+                            inline_hash.update(block)
                         received += len(block)
                         if time.monotonic() >= next_report:
                             size = f" / {expected / CHUNK:.0f}" if expected is not None else ""
                             print(f"  {label}  {(offset + received) / CHUNK:.0f}{size} MiB", flush=True)
                             next_report = time.monotonic() + 10
                 if count is not None and received != count:
+                    inline_hash = None
                     raise ConnectionError(f"{label} 分段传输中断。")
                 if response.status == 200:
-                    return
+                    return inline_hash.hexdigest() if inline_hash is not None else None
                 failures = 0
         except HTTPError as exc:
             complete = re.fullmatch(r"bytes \*/(\d+)", exc.headers.get("Content-Range", ""))
+            raw_retry = exc.headers.get("Retry-After") if exc.headers else None
             exc.close()
             if exc.code == 416 and complete and offset == int(complete[1]) and expected in (None, offset):
-                return
-            if exc.code not in (403, 408, 429, 500, 502, 503, 504):
+                return inline_hash.hexdigest() if inline_hash is not None else None
+            if exc.code not in (408, 429, 500, 502, 503, 504):
                 raise OSError(f"{label} 下载失败（HTTP {exc.code}）。") from exc
+            if raw_retry and raw_retry.strip().isdigit():
+                retry_after = min(60, max(1, int(raw_retry.strip())))
             failures += 1
         except (ConnectionError, IncompleteRead, TimeoutError, URLError) as exc:
+            inline_hash = None
             failures += 1
             if failures >= 4:
                 raise OSError(f"{label} 的连接失败，重新运行可续传。") from exc
         if failures:
             if failures >= 4:
                 raise OSError(f"{label} 仍无法从发布源下载，文件已保留以供续传。")
-            time.sleep(2 ** (failures - 1))
+            time.sleep(retry_after if retry_after is not None else 2 ** (failures - 1))
 
 
 def obtain(row, target):
@@ -145,8 +163,9 @@ def obtain(row, target):
     target.parent.mkdir(parents=True, exist_ok=True)
     part = child(target.parent.resolve(), f".{target.name}.{row['sha256'][:12]}.huiyu-part")
     for attempt in range(2):
-        fetch(row["url"], part, row.get("bytes"), target.name)
-        if matches(part, row):
+        streamed_digest = fetch(row["url"], part, row.get("bytes"), target.name)
+        size_ok = part.is_file() and ("bytes" not in row or part.stat().st_size == row["bytes"])
+        if size_ok and (streamed_digest == row["sha256"] if streamed_digest is not None else matches(part, row)):
             break
         part.unlink(missing_ok=True)
         if attempt:
@@ -178,8 +197,8 @@ def obtain(row, target):
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="??? SHA-256 ?? MuseTalk ????????")
-    parser.add_argument("--models-root", type=Path, required=True, help="??????????? D:/HuiyuAI/inference/models")
+    parser = argparse.ArgumentParser(description="按固定 SHA-256 准备 MuseTalk 模型与语音资产。")
+    parser.add_argument("--models-root", type=Path, required=True, help="模型根目录，例如 D:/HuiyuAI/inference/models")
     args = parser.parse_args()
     manifest = json.loads(Path(__file__).with_name("adapter-models.json").read_text(encoding="utf-8"))
     model = "musetalk-1.5"
@@ -192,7 +211,7 @@ def main():
         for asset in components:
             row = manifest["keyframeAssets"][asset]
             obtain(row, child(root, row["path"]))
-    print(f"??? {model}?????? {root}", flush=True)
+    print(f"已准备 {model}，位于 {root}", flush=True)
 
 
 if __name__ == "__main__":

@@ -92,17 +92,42 @@ async function streamWhole(url, meta, file, { requirePng, signal }) {
       || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
     res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '媒体下载响应与回执不符。')
   }
-  const hash = requirePng ? null : createHash('sha256')
-  let written = 0
-  for await (const chunk of res) {
-    if ((written += chunk.length) > meta.size) { res.destroy(); throw invalidOriginal() }
-    hash?.update(chunk)
-    await file.writeFile(chunk)
+  const hash = createHash('sha256')
+  const head = requirePng ? Buffer.allocUnsafe(8) : null
+  let headFilled = 0
+  const batchLimit = 256 * 1024
+  let written = 0, pendingBytes = 0
+  const pending = []
+  const flush = async () => {
+    while (pendingBytes) {
+      signal?.throwIfAborted()
+      const { bytesWritten } = await file.writev(pending, written)
+      if (!bytesWritten) throw invalidOriginal()
+      written += bytesWritten
+      pendingBytes -= bytesWritten
+      if (!pendingBytes) { pending.length = 0; break }
+      let consumed = bytesWritten
+      while (consumed >= pending[0].length) consumed -= pending.shift().length
+      if (consumed) pending[0] = pending[0].subarray(consumed)
+    }
   }
-  if (written !== meta.size) throw invalidOriginal()
-  // PNGs already need a readback for the file signature; hash those bytes once.
-  const got = hash ? hash.digest('hex') : await hashHandle(file, meta.size, true)
-  if (got !== meta.sha256) throw invalidOriginal()
+  for await (const chunk of res) {
+    if (written + pendingBytes + chunk.length > meta.size) { res.destroy(); throw invalidOriginal() }
+    if (head && headFilled < 8) {
+      const take = Math.min(8 - headFilled, chunk.length)
+      chunk.copy(head, headFilled, 0, take)
+      headFilled += take
+      if (headFilled === 8 && !head.equals(PNG_HEADER)) { res.destroy(); throw invalidOriginal() }
+    }
+    hash.update(chunk)
+    pending.push(chunk)
+    pendingBytes += chunk.length
+    if (pendingBytes >= batchLimit) await flush()
+  }
+  if (written + pendingBytes !== meta.size) throw invalidOriginal()
+  if (head && (headFilled < 8 || !head.equals(PNG_HEADER))) throw invalidOriginal()
+  await flush()
+  if (hash.digest('hex') !== meta.sha256) throw invalidOriginal()
   return { method: 'whole', mimeType: meta.mimeType || mime }
 }
 
@@ -173,27 +198,36 @@ async function streamParts(url, meta, file, { partBytes = PART_BYTES, maxPartCou
   const sep = url.includes('?') ? '&' : '?'
   let batchSize = cacheDir ? 1 : Math.max(1, Math.min(8, maxPartCount))
   let mime = meta.mimeType
-  let cachedNames = []
+  const cachedByPart = new Map()
   if (cacheDir) {
     await mkdir(cacheDir, { mode: 0o700 }).catch(e => { if (e.code !== 'EEXIST') throw e })
     if (!(await statIfPresent(cacheDir))?.isDirectory()) throw problem('RESULT_CACHE_INVALID', '原图分片缓存路径不是普通目录。')
-    cachedNames = await readdir(cacheDir).catch(() => [])
+    const cachedNames = await readdir(cacheDir).catch(() => [])
+    for (const name of cachedNames) {
+      const m = CACHED_PART.exec(name)
+      if (!m) continue
+      const idx = Number(name.slice(0, name.indexOf('.')))
+      let list = cachedByPart.get(idx)
+      if (!list) { list = []; cachedByPart.set(idx, list) }
+      list.push({ name, hash: m[1] })
+    }
   }
   const fetchWindow = async (partIndex, count) => {
     const off = partIndex * partBytes
     const len = Math.min(count * partBytes, meta.size - off)
     if (cacheDir && count === 1) {
-      for (const name of cachedNames) {
-        const hash = name.startsWith(`${partIndex}.`) ? CACHED_PART.exec(name)?.[1] : null
-        if (!hash) continue
-        try {
-          const h = await open(join(cacheDir, name), constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
+      const candidates = cachedByPart.get(partIndex)
+      if (candidates) {
+        for (const { name, hash } of candidates) {
           try {
-            const buf = Buffer.allocUnsafe(len)
-            const { bytesRead } = await h.read(buf, 0, len, 0)
-            if (bytesRead === len && digest(buf) === hash) { await file.write(buf, 0, len, off); return }
-          } finally { await h.close() }
-        } catch {}
+            const h = await open(join(cacheDir, name), constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
+            try {
+              const buf = Buffer.allocUnsafe(len)
+              const { bytesRead } = await h.read(buf, 0, len, 0)
+              if (bytesRead === len && digest(buf) === hash) { await file.write(buf, 0, len, off); return }
+            } finally { await h.close() }
+          } catch {}
+        }
       }
     }
     const qUrl = count > 1 ? `${url}${sep}part=${partIndex}&count=${count}` : `${url}${sep}part=${partIndex}`

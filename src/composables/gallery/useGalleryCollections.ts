@@ -48,7 +48,7 @@ function useGalleryRulePreview(enabled: () => boolean, open: Ref<boolean>, rule:
     loading.value = true
     timer = setTimeout(() => {
       const current = version, abort = new AbortController(); controller = abort
-      void artworkRepository.readGalleryPage!({ rule: JSON.parse(JSON.stringify(rule.value)) }, null, abort.signal, 3).then(page => {
+      void artworkRepository.readGalleryPage!({ rule: { ...rule.value, tags: [...rule.value.tags] } }, null, abort.signal, 3).then(page => {
         if (current === version) { items.value = page.items; total.value = page.total }
       }).catch(cause => {
         if (current === version) error.value = cause instanceof Error ? cause.message : String(cause)
@@ -144,9 +144,21 @@ function useGalleryProjectAlbums(options: {
   // Thumbnail demand depends on membership, never on arrivals in the borrowed cache.
   function resolvePreviewItems(section: 'characters' | 'albums', visibleIds: readonly string[]) {
     const visible = new Set(visibleIds)
-    const ids = new Set((section === 'characters' ? characterMembers.value : projectMembers.value)
-      .filter(album => visible.has(album.id)).flatMap(album => album.items.slice(0, 3).map(item => item.id)))
-    return (options.catalog?.value?.covers || options.history.value).filter(item => ids.has(item.id))
+    const lookup = options.catalog?.value?.covers ? catalogRecords.value : records.value
+    const seen = new Set<string>()
+    const out: ArtworkRecord[] = []
+    for (const album of section === 'characters' ? characterMembers.value : projectMembers.value) {
+      if (!visible.has(album.id)) continue
+      const limit = Math.min(3, album.items.length)
+      for (let i = 0; i < limit; i++) {
+        const key = artworkIdKey(album.items[i].id)
+        if (seen.has(key)) continue
+        seen.add(key)
+        const record = lookup.get(key)
+        if (record) out.push(record)
+      }
+    }
+    return out
   }
   function decorate(album: AlbumMembership): GalleryProjectAlbum {
     const { items, ...metadata } = album

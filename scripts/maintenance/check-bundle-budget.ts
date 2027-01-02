@@ -67,17 +67,29 @@ function readPageMappings(source: string): PageMapping[] {
 function pageBundleReport(manifest: Manifest, mappings: PageMapping[], sizeOf: (file: string) => number) {
   // The offline assistant is a separate bundled document, not an ancestor of
   // router pages. Trace only their actual index.html entry.
-  const entries = Object.keys(manifest).filter(key => manifest[key].isEntry && (key === 'index.html' || manifest[key].src === 'index.html'));
+  const entries: string[] = [];
+  const bySource = new Map<string, string[]>();
+  const byFacadeFreeName = new Map<string, string[]>();
+  for (const [key, item] of Object.entries(manifest)) {
+    if (item.isEntry && (key === 'index.html' || item.src === 'index.html')) entries.push(key);
+    const push = (map: Map<string, string[]>, k: string) => {
+      let list = map.get(k);
+      if (!list) { list = []; map.set(k, list); }
+      if (!list.includes(key)) list.push(key);
+    };
+    push(bySource, key);
+    if (item.src && item.src !== key) push(bySource, item.src);
+    if (!item.src && item.name) push(byFacadeFreeName, item.name);
+  }
   return mappings.map(mapping => {
     const unknown = [...mapping.unknown];
     const roots = [...entries];
     if (entries.length !== 1) unknown.push(`expected one index.html application entry, found ${entries.length}`);
     for (const source of mapping.sources) {
-      const exact = Object.keys(manifest).filter(key => key === source || manifest[key].src === source);
+      const exact = bySource.get(source) ?? [];
       // Rollup can omit src for facade-free named chunks. Accept only a unique
       // explicit name match, never a fuzzy key substring or an arbitrary fallback.
-      const candidates = exact.length ? exact : Object.keys(manifest).filter(key =>
-        !manifest[key].src && manifest[key].name === path.posix.basename(source, '.vue'));
+      const candidates = exact.length ? exact : (byFacadeFreeName.get(path.posix.basename(source, '.vue')) ?? []);
       if (candidates.length === 1) roots.push(candidates[0]);
       else unknown.push(`${source}: ${candidates.length ? 'ambiguous' : 'missing'} manifest mapping`);
     }

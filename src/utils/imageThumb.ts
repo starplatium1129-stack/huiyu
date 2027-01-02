@@ -11,39 +11,69 @@ export async function withinImageDecodeBudget(blob: Blob): Promise<boolean> {
 /** Encoded dimensions before EXIF orientation; the browser owns orientation. */
 async function imageSizeWithinDecodeBudget(blob: Blob): Promise<{ width: number; height: number } | null> {
   if (!blob.size || blob.size > 20 * 1024 * 1024) return null
-  const header = new Uint8Array(await blob.slice(0, 32).arrayBuffer())
-  const needsBody = String.fromCharCode(...header.subarray(1, 4)) === 'PNG'
-    || header[0] === 255 && header[1] === 216
-  const bytes = needsBody ? new Uint8Array(await blob.arrayBuffer()) : header
-  const view = new DataView(bytes.buffer)
-  const text = (at: number, n: number) => String.fromCharCode(...bytes.subarray(at, at + n))
+  const WINDOW = 65536
+  const head = new Uint8Array(await blob.slice(0, Math.min(blob.size, WINDOW)).arrayBuffer())
+  if (head.length < 12) return null
+  const headView = new DataView(head.buffer, head.byteOffset, head.byteLength)
+  const ascii = (bytes: Uint8Array, at: number, n: number) => String.fromCharCode(...bytes.subarray(at, at + n))
   let width = 0, height = 0
   try {
-    if (text(1, 3) === 'PNG') {
-      width = view.getUint32(16); height = view.getUint32(20)
-      for (let at = 8; at + 12 <= bytes.length;) {
-        if (text(at + 4, 4) === 'acTL') return null
-        const size = view.getUint32(at); if (at + 12 + size > bytes.length) return null
+    if (head.length >= 24 && head[0] === 0x89 && ascii(head, 1, 3) === 'PNG') {
+      width = headView.getUint32(16); height = headView.getUint32(20)
+      for (let at = 8; at + 12 <= blob.size;) {
+        let size: number, type: string
+        if (at + 8 <= head.length) {
+          size = headView.getUint32(at)
+          type = ascii(head, at + 4, 4)
+        } else {
+          const chunk = new Uint8Array(await blob.slice(at, at + 8).arrayBuffer())
+          if (chunk.length < 8) return null
+          size = new DataView(chunk.buffer, chunk.byteOffset, chunk.byteLength).getUint32(0)
+          type = ascii(chunk, 4, 4)
+        }
+        if (type === 'acTL') return null
+        if (at + 12 + size > blob.size) return null
+        // Per APNG spec, acTL must precede the first IDAT chunk; no need to read megabytes of pixel data.
+        if (type === 'IDAT' || type === 'IEND') break
         at += 12 + size
       }
-    } else if (bytes[0] === 255 && bytes[1] === 216) {
-      for (let at = 2; at + 9 < bytes.length;) {
-        if (bytes[at] !== 255) { at++; continue }
-        const marker = bytes[at + 1]
-        if (marker === 216 || marker >= 208 && marker <= 215 || marker === 1) { at += 2; continue }
-        const size = view.getUint16(at + 2)
-        if (marker >= 192 && marker <= 207 && ![196, 200, 204].includes(marker)) { height = view.getUint16(at + 5); width = view.getUint16(at + 7); break }
-        if (size < 2) return null
+    } else if (head[0] === 0xff && head[1] === 0xd8) {
+      let buf = head, bufView = headView, bufOffset = 0
+      const ensure = async (pos: number, needed: number): Promise<boolean> => {
+        if (pos + needed > blob.size) return false
+        if (pos >= bufOffset && pos + needed <= bufOffset + buf.length) return true
+        bufOffset = pos
+        buf = new Uint8Array(await blob.slice(pos, Math.min(blob.size, pos + Math.max(WINDOW, needed))).arrayBuffer())
+        bufView = new DataView(buf.buffer, buf.byteOffset, buf.byteLength)
+        return buf.length >= needed
+      }
+      for (let at = 2; at + 2 <= blob.size;) {
+        if (!await ensure(at, 2)) break
+        if (buf[at - bufOffset] !== 0xff) { at++; continue }
+        while (at + 1 < blob.size && await ensure(at + 1, 1) && buf[at + 1 - bufOffset] === 0xff) at++
+        if (at + 2 > blob.size || !await ensure(at, 2)) break
+        const marker = buf[at + 1 - bufOffset]
+        if (marker === 0xd9 || marker === 0xda) break // EOI or SOS (image scan begins)
+        if (marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) { at += 2; continue }
+        if (!await ensure(at, 4)) break
+        const size = bufView.getUint16(at + 2 - bufOffset)
+        if (size < 2 || at + 2 + size > blob.size) return null
+        if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+          if (!await ensure(at, 9)) return null
+          height = bufView.getUint16(at + 5 - bufOffset)
+          width = bufView.getUint16(at + 7 - bufOffset)
+          break
+        }
         at += 2 + size
       }
-    } else if (text(0, 4) === 'RIFF' && text(8, 4) === 'WEBP') {
-      const format = text(12, 4)
+    } else if (head.length >= 30 && ascii(head, 0, 4) === 'RIFF' && ascii(head, 8, 4) === 'WEBP') {
+      const format = ascii(head, 12, 4)
       if (format === 'VP8X') {
-        if (bytes[20] & 2) return null
-        width = 1 + bytes[24] + (bytes[25] << 8) + (bytes[26] << 16)
-        height = 1 + bytes[27] + (bytes[28] << 8) + (bytes[29] << 16)
-      } else if (format === 'VP8 ') { width = view.getUint16(26, true) & 16383; height = view.getUint16(28, true) & 16383 }
-      else if (format === 'VP8L') { const bits = view.getUint32(21, true); width = (bits & 16383) + 1; height = ((bits >>> 14) & 16383) + 1 }
+        if (head[20] & 2) return null
+        width = 1 + head[24] + (head[25] << 8) + (head[26] << 16)
+        height = 1 + head[27] + (head[28] << 8) + (head[29] << 16)
+      } else if (format === 'VP8 ') { width = headView.getUint16(26, true) & 16383; height = headView.getUint16(28, true) & 16383 }
+      else if (format === 'VP8L') { const bits = headView.getUint32(21, true); width = (bits & 16383) + 1; height = ((bits >>> 14) & 16383) + 1 }
     }
   } catch { return null }
   return width > 0 && height > 0 && width <= 8192 && height <= 8192 && width * height <= 32 * 1024 * 1024

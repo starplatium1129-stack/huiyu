@@ -205,7 +205,8 @@ export class Results {
     return this.storage.transactionSync(() => {
       let progressed = false
       for (let start = 0; start < bytes.byteLength; start += PART) {
-        const piece = wholeWindowIsOnePart ? bytes : bytes.slice(start, start + PART)
+        const len = Math.min(PART, bytes.byteLength - start)
+        const piece = wholeWindowIsOnePart ? bytes : new Uint8Array(bytes, start, len)
         const n = first + start / PART
         const digest = wholeWindowIsOnePart ? verifiedWindowDigest : hash(piece)
         const saved = this.sql.exec('SELECT digest FROM parts WHERE path=? AND n=?', file.path, n).toArray()[0]
@@ -266,19 +267,49 @@ export class Results {
       if (range) return problem(400, 'INVALID_RANGE', '按编号取片时请省略 Range')
       const n = url.searchParams.get('part')
       if (!/^\d{1,9}$/.test(n) || Number(n) * PART >= file.size) return invalid()
-      const count = url.searchParams.get('count') ?? '1'
-      if (!/^\d{1,2}$/.test(count) || Number(count) < 1 || Number(count) > 16) return invalid()
-      const start = Number(n), offset = start * PART
-      const window = new Uint8Array(Math.min(Number(count) * PART, file.size - offset))
-      for (let pos = 0; pos < window.length; pos += PART) {
-        const part = this.sql.exec('SELECT data,digest FROM parts WHERE path=? AND n=?', file.path, start + pos / PART).toArray()[0]
-        if (!part || part.data.byteLength !== Math.min(PART, window.length - pos) || hash(part.data) !== part.digest) {
+      const countStr = url.searchParams.get('count') ?? '1'
+      if (!/^\d{1,2}$/.test(countStr) || Number(countStr) < 1 || Number(countStr) > 16) return invalid()
+      const start = Number(n), count = Number(countStr), offset = start * PART
+      const windowLen = Math.min(count * PART, file.size - offset)
+      const partCount = Math.ceil(windowLen / PART)
+      if (partCount === 1 && request.method === 'HEAD') {
+        const meta = this.sql.exec('SELECT length(data) AS len, digest FROM parts WHERE path=? AND n=?', file.path, start).toArray()[0]
+        if (!meta || meta.len !== windowLen) {
           return problem(502, 'MUSE_RESULT_INTEGRITY', '中转原图分片缺失或校验失败，请检查出图机归档')
         }
-        window.set(new Uint8Array(part.data), pos)
+        Object.assign(headers, { 'Content-Type': 'application/octet-stream', 'Content-Length': String(windowLen),
+          'X-Part-Sha256': meta.digest, 'X-Result-Sha256': file.digest, 'X-Result-Bytes': String(file.size), 'X-Result-Offset': String(offset) })
+        return new Response(null, { headers })
+      }
+      const rows = this.sql.exec('SELECT n, data, digest FROM parts WHERE path=? AND n>=? AND n<? ORDER BY n',
+        file.path, start, start + partCount).toArray()
+      if (rows.length !== partCount) {
+        return problem(502, 'MUSE_RESULT_INTEGRITY', '中转原图分片缺失或校验失败，请检查出图机归档')
+      }
+      if (partCount === 1) {
+        const part = rows[0]
+        if (part.n !== start || part.data.byteLength !== windowLen || hash(part.data) !== part.digest) {
+          return problem(502, 'MUSE_RESULT_INTEGRITY', '中转原图分片缺失或校验失败，请检查出图机归档')
+        }
+        Object.assign(headers, { 'Content-Type': 'application/octet-stream', 'Content-Length': String(windowLen),
+          'X-Part-Sha256': part.digest, 'X-Result-Sha256': file.digest, 'X-Result-Bytes': String(file.size), 'X-Result-Offset': String(offset) })
+        return new Response(request.method === 'HEAD' ? null : new Uint8Array(part.data), { headers })
+      }
+      const window = new Uint8Array(windowLen)
+      const winHash = createHash('sha256')
+      for (let i = 0; i < partCount; i++) {
+        const part = rows[i]
+        const pos = i * PART
+        const expectedLen = Math.min(PART, windowLen - pos)
+        if (part.n !== start + i || part.data.byteLength !== expectedLen || hash(part.data) !== part.digest) {
+          return problem(502, 'MUSE_RESULT_INTEGRITY', '中转原图分片缺失或校验失败，请检查出图机归档')
+        }
+        const chunk = new Uint8Array(part.data)
+        winHash.update(chunk)
+        window.set(chunk, pos)
       }
       Object.assign(headers, { 'Content-Type': 'application/octet-stream', 'Content-Length': String(window.byteLength),
-        'X-Part-Sha256': hash(window), 'X-Result-Sha256': file.digest, 'X-Result-Bytes': String(file.size), 'X-Result-Offset': String(offset) })
+        'X-Part-Sha256': winHash.digest('hex'), 'X-Result-Sha256': file.digest, 'X-Result-Bytes': String(file.size), 'X-Result-Offset': String(offset) })
       return new Response(request.method === 'HEAD' ? null : window, { headers })
     }
     let first = 0, last = file.size - 1, status = 200

@@ -230,21 +230,46 @@ function compositeLayerInto(
   if (startX >= endX || startY >= endY) return
 
   const op = src.opacity
+  const srcData = src.data
+  const srcW4 = src.width * 4
+  const dstW4 = canvasW * 4
+  const startSx4 = (startX - src.left) * 4
+  const startDx4 = startX * 4
+  const span = endX - startX
+  const inv255 = 1 / 255
+  const opScale = op * inv255
+  const fullOpacity = op === 1
+
   for (let y = startY; y < endY; y++) {
-    const sy = y - src.top
-    for (let x = startX; x < endX; x++) {
-      const sx = x - src.left
-      const si = (sy * src.width + sx) * 4
-      const sa = (src.data[si + 3] / 255) * op
-      if (sa <= 0) continue
-      const di = (y * canvasW + x) * 4
-      const da = dst[di + 3] / 255
-      const outA = sa + da * (1 - sa)
-      if (outA <= 0) continue
+    let si = (y - src.top) * srcW4 + startSx4
+    let di = y * dstW4 + startDx4
+    for (let i = 0; i < span; i++, si += 4, di += 4) {
+      const saByte = srcData[si + 3]
+      if (saByte === 0) continue
+      const daByte = dst[di + 3]
+      if (daByte === 0) {
+        dst[di] = srcData[si]
+        dst[di + 1] = srcData[si + 1]
+        dst[di + 2] = srcData[si + 2]
+        dst[di + 3] = fullOpacity ? saByte : Math.round(saByte * op)
+        continue
+      }
+      if (fullOpacity && saByte === 255) {
+        dst[di] = srcData[si]
+        dst[di + 1] = srcData[si + 1]
+        dst[di + 2] = srcData[si + 2]
+        dst[di + 3] = 255
+        continue
+      }
+      const sa = saByte * opScale
+      const da = daByte * inv255
+      const invSa = 1 - sa
+      const outA = sa + da * invSa
       const invOutA = 1 / outA
-      dst[di] = Math.round((src.data[si] * sa + dst[di] * da * (1 - sa)) * invOutA)
-      dst[di + 1] = Math.round((src.data[si + 1] * sa + dst[di + 1] * da * (1 - sa)) * invOutA)
-      dst[di + 2] = Math.round((src.data[si + 2] * sa + dst[di + 2] * da * (1 - sa)) * invOutA)
+      const daInvSa = da * invSa
+      dst[di] = Math.round((srcData[si] * sa + dst[di] * daInvSa) * invOutA)
+      dst[di + 1] = Math.round((srcData[si + 1] * sa + dst[di + 1] * daInvSa) * invOutA)
+      dst[di + 2] = Math.round((srcData[si + 2] * sa + dst[di + 2] * daInvSa) * invOutA)
       dst[di + 3] = Math.round(outA * 255)
     }
   }
@@ -442,17 +467,26 @@ function renderAtlasToContext(
 ): AtlasAssignment[] {
   const assignments: AtlasAssignment[] = []
   const page = { width: prepared.layout.pageWidth, height: prepared.layout.pageHeight }
+  const srcWidth = prepared.width
+  const srcHeight = prepared.roleBuffers.values().next().value
+    ? Math.round(prepared.roleBuffers.values().next().value!.length / (srcWidth * 4))
+    : 0
   for (const placement of prepared.layout.placements) {
     const layer = prepared.measuredByRole.get(placement.id)
     const rgba = prepared.roleBuffers.get(placement.id)
     if (!layer || !rgba) continue
     const { x: bx, y: by, w: bw, h: bh } = layer.bbox
-    const crop = ctx.createImageData(bw, bh)
-    for (let row = 0; row < bh; row++) {
-      const srcOffset = ((by + row) * prepared.width + bx) * 4
-      crop.data.set(rgba.subarray(srcOffset, srcOffset + bw * 4), row * bw * 4)
+    if (typeof ImageData !== 'undefined' && srcHeight > 0 && rgba.buffer instanceof ArrayBuffer) {
+      const full = new ImageData(rgba as Uint8ClampedArray<ArrayBuffer>, srcWidth, srcHeight)
+      ctx.putImageData(full, placement.x - bx, placement.y - by, bx, by, bw, bh)
+    } else {
+      const crop = ctx.createImageData(bw, bh)
+      for (let row = 0; row < bh; row++) {
+        const srcOffset = ((by + row) * srcWidth + bx) * 4
+        crop.data.set(rgba.subarray(srcOffset, srcOffset + bw * 4), row * bw * 4)
+      }
+      ctx.putImageData(crop, placement.x, placement.y)
     }
-    ctx.putImageData(crop, placement.x, placement.y)
 
     const uv = uvRectFor(placement, page, UV_INSET_PX)
     for (const partId of partIdsOfRole(layer.role)) {
@@ -498,10 +532,16 @@ export function buildIkiFromLayers(
   const atlasCanvas = document.createElement('canvas')
   atlasCanvas.width = prepared.layout.pageWidth
   atlasCanvas.height = prepared.layout.pageHeight
-  const ctx = atlasCanvas.getContext('2d')
-  if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
-  const assignments = renderAtlasToContext(ctx, prepared)
-  return finalizeIkiBuild(prepared, encodeAtlasCanvas(atlasCanvas), assignments)
+  try {
+    const ctx = atlasCanvas.getContext('2d')
+    if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
+    const assignments = renderAtlasToContext(ctx, prepared)
+    const atlasSource = encodeAtlasCanvas(atlasCanvas)
+    return finalizeIkiBuild(prepared, atlasSource, assignments)
+  } finally {
+    atlasCanvas.width = 0
+    atlasCanvas.height = 0
+  }
 }
 
 async function buildIkiFromLayersOffscreen(
@@ -509,9 +549,14 @@ async function buildIkiFromLayersOffscreen(
 ): Promise<IkiBuildResult> {
   const prepared = prepareIkiAtlas(width, height, rawLayers, sourceKind, warnings)
   const atlasCanvas = new OffscreenCanvas(prepared.layout.pageWidth, prepared.layout.pageHeight)
-  const ctx = atlasCanvas.getContext('2d')
-  if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
-  const assignments = renderAtlasToContext(ctx, prepared)
-  const atlasSource = await encodeOffscreenAtlas(atlasCanvas)
-  return finalizeIkiBuild(prepared, atlasSource, assignments)
+  try {
+    const ctx = atlasCanvas.getContext('2d')
+    if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
+    const assignments = renderAtlasToContext(ctx, prepared)
+    const atlasSource = await encodeOffscreenAtlas(atlasCanvas)
+    return finalizeIkiBuild(prepared, atlasSource, assignments)
+  } finally {
+    atlasCanvas.width = 0
+    atlasCanvas.height = 0
+  }
 }

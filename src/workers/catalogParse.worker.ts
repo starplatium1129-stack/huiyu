@@ -24,10 +24,15 @@ export type CatalogWorkerResponse =
 
 const inflight = new Map<number, AbortController>()
 
+let activeLocale = 'zh-CN'
+
 async function syncLocale(locale?: string): Promise<void> {
-  if (!locale || locale === 'zh-CN') return
-  applyUiLocale(locale)
-  const target = locale as 'en' | 'ja'
+  const next = locale || 'zh-CN'
+  if (next === activeLocale) return
+  activeLocale = next
+  applyUiLocale(next)
+  if (next === 'zh-CN') return
+  const target = next as 'en' | 'ja'
   await Promise.all([
     preloadLocaleBook(tShellUtils, target),
     preloadLocaleBook(tUtilsDrawing, target),
