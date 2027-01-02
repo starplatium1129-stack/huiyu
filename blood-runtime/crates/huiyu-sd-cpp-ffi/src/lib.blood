@@ -767,7 +767,7 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
     defer SdModelCtx.close(move ctx)
     let load_ms = (std.sys.Clock.now() - t0) / 1000000u64
 
-    let vram_free = match huiyu_gpu_ffi.GpuRuntime.cuda_free_vram(0i32) {
+    let vram_free = match huiyu_gpu_ffi.gpu_free_vram_auto(0i32) {
         .Some((_, f)) => f
         .None => 0u64
     }
@@ -917,7 +917,7 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
             }))?
         } else if gen_rc == SD_STATUS_OK {
             let info_str = decode_len_buf(info_buf, info_len[0])
-            let cur_free = match huiyu_gpu_ffi.GpuRuntime.cuda_free_vram(0i32) {
+            let cur_free = match huiyu_gpu_ffi.gpu_free_vram_auto(0i32) {
                 .Some((_, f)) => f
                 .None => 0u64
             }

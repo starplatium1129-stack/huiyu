@@ -173,7 +173,7 @@ priv fn sd_submit_impl(
         composite_mask = mask_gray.clone()
     }
 
-    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let (gpu_backend, dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
 
     // Standalone non-blocking, cancellable DGL diffusion super-resolution:
     // Kandinsky ImageSR 2.0 Flash 2B / SeedVR2 3B INT8 / SeedVR2 7B INT8.
@@ -304,7 +304,7 @@ priv fn sd_submit_impl(
                 fps: 24i32,
                 creativity: 4i32,
                 seed: if req.seed >= 0i64 { req.seed } else { 42i64 },
-                backend: "cuda0",
+                backend: gpu_backend.clone(),
                 check_only: false,
                 external_color_fix: weights.is_kandinsky,
             },
@@ -440,7 +440,7 @@ priv fn sd_submit_impl(
             huiyu_sd_cpp_ffi.SdRuntime.start_upscale_async(
                 huiyu_sd_cpp_ffi.AsyncUpscaleRequest {
                     runtime_dir: runner_dir,
-                    backend: "cuda0",
+                    backend: gpu_backend.clone(),
                     model_path: up_path,
                     tile_size: 256i32,
                     conv_direct: true,
@@ -520,6 +520,7 @@ priv fn sd_submit_impl(
     let (sess_cfg, spec) = match resolve_session_config_strict(
         eff_models_root,
         req.model_id,
+        gpu_backend.clone(),
         lora_count > 0u64,
         req.moss_memory_mode,
         dev.total_vram,
@@ -636,7 +637,7 @@ priv fn sd_submit_impl(
         let .Some((_, up_path)) = resolve_upscaler_model(eff_models_root, "4x-UltraSharp") else {
             fail huiyu_sd_cpp_ffi.SdError { code: 404i32, message: "upscaler weights not found: 4x-UltraSharp" }
         }
-        let up_out = run_resident_upscaler_unlocked(state, sess_cfg.runtime_dir, up_path, stage_init_rgb.view_of(), eff_width.to_u32(), eff_height.to_u32())
+        let up_out = run_resident_upscaler_unlocked(state, sess_cfg.runtime_dir, sess_cfg.backend, up_path, stage_init_rgb.view_of(), eff_width.to_u32(), eff_height.to_u32())
         let .Some(uout) = up_out else {
             fail huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "4x-UltraSharp CUDA upscale failed" }
         }

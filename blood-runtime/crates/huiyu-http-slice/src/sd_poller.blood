@@ -352,7 +352,7 @@ priv fn sd_poll_and_collect_events_impl(
                 && (st.last_pressure_check_ns == 0u64 || (now_ns > st.last_pressure_check_ns && (now_ns - st.last_pressure_check_ns) >= 10_000_000_000u64))
             {
                 st.last_pressure_check_ns = now_ns
-                let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                let (_be_p, dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
                 let pressure_floor: u64 = if st.resident_idle_ttl_ns == 0u64 && st.resident_reclaimable_bytes >= 12u64 * huiyu_control.GIB {
                     768u64 * 1024u64 * 1024u64
                 } else {
@@ -472,7 +472,8 @@ priv fn sd_poll_and_collect_events_impl(
                 st.loaded_upscaler_path = ""
 
                 let fb_px = cmd.width.to_u64() * cmd.height.to_u64()
-                let fb_probe = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                let (_be_fb, fb_probe) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
+                let fb_be = huiyu_control.normalize_vram_backend(sess_cfg.backend)
                 let fb_budget_g: u64 = match fb_probe.free_vram {
                     .Some(free_after_evict) => huiyu_control.compute_safe_disk_budget_gib(free_after_evict, fb_px, true)
                     .None => if fb_px >= (2048u64 * 1536u64) { 4u64 } else { 6u64 }
@@ -492,7 +493,7 @@ priv fn sd_poll_and_collect_events_impl(
                     t5xxl_path: sess_cfg.t5xxl_path.clone(),
                     linear_type: sess_cfg.linear_type.clone(),
                     wtype: sess_cfg.wtype.clone(),
-                    max_vram: "cuda0=${fb_budget_g}",
+                    max_vram: "${fb_be}=${fb_budget_g}",
                     params_backend: "disk",
                     disable_prefetch: true,
                     eager_load: false,
@@ -562,9 +563,10 @@ priv fn sd_poll_and_collect_events_impl(
                         // MOSS neon-green corruption guard -> retry once with text encoder on CPU (`cuda0,te=cpu`)
                         if check_moss && !oom_retried && huiyu_contracts.moss_rgb_corrupted_slice(rgb.view_of(), p.width, p.height) {
                             let safe_cfg = sess_cfg.clone()
-                            safe_cfg.backend = "cuda0,te=cpu"
+                            let safe_be = huiyu_control.normalize_vram_backend(sess_cfg.backend)
+                            safe_cfg.backend = "${safe_be},te=cpu"
                             safe_cfg.eager_load = false
-                            safe_cfg.max_vram = "cuda0=12"
+                            safe_cfg.max_vram = "${safe_be}=12"
                             reset_resident_session_locked(mut st)
                             let safe_sess: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
                                 .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(safe_cfg)?)
@@ -627,7 +629,7 @@ priv fn sd_poll_and_collect_events_impl(
                             if hp.upscaler != "Latent" && hp.upscaler != "Latent (nearest-exact)" {
                                 let up_choice = if hp.upscaler.is_empty() { "Auto" } else { hp.upscaler.clone() }
                                 if resolve_upscaler_model(hp.models_root, up_choice) is .Some((_, up_path)) {
-                                    if run_resident_upscaler_cached(mut st, hp.runtime_dir, up_path, upscaled_rgb.view_of(), p.width, p.height) is .Some(uout) {
+                                    if run_resident_upscaler_cached(mut st, hp.runtime_dir, sess_cfg.backend, up_path, upscaled_rgb.view_of(), p.width, p.height) is .Some(uout) {
                                         upscaled_w = uout.width
                                         upscaled_h = uout.height
                                         upscaled_rgb = uout.rgb
@@ -656,14 +658,15 @@ priv fn sd_poll_and_collect_events_impl(
                                 let p2_px = tw.to_u64() * th.to_u64()
                                 let p2_sess_cfg = sess_cfg.clone()
                                 if p2_px > (1536u64 * 1536u64) && p2_sess_cfg.eager_load {
-                                    let p2_probe = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                                    let (_be_p2a, p2_probe) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
                                     let need_p2_disk = match p2_probe.free_vram {
                                         .Some(f) => f < (4u64 * huiyu_control.GIB)
                                         .None => true
                                     }
                                     if need_p2_disk {
                                         reset_resident_session_locked(mut st)
-                                        let p2_after = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+                                        let (_be_p2b, p2_after) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
+                                        let p2_be = huiyu_control.normalize_vram_backend(p2_sess_cfg.backend)
                                         let p2_bg = match p2_after.free_vram {
                                             .Some(f) => huiyu_control.compute_safe_disk_budget_gib(f, p2_px, true)
                                             .None => 5u64
@@ -671,7 +674,7 @@ priv fn sd_poll_and_collect_events_impl(
                                         p2_sess_cfg.eager_load = false
                                         p2_sess_cfg.params_backend = "disk"
                                         p2_sess_cfg.disable_prefetch = true
-                                        p2_sess_cfg.max_vram = "cuda0=${p2_bg}"
+                                        p2_sess_cfg.max_vram = "${p2_be}=${p2_bg}"
                                         p2_sess_cfg.cond_cache_size = 4i32
                                         let reopened_opt: Option<huiyu_sd_cpp_ffi.SdAsyncSession> = try {
                                             .Some(huiyu_sd_cpp_ffi.SdRuntime.open_async(p2_sess_cfg)?)

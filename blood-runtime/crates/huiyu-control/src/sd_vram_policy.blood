@@ -85,7 +85,22 @@ pub fn compute_safe_disk_budget_gib(free_bytes: u64, canvas_px: u64, conservativ
     if raw_g < 4u64 { 4u64 } else if raw_g > max_g { max_g } else { raw_g }
 }
 
-/// Parses GiB budgets formatted as `"cuda0=12"`, `"12G"`, `"12g"`, or `"12"`.
+/// Normalizes a backend spec (e.g. `"vulkan0,te=cpu"` -> `"vulkan0"`, empty -> `"cuda0"`).
+pub fn normalize_vram_backend(backend: str) -> str {
+    let trimmed = backend.trim()
+    if trimmed.is_empty() {
+        return "cuda0"
+    }
+    let base = try {
+        let comma_idx = trimmed.find(",")?
+        trimmed[0u64..comma_idx].trim()
+    } catch {
+        NotFound { .. } => trimmed
+    }
+    if base.is_empty() { "cuda0" } else { base }
+}
+
+/// Parses GiB budgets formatted as `"cuda0=12"`, `"vulkan0=12"`, `"12G"`, `"12g"`, or `"12"`.
 pub fn parse_max_vram_gib(raw: str, fallback: u64) -> u64 {
     let trimmed = raw.trim()
     if trimmed.is_empty() {
@@ -132,6 +147,7 @@ pub struct SdPlacementRequest {
     pub total_vram_bytes: Option<u64>
     pub available_vram_bytes: Option<u64>
     pub reserve_bytes: u64
+    pub backend: str = "cuda0"
 }
 
 @derive(Eq, Show)
@@ -143,11 +159,14 @@ pub struct SdPlacementPlan {
 }
 
 pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
+    let be = normalize_vram_backend(req.backend)
+    let is_cuda = be.starts_with("cuda")
     let total_vram = req.total_vram_bytes ?? 0u64
     let avail_vram = req.available_vram_bytes ?? total_vram
 
     if req.family == "anima" {
-        let min_bytes = anima_minimum_vram_bytes(req.model_id, req.architecture, req.diff_bytes, req.int8_fused)
+        let eff_int8 = req.int8_fused && is_cuda
+        let min_bytes = anima_minimum_vram_bytes(req.model_id, req.architecture, req.diff_bytes, eff_int8)
         let needed_bytes = min_bytes + req.reserve_bytes
         if total_vram >= min_bytes && avail_vram >= needed_bytes {
             return SdPlacementPlan {
@@ -167,7 +186,7 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
         }
         return SdPlacementPlan {
             eager_load: false,
-            max_vram: "cuda0=${clamped}",
+            max_vram: "${be}=${clamped}",
             params_backend: "disk",
             disable_prefetch: true,
         }
@@ -175,10 +194,9 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
 
     if req.family == "moss-image" {
         // Match Rust `moss_memory.rs::WeightPlacement::moss` + `MossMemory::fit`:
-        // 16 GB GPUs report ~15.9 GiB (`total_vram / GIB == 15`), so use `>= 15 * GIB`.
-        // Never blindly force `cuda0=12` on 12 GB or tight GPUs (which spills into WDDM
-        // shared system RAM and slows MOSS 5-10x), and keep CUDA graphs enabled for
-        // resident / staged / compact placements instead of dropping straight to disk.
+        // 16 GB GPUs (or unified-memory Vulkan iGPUs) report ~15.9 GiB (`total_vram / GIB == 15`),
+        // so use `>= 15 * GIB`. Never blindly force `=12` on 12 GB or tight GPUs, and allow
+        // both CUDA and Vulkan devices with verified memory budgets to enter resident/staged/compact.
         let has_total = total_vram > 0u64
         let is_16g_class = total_vram >= 15u64 * GIB
         let is_12g_class = total_vram >= 11u64 * GIB
@@ -187,17 +205,25 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
         let staged_ceiling_gib: u64 = if is_16g_class && req.moss_memory_mode != "eco" { 12u64 } else { default_staged_gib }
 
         if !has_total {
+            if !is_cuda {
+                return SdPlacementPlan {
+                    eager_load: false,
+                    max_vram: "${be}=6",
+                    params_backend: "disk",
+                    disable_prefetch: true,
+                }
+            }
             if req.moss_memory_mode == "eco" {
                 return SdPlacementPlan {
                     eager_load: false,
-                    max_vram: "cuda0=8",
+                    max_vram: "${be}=8",
                     params_backend: "",
                     disable_prefetch: false,
                 }
             }
             return SdPlacementPlan {
                 eager_load: false,
-                max_vram: "cuda0=12",
+                max_vram: "${be}=12",
                 params_backend: "",
                 disable_prefetch: false,
             }
@@ -217,7 +243,7 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
             let budget = if staged_ceiling_gib < free_gib { staged_ceiling_gib } else { free_gib }
             return SdPlacementPlan {
                 eager_load: false,
-                max_vram: "cuda0=${budget}",
+                max_vram: "${be}=${budget}",
                 params_backend: "",
                 disable_prefetch: false,
             }
@@ -225,7 +251,7 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
         if is_8g_class && free_gib >= 6u64 {
             return SdPlacementPlan {
                 eager_load: false,
-                max_vram: "cuda0=6",
+                max_vram: "${be}=6",
                 params_backend: "",
                 disable_prefetch: false,
             }
@@ -239,7 +265,7 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
         }
         return SdPlacementPlan {
             eager_load: false,
-            max_vram: "cuda0=${clamped_disk}",
+            max_vram: "${be}=${clamped_disk}",
             params_backend: "disk",
             disable_prefetch: true,
         }
@@ -247,7 +273,7 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
 
     SdPlacementPlan {
         eager_load: false,
-        max_vram: "cuda0=${req.spec_vram_budget_gib}",
+        max_vram: "${be}=${req.spec_vram_budget_gib}",
         params_backend: "disk",
         disable_prefetch: true,
     }
