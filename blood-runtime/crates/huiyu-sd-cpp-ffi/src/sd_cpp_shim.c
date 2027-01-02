@@ -1890,6 +1890,7 @@ typedef struct {
     uint64_t shm_handle;
     uint64_t pipe_handle;
     uint64_t child_handle;
+    uint32_t worker_pid;
     int32_t worker_ready;
 
     CRITICAL_SECTION lock;
@@ -2002,6 +2003,7 @@ static void async_teardown_worker(HuiyuSdAsyncSession *s) {
     s->pipe_handle = 0;
     s->child_handle = 0;
     s->shm_handle = 0;
+    s->worker_pid = 0;
     s->worker_ready = 0;
     LeaveCriticalSection(&s->lock);
 
@@ -2133,6 +2135,7 @@ static int async_ensure_worker(HuiyuSdAsyncSession *s, char *err_out, size_t err
     s->shm_handle = shm;
     s->pipe_handle = pipe;
     s->child_handle = child;
+    s->worker_pid = pid;
     s->worker_ready = 1;
     s->load_ms = load_ms;
     LeaveCriticalSection(&s->lock);
@@ -2648,6 +2651,17 @@ int32_t huiyu_sd_async_wait_done(uint64_t handle, uint32_t timeout_ms) {
         return 1;
     }
     return -1;
+}
+
+uint32_t huiyu_sd_async_worker_pid(uint64_t handle) {
+    if (handle == 0) {
+        return 0;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    uint32_t pid = s->worker_ready ? s->worker_pid : 0;
+    LeaveCriticalSection(&s->lock);
+    return pid;
 }
 
 int32_t huiyu_sd_async_close(uint64_t handle) {
@@ -9823,6 +9837,7 @@ int32_t huiyu_sd_async_poll(uint64_t a, uint64_t b, uint64_t *c, uint8_t *d, int
 int32_t huiyu_sd_async_read_pixels(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
 int32_t huiyu_sd_async_read_preview(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
 int32_t huiyu_sd_async_wait_done(uint64_t a, uint32_t b) { (void)a;(void)b; return -1; }
+uint32_t huiyu_sd_async_worker_pid(uint64_t a) { (void)a; return 0; }
 int32_t huiyu_sd_async_close(uint64_t a) { (void)a; return 0; }
 int32_t huiyu_sd_rcas_rgb8(const uint8_t *a, uint8_t *b, uint32_t c, uint32_t d, uint32_t e, float f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
 int32_t huiyu_sd_resize_lanczos3_rgb8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }

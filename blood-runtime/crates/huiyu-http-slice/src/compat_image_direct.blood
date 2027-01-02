@@ -505,7 +505,12 @@ priv fn format_direct_job_json(route_family: str, job_id: str, meta_opt: Option<
             let prog_text = direct_progress_text(st_str, wire)
             let meta_w: u32 = if wire.width > 0u32 { wire.width } else { match meta_opt { .Some(m) => m.width.to_u32(), .None => 0u32 } }
             let meta_h: u32 = if wire.height > 0u32 { wire.height } else { match meta_opt { .Some(m) => m.height.to_u32(), .None => 0u32 } }
-            let meta_patch = "{\"id\":${std.json.encode(job_id)},\"family\":${std.json.encode(canonical)},\"engine\":${std.json.encode(canonical)},\"provider\":\"native\",\"modelId\":${std.json.encode(eff_model_id)},\"sampler\":${std.json.encode(sampler_val)},\"scheduler\":${std.json.encode(scheduler_val)},\"seed\":${seed_val},\"width\":${meta_w},\"height\":${meta_h},\"createdAt\":${created_at},\"resultUrl\":${res_url}}"
+            let native_rt_part = if !wire.moss_tier.is_empty() {
+                ",\"nativeRuntime\":{\"mossWeightPlacement\":${std.json.encode(wire.moss_tier)},\"vramBudgetGiB\":${wire.moss_budget_gib},\"mossAdaKernels\":${wire.moss_ada_kernels}}"
+            } else {
+                ""
+            }
+            let meta_patch = "{\"id\":${std.json.encode(job_id)},\"family\":${std.json.encode(canonical)},\"engine\":${std.json.encode(canonical)},\"provider\":\"native\",\"modelId\":${std.json.encode(eff_model_id)},\"sampler\":${std.json.encode(sampler_val)},\"scheduler\":${std.json.encode(scheduler_val)},\"seed\":${seed_val},\"width\":${meta_w},\"height\":${meta_h},\"createdAt\":${created_at},\"resultUrl\":${res_url}${native_rt_part}}"
             let metadata_json = huiyu_workspace_core.merge_json_objects(base_input, meta_patch, false)
             let char_part = match char_opt { .Some(c) => ",\"character\":${std.json.encode(c)}", .None => "" }
             let lora_part = match lora_opt { .Some(l) => ",\"loraId\":${std.json.encode(l)}", .None => "" }

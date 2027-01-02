@@ -20,7 +20,7 @@ priv fn start_queued_job_locked(
             || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
         } else if job.family == "moss-image" {
             st.loaded_model_key == job.model_key
-            || (st.loaded_base_key == job_base_key && st.loaded_model_key.contains("|true|"))
+            || (st.loaded_base_key == job_base_key && (st.loaded_model_key.contains("|true|") || moss_warm_tier_reusable(st.resident_moss_tier, job.sess_cfg, job.moss_memory_mode)))
         } else {
             st.loaded_model_key == job.model_key
         }
@@ -103,7 +103,7 @@ priv fn start_queued_job_locked(
             || (job.lora_count == 0u64 && !st.resident_unpacked_no_wtype_key.is_empty() && st.resident_unpacked_no_wtype_key == job_no_wtype_key)
         } else if job.family == "moss-image" {
             st.loaded_model_key == job.model_key
-            || (st.loaded_base_key == job_base_key && st.loaded_model_key.contains("|true|"))
+            || (st.loaded_base_key == job_base_key && (st.loaded_model_key.contains("|true|") || moss_warm_tier_reusable(st.resident_moss_tier, job.sess_cfg, job.moss_memory_mode)))
         } else {
             st.loaded_model_key == job.model_key
         }
@@ -193,10 +193,10 @@ priv fn start_queued_job_locked(
         if live_dev.free_vram is .Some(free_now) {
             let eff_be = huiyu_control.normalize_vram_backend(eff_sess_cfg.backend)
             let moss_res = huiyu_control.moss_activation_reserve_bytes(eff_cmd.width.to_u32(), eff_cmd.height.to_u32())
-            let mode_hint = if eff_sess_cfg.eager_load {
+            let mode_hint = if !job.moss_memory_mode.is_empty() {
+                job.moss_memory_mode.clone()
+            } else if eff_sess_cfg.eager_load {
                 "max"
-            } else if eff_sess_cfg.max_vram == "${eff_be}=8" && eff_sess_cfg.params_backend.is_empty() {
-                "eco"
             } else {
                 "auto"
             }
@@ -237,6 +237,8 @@ priv fn start_queued_job_locked(
                 }
                 st.resident_reclaimable_bytes = reclaim_b
                 st.resident_idle_ttl_ns = ttl_ns
+                st.resident_estimated_vram_bytes = huiyu_control.estimate_resident_session_vram_bytes(job.model_id, eff_sess_cfg.max_vram, eff_sess_cfg.params_backend)
+                st.resident_moss_tier = moss_tier_for_session(job.family, eff_sess_cfg)
                 st.sd_cpp_loads += 1u64
                 if job.family == "anima" && !eff_cmd.loras_spec.is_empty() {
                     record_initial_loras_in_pool_locked(mut st, eff_cmd.loras_spec)
@@ -640,6 +642,8 @@ priv fn prewarm_recipe_impl(
         }
         st.resident_reclaimable_bytes = reclaim_b
         st.resident_idle_ttl_ns = ttl_ns
+        st.resident_estimated_vram_bytes = huiyu_control.estimate_resident_session_vram_bytes(spec.id, sess_cfg.max_vram, sess_cfg.params_backend)
+        st.resident_moss_tier = moss_tier_for_session(spec.family, sess_cfg)
         st.last_used_ns = now_ns
         st.sd_cpp_loads += 1u64
         if spec.family == "anima" && has_loras {

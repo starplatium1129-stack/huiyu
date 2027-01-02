@@ -12,7 +12,7 @@ pub service SdRenderService {
     fn wait_done(timeout_ms: u32) -> bool
     fn poll_and_collect_events() -> Vec<SseDispatch>
     fn queue_snapshot() -> LiveGpuQueueSnapshot
-    fn moss_vram_usage() -> (bool, u64, bool)
+    fn moss_vram_usage() -> MossVramUsageSnapshot
     fn set_queue_paused(paused: bool) -> LiveGpuQueueSnapshot
     fn prewarm(model_id: str, models_root: str) -> str
     fn prewarm_recipe(req: PrewarmRecipeRequest) -> PrewarmOutcome
@@ -114,6 +114,11 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                 a.job_id, a.model_id, a.lease_id, a.mode, a.lora_count,
                                 p, 0u64, 0u64, a.rcas_strength, false, stats.active_leases, "", a.oom_retried,
                             )
+                            if moss_tier_for_session(a.family, a.sess_cfg) is .Some(mt) {
+                                w.moss_tier = mt.tier
+                                w.moss_budget_gib = mt.budget_gib
+                                w.moss_ada_kernels = mt.ada_kernels
+                            }
                             if st.preview_jpegs.lookup(a.job_id) is .Some((pver, _)) {
                                 w.preview_version = pver
                             }
@@ -278,25 +283,56 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         }
     }
 
-    fn moss_vram_usage() -> (bool, u64, bool) {
+    fn moss_vram_usage() -> MossVramUsageSnapshot {
         let now_ns = std.sys.Clock.now()
-        std.sync.Shared.with_mutex(state) { st =>
-            let busy = st.active.is_some() || st.active_dgl.is_some() || st.active_pixel_up.is_some()
-            let is_moss_loaded = st.session.is_some() && match st.resident_model_id {
+        let (moss_warm, est_session_bytes, upscaler_bytes, worker_pid, busy, active_tier) = std.sync.Shared.with_mutex(state) { st =>
+            let is_busy = st.active.is_some() || st.active_dgl.is_some() || st.active_pixel_up.is_some()
+            let has_session = st.session.is_some()
+            let pid: u32 = match st.session {
+                .Some(sess) => huiyu_sd_cpp_ffi.SdRuntime.worker_pid_async(sess)
+                .None => 0u32
+            }
+            let is_moss_loaded = has_session && match st.resident_model_id {
                 .Some(m) => m.starts_with("moss-")
                 .None => false
             }
-            if !is_moss_loaded {
-                return (false, 0u64, busy)
-            }
-            let expired = !busy && st.resident_idle_ttl_ns > 0u64 && st.last_used_ns > 0u64
+            let expired = !is_busy && is_moss_loaded && st.resident_idle_ttl_ns > 0u64 && st.last_used_ns > 0u64
                 && now_ns > st.last_used_ns && (now_ns - st.last_used_ns) >= st.resident_idle_ttl_ns
-            if expired {
-                (false, 0u64, busy)
+            // Always count VRAM held by ANY live resident session (MOSS, Anima, Qwen, or
+            // not-yet-evicted expired session) so our own resident worker is never misread as
+            // external GPU occupancy.
+            let est_bytes: u64 = if has_session {
+                if st.resident_estimated_vram_bytes > 0u64 {
+                    st.resident_estimated_vram_bytes
+                } else if st.resident_reclaimable_bytes > 0u64 {
+                    st.resident_reclaimable_bytes
+                } else {
+                    6u64 * huiyu_control.GIB
+                }
             } else {
-                let reclaim = if st.resident_reclaimable_bytes > 0u64 { st.resident_reclaimable_bytes } else { 8u64 * huiyu_control.GIB }
-                (true, reclaim, busy)
+                0u64
             }
+            let up_bytes: u64 = if st.upscaler.is_some() { huiyu_control.GIB } else { 0u64 }
+            let cur_tier: Option<huiyu_control.MossTierDecision> = if st.active is .Some(a) && a.family == "moss-image" {
+                moss_tier_for_session(a.family, a.sess_cfg)
+            } else if is_moss_loaded && !expired {
+                st.resident_moss_tier.clone()
+            } else {
+                .None
+            }
+            (is_moss_loaded && (!expired || is_busy), est_bytes, up_bytes, pid, is_busy, cur_tier)
+        }
+        let live_pid_bytes = if worker_pid > 0u32 {
+            huiyu_gpu_ffi.GpuRuntime.cuda_process_vram(0i32, worker_pid) ?? 0u64
+        } else {
+            0u64
+        }
+        let session_reclaim = if live_pid_bytes > est_session_bytes { live_pid_bytes } else { est_session_bytes }
+        MossVramUsageSnapshot {
+            moss_warm,
+            reclaimable_bytes: session_reclaim + upscaler_bytes,
+            busy,
+            active_tier,
         }
     }
 

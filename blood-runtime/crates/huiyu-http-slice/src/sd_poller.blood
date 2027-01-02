@@ -521,6 +521,11 @@ priv fn sd_poll_and_collect_events_impl(
                         st.loaded_model_key = session_model_key(fb_cfg)
                         st.loaded_base_key = session_base_model_key(fb_cfg)
                         st.resident_model_id = .Some(model_id.clone())
+                        let (fb_reclaim, fb_ttl) = compute_resident_vram_policy(model_id, fb_cfg)
+                        st.resident_reclaimable_bytes = fb_reclaim
+                        st.resident_idle_ttl_ns = fb_ttl
+                        st.resident_estimated_vram_bytes = huiyu_control.estimate_resident_session_vram_bytes(model_id, fb_cfg.max_vram, fb_cfg.params_backend)
+                        st.resident_moss_tier = moss_tier_for_session(family, fb_cfg)
                         st.sd_cpp_loads += 1u64
                         let rseq_opt: Option<u64> = try {
                             .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(rsess, fb_cmd, init_rgb.view_of(), mask_gray.view_of())?)
@@ -580,6 +585,11 @@ priv fn sd_poll_and_collect_events_impl(
                                     st.loaded_model_key = session_model_key(safe_cfg)
                                     st.loaded_base_key = session_base_model_key(safe_cfg)
                                     st.resident_model_id = .Some(model_id.clone())
+                                    let (safe_reclaim, safe_ttl) = compute_resident_vram_policy(model_id, safe_cfg)
+                                    st.resident_reclaimable_bytes = safe_reclaim
+                                    st.resident_idle_ttl_ns = safe_ttl
+                                    st.resident_estimated_vram_bytes = huiyu_control.estimate_resident_session_vram_bytes(model_id, safe_cfg.max_vram, safe_cfg.params_backend)
+                                    st.resident_moss_tier = moss_tier_for_session(family, safe_cfg)
                                     st.sd_cpp_loads += 1u64
                                     let sseq_opt: Option<u64> = try {
                                         .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(ss, cmd, init_rgb.view_of(), mask_gray.view_of())?)
@@ -688,6 +698,8 @@ priv fn sd_poll_and_collect_events_impl(
                                                 st.loaded_model_key = session_model_key(p2_sess_cfg)
                                                 st.loaded_base_key = session_base_model_key(p2_sess_cfg)
                                                 st.resident_model_id = .Some(model_id.clone())
+                                                st.resident_estimated_vram_bytes = huiyu_control.estimate_resident_session_vram_bytes(model_id, p2_sess_cfg.max_vram, p2_sess_cfg.params_backend)
+                                                st.resident_moss_tier = moss_tier_for_session(family, p2_sess_cfg)
                                                 st.sd_cpp_loads += 1u64
                                                 put_session(mut st.session, move rs)
                                             }
@@ -872,6 +884,11 @@ priv fn sd_poll_and_collect_events_impl(
                 job_id, model_id, lease_id, mode, lora_count,
                 p_final, png_encode_ms, png_bytes, applied_rcas, true, stats_after.active_leases, err_override, oom_retried,
             )
+            if moss_tier_for_session(family, sess_cfg) is .Some(mt) {
+                wire_frame.moss_tier = mt.tier
+                wire_frame.moss_budget_gib = mt.budget_gib
+                wire_frame.moss_ada_kernels = mt.ada_kernels
+            }
             st.last_used_ns = now_ns
             let _ = st.preview_jpegs.remove(job_id)
             let frame = sd_wire_to_sse(wire_frame)
@@ -893,6 +910,11 @@ priv fn sd_poll_and_collect_events_impl(
                 job_id, model_id, lease_id, mode, lora_count,
                 p, 0u64, 0u64, rcas_strength, false, stats_now.active_leases, "", oom_retried,
             )
+            if moss_tier_for_session(family, sess_cfg) is .Some(mt) {
+                wire.moss_tier = mt.tier
+                wire.moss_budget_gib = mt.budget_gib
+                wire.moss_ada_kernels = mt.ada_kernels
+            }
             if st.preview_jpegs.lookup(job_id) is .Some((pver, _)) {
                 wire.preview_version = pver
             }

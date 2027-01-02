@@ -74,9 +74,13 @@ function tierDisplay(tier: MossMemoryTierId, budgetGiB?: number, adaKernels?: bo
     return { label: t('staged', { budget, value2: adaKernels === false ? '' : ' · Ada' }), tone: 'fast' as const }
   }
   if (tier === 'compact') {
-    return { label: t('compact'), tone: 'slow' as const }
+    return { label: adaKernels === false ? t('compact') : t('compactAda'), tone: 'slow' as const }
   }
   return { label: t('streaming'), tone: 'disk' as const }
+}
+
+function tierRank(tier: MossMemoryTierId): number {
+  return tier === 'resident' ? 4 : tier === 'staged' ? 3 : tier === 'compact' ? 2 : 1
 }
 
 const mossVramBusy = computed(() => {
@@ -131,8 +135,8 @@ watch(() => state.value?.mossRuntime.value, rt => {
   }
 }, { immediate: true })
 
-watch(() => props.drawing.prewarming.value, (warming, wasWarming) => {
-  if (wasWarming && !warming && isMoss.value) {
+watch(mossVramBusy, (nowBusy, wasBusy) => {
+  if (wasBusy && !nowBusy && isMoss.value) {
     busyRetryCount = 0
     clearBusyRetry()
     void state.value?.refresh()
@@ -142,17 +146,38 @@ watch(() => props.drawing.prewarming.value, (warming, wasWarming) => {
 const mossPredictedTier = computed(() => {
   const current = state.value
   const liveRt = current?.mossRuntime.value ?? null
-  const rt = mossVramBusy.value ? stableMossRuntime.value : liveRt
+  const runningActive = mossVramBusy.value && liveRt?.activeTier != null
+  const rt = runningActive ? liveRt : (mossVramBusy.value ? (stableMossRuntime.value ?? liveRt) : liveRt)
   if (!isMoss.value || !current?.selected.value?.zeroPython || !rt) return null
-  const large = current.form.width * current.form.height > 1536 * 1024
+  const px = current.form.width * current.form.height
   const mode = current.form.mossMemoryMode
-  const snap = (large ? rt.largeTiers : rt.tiers)[mode]
+  const tierMap = px > 1280 * 1280
+    ? rt.largeTiers
+    : px > 1536 * 1024
+      ? (rt.mediumTiers ?? rt.largeTiers)
+      : rt.tiers
+  const predicted = tierMap[mode]
+  let snap = predicted
+  if (runningActive && rt.activeTier) {
+    snap = rt.activeTier
+  } else if (rt.mossWarm && rt.activeTier && !(mode === 'eco' && rt.activeTier.tier === 'resident')) {
+    const activeRank = tierRank(rt.activeTier.tier)
+    const predictedRank = tierRank(predicted.tier)
+    if (activeRank > predictedRank || (activeRank === predictedRank && rt.activeTier.budgetGiB >= predicted.budgetGiB)) {
+      snap = rt.activeTier
+    }
+  }
   const display = tierDisplay(snap.tier, snap.budgetGiB, snap.adaKernels)
-  const freeGiB = rt.freeVramMiB !== null ? (rt.freeVramMiB / 1024).toFixed(1) : null
+  const rawFreeMiB = rt.freeVramMiB
+  const effFreeMiB = rt.effectiveFreeVramMiB ?? rawFreeMiB
+  const effFreeGiB = effFreeMiB !== null ? (effFreeMiB / 1024).toFixed(1) : null
   const totalGiB = rt.totalVramMiB !== null ? (rt.totalVramMiB / 1024).toFixed(1) : null
-  const vramText = rt.mossWarm
-    ? (totalGiB ? t('warmSize', { totalGiB }) : t('warm'))
-    : (freeGiB && totalGiB ? t('vramFree', { freeGiB, totalGiB }) : '')
+  const hasReclaimable = rawFreeMiB !== null && effFreeMiB !== null && effFreeMiB - rawFreeMiB >= 512
+  const vramText = runningActive
+    ? (totalGiB ? t('runningSize', { totalGiB }) : t('running'))
+    : rt.mossWarm
+      ? (totalGiB ? t('warmSize', { totalGiB }) : t('warm'))
+      : (effFreeGiB && totalGiB ? t(hasReclaimable ? 'vramAvailable' : 'vramFree', { freeGiB: effFreeGiB, totalGiB }) : '')
   return {
     ...snap,
     ...display,
@@ -168,7 +193,7 @@ const mossLastRunTier = computed(() => {
   const raw = rt.mossWeightPlacement
   const tier: MossMemoryTierId = raw === 'resident' ? 'resident' : raw === 'staged' ? 'staged' : raw === 'compact' ? 'compact' : 'disk'
   const budget = typeof rt.vramBudgetGiB === 'number' ? rt.vramBudgetGiB : undefined
-  const ada = typeof rt.mossAdaKernels === 'boolean' ? rt.mossAdaKernels : tier === 'resident' || tier === 'staged'
+  const ada = typeof rt.mossAdaKernels === 'boolean' ? rt.mossAdaKernels : tier !== 'disk'
   return tierDisplay(tier, budget, ada)
 })
 

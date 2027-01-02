@@ -67,7 +67,9 @@ export interface MossRuntimeStatus {
   memoryPolicy: string
   voiceActive: boolean
   tiers: Record<MossMemoryMode, MossTierSnapshot>
+  mediumTiers?: Record<MossMemoryMode, MossTierSnapshot> | null
   largeTiers: Record<MossMemoryMode, MossTierSnapshot>
+  activeTier?: MossTierSnapshot | null
 }
 function mossOption<T extends keyof typeof models & `moss-${string}`>(value: T) {
   const spec = models[value]

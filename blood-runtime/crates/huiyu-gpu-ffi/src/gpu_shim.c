@@ -36,10 +36,24 @@ typedef struct {
     uint64_t used;
 } NvmlMemory;
 
+typedef struct {
+    uint32_t pid;
+    uint64_t used_gpu_memory;
+} NvmlProcessInfoV1;
+
+typedef struct {
+    uint32_t pid;
+    uint64_t used_gpu_memory;
+    uint32_t gpu_instance_id;
+    uint32_t compute_instance_id;
+} NvmlProcessInfoV2;
+
 typedef int32_t (*nvmlInit_v2_fn)(void);
 typedef int32_t (*nvmlDeviceGetHandleByPciBusId_v2_fn)(const char *, void **);
 typedef int32_t (*nvmlDeviceGetMemoryInfo_fn)(void *, NvmlMemory *);
 typedef int32_t (*nvmlDeviceGetName_fn)(void *, char *, uint32_t);
+typedef int32_t (*nvmlDeviceGetProcesses_v2_fn)(void *, uint32_t *, NvmlProcessInfoV2 *);
+typedef int32_t (*nvmlDeviceGetProcesses_v1_fn)(void *, uint32_t *, NvmlProcessInfoV1 *);
 typedef HRESULT (WINAPI *CreateDXGIFactory1_fn)(REFIID, void **);
 
 static const GUID HUIYU_IID_IDXGIFactory1 = {
@@ -106,6 +120,10 @@ typedef struct {
     nvmlDeviceGetHandleByPciBusId_v2_fn nvmlDeviceGetHandleByPciBusId_v2;
     nvmlDeviceGetMemoryInfo_fn nvmlDeviceGetMemoryInfo;
     nvmlDeviceGetName_fn nvmlDeviceGetName;
+    nvmlDeviceGetProcesses_v2_fn nvmlGetComputeProcsV2;
+    nvmlDeviceGetProcesses_v1_fn nvmlGetComputeProcsV1;
+    nvmlDeviceGetProcesses_v2_fn nvmlGetGraphicsProcsV2;
+    nvmlDeviceGetProcesses_v1_fn nvmlGetGraphicsProcsV1;
     CreateDXGIFactory1_fn CreateDXGIFactory1;
     SRWLOCK slot_lock;
     CachedDeviceSlot slots[MAX_CACHED_DEVICES];
@@ -151,6 +169,22 @@ static BOOL CALLBACK init_gpu_drivers(PINIT_ONCE once, PVOID param, PVOID *ctx) 
             (nvmlDeviceGetMemoryInfo_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetMemoryInfo");
         g_driver.nvmlDeviceGetName =
             (nvmlDeviceGetName_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetName");
+        g_driver.nvmlGetComputeProcsV2 =
+            (nvmlDeviceGetProcesses_v2_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetComputeRunningProcesses_v3");
+        if (g_driver.nvmlGetComputeProcsV2 == NULL) {
+            g_driver.nvmlGetComputeProcsV2 =
+                (nvmlDeviceGetProcesses_v2_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetComputeRunningProcesses_v2");
+        }
+        g_driver.nvmlGetComputeProcsV1 =
+            (nvmlDeviceGetProcesses_v1_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetComputeRunningProcesses");
+        g_driver.nvmlGetGraphicsProcsV2 =
+            (nvmlDeviceGetProcesses_v2_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetGraphicsRunningProcesses_v3");
+        if (g_driver.nvmlGetGraphicsProcsV2 == NULL) {
+            g_driver.nvmlGetGraphicsProcsV2 =
+                (nvmlDeviceGetProcesses_v2_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetGraphicsRunningProcesses_v2");
+        }
+        g_driver.nvmlGetGraphicsProcsV1 =
+            (nvmlDeviceGetProcesses_v1_fn)(void *)GetProcAddress(nvml, "nvmlDeviceGetGraphicsRunningProcesses");
         if (g_driver.nvmlInit_v2 != NULL && g_driver.nvmlInit_v2() == 0) {
             g_driver.nvml_ready = 1;
         }
@@ -380,6 +414,72 @@ int32_t huiyu_gpu_cuda_free_vram(int32_t ordinal, uint64_t *out2) {
     }
     out2[0] = slot.total_vram;
     out2[1] = mem.free;
+    return 0;
+}
+
+static uint64_t scan_nvml_process_vram(
+    void *handle,
+    uint32_t target_pid,
+    uint64_t total_vram,
+    nvmlDeviceGetProcesses_v2_fn fn_v2,
+    nvmlDeviceGetProcesses_v1_fn fn_v1
+) {
+    uint64_t best = 0ULL;
+    if (fn_v2 != NULL) {
+        NvmlProcessInfoV2 infos[128];
+        uint32_t count = 128;
+        int32_t rc = fn_v2(handle, &count, infos);
+        if (rc == 0 || rc == 7) {
+            uint32_t n = count < 128 ? count : 128;
+            for (uint32_t i = 0; i < n; ++i) {
+                uint64_t u = infos[i].used_gpu_memory;
+                if (infos[i].pid == target_pid && u > 0ULL && u != ~0ULL && u <= total_vram && u > best) {
+                    best = u;
+                }
+            }
+        }
+        return best;
+    }
+    if (fn_v1 != NULL) {
+        NvmlProcessInfoV1 infos[128];
+        uint32_t count = 128;
+        int32_t rc = fn_v1(handle, &count, infos);
+        if (rc == 0 || rc == 7) {
+            uint32_t n = count < 128 ? count : 128;
+            for (uint32_t i = 0; i < n; ++i) {
+                uint64_t u = infos[i].used_gpu_memory;
+                if (infos[i].pid == target_pid && u > 0ULL && u != ~0ULL && u <= total_vram && u > best) {
+                    best = u;
+                }
+            }
+        }
+    }
+    return best;
+}
+
+// Queries live NVML GPU memory used by a specific process PID (e.g. resident `--sd-worker`).
+// Returns 0 with exact bytes on success, -1 if unavailable or NVML reports NOT_AVAILABLE.
+int32_t huiyu_gpu_cuda_process_vram(int32_t ordinal, uint32_t pid, uint64_t *out_bytes) {
+    if (out_bytes == NULL || pid == 0) {
+        return -1;
+    }
+    *out_bytes = 0ULL;
+    CachedDeviceSlot slot;
+    NvmlMemory mem;
+    if (read_live_nvml_memory(ordinal, &slot, &mem) != 0 || !slot.nvml_ok || slot.nvml_handle == NULL || mem.total == 0) {
+        return -1;
+    }
+    uint64_t c_bytes = scan_nvml_process_vram(
+        slot.nvml_handle, pid, mem.total, g_driver.nvmlGetComputeProcsV2, g_driver.nvmlGetComputeProcsV1
+    );
+    uint64_t g_bytes = scan_nvml_process_vram(
+        slot.nvml_handle, pid, mem.total, g_driver.nvmlGetGraphicsProcsV2, g_driver.nvmlGetGraphicsProcsV1
+    );
+    uint64_t best = c_bytes > g_bytes ? c_bytes : g_bytes;
+    if (best == 0ULL) {
+        return -1;
+    }
+    *out_bytes = best;
     return 0;
 }
 
@@ -1783,6 +1883,15 @@ int32_t huiyu_gpu_cuda_free_vram(int32_t ordinal, uint64_t *out2) {
     if (out2 != NULL) {
         out2[0] = 0;
         out2[1] = 0;
+    }
+    return -1;
+}
+
+int32_t huiyu_gpu_cuda_process_vram(int32_t ordinal, uint32_t pid, uint64_t *out_bytes) {
+    (void)ordinal;
+    (void)pid;
+    if (out_bytes != NULL) {
+        *out_bytes = 0;
     }
     return -1;
 }

@@ -246,6 +246,7 @@ pub extern service SdCppNative {
     fn async_read_pixels(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_pixels"
     fn async_read_preview(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_preview"
     fn async_wait_done(handle: u64, timeout_ms: u32) -> i32 = "huiyu_sd_async_wait_done"
+    fn async_worker_pid(handle: u64) -> u32 = "huiyu_sd_async_worker_pid"
     fn async_close(handle: u64) -> i32 = "huiyu_sd_async_close"
     fn upscaler_open(
         runtime_dir: std.ffi.CStr,

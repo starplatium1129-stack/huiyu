@@ -194,56 +194,28 @@ priv fn build_inference_settings(
     }
 }
 
+priv fn moss_tier_decision_to_wire(d: huiyu_control.MossTierDecision) -> MossTierWire {
+    MossTierWire {
+        tier: d.tier.clone(),
+        budget_gib: d.budget_gib,
+        ada_kernels: d.ada_kernels,
+    }
+}
+
 priv fn fit_moss_tier_wire(
-    supports_gpu_mem: bool,
-    is_cuda: bool,
-    effective_policy: str,
+    backend: str,
+    moss_memory_mode: str,
     total_bytes: Option<u64>,
     effective_free_bytes: Option<u64>,
     reserve_bytes: u64,
 ) -> MossTierWire {
-    let gib = huiyu_control.GIB
-    let total_val = total_bytes ?? 0u64
-    // Match Rust `moss_memory.rs::WeightPlacement::moss` + `MossMemory::fit`
-    let pref = if !supports_gpu_mem {
-        "disk"
-    } else if effective_policy == "resident" && total_val >= 15u64 * gib {
-        "resident"
-    } else if (effective_policy == "resident" || effective_policy == "offload") && total_val >= 11u64 * gib {
-        "staged"
-    } else if (effective_policy == "resident" || effective_policy == "offload") && total_val >= 7u64 * gib {
-        "compact"
-    } else {
-        "disk"
-    }
-    let ceiling_gib: u64 = if total_val >= 15u64 * gib { 12u64 } else { 8u64 }
-    let (tier, budget_gib): (str, u64) = match effective_free_bytes {
-        .None => {
-            if pref == "compact" {
-                ("disk", 8u64)
-            } else if pref == "staged" {
-                ("staged", ceiling_gib)
-            } else {
-                (pref, 8u64)
-            }
-        }
-        .Some(avail) => {
-            let free_gib = if avail > reserve_bytes { (avail - reserve_bytes) / gib } else { 0u64 }
-            if pref == "resident" && free_gib >= 14u64 {
-                ("resident", 8u64)
-            } else if (pref == "resident" || pref == "staged") && free_gib >= 8u64 {
-                let b = if ceiling_gib < free_gib { ceiling_gib } else { free_gib }
-                ("staged", b)
-            } else if (pref == "resident" || pref == "staged" || pref == "compact") && free_gib >= 6u64 {
-                ("compact", 6u64)
-            } else {
-                let b = if free_gib < 1u64 { 1u64 } else if free_gib < 8u64 { free_gib } else { 8u64 }
-                ("disk", b)
-            }
-        }
-    }
-    let ada_ok = is_cuda && (tier == "resident" || tier == "staged" || tier == "compact")
-    MossTierWire { tier, budget_gib, ada_kernels: ada_ok }
+    moss_tier_decision_to_wire(huiyu_control.fit_moss_tier(
+        backend,
+        moss_memory_mode,
+        total_bytes,
+        effective_free_bytes,
+        reserve_bytes,
+    ))
 }
 
 priv fn build_moss_runtime(
@@ -251,8 +223,7 @@ priv fn build_moss_runtime(
 ) -> MossRuntimeWire needs { WorkspaceEnv, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, SdRenderService, VoiceService } {
     dc_ensure_config_loaded(state)
     let (gpu_backend, dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
-    let supports_gpu_mem = dev.total_vram.is_some()
-    let is_cuda = dev.cuda_ok && gpu_backend.starts_with("cuda")
+    let tier_backend = if dev.cuda_ok && gpu_backend.starts_with("cuda") { "cuda0" } else { "vulkan0" }
     let total_mib: Option<u64> = match dev.total_vram {
         .Some(b) => .Some(b / (1024u64 * 1024u64))
         .None => .None
@@ -262,10 +233,10 @@ priv fn build_moss_runtime(
         .None => .None
     }
     let mp = std.sync.Shared.with_mutex(state) { mut s => s.adapter_memory_policy.clone() }
-    let (moss_warm, warm_reclaim_bytes, sd_busy) = SdRenderService.moss_vram_usage()
+    let usage = SdRenderService.moss_vram_usage()
     let eff_free_bytes: Option<u64> = match dev.free_vram {
         .Some(f) => {
-            let sum = f + warm_reclaim_bytes
+            let sum = f + usage.reclaimable_bytes
             match dev.total_vram {
                 .Some(t) => .Some(if sum > t { t } else { sum })
                 .None => .Some(sum)
@@ -280,28 +251,55 @@ priv fn build_moss_runtime(
     // Only true when a voice model is genuinely resident in GPU VRAM (NOT merely installed on disk!)
     let voice_active = VoiceService.is_vram_resident()
     let policy_str = if mp.is_empty() { "offload" } else { mp.clone() }
-    let auto_eff_policy = if !voice_active { "resident" } else { policy_str.clone() }
+    let auto_eff_mode = if voice_active && policy_str != "resident" { "auto-coexist" } else { "auto" }
     let gib = huiyu_control.GIB
+    let med_reserve = 1536u64 * 1024u64 * 1024u64
+    // In `max` mode, local voice is yielded before MOSS runs (~2 GiB reclaimed).
+    let max_eff_free_bytes: Option<u64> = if voice_active {
+        match eff_free_bytes {
+            .Some(f) => {
+                let sum = f + 2u64 * gib
+                match dev.total_vram {
+                    .Some(t) => .Some(if sum > t { t } else { sum })
+                    .None => .Some(sum)
+                }
+            }
+            .None => .None
+        }
+    } else {
+        eff_free_bytes
+    }
     let tiers = MossTierMapWire {
-        auto: fit_moss_tier_wire(supports_gpu_mem, is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, gib),
-        max: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "resident", dev.total_vram, eff_free_bytes, gib),
-        eco: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "offload", dev.total_vram, eff_free_bytes, gib),
+        auto: fit_moss_tier_wire(tier_backend, auto_eff_mode, dev.total_vram, eff_free_bytes, gib),
+        max: fit_moss_tier_wire(tier_backend, "max", dev.total_vram, max_eff_free_bytes, gib),
+        eco: fit_moss_tier_wire(tier_backend, "eco", dev.total_vram, eff_free_bytes, gib),
+    }
+    let medium_tiers = MossTierMapWire {
+        auto: fit_moss_tier_wire(tier_backend, auto_eff_mode, dev.total_vram, eff_free_bytes, med_reserve),
+        max: fit_moss_tier_wire(tier_backend, "max", dev.total_vram, max_eff_free_bytes, med_reserve),
+        eco: fit_moss_tier_wire(tier_backend, "eco", dev.total_vram, eff_free_bytes, med_reserve),
     }
     let large_tiers = MossTierMapWire {
-        auto: fit_moss_tier_wire(supports_gpu_mem, is_cuda, auto_eff_policy, dev.total_vram, eff_free_bytes, 2u64 * gib),
-        max: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "resident", dev.total_vram, eff_free_bytes, 2u64 * gib),
-        eco: fit_moss_tier_wire(supports_gpu_mem, is_cuda, "offload", dev.total_vram, eff_free_bytes, 2u64 * gib),
+        auto: fit_moss_tier_wire(tier_backend, auto_eff_mode, dev.total_vram, eff_free_bytes, 2u64 * gib),
+        max: fit_moss_tier_wire(tier_backend, "max", dev.total_vram, max_eff_free_bytes, 2u64 * gib),
+        eco: fit_moss_tier_wire(tier_backend, "eco", dev.total_vram, eff_free_bytes, 2u64 * gib),
+    }
+    let active_tier: Option<MossTierWire> = match usage.active_tier {
+        .Some(d) => .Some(moss_tier_decision_to_wire(d))
+        .None => .None
     }
     MossRuntimeWire {
         total_vram_mib: total_mib,
         free_vram_mib: free_mib,
         effective_free_vram_mib: eff_free_mib,
-        gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64 || sd_busy,
-        moss_warm,
+        gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64 || usage.busy,
+        moss_warm: usage.moss_warm,
         memory_policy: policy_str,
         voice_active,
         tiers,
+        medium_tiers: .Some(medium_tiers),
         large_tiers,
+        active_tier,
     }
 }
 

@@ -38,7 +38,9 @@ function parseMossRuntime(raw: unknown): MossRuntimeStatus | null {
     memoryPolicy: typeof r.memoryPolicy === 'string' ? r.memoryPolicy : 'offload',
     voiceActive: r.voiceActive === true,
     tiers,
+    mediumTiers: parseMossTierMap(r.mediumTiers),
     largeTiers,
+    activeTier: parseMossTier(r.activeTier),
   }
 }
 

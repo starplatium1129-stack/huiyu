@@ -22,6 +22,7 @@ pub extern service GpuNative {
         pci_cap: i32,
     ) -> i32 = "huiyu_gpu_cuda_probe"
     fn cuda_free_vram(ordinal: i32, @ptr mut out2: [u64]) -> i32 = "huiyu_gpu_cuda_free_vram"
+    fn cuda_process_vram(ordinal: i32, pid: u32, @ptr mut out_bytes: [u64]) -> i32 = "huiyu_gpu_cuda_process_vram"
     fn vulkan_probe(
         ordinal: i32,
         @ptr mut out_u64_4: [u64],
@@ -187,6 +188,7 @@ pub service GpuRuntime {
     fn host_memory() -> Option<huiyu_control.HostMemorySnapshot>
     fn cuda_probe(ordinal: i32) -> GpuDeviceSnapshot
     fn cuda_free_vram(ordinal: i32) -> Option<(u64, u64)>
+    fn cuda_process_vram(ordinal: i32, pid: u32) -> Option<u64>
     fn vulkan_probe(ordinal: i32) -> GpuDeviceSnapshot
     fn vulkan_free_vram(ordinal: i32) -> Option<(u64, u64)>
     fn acquire_lease(consumer: huiyu_control.VramConsumer, reserved_bytes: u64) -> VramLease fails { GpuError }
@@ -330,6 +332,18 @@ pub layer GpuRuntime.Native: GpuRuntime needs { GpuNative } {
             return .None
         }
         .Some((out[0], out[1]))
+    }
+
+    fn cuda_process_vram(ordinal: i32, pid: u32) -> Option<u64> {
+        if pid == 0u32 {
+            return .None
+        }
+        let out: [u64; 1] = [0u64]
+        let rc = GpuNative.cuda_process_vram(ordinal, pid, mut out)
+        if rc != 0i32 || out[0] == 0u64 {
+            return .None
+        }
+        .Some(out[0])
     }
 
     fn vulkan_probe(ordinal: i32) -> GpuDeviceSnapshot {

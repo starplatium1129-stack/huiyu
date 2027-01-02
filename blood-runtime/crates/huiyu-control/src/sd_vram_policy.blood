@@ -45,8 +45,11 @@ pub fn anima_minimum_vram_bytes(model_id: str, arch: str, diff_bytes: u64, int8_
 }
 
 pub fn moss_activation_reserve_bytes(w: u32, h: u32) -> u64 {
-    if w.to_u64() * h.to_u64() > (1536u64 * 1024u64) {
+    let px = w.to_u64() * h.to_u64()
+    if px > (1280u64 * 1280u64) {
         2u64 * GIB
+    } else if px > (1536u64 * 1024u64) {
+        1536u64 * 1024u64 * 1024u64
     } else {
         GIB
     }
@@ -133,6 +136,105 @@ pub fn compute_resident_vram_policy(model_id: str, max_vram: str, params_backend
         return (reclaim, ttl_ns)
     }
     (0u64, 0u64)
+}
+
+/// Estimates reclaimable VRAM held by any resident SD/MOSS/Anima/Qwen worker when live
+/// per-PID NVML memory is unavailable (e.g. Vulkan or older WDDM drivers).
+pub fn estimate_resident_session_vram_bytes(model_id: str, max_vram: str, params_backend: str) -> u64 {
+    if model_id.is_empty() {
+        return 0u64
+    }
+    if model_id.starts_with("moss-") {
+        if max_vram.is_empty() && params_backend != "cpu" {
+            return 14u64 * GIB
+        }
+        let parsed_gib = parse_max_vram_gib(max_vram, 8u64)
+        return (if parsed_gib < 6u64 { 6u64 } else { parsed_gib }) * GIB
+    }
+    if max_vram.is_empty() && params_backend != "cpu" {
+        return if model_id.contains("2.9b") { 10u64 * GIB } else { 8u64 * GIB }
+    }
+    let parsed_gib = parse_max_vram_gib(max_vram, 6u64)
+    (if parsed_gib < 4u64 { 4u64 } else { parsed_gib }) * GIB
+}
+
+@derive(Eq, Show)
+pub struct MossTierDecision {
+    pub tier: str
+    pub budget_gib: u64
+    pub ada_kernels: bool
+}
+
+/// Single source of truth classifying an actual MOSS placement (`eager_load`, `max_vram`,
+/// `params_backend`) into the UI/runtime tier (`resident`, `staged`, `compact`, `disk`)
+/// and whether CUDA Ada kernels remain active.
+pub fn classify_moss_placement(
+    eager_load: bool,
+    max_vram: str,
+    params_backend: str,
+    backend: str,
+) -> MossTierDecision {
+    let is_cuda = normalize_vram_backend(backend).starts_with("cuda")
+    if eager_load {
+        return MossTierDecision {
+            tier: "resident",
+            budget_gib: 14u64,
+            ada_kernels: is_cuda,
+        }
+    }
+    if params_backend == "disk" {
+        let budget = parse_max_vram_gib(max_vram, 8u64)
+        return MossTierDecision {
+            tier: "disk",
+            budget_gib: budget,
+            ada_kernels: false,
+        }
+    }
+    let budget = parse_max_vram_gib(max_vram, 8u64)
+    if budget <= 6u64 {
+        return MossTierDecision {
+            tier: "compact",
+            budget_gib: 6u64,
+            ada_kernels: is_cuda,
+        }
+    }
+    MossTierDecision {
+        tier: "staged",
+        budget_gib: budget,
+        ada_kernels: is_cuda,
+    }
+}
+
+/// Predicts the exact MOSS tier using the same placement algorithm as actual job dispatch.
+pub fn fit_moss_tier(
+    backend: str,
+    moss_memory_mode: str,
+    total_bytes: Option<u64>,
+    available_bytes: Option<u64>,
+    reserve_bytes: u64,
+) -> MossTierDecision {
+    if total_bytes.is_none() {
+        return MossTierDecision {
+            tier: "disk",
+            budget_gib: 6u64,
+            ada_kernels: false,
+        }
+    }
+    let norm_be = normalize_vram_backend(backend)
+    let plan = plan_sd_memory_placement(SdPlacementRequest {
+        family: "moss-image",
+        model_id: "moss-miaomiao-base-v1.1-sdcpp",
+        architecture: "moss-image",
+        diff_bytes: 5_000_000_000u64,
+        int8_fused: false,
+        spec_vram_budget_gib: 12u64,
+        moss_memory_mode: moss_memory_mode.clone(),
+        total_vram_bytes: total_bytes,
+        available_vram_bytes: available_bytes,
+        reserve_bytes,
+        backend: norm_be.clone(),
+    })
+    classify_moss_placement(plan.eager_load, plan.max_vram, plan.params_backend, norm_be)
 }
 
 @derive(Eq, Show)
@@ -229,9 +331,10 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
             }
         }
 
-        let free_gib = if avail_vram > req.reserve_bytes { (avail_vram - req.reserve_bytes) / GIB } else { 0u64 }
-        let allow_resident = is_16g_class && req.moss_memory_mode != "eco"
-        if allow_resident && free_gib >= 14u64 {
+        let mib: u64 = 1024u64 * 1024u64
+        let avail_after_mib = if avail_vram > req.reserve_bytes { (avail_vram - req.reserve_bytes) / mib } else { 0u64 }
+        let allow_resident = is_16g_class && req.moss_memory_mode != "eco" && req.moss_memory_mode != "auto-coexist"
+        if allow_resident && avail_after_mib >= 14u64 * 1024u64 {
             return SdPlacementPlan {
                 eager_load: true,
                 max_vram: "",
@@ -239,8 +342,11 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
                 disable_prefetch: false,
             }
         }
-        if is_12g_class && free_gib >= default_staged_gib {
-            let budget = if staged_ceiling_gib < free_gib { staged_ceiling_gib } else { free_gib }
+        // Allow 256 MiB rounding margin so 7.8-7.9 GiB after reserve is not truncated to 7 GiB -> compact 6G.
+        if is_12g_class && avail_after_mib >= (default_staged_gib * 1024u64 - 256u64) {
+            let rounded_gib = (avail_after_mib + 256u64) / 1024u64
+            let floored = if rounded_gib < default_staged_gib { default_staged_gib } else { rounded_gib }
+            let budget = if staged_ceiling_gib < floored { staged_ceiling_gib } else { floored }
             return SdPlacementPlan {
                 eager_load: false,
                 max_vram: "${be}=${budget}",
@@ -248,7 +354,7 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
                 disable_prefetch: false,
             }
         }
-        if is_8g_class && free_gib >= 6u64 {
+        if is_8g_class && avail_after_mib >= (6u64 * 1024u64 - 256u64) {
             return SdPlacementPlan {
                 eager_load: false,
                 max_vram: "${be}=6",
@@ -256,6 +362,7 @@ pub fn plan_sd_memory_placement(req: SdPlacementRequest) -> SdPlacementPlan {
                 disable_prefetch: false,
             }
         }
+        let free_gib = avail_after_mib / 1024u64
         let clamped_disk = if free_gib < 1u64 {
             1u64
         } else if free_gib < default_staged_gib {
@@ -417,9 +524,38 @@ test "sd_memory_placement_covers_8gb_and_16gb_cards" {
     assert is_recoverable_worker_crash("worker pipe disconnected mid-render")
     assert !is_recoverable_worker_crash("invalid sampler name")
 
-    // MOSS activation reserve matches Rust moss_memory.rs
+    // MOSS activation reserve scales smoothly: 1 GiB (<=1536x1024), 1.5 GiB (1280x1280), 2 GiB (>1280x1280)
     assert moss_activation_reserve_bytes(768u32, 1280u32) == GIB
-    assert moss_activation_reserve_bytes(1280u32, 1280u32) == 2u64 * GIB
+    assert moss_activation_reserve_bytes(1280u32, 1280u32) == 1536u64 * 1024u64 * 1024u64
+    assert moss_activation_reserve_bytes(1536u32, 1536u32) == 2u64 * GIB
+
+    // 1280x1280 with 9.4 GiB free (7.9 GiB after 1.5 GiB reserve) stays in staged 8G instead of truncating to 6G
+    let t1280 = fit_moss_tier(
+        "cuda0",
+        "auto",
+        .Some(16u64 * GIB),
+        .Some(9u64 * GIB + 410u64 * 1024u64 * 1024u64),
+        moss_activation_reserve_bytes(1280u32, 1280u32),
+    )
+    assert t1280.tier == "staged"
+    assert t1280.budget_gib == 8u64
+    assert t1280.ada_kernels
+
+    // Compact 6G on CUDA still keeps Ada kernels enabled
+    let t_compact = fit_moss_tier(
+        "cuda0",
+        "auto",
+        .Some(16u64 * GIB),
+        .Some(8u64 * GIB),
+        moss_activation_reserve_bytes(1280u32, 1280u32),
+    )
+    assert t_compact.tier == "compact"
+    assert t_compact.budget_gib == 6u64
+    assert t_compact.ada_kernels
+
+    // Reclaimable session VRAM estimates cover non-MOSS resident workers too
+    assert estimate_resident_session_vram_bytes("anima-miaomiao-v1.6", "", "") == 8u64 * GIB
+    assert estimate_resident_session_vram_bytes("moss-miaomiao-realskin-v1.0-sdcpp", "cuda0=6", "") == 6u64 * GIB
 
     // Nominal 16 GB GPU (reports ~15.9 GiB, integer vram_gib == 15) with 15.2 GiB free -> full resident eager_load!
     let gib159 = 15u64 * GIB + 900u64 * 1024u64 * 1024u64

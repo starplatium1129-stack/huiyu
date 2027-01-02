@@ -135,6 +135,17 @@ pub struct SdJobWire {
     pub queue_position: u64 = 0u64
     pub oom_retried: bool = false
     pub preview_version: str = ""
+    pub moss_tier: str = ""
+    pub moss_budget_gib: u64 = 0u64
+    pub moss_ada_kernels: bool = false
+}
+
+@derive(Eq, Show)
+pub struct MossVramUsageSnapshot {
+    pub moss_warm: bool
+    pub reclaimable_bytes: u64
+    pub busy: bool
+    pub active_tier: Option<huiyu_control.MossTierDecision>
 }
 
 @derive(std.Json, Eq, Show)
@@ -240,6 +251,7 @@ priv struct QueuedSdJob {
     pub hires_plan: Option<HiresPlan>
     pub rcas_strength: f32
     pub check_moss: bool
+    pub moss_memory_mode: str = "auto"
 }
 
 priv linear struct ActiveSdJob {
@@ -334,6 +346,8 @@ priv linear struct SdRenderStore {
     pub last_pressure_check_ns: u64
     pub resident_reclaimable_bytes: u64
     pub resident_idle_ttl_ns: u64
+    pub resident_estimated_vram_bytes: u64
+    pub resident_moss_tier: Option<huiyu_control.MossTierDecision>
 }
 
 @overflow(wrap)
@@ -505,6 +519,7 @@ priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.Gp
         active, active_dgl, active_pixel_up, pending_queue: _, queue_paused: _, sd_cpp_loads: _, last_wait_ms: _, last_run_ms: _,
         finished: _, images: _, image_meta: _, previews: _, preview_jpegs: _, image_order: _, next_seq: _,
         last_used_ns: _, last_pressure_check_ns: _, resident_reclaimable_bytes: _, resident_idle_ttl_ns: _,
+        resident_estimated_vram_bytes: _, resident_moss_tier: _,
     } = store
     match active_pixel_up {
         .Some(p) => {
@@ -579,7 +594,49 @@ priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>>
         last_pressure_check_ns: 0u64,
         resident_reclaimable_bytes: 0u64,
         resident_idle_ttl_ns: 0u64,
+        resident_estimated_vram_bytes: 0u64,
+        resident_moss_tier: .None,
     })
+}
+
+priv fn moss_tier_for_session(
+    family: str,
+    cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig,
+) -> Option<huiyu_control.MossTierDecision> {
+    if family != "moss-image" {
+        return .None
+    }
+    .Some(huiyu_control.classify_moss_placement(cfg.eager_load, cfg.max_vram, cfg.params_backend, cfg.backend))
+}
+
+priv fn moss_tier_rank(tier: str) -> u64 {
+    if tier == "resident" {
+        4u64
+    } else if tier == "staged" {
+        3u64
+    } else if tier == "compact" {
+        2u64
+    } else {
+        1u64
+    }
+}
+
+priv fn moss_warm_tier_reusable(
+    loaded: Option<huiyu_control.MossTierDecision>,
+    req_cfg: huiyu_sd_cpp_ffi.AsyncSessionConfig,
+    req_mode: str,
+) -> bool {
+    let .Some(cur) = loaded else { return false }
+    if req_mode == "eco" && cur.tier == "resident" {
+        return false
+    }
+    let want = huiyu_control.classify_moss_placement(req_cfg.eager_load, req_cfg.max_vram, req_cfg.params_backend, req_cfg.backend)
+    let cur_rank = moss_tier_rank(cur.tier)
+    let want_rank = moss_tier_rank(want.tier)
+    if cur_rank > want_rank {
+        return true
+    }
+    cur_rank == want_rank && cur.budget_gib >= want.budget_gib
 }
 
 priv fn reset_resident_session_locked(mut st: SdRenderStore) needs { huiyu_sd_cpp_ffi.SdRuntime } {
@@ -596,6 +653,8 @@ priv fn reset_resident_session_locked(mut st: SdRenderStore) needs { huiyu_sd_cp
     st.cond_cache = Vec.new<str>()
     st.resident_reclaimable_bytes = 0u64
     st.resident_idle_ttl_ns = 0u64
+    st.resident_estimated_vram_bytes = 0u64
+    st.resident_moss_tier = .None
 }
 
 priv fn release_sd_render_shared(

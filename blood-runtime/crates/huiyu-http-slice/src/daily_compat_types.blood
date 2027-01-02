@@ -237,7 +237,9 @@ pub struct MossRuntimeWire {
     pub memory_policy: str
     pub voice_active: bool
     pub tiers: MossTierMapWire
+    pub medium_tiers: Option<MossTierMapWire> = .None
     pub large_tiers: MossTierMapWire
+    pub active_tier: Option<MossTierWire> = .None
 }
 
 @derive(std.Json, Eq, Show)

@@ -230,6 +230,7 @@ pub service SdRuntime {
     fn read_pixels_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
     fn read_preview_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
     fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool
+    fn worker_pid_async(s: SdAsyncSession) -> u32
     fn close_async(move s: SdAsyncSession)
     fn open_upscaler(cfg: UpscaleConfig) -> SdUpscaler fails { SdError }
     fn run_upscaler(u: SdUpscaler, rgb_in: [u8], width: u32, height: u32) -> UpscaleRgbOutput fails { SdError }
@@ -449,6 +450,10 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
 
     fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool {
         SdCppNative.async_wait_done(s.raw, timeout_ms) == 0i32
+    }
+
+    fn worker_pid_async(s: SdAsyncSession) -> u32 {
+        SdCppNative.async_worker_pid(s.raw)
     }
 
     fn close_async(move s: SdAsyncSession) {

@@ -648,7 +648,15 @@ priv fn sync_active_tasks_and_batches(
                         }
                         .None => (0u64, "")
                     }
-                    "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":[{\"alias\":\"task-${b.task_id}-0\",\"sha256\":${std.json.encode(sha_hex)},\"bytes\":${bytes_len},\"mime\":\"image/png\",\"index\":0}],\"liveProgress\":null}"
+                    let native_rt_meta = match wire_opt {
+                        .Some(w) => if !w.moss_tier.is_empty() {
+                            ",\"metadata\":{\"nativeRuntime\":{\"mossWeightPlacement\":${std.json.encode(w.moss_tier)},\"vramBudgetGiB\":${w.moss_budget_gib},\"mossAdaKernels\":${w.moss_ada_kernels}}}"
+                        } else {
+                            ""
+                        }
+                        .None => ""
+                    }
+                    "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":[{\"alias\":\"task-${b.task_id}-0\",\"sha256\":${std.json.encode(sha_hex)},\"bytes\":${bytes_len},\"mime\":\"image/png\",\"index\":0}],\"liveProgress\":null${native_rt_meta}}"
                 } else if timed_out {
                     "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"TASK_TIMED_OUT\",\"liveProgress\":null}"
                 } else if next_status == "failed" {

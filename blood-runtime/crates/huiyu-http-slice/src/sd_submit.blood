@@ -492,14 +492,35 @@ priv fn sd_submit_impl(
     }
 
     // Strict ModelSpec & weight resolution (ZERO silent fallback to default_anima_8step!)
-    // Always include currently resident reclaimable VRAM (even when `rid == req.model_id`) so
-    // an already-resident MOSS session does not misread its own footprint as low free VRAM!
-    let reclaimable_now = std.sync.Shared.with_mutex(state) { st =>
-        match st.resident_model_id {
-            .Some(_) => st.resident_reclaimable_bytes
-            .None => 0u64
+    // Always include currently resident reclaimable VRAM (MOSS, Anima, Qwen, upscaler, and
+    // live NVML PID usage) so our own resident worker is never misread as low free VRAM!
+    let (est_reclaim_now, upscaler_reclaim_now, worker_pid_now) = std.sync.Shared.with_mutex(state) { st =>
+        let has_sess = st.session.is_some()
+        let pid: u32 = match st.session {
+            .Some(sess) => huiyu_sd_cpp_ffi.SdRuntime.worker_pid_async(sess)
+            .None => 0u32
         }
+        let est: u64 = if has_sess {
+            if st.resident_estimated_vram_bytes > 0u64 {
+                st.resident_estimated_vram_bytes
+            } else if st.resident_reclaimable_bytes > 0u64 {
+                st.resident_reclaimable_bytes
+            } else {
+                6u64 * huiyu_control.GIB
+            }
+        } else {
+            0u64
+        }
+        let up: u64 = if st.upscaler.is_some() { huiyu_control.GIB } else { 0u64 }
+        (est, up, pid)
     }
+    let live_pid_now = if worker_pid_now > 0u32 {
+        huiyu_gpu_ffi.GpuRuntime.cuda_process_vram(0i32, worker_pid_now) ?? 0u64
+    } else {
+        0u64
+    }
+    let session_reclaim_now = if live_pid_now > est_reclaim_now { live_pid_now } else { est_reclaim_now }
+    let reclaimable_now = session_reclaim_now + upscaler_reclaim_now
     let avail_vram_opt: Option<u64> = match dev.free_vram {
         .Some(f) => {
             let sum = f + reclaimable_now
@@ -802,6 +823,7 @@ priv fn sd_submit_impl(
             hires_plan,
             rcas_strength,
             check_moss: is_moss,
+            moss_memory_mode: req.moss_memory_mode.clone(),
         }
         if st.active.is_none() && st.active_dgl.is_none() && st.active_pixel_up.is_none() && !st.queue_paused && st.pending_queue.is_empty() {
             let err_ev = start_queued_job_locked(mut st, move queued, now_ns)
