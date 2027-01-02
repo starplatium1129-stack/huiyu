@@ -1,0 +1,48 @@
+namespace huiyu_workspace_core
+
+priv fn sample_artwork_json() -> str {
+    "{\"id\":\"art-2026-0001\",\"projectId\":\"proj-main\",\"title\":\"Starlight Shrine Maiden\",\"name\":\"shrine_01\",\"status\":\"ready\",\"width\":832,\"height\":1216,\"seed\":1698394529,\"steps\":8,\"cfg\":4.5,\"sampler\":\"euler\",\"scheduler\":\"sgm_uniform\",\"checkpoint\":\"anima-preview2-fp8.safetensors\",\"model\":\"anima\",\"modelId\":\"anima-v2\",\"characterName\":\"Nene\",\"characterId\":\"char-nene\",\"positivePrompt\":\"masterpiece, best quality, anime girl in twilight shrine, lantern glow, drifting sakura petals, intricate kimono\",\"negativePrompt\":\"lowres, bad anatomy, watermark, blurry\",\"notes\":\"final pass for cover art\",\"memo\":\"keep warm highlights\",\"tags\":[\"anime\",\"shrine\",\"night\",\"sakura\"],\"collectionTags\":[\"favorites\",\"cover\"],\"userTags\":[\"lighting\"],\"legacyUnknown\":{\"v\":1,\"flags\":[true,false,null]},\"recipe\":{\"prompt\":\"twilight shrine lantern\",\"model\":\"anima-v2\",\"characterName\":\"Nene\",\"steps\":8},\"metadata\":{\"title\":\"Cover Draft\",\"notes\":\"exported from studio\",\"extraBlob\":\"0123456789abcdef0123456789abcdef\"}}"
+}
+
+pub fn bench_extract_raw_field_batch(mut b: std.perf.Bencher) -> u64 {
+    let raw = sample_artwork_json()
+    let keys: [str; 8] = [
+        "id",
+        "title",
+        "checkpoint",
+        "characterId",
+        "positivePrompt",
+        "tags",
+        "recipe",
+        "metadata",
+    ]
+    let acc: u64 = 0u64
+    while b.step() {
+        for i in 0u64..8u64 {
+            let v = extract_raw_field(raw, keys[i]) ?? ""
+            acc = acc.wrapping_add(v.len())
+        }
+    }
+    acc
+}
+
+pub fn bench_build_artwork_search_text(mut b: std.perf.Bencher) -> u64 {
+    let raw = sample_artwork_json()
+    let acc: u64 = 0u64
+    while b.step() {
+        let out = build_artwork_search_text(raw)
+        acc = acc.wrapping_add(out.len())
+    }
+    acc
+}
+
+pub fn bench_merge_json_objects(mut b: std.perf.Bencher) -> u64 {
+    let base = sample_artwork_json()
+    let patch = "{\"title\":\"Starlight Shrine Maiden (Final)\",\"notes\":\"approved\",\"memo\":null,\"recipe\":{\"steps\":12,\"cfg\":5.0}}"
+    let acc: u64 = 0u64
+    while b.step() {
+        let out = merge_json_objects(base, patch, true)
+        acc = acc.wrapping_add(out.len())
+    }
+    acc
+}

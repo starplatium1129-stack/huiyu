@@ -3,9 +3,12 @@ namespace huiyu_workspace_core
 // Pure zero-DOM lossless JSON object utilities for workspace artworks, settings, and tasks.
 // Preserves all unknown and legacy fields byte-for-byte on merge/patch without dropping keys.
 
+@inline
+@overflow(wrap)
 priv fn skip_ws(bs: [u8], start: u64) -> u64 {
     let i = start
-    while i < bs.len() {
+    let n = bs.len()
+    while i < n {
         let b = bs[i]
         if b == ' ' || b == '\t' || b == '\r' || b == '\n' {
             i += 1u64
@@ -16,13 +19,81 @@ priv fn skip_ws(bs: [u8], start: u64) -> u64 {
     i
 }
 
-priv fn skip_json_string(bs: [u8], start: u64) -> Option<u64> {
-    if start >= bs.len() || bs[start] != '"' { return .None }
+/// Scans a JSON string starting at `start` (`bs[start] == '"'`).
+/// Returns `(end_index_exclusive, needs_json_decode)` where `needs_json_decode` is true
+/// if any backslash escape or raw control byte (`< 0x20`) was seen inside the string.
+@overflow(wrap)
+priv fn skip_json_string_info(bs: [u8], start: u64) -> Option<(u64, bool)> {
+    let n = bs.len()
+    if start >= n || bs[start] != '"' { return .None }
     let i = start + 1u64
-    while i < bs.len() {
+    let needs_decode = false
+    let q_v = std.simd.u8x32.splat('"')
+    let bs_v = std.simd.u8x32.splat('\\')
+    let ctrl_v = std.simd.u8x32.splat(0x20u8)
+    while i + 32u64 <= n {
+        let v = std.simd.u8x32.load_slice(bs, i)
+        let stop = std.simd.boolx32.bitmask((v == q_v) | (v == bs_v))
+        let has_ctrl = std.simd.boolx32.bitmask(v < ctrl_v)
+        if stop == 0u32 {
+            if has_ctrl != 0u32 { needs_decode = true }
+            i += 32u64
+            continue
+        }
+        let tz = std.u32.trailing_zeros(stop).to_u64()
+        if has_ctrl != 0u32 && std.u32.trailing_zeros(has_ctrl).to_u64() < tz {
+            needs_decode = true
+        }
+        i += tz
+        if bs[i] == '"' {
+            return .Some((i + 1u64, needs_decode))
+        }
+        // Backslash escape
+        needs_decode = true
+        if i + 1u64 >= n { return .None }
+        i += 2u64
+    }
+    while i < n {
         let b = bs[i]
         if b == '\\' {
-            if i + 1u64 >= bs.len() { return .None }
+            needs_decode = true
+            if i + 1u64 >= n { return .None }
+            i += 2u64
+        } else if b == '"' {
+            return .Some((i + 1u64, needs_decode))
+        } else {
+            if b < 0x20u8 { needs_decode = true }
+            i += 1u64
+        }
+    }
+    .None
+}
+
+@overflow(wrap)
+priv fn skip_json_string(bs: [u8], start: u64) -> Option<u64> {
+    let n = bs.len()
+    if start >= n || bs[start] != '"' { return .None }
+    let i = start + 1u64
+    let q_v = std.simd.u8x32.splat('"')
+    let bs_v = std.simd.u8x32.splat('\\')
+    while i + 32u64 <= n {
+        let v = std.simd.u8x32.load_slice(bs, i)
+        let stop = std.simd.boolx32.bitmask((v == q_v) | (v == bs_v))
+        if stop == 0u32 {
+            i += 32u64
+            continue
+        }
+        i += std.u32.trailing_zeros(stop).to_u64()
+        if bs[i] == '"' {
+            return .Some(i + 1u64)
+        }
+        if i + 1u64 >= n { return .None }
+        i += 2u64
+    }
+    while i < n {
+        let b = bs[i]
+        if b == '\\' {
+            if i + 1u64 >= n { return .None }
             i += 2u64
         } else if b == '"' {
             return .Some(i + 1u64)
@@ -33,9 +104,11 @@ priv fn skip_json_string(bs: [u8], start: u64) -> Option<u64> {
     .None
 }
 
+@overflow(wrap)
 priv fn skip_json_value(bs: [u8], start: u64) -> Option<u64> {
+    let n = bs.len()
     let i = skip_ws(bs, start)
-    if i >= bs.len() { return .None }
+    if i >= n { return .None }
     let b = bs[i]
     if b == '"' {
         return skip_json_string(bs, i)
@@ -43,7 +116,23 @@ priv fn skip_json_value(bs: [u8], start: u64) -> Option<u64> {
     if b == '{' || b == '[' {
         let depth: u64 = 1u64
         let j = i + 1u64
-        while j < bs.len() && depth > 0u64 {
+        let q_v = std.simd.u8x32.splat('"')
+        let lo_v = std.simd.u8x32.splat('{')
+        let rc_v = std.simd.u8x32.splat('}')
+        let lb_v = std.simd.u8x32.splat('[')
+        let rb_v = std.simd.u8x32.splat(']')
+        while j < n && depth > 0u64 {
+            while j + 32u64 <= n {
+                let v = std.simd.u8x32.load_slice(bs, j)
+                let m = std.simd.boolx32.bitmask((v == q_v) | (v == lo_v) | (v == rc_v) | (v == lb_v) | (v == rb_v))
+                if m == 0u32 {
+                    j += 32u64
+                } else {
+                    j += std.u32.trailing_zeros(m).to_u64()
+                    break
+                }
+            }
+            if j >= n { break }
             let c = bs[j]
             if c == '"' {
                 let .Some(next) = skip_json_string(bs, j) else { return .None }
@@ -61,7 +150,7 @@ priv fn skip_json_value(bs: [u8], start: u64) -> Option<u64> {
         return if depth == 0u64 { .Some(j) } else { .None }
     }
     let j = i
-    while j < bs.len() {
+    while j < n {
         let c = bs[j]
         if c == ',' || c == '}' || c == ']' || c == ' ' || c == '\t' || c == '\r' || c == '\n' {
             break
@@ -71,6 +160,58 @@ priv fn skip_json_value(bs: [u8], start: u64) -> Option<u64> {
     if j > i { .Some(j) } else { .None }
 }
 
+@inline
+@overflow(wrap)
+priv fn slice_eq_bytes(bs: [u8], start: u64, len: u64, target: [u8]) -> bool {
+    if len != target.len() { return false }
+    for k in 0u64..len {
+        if bs[start + k] != target[k] { return false }
+    }
+    true
+}
+
+@inline
+@overflow(wrap)
+priv fn key_matches(
+    obj_json: str,
+    bs: [u8],
+    key_start: u64,
+    key_end: u64,
+    needs_decode: bool,
+    target_key: str,
+    target_bs: [u8],
+) -> Option<bool> {
+    if !needs_decode {
+        let inner_len = key_end - key_start - 2u64
+        return .Some(slice_eq_bytes(bs, key_start + 1u64, inner_len, target_bs))
+    }
+    let key_raw = obj_json[key_start..key_end].clone()
+    try {
+        .Some(std.json.decode<str>(key_raw)? == target_key)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+}
+
+priv fn push_json_key(mut out: std.bytes.Bytes, key: str) {
+    let bs = std.bytes.of_str(key)
+    let safe = for i in 0u64..bs.len() {
+        let b = bs[i]
+        if b == '"' || b == '\\' || b < 0x20u8 {
+            break false
+        }
+    } else {
+        true
+    }
+    if safe {
+        out.push_byte('"')
+        out.push_str(key)
+        out.push_byte('"')
+    } else {
+        out.push_str(std.json.encode(key))
+    }
+}
+
 @derive(Eq, Show)
 pub struct JsonFieldSlice {
     pub key: str
@@ -78,30 +219,38 @@ pub struct JsonFieldSlice {
 }
 
 /// Parses top-level fields of a JSON object into ordered `(key, raw_value)` slices.
+@overflow(wrap)
 pub fn parse_object_fields(obj_json: str) -> Option<Vec<JsonFieldSlice>> {
     let bs = std.bytes.of_str(obj_json)
+    let n = bs.len()
     let i = skip_ws(bs, 0u64)
-    if i >= bs.len() || bs[i] != '{' { return .None }
+    if i >= n || bs[i] != '{' { return .None }
     i += 1u64
     let out: Vec<JsonFieldSlice> = []
-    while i < bs.len() {
+    while i < n {
         i = skip_ws(bs, i)
-        if i >= bs.len() { return .None }
+        if i >= n { return .None }
         if bs[i] == '}' { return .Some(out) }
         if bs[i] == ',' {
             i += 1u64
             continue
         }
-        let .Some(key_end) = skip_json_string(bs, i) else { return .None }
-        let key_raw = obj_json[i..key_end].clone()
-        let key_opt: Option<str> = try {
-            .Some(std.json.decode<str>(key_raw)?)
-        } catch {
-            std.json.Bad { .. } => .None
+        let .Some(key_info) = skip_json_string_info(bs, i) else { return .None }
+        let key_end = key_info.0
+        let key = if !key_info.1 {
+            obj_json[i + 1u64..key_end - 1u64].clone()
+        } else {
+            let key_raw = obj_json[i..key_end].clone()
+            let key_opt: Option<str> = try {
+                .Some(std.json.decode<str>(key_raw)?)
+            } catch {
+                std.json.Bad { .. } => .None
+            }
+            let .Some(decoded_key) = key_opt else { return .None }
+            decoded_key
         }
-        let .Some(key) = key_opt else { return .None }
         i = skip_ws(bs, key_end)
-        if i >= bs.len() || bs[i] != ':' { return .None }
+        if i >= n || bs[i] != ':' { return .None }
         i = skip_ws(bs, i + 1u64)
         let .Some(val_end) = skip_json_value(bs, i) else { return .None }
         out.push(JsonFieldSlice {
@@ -113,24 +262,77 @@ pub fn parse_object_fields(obj_json: str) -> Option<Vec<JsonFieldSlice>> {
     .None
 }
 
-/// Extracts the exact raw JSON slice for a top-level key.
+/// Extracts the exact raw JSON slice for a top-level key in a single zero-allocation scan.
+@overflow(wrap)
 pub fn extract_raw_field(obj_json: str, target_key: str) -> Option<str> {
-    let .Some(fields) = parse_object_fields(obj_json) else { return .None }
-    for i in 0u64..fields.len() {
-        if fields[i].key == target_key {
-            return .Some(fields[i].raw_value.clone())
+    let bs = std.bytes.of_str(obj_json)
+    let n = bs.len()
+    let target_bs = std.bytes.of_str(target_key)
+    let i = skip_ws(bs, 0u64)
+    if i >= n || bs[i] != '{' { return .None }
+    i += 1u64
+    while i < n {
+        i = skip_ws(bs, i)
+        if i >= n { return .None }
+        if bs[i] == '}' { return .None }
+        if bs[i] == ',' {
+            i += 1u64
+            continue
         }
+        let .Some(key_info) = skip_json_string_info(bs, i) else { return .None }
+        let key_end = key_info.0
+        let .Some(matched) = key_matches(obj_json, bs, i, key_end, key_info.1, target_key, target_bs) else { return .None }
+        i = skip_ws(bs, key_end)
+        if i >= n || bs[i] != ':' { return .None }
+        i = skip_ws(bs, i + 1u64)
+        let .Some(val_end) = skip_json_value(bs, i) else { return .None }
+        if matched {
+            return .Some(obj_json[i..val_end].clone())
+        }
+        i = val_end
     }
     .None
 }
 
+@overflow(wrap)
 pub fn extract_str_field(obj_json: str, target_key: str) -> Option<str> {
-    let .Some(raw) = extract_raw_field(obj_json, target_key) else { return .None }
-    try {
-        .Some(std.json.decode<str>(raw)?)
-    } catch {
-        std.json.Bad { .. } => .None
+    let bs = std.bytes.of_str(obj_json)
+    let n = bs.len()
+    let target_bs = std.bytes.of_str(target_key)
+    let i = skip_ws(bs, 0u64)
+    if i >= n || bs[i] != '{' { return .None }
+    i += 1u64
+    while i < n {
+        i = skip_ws(bs, i)
+        if i >= n { return .None }
+        if bs[i] == '}' { return .None }
+        if bs[i] == ',' {
+            i += 1u64
+            continue
+        }
+        let .Some(key_info) = skip_json_string_info(bs, i) else { return .None }
+        let key_end = key_info.0
+        let .Some(matched) = key_matches(obj_json, bs, i, key_end, key_info.1, target_key, target_bs) else { return .None }
+        i = skip_ws(bs, key_end)
+        if i >= n || bs[i] != ':' { return .None }
+        i = skip_ws(bs, i + 1u64)
+        if matched {
+            if i >= n || bs[i] != '"' { return .None }
+            let .Some(val_info) = skip_json_string_info(bs, i) else { return .None }
+            if !val_info.1 {
+                return .Some(obj_json[i + 1u64..val_info.0 - 1u64].clone())
+            }
+            let raw = obj_json[i..val_info.0].clone()
+            return try {
+                .Some(std.json.decode<str>(raw)?)
+            } catch {
+                std.json.Bad { .. } => .None
+            }
+        }
+        let .Some(val_end) = skip_json_value(bs, i) else { return .None }
+        i = val_end
     }
+    .None
 }
 
 pub fn extract_bool_field(obj_json: str, target_key: str) -> Option<bool> {
@@ -206,7 +408,7 @@ pub fn merge_json_objects(base_json: str, patch_json: str, delete_nulls: bool) -
             .None => v.clone()
         }
         if emitted > 0u64 { out.push_byte(',') }
-        out.push_str(std.json.encode(k))
+        push_json_key(mut out, k)
         out.push_byte(':')
         out.push_str(final_v)
         emitted += 1u64
@@ -218,7 +420,7 @@ pub fn merge_json_objects(base_json: str, patch_json: str, delete_nulls: bool) -
         let pv = patch_fields[i].raw_value
         if delete_nulls && pv.trim() == "null" { continue }
         if emitted > 0u64 { out.push_byte(',') }
-        out.push_str(std.json.encode(k))
+        push_json_key(mut out, k)
         out.push_byte(':')
         out.push_str(pv)
         emitted += 1u64
@@ -228,76 +430,315 @@ pub fn merge_json_objects(base_json: str, patch_json: str, delete_nulls: bool) -
     try { out.to_str()? } catch { std.Malformed { .. } => base_json.clone() }
 }
 
-/// Builds a lowercased full-text search projection string from an artwork JSON body.
+@inline
+@overflow(wrap)
+priv fn push_trimmed_bytes(mut buf: std.bytes.Bytes, bs: [u8], start: u64, end: u64) {
+    let s = start
+    let e = end
+    while s < e {
+        let b = bs[s]
+        if b == ' ' || b == '\t' || b == '\r' || b == '\n' { s += 1u64 } else { break }
+    }
+    while e > s {
+        let b = bs[e - 1u64]
+        if b == ' ' || b == '\t' || b == '\r' || b == '\n' { e -= 1u64 } else { break }
+    }
+    if s >= e { return }
+    if !buf.is_empty() { buf.push_byte(' ') }
+    buf.push_bytes(bs[s..e])
+}
+
+@overflow(wrap)
+priv fn push_json_str_span(mut buf: std.bytes.Bytes, obj_json: str, bs: [u8], val_start: u64, val_end: u64) {
+    if val_start >= val_end || bs[val_start] != '"' { return }
+    let .Some(info) = skip_json_string_info(bs, val_start) else { return }
+    if !info.1 {
+        push_trimmed_bytes(mut buf, bs, val_start + 1u64, info.0 - 1u64)
+        return
+    }
+    let decoded: Option<str> = try {
+        .Some(std.json.decode<str>(obj_json[val_start..info.0].clone())?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    if decoded is .Some(v) {
+        let vbs = std.bytes.of_str(v)
+        push_trimmed_bytes(mut buf, vbs, 0u64, vbs.len())
+    }
+}
+
+@overflow(wrap)
+priv fn is_valid_str_array(bs: [u8], arr_start: u64, arr_end: u64) -> bool {
+    let i = skip_ws(bs, arr_start)
+    if i >= arr_end || bs[i] != '[' { return false }
+    i += 1u64
+    let expect_elem = true
+    let count: u64 = 0u64
+    while i < arr_end {
+        i = skip_ws(bs, i)
+        if i >= arr_end { return false }
+        if bs[i] == ']' {
+            return expect_elem == false || count == 0u64
+        }
+        if !expect_elem {
+            if bs[i] != ',' { return false }
+            i += 1u64
+            expect_elem = true
+            continue
+        }
+        if bs[i] != '"' { return false }
+        let .Some(next) = skip_json_string(bs, i) else { return false }
+        i = next
+        count += 1u64
+        expect_elem = false
+    }
+    false
+}
+
+@overflow(wrap)
+priv fn push_json_str_array_span(mut buf: std.bytes.Bytes, obj_json: str, bs: [u8], arr_start: u64, arr_end: u64) {
+    if !is_valid_str_array(bs, arr_start, arr_end) { return }
+    let i = skip_ws(bs, arr_start) + 1u64
+    while i < arr_end {
+        i = skip_ws(bs, i)
+        if i >= arr_end || bs[i] == ']' { return }
+        if bs[i] == ',' {
+            i += 1u64
+            continue
+        }
+        let .Some(info) = skip_json_string_info(bs, i) else { return }
+        if !info.1 {
+            push_trimmed_bytes(mut buf, bs, i + 1u64, info.0 - 1u64)
+        } else {
+            let decoded: Option<str> = try {
+                .Some(std.json.decode<str>(obj_json[i..info.0].clone())?)
+            } catch {
+                std.json.Bad { .. } => .None
+            }
+            if decoded is .Some(v) {
+                let vbs = std.bytes.of_str(v)
+                push_trimmed_bytes(mut buf, vbs, 0u64, vbs.len())
+            }
+        }
+        i = info.0
+    }
+}
+
+@overflow(wrap)
+priv fn match_search_key_slot(
+    obj_json: str,
+    bs: [u8],
+    key_start: u64,
+    key_end: u64,
+    needs_decode: bool,
+    max_slots: u64,
+) -> Option<u64> {
+    if !needs_decode {
+        let start = key_start + 1u64
+        let len = key_end - key_start - 2u64
+        if len == 4u64 {
+            if slice_eq_bytes(bs, start, len, std.bytes.of_str("name")) { return .Some(1u64) }
+            if max_slots > 11u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("memo")) { return .Some(11u64) }
+            if max_slots > 12u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("tags")) { return .Some(12u64) }
+            return .None
+        }
+        if len == 5u64 {
+            if slice_eq_bytes(bs, start, len, std.bytes.of_str("title")) { return .Some(0u64) }
+            if max_slots > 7u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("model")) { return .Some(7u64) }
+            if max_slots > 10u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("notes")) { return .Some(10u64) }
+            return .None
+        }
+        if len == 6u64 {
+            if slice_eq_bytes(bs, start, len, std.bytes.of_str("prompt")) { return .Some(2u64) }
+            if max_slots > 15u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("recipe")) { return .Some(15u64) }
+            return .None
+        }
+        if len == 7u64 {
+            if max_slots > 8u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("modelId")) { return .Some(8u64) }
+            return .None
+        }
+        if len == 8u64 {
+            if max_slots > 14u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("userTags")) { return .Some(14u64) }
+            if max_slots > 16u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("metadata")) { return .Some(16u64) }
+            return .None
+        }
+        if len == 10u64 {
+            if max_slots > 9u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("checkpoint")) { return .Some(9u64) }
+            return .None
+        }
+        if len == 11u64 {
+            if max_slots > 6u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("characterId")) { return .Some(6u64) }
+            return .None
+        }
+        if len == 13u64 {
+            if slice_eq_bytes(bs, start, len, std.bytes.of_str("characterName")) { return .Some(5u64) }
+            return .None
+        }
+        if len == 14u64 {
+            if slice_eq_bytes(bs, start, len, std.bytes.of_str("positivePrompt")) { return .Some(3u64) }
+            if slice_eq_bytes(bs, start, len, std.bytes.of_str("negativePrompt")) { return .Some(4u64) }
+            if max_slots > 13u64 && slice_eq_bytes(bs, start, len, std.bytes.of_str("collectionTags")) { return .Some(13u64) }
+            return .None
+        }
+        return .None
+    }
+    let decoded: Option<str> = try {
+        .Some(std.json.decode<str>(obj_json[key_start..key_end].clone())?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    let .Some(k) = decoded else { return .None }
+    if k == "title" { return .Some(0u64) }
+    if k == "name" { return .Some(1u64) }
+    if k == "prompt" { return .Some(2u64) }
+    if k == "positivePrompt" { return .Some(3u64) }
+    if k == "negativePrompt" { return .Some(4u64) }
+    if k == "characterName" { return .Some(5u64) }
+    if max_slots > 6u64 && k == "characterId" { return .Some(6u64) }
+    if max_slots > 7u64 && k == "model" { return .Some(7u64) }
+    if max_slots > 8u64 && k == "modelId" { return .Some(8u64) }
+    if max_slots > 9u64 && k == "checkpoint" { return .Some(9u64) }
+    if max_slots > 10u64 && k == "notes" { return .Some(10u64) }
+    if max_slots > 11u64 && k == "memo" { return .Some(11u64) }
+    if max_slots > 12u64 && k == "tags" { return .Some(12u64) }
+    if max_slots > 13u64 && k == "collectionTags" { return .Some(13u64) }
+    if max_slots > 14u64 && k == "userTags" { return .Some(14u64) }
+    if max_slots > 15u64 && k == "recipe" { return .Some(15u64) }
+    if max_slots > 16u64 && k == "metadata" { return .Some(16u64) }
+    .None
+}
+
+@overflow(wrap)
+priv fn push_nested_search_fields_span(mut buf: std.bytes.Bytes, obj_json: str, bs: [u8], sub_start: u64, sub_end: u64) {
+    let i = skip_ws(bs, sub_start)
+    if i >= sub_end || bs[i] != '{' { return }
+    i += 1u64
+    let s_starts: [u64; 6] = [0u64; 6]
+    let s_ends: [u64; 6] = [0u64; 6]
+    while i < sub_end {
+        i = skip_ws(bs, i)
+        if i >= sub_end || bs[i] == '}' { break }
+        if bs[i] == ',' {
+            i += 1u64
+            continue
+        }
+        let .Some(key_info) = skip_json_string_info(bs, i) else { break }
+        let key_end = key_info.0
+        let slot_opt = match_search_key_slot(obj_json, bs, i, key_end, key_info.1, 6u64)
+        i = skip_ws(bs, key_end)
+        if i >= sub_end || bs[i] != ':' { break }
+        i = skip_ws(bs, i + 1u64)
+        let .Some(val_end) = skip_json_value(bs, i) else { break }
+        if slot_opt is .Some(slot) {
+            if s_ends[slot] == 0u64 {
+                s_starts[slot] = i
+                s_ends[slot] = val_end
+            }
+        }
+        i = val_end
+    }
+    for j in 0u64..6u64 {
+        if s_ends[j] > s_starts[j] {
+            push_json_str_span(mut buf, obj_json, bs, s_starts[j], s_ends[j])
+        }
+    }
+}
+
+/// Builds a lowercased full-text search projection string from an artwork JSON body
+/// in a single scan with bulk byte copies and one AVX2 lowercase pass.
+@overflow(wrap)
 pub fn build_artwork_search_text(body_json: str) -> str {
+    let bs = std.bytes.of_str(body_json)
+    let n = bs.len()
+    let i = skip_ws(bs, 0u64)
+    if i >= n || bs[i] != '{' { return "" }
+    i += 1u64
+    let s_starts: [u64; 17] = [0u64; 17]
+    let s_ends: [u64; 17] = [0u64; 17]
+    while i < n {
+        i = skip_ws(bs, i)
+        if i >= n || bs[i] == '}' { break }
+        if bs[i] == ',' {
+            i += 1u64
+            continue
+        }
+        let .Some(key_info) = skip_json_string_info(bs, i) else { break }
+        let key_end = key_info.0
+        let slot_opt = match_search_key_slot(body_json, bs, i, key_end, key_info.1, 17u64)
+        i = skip_ws(bs, key_end)
+        if i >= n || bs[i] != ':' { break }
+        i = skip_ws(bs, i + 1u64)
+        let .Some(val_end) = skip_json_value(bs, i) else { break }
+        if slot_opt is .Some(slot) {
+            if s_ends[slot] == 0u64 {
+                s_starts[slot] = i
+                s_ends[slot] = val_end
+            }
+        }
+        i = val_end
+    }
     let buf = std.bytes.Bytes.with_capacity(256u64)
-    let keys: [str; 12] = [
-        "title",
-        "name",
-        "prompt",
-        "positivePrompt",
-        "negativePrompt",
-        "characterName",
-        "characterId",
-        "model",
-        "modelId",
-        "checkpoint",
-        "notes",
-        "memo",
-    ]
-    for i in 0u64..12u64 {
-        if extract_str_field(body_json, keys[i]) is .Some(v) {
-            let trimmed = v.trim()
-            if !trimmed.is_empty() {
-                if !buf.is_empty() { buf.push_byte(' ') }
-                buf.push_str(trimmed)
-            }
+    for k in 0u64..12u64 {
+        if s_ends[k] > s_starts[k] {
+            push_json_str_span(mut buf, body_json, bs, s_starts[k], s_ends[k])
         }
     }
-    let tag_keys: [str; 3] = ["tags", "collectionTags", "userTags"]
-    for i in 0u64..3u64 {
-        let tags = extract_str_array_field(body_json, tag_keys[i])
-        for j in 0u64..tags.len() {
-            let trimmed = tags[j].trim()
-            if !trimmed.is_empty() {
-                if !buf.is_empty() { buf.push_byte(' ') }
-                buf.push_str(trimmed)
-            }
+    for k in 12u64..15u64 {
+        if s_ends[k] > s_starts[k] {
+            push_json_str_array_span(mut buf, body_json, bs, s_starts[k], s_ends[k])
         }
     }
-    // Also inspect nested `recipe` or `metadata` for prompt/model/character tags
-    let nested_keys: [str; 2] = ["recipe", "metadata"]
-    for i in 0u64..2u64 {
-        if extract_raw_field(body_json, nested_keys[i]) is .Some(sub) {
-            if sub.trim().starts_with("{") {
-                for j in 0u64..6u64 {
-                    if extract_str_field(sub, keys[j]) is .Some(v) {
-                        let trimmed = v.trim()
-                        if !trimmed.is_empty() {
-                            if !buf.is_empty() { buf.push_byte(' ') }
-                            buf.push_str(trimmed)
-                        }
-                    }
-                }
-            }
+    for k in 15u64..17u64 {
+        if s_ends[k] > s_starts[k] {
+            push_nested_search_fields_span(mut buf, body_json, bs, s_starts[k], s_ends[k])
         }
     }
     let raw = buf.to_str() catch { std.Malformed { .. } => body_json.clone() }
     ascii_to_lower(raw)
 }
 
+@overflow(wrap)
 pub fn ascii_to_lower(s: str) -> str {
     let bs = std.bytes.of_str(s)
-    let out = std.bytes.Bytes.with_capacity(bs.len())
-    for i in 0u64..bs.len() {
-        let b = bs[i]
-        if b >= 'A' && b <= 'Z' {
-            out.push_byte(b + 32u8)
-        } else {
-            out.push_byte(b)
+    let n = bs.len()
+    let has_upper = false
+    let i: u64 = 0u64
+    let a_v = std.simd.u8x32.splat('A')
+    let z_v = std.simd.u8x32.splat('Z')
+    while i + 32u64 <= n {
+        let v = std.simd.u8x32.load_slice(bs, i)
+        if std.simd.boolx32.bitmask((v >= a_v) & (v <= z_v)) != 0u32 {
+            has_upper = true
+            break
+        }
+        i += 32u64
+    }
+    if !has_upper {
+        while i < n {
+            let b = bs[i]
+            if b >= 'A' && b <= 'Z' {
+                has_upper = true
+                break
+            }
+            i += 1u64
         }
     }
-    try { out.to_str()? } catch { std.Malformed { .. } => s }
+    if !has_upper {
+        return s.clone()
+    }
+    let out = Vec.filled<u8>(n, 0u8)
+    let j: u64 = 0u64
+    while j + 32u64 <= n {
+        let v = std.simd.u8x32.load_slice(bs, j)
+        std.simd.u8x32.store_slice(std.simd.u8x32.to_ascii_lower(v), mut out, j)
+        j += 32u64
+    }
+    while j < n {
+        let b = bs[j]
+        out[j] = if b >= 'A' && b <= 'Z' { b + 32u8 } else { b }
+        j += 1u64
+    }
+    try { std.text.from_utf8_slice(out.view_of())? } catch { std.Malformed { .. } => s }
 }
 
 /// Escapes an arbitrary user query term into a safe SQLite FTS5 double-quoted literal.

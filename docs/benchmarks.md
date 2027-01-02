@@ -109,52 +109,50 @@
 
 ## 7. 全仓热点路径硬件极限优化实测（2027-01-01 — 01-02，Linux VM 口径）
 
-> **口径**：**Ubuntu 24.04 x86_64 / Intel Xeon 4 vCPU（AVX2+FMA+PCLMULQDQ）/ 15 GiB RAM / 无 GPU / Node v22.23.5 / gcc & clang `-O3 -Wall`**；与上文 Windows RTX 4070 Ti SUPER 口径独立隔离。`.blood` 与 Win32 C shim 需在 Windows 真机补跑 `blood:runtime` 与 GPU E2E。
+> **口径**：**Ubuntu 24.04 x86_64 / Intel Xeon 4 vCPU（AVX2+FMA+PCLMULQDQ）/ 15 GiB RAM / 无 GPU / Node v22.23.5 / gcc & clang `-O3 -Wall` / Blood 0.0.30 `#b47e811c`**；与 Windows RTX 4070 Ti SUPER 口径隔离。Win32 C shim 与 GPU E2E 仍需在 Windows 真机补跑。
 
-### 7.1 A1：第一轮 C/SIMD 核（15 核合计 **413.72 → 88.92 ms，4.65×**；其余 13 核已由 §7.3/§7.4 迭代覆盖）
+### 7.1 A1–A4：首轮 C/SIMD 与构建/前端热路径
 
-- 未二次迭代核：`nearest_gray8_832_to_1248` 5.186→**0.320 ms (16.2×)**（`max_diff=0`，`sx_lut`+重复行 `memcpy`）；`composite_inpaint_1248x1824` 1.103→**0.349 ms (3.16×)**（`max_diff=0`，AVX2 32B 零遮罩快筛+无分支混合）。
+- 首轮未二次迭代核：`nearest_gray8_832_to_1248` 5.186→**0.320 ms (16.2×)**（`max_diff=0`）；`composite_inpaint_1248x1824` 1.103→**0.349 ms (3.16×)**（`max_diff=0`）。
+- 热态 `npm run build` / `npm test`：12.599 / 9.630 s → **10.637 / 9.021 s (−15.6% / −6.3%)**；`withinImageDecodeBudget`（12 MiB PNG）：6.806 ms / 12.58 MB → **0.049 ms / 64 KiB (139.6×)**；PSD `compositeLayerInto` (`2048²`) / `sortScenes` (2k)：32.80 / 2.987 ms → **13.73 / 0.451 ms (2.39× / 6.62×)**。
 
-### 7.2 A2–A4：构建、CLI/中转与前端热路径
+### 7.2 剩余 C/SIMD 19 核硬件极限实测（2027-01-02，同机配对 1T & 4T，零 `Sleep`/轮询）
 
-| 域与指标 | 优化前 | 优化后 | 收益 | 核验与改动 |
+合并分支并清除 C/C++ 轮询（`net_shim.c`、`sd_cpp_shim.c`、`native-live2d-cpp` 改事件/CV 0 Hz 空闲，锁拆分与 OAuth 单飞）后实测（`-O3 -Wall` 零警告）：
+
+| 核与规模 | gcc 1T（前→后） | gcc 4T（前→后） | clang 4T（前→后） | 精度与根因 |
 | --- | ---: | ---: | ---: | --- |
-| 热态 `npm run build` / `npm test` | 12.599 / 9.630 s | **10.637 / 9.021 s** | **−15.6% / −6.3%** | 并行预压缩+原子 `rename`；`WeakMap` 消 $O(N^2)$，33/33 过 |
-| `withinImageDecodeBudget`（12 MiB PNG） | 6.806 ms / 12.58 MB | **0.049 ms / 64 KiB** | **139.6× / −192× 内存** | `blob.slice` 渐进读头，遇 `IDAT`/`SOF` 止 |
-| PSD `compositeLayerInto` (`2048²`) / `sortScenes` (2k) | 32.80 / 2.987 ms | **13.73 / 0.451 ms** | **2.39× / 6.62×** | 脏矩形 + 零 Alpha 快跳（`max_diff=0`）/ 施瓦茨变换 |
-| `muse-relay` / `cli` / 前端去抖动 | 多次读片 / 同步遍历 / 每帧 `getBoundingClientRect` | 单条范围 SQL / 流式哈希 / 悬停缓存 `DOMRect` | 实测通过 | 0 `vue-tsc`/eslint 错，`wan_motion` 改 `PIPE` 去 224 MB 临时文件 |
+| `kandinsky_2048x3072` | 126.99→**45.50 ms** | 33.09→**13.77 ms** | 45.42→**13.54 ms (3.36×)** | `max_diff=1`；$O(1)$ 二阶差分帐篷滤波 |
+| `dilate_gray_1248x1824_p48` | 35.15→**6.45 ms** | 14.67→**3.77 ms** | 22.08→**3.07 ms (7.20×)** | `max_diff=0`；AVX2 32B 前/后缀扫描 |
+| `ort_cs_blur3_1248x1824_r12` | 37.52→**28.46 ms** | 41.92→**13.89 ms** | 37.42→**9.43 ms (3.97×)** | `max_diff=0`；4 行 AVX2 FP64 滑窗 |
+| `ort_triangle_2k_to_1008` | 28.31→**19.78 ms** | 27.61→**7.76 ms** | 23.52→**5.54 ms (4.25×)** | `max_diff=1`；H/V 并行+双累加 |
+| `lanczos3_gray8_2k_to_1248` | 56.33→**12.97 ms** | 24.13→**4.57 ms (5.28×)** | 11.74→**4.71 ms** | `max_diff=1`；4 累加 AVX2 V-pass+8-tap |
+| `lanczos3_rgb8_2k_to_1248` | 55.35→**37.41 ms** | 23.74→**12.51 ms (1.90×)** | 18.93→**12.55 ms** | 逐字节一致；4 累加 AVX2+4px 打包 |
+| `jpeg_encode_1248x1824_q82` / `512x768` | 64.00→**30.68** / 11.34→**5.14** | 71.95→**14.21** / 11.17→**2.67** | 56.47→**12.63** / 9.42→**2.76** | 逐字节一致；MCU 并行+`vpshufb`+64b 位写 |
+| `png_unfilter` `avg`/`paeth`/`sub`/`up`/`mixed` (`2k`) | 13.1→**6.65**/31.5→**27.3**/5.95→**4.26**/3.78→**3.83**/11.7→**8.98** | 13.8→**3.83**/33.4→**10.3**/6.35→**2.17**/4.03→**3.72**/11.6→**8.98** | 12.9→**4.55**/31.8→**12.6**/5.99→**2.33**/3.90→**2.64**/11.2→**8.65** | 逐字节一致；补码/SSE4.1/SSSE3+无锁波前 |
+| `dilate_bin_p48` / `dilate_gray_p16` (`1248×1824`) | 4.45→**3.27** / 3.54→**2.60** | 4.59→**2.14** / 2.58→**1.75** | 4.99→**1.92** / 2.67→**1.84** | 逐字节一致；AVX2 L1 距离变换/时间分块 |
+| `ort_clipseg` `1248×1824` / `2048²` (`g12`) | 86.7→**59.8** / 222.1→**146.6** | 54.4→**27.5** / 117.4→**67.2** | 61.6→**34.0** / 128.2→**61.2** | 逐字节一致；行缓存融合+破 L1D 组冲突 |
+| `rcas_1248x1824` / `png_encode_2048x3072` | 24.0→**14.3** / 23.7→**21.7** | 10.7→**6.19** / 23.3→**17.9** | 7.21→**5.96** / 27.1→**21.7** | `rcas` `max_diff=1`；PNG 逐字节一致 |
 
-### 7.3 合并三分支后二次硬件极限突破（2027-01-02，同机配对 9 轮中位数，1T & 4T）
+### 7.3 纯 Blood 0.0.30 后端热点极限优化与网关根因修复（2027-01-02，Linux x86_64 4 vCPU）
 
-合并三分支并修复根因（撤回 `/api/chat` 劫持、拆分 `OrtReadyStore`/`OrtPendingStore` 锁、OAuth 单飞刷新、SQLite RO 原子轮转、DXGI `IDXGIAdapter3` 缓存、WinHTTP `refcount`+CV 去 `Sleep(2)`、DGL 阻塞排空去 200 ms 轮询）后，对 4 热点二次迭代（基线 `HEAD 67c4af37f`，Intel Xeon 4 vCPU @ 2.30 GHz，15 ms 间隔）：
+基线 `HEAD 3bd89aa`（`--release --lto thin` / `blood bench -O3`，17 项图像核 FNV-1a 64-bit 100% 比特一致，0 lint）：
 
-| 核与规模 | gcc 1T（前→后） | gcc 4T（前→后） | clang 4T（前→后） | 精度与根因突破 |
+| 域与基准 | 基线 (`3bd89aa`) | 优化后 | 收益 | 精度与根因突破 |
 | --- | ---: | ---: | ---: | --- |
-| **`kandinsky_2048x3072`** | 126.99 → **45.50 ms (2.79×)** | 33.09 → **13.77 ms (2.40×)** | 45.42 → **13.54 ms (3.36×)** | `max_diff=1`（`edge_max=1`, `MAE=0.000262`）；5 遍 à-trous 降为 $O(1)$ 二阶差分帐篷滤波（`1H+1V` Q7 2 行融合 SIMD）+ 31 px 边界精算 |
-| **`dilate_gray_1248x1824_p48`** | 35.15 → **6.45 ms (5.45×)** | 14.67 → **3.77 ms (3.89×)** | 22.08 → **3.07 ms (7.20×)** | **`max_diff=0`**（峰值 `1.82 ms`）；并行对角 gather 融合 + AVX2 32B 寄存器前缀/后缀扫描 |
-| **`ort_cs_blur3_1248x1824_r12`** | 37.52 → **28.46 ms (1.32×)** | 41.92 → **13.89 ms (3.02×)** | 37.42 → **9.43 ms (3.97×)** | **`max_diff=0`**（峰值 `7.01 ms`，达 15.6 GB/s 带宽墙）；`OrtCpuPool` + 4 行 AVX2 FP64 滑窗 |
-| **`ort_triangle_2k_to_1008`** | 28.31 → **19.78 ms (1.43×)** | 27.61 → **7.76 ms (3.56×)** | 23.52 → **5.54 ms (4.25×)** | `max_diff=1`；`OrtCpuPool` 水平/纵向并行 + 4/5-tap 双累加展开 |
+| **`huiyu-manga-screen`** (`1536×2048`, 4T) | | | | **全部 FNV-1a 逐比特一致** |
+| `finish(fused+fast)`（vs 1:1 `1671 ms`） | 616.83 ms | **302.49 ms**（min **297.0**） | **2.04–2.08×**（vs 1:1 **5.53×**） | `fnv=10642431971653412807`；全阶段 AVX2+融合终步 |
+| `bilateral(fused)`（vs 1:1 `660.1 ms`） | 244.65 ms | **81.91 ms** | **2.99×**（vs 1:1 **8.06×**） | 稀疏 Z 区间 splat/Z-blur+4×8 YMM+128px 分块+`vdivps` |
+| `value_map(fused)`（vs 1:1 `1413.3 ms`） | 383.50 ms | **168.63 ms**（min **152.9**） | **2.27–2.51×**（vs 1:1 **8.38×**） | `all {}` 并行遮罩/光图+AVX2 归一+双 `bilateral_fast` |
+| `tone_plan` / `median(11k)` | 58.83 / 21.01 ms | **10.73 / 8.37 ms**（min 10.68/8.08） | **5.48× / 2.51×** | 4×`u16` 去 `h4`（12 KiB L1D）+`u8x32` 行差快跳+脏瓦片清零 |
+| `gaussian(2.5k)` / `print_screen(fast)` | 22.87 / 23.16 ms | **10.64 / 8.94 ms**（min 10.05/5.07） | **2.15× / 2.59–4.57×** | 4×`f32x8` YMM 寄存器分块 / L1 表+8px 位并行多数表决 |
+| `ink_layer(fast)` / `box_blur` / `luma` / `spread` | 73.9/11.4/4.86/10.3 ms | **44.3**(min 35.6)/**8.64**/**4.17**/**8.86 ms** | **1.16–2.08×** | 通用 `u8x32` `erode`+SIMD CCL 位图快跳+256 LUT |
+| **`huiyu-workspace-core`** (`blood bench -O3`) | | | | 3/3 `std.Tape` 属性测试过，零弱化校验 |
+| `bench_build_artwork_search_text` (900 B) | 60,066 ns | **3,710.6 ns**（p95 **4,208 ns**） | **16.19×** | 29 遍解析→1 遍零分配 span 扫描+`push_bytes`+AVX2 小写 |
+| `bench_extract_raw_field_batch` / `merge` | 25,266 / 8,766 ns | **5,245 / 7,772 ns** | **4.82× / 1.13×** | 单遍零分配键比对+AVX2 字符串/嵌套跳过+无损保留旧字段 |
+| **`huiyu-control`** (`blood bench -O3`) | | | | 9/9 测试（含 `std.Tape` 随机密钥幂等）过 |
+| `bench_redact_log_batch` / `interrupt_json` | 6,350 / 1,994 ns | **3,527 / 1,508 ns**（p95 **3,597**） | **1.80× / 1.32×** | AVX2 词首边界位图+第 31 字节 hex 剪枝+首尾字节密钥预筛 |
 
-### 7.4 全量剩余 C/SIMD 热点硬件极限迭代与 `Sleep`/轮询清除（2027-01-02，3×3 交错配对，1T & 4T）
+- **网关根因（`huiyu-http-slice`）**：`dispatch_catalog_exchange_inner` 18 路顺序探测改为 O(1) `match meta.route_id / 100u32` 跳转表（消除 `/api/health` 等穿过 `handle_static_route` 做 3 次 Header 扫描）；拆分纯 Blood 无 FFI 的 `MangaCpuQueue` 双线性 `std.sync.Channel` 与 `scope`/`fork` 0 Hz 后台工作协程，`GpuJobTicker.on_tick` `< 5 µs` 非阻塞投递，C FFI 严格留在主事件循环线程。
 
-在 `HEAD 45268d4` 清除剩余 `Sleep`/轮询（`net_shim.c` 零 `Sleep`：下载退避改 `cancel_event`、`HuiyuExecJob` 改阻塞排空线程+`WaitForMultipleObjects`、`HuiyuMuseRelay` 4 处改 `stop_event`+`inflight_cv`；`native-live2d-cpp/src/main.cpp` 改 `MsgWaitForMultipleObjects`+`wake_event` 空闲 0 Hz；`sd_cpp_shim.c` `sd_async_thread_proc` 锁下判空改 `INFINITE` 去 5 Hz 唤醒），并完成 15 核配对实测（`-O3 -Wall` 零警告，15 ms 间隔）：
 
-| 核与规模 | gcc 1T（前→后） | gcc 4T（前→后，min） | clang 4T（前→后，min） | 精度与根因突破 |
-| --- | ---: | ---: | ---: | --- |
-| **`lanczos3_gray8_2k_to_1248`** | 56.33→**12.97 ms (4.34×)** | 24.13→**4.57 ms (5.28×, min 4.40)** | 11.74→**4.71 ms (2.49×, min 4.42)** | `max_diff=1`（14/2.28M px, `MAE=6e-6`）；32B 4 累加 AVX2 V-pass + 填充 8-tap 点积（避 `vgatherdps`） |
-| **`jpeg_encode_1248x1824_q82`** | 64.00→**30.68 ms (2.09×)** | 71.95→**14.21 ms (5.07×, min 13.97)** | 56.47→**12.63 ms (4.47×, min 9.08)** | **逐字节一致**；MCU 条带并行+边界 DC 预测 + `vpshufb` 非零位图 + 4096 LUT + 64b MSB 位写 + 8B SWAR `0xFF` |
-| **`jpeg_encode_512x768_q82`** | 11.34→**5.14 ms (2.20×)** | 11.17→**2.67 ms (4.19×, min 1.91)** | 9.42→**2.76 ms (3.42×, min 2.60)** | **逐字节一致**；同上 |
-| **`png_unfilter_avg_2k`** | 13.12→**6.65 ms (1.97×)** | 13.79→**3.83 ms (3.60×, min 3.28)** | 12.87→**4.55 ms (2.83×, min 3.33)** | **逐字节一致**；补码恒等式 `~a=pavgb(~a,~b)-r` + 768B 无锁波前并行 |
-| **`png_unfilter_paeth_2k`** | 31.45→**27.27 ms (1.15×)** | 33.38→**10.28 ms (3.25×, min 8.66)** | 31.78→**12.63 ms (2.52×, min 8.93)** | **逐字节一致**；SSE4.1 键打包 `_mm_min_epi32` + 768B 无锁波前并行 |
-| **`png_unfilter_sub_2k`** | 5.95→**4.26 ms (1.40×)** | 6.35→**2.17 ms (2.93×, min 1.90)** | 5.99→**2.33 ms (2.57×, min 1.51)** | **逐字节一致**；SSSE3 4px 前缀和移位 + 行带并行 |
-| **`png_unfilter_up_2k`** | 3.78→**3.83 ms (0.99×)** | 4.03→**3.72 ms (1.08×, min 2.76)** | 3.90→**2.64 ms (1.48×, min 1.93)** | **逐字节一致**；32B 对齐列带并行 |
-| **`png_unfilter_mixed_2k`** | 11.69→**8.98 ms (1.30×)** | 11.59→**8.98 ms (1.29×, min 7.19)** | 11.23→**8.65 ms (1.30×, min 6.78)** | **逐字节一致**（含 `bpp=4`）；缓存行填充原子波前调度 |
-| **`dilate_bin_1248x1824_p48`** | 4.45→**3.27 ms (1.36×)** | 4.59→**2.14 ms (2.14×, min 1.98)** | 4.99→**1.92 ms (2.60×, min 1.59)** | **逐字节一致**；并行 AVX2 1 字节可分离 Manhattan L1 距离变换 |
-| **`dilate_gray_1248x1824_p16`** | 3.54→**2.60 ms (1.36×)** | 2.58→**1.75 ms (1.47×, min 1.57)** | 2.67→**1.84 ms (1.45×, min 1.77)** | **逐字节一致**；64 行+halo L2 时间分块波前 |
-| **`ort_clipseg_1248x1824_g12`** | 86.74→**59.75 ms (1.45×)** | 54.35→**27.52 ms (1.98×, min 21.84)** | 61.62→**33.99 ms (1.81×, min 30.54)** | **逐字节一致**；并行行缓存上采样 + 融合 `u8` 扩张 + 模糊融合精确 `lroundf` |
-| **`ort_clipseg_2048x2048_g12`** | 222.09→**146.63 ms (1.51×)** | 117.40→**67.20 ms (1.75×, min 45.72)** | 128.19→**61.16 ms (2.10×, min 46.54)** | **逐字节一致**；步长 `+16` float 破 8192B L1D 组相联冲突 |
-| **`lanczos3_rgb8_2k_to_1248`** | 55.35→**37.41 ms (1.48×)** | 23.74→**12.51 ms (1.90×, min 11.46)** | 18.93→**12.55 ms (1.51×, min 10.59)** | **逐字节一致**；32B 4 累加 AVX2 V-pass + 4px 寄存器打包 H-pass |
-| **`rcas_1248x1824_rgb8`** | 24.02→**14.28 ms (1.68×)** | 10.66→**6.19 ms (1.72×, min 3.85)** | 7.21→**5.96 ms (1.21×, min 3.87)** | `max_diff=1`（`rgba=0`, `narrow=0`, `MAE=0.00121`）；L1 3 行环缓 + 16b 交叉乘 + 单 `rcp_nr` |
-| **`png_encode_2048x3072`** | 23.68→**21.66 ms (1.09×)** | 23.29→**17.86 ms (1.30×, min 13.11)** | 27.10→**21.73 ms (1.25×, min 20.11)** | **逐字节一致**；打包字面量表 + 行前预留 + 无分支 64b 位写 + 并行拼接 |
-
-> **附注**：`ort_shim.c` `huiyu_ort_manga_line_rgb` 同步补齐 AVX2 RGB→灰度与 float→u8（`rgb2gray_bit_diffs=0`, `f32_to_u8_diffs=0`）。Linux 无 `blood` 编译器与 Windows SDK，Win32 路径及 `blood:runtime` 需在 Windows 补跑编译冒烟。

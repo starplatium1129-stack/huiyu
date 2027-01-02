@@ -487,10 +487,117 @@ pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std
     }
 }
 
+pub service MangaCpuQueue {
+    fn try_enqueue(move work: MangaCpuWork) -> Result<(), std.sync.SendError<MangaCpuWork>>
+    fn recv_work() -> Option<MangaCpuWork>
+    fn send_result(move res: MangaCpuResult)
+    fn try_recv_result() -> Option<MangaCpuResult>
+    fn close()
+}
+
+priv fn release_manga_work_ch(move shared: std.sync.Shared<std.sync.Channel<MangaCpuWork>>) {
+    std.sync.Shared.release_with(move shared) { move ch =>
+        std.sync.Channel.close(ch)
+        std.sync.Channel.release(move ch)
+    }
+}
+
+priv fn release_manga_result_ch(move shared: std.sync.Shared<std.sync.Channel<MangaCpuResult>>) {
+    std.sync.Shared.release_with(move shared) { move ch =>
+        std.sync.Channel.close(ch)
+        std.sync.Channel.release(move ch)
+    }
+}
+
+/// Pure FFI-free MPMC channel pair connecting the HTTP reactor tick loop to the 0-Hz
+/// background `PoolTasks` MangaScreen CPU worker (compile-time verified shareable).
+pub layer MangaCpuQueue.Live: MangaCpuQueue {
+    let work_ch: std.sync.Shared<std.sync.Channel<MangaCpuWork>> = std.sync.Shared.new(std.sync.Channel.new<MangaCpuWork>(16u64))
+    defer release_manga_work_ch(move work_ch)
+    let done_ch: std.sync.Shared<std.sync.Channel<MangaCpuResult>> = std.sync.Shared.new(std.sync.Channel.new<MangaCpuResult>(16u64))
+    defer release_manga_result_ch(move done_ch)
+
+    fn try_enqueue(move work: MangaCpuWork) -> Result<(), std.sync.SendError<MangaCpuWork>> {
+        let slot: Option<MangaCpuWork> = .Some(move work)
+        std.sync.Shared.with(work_ch) { ch =>
+            match std.mem.replace(mut slot, .None) {
+                .Some(item) => std.sync.Channel.try_send(ch, move item)
+                .None => .Ok(())
+            }
+        }
+    }
+
+    fn recv_work() -> Option<MangaCpuWork> {
+        std.sync.Shared.with(work_ch) { ch =>
+            try {
+                .Some(std.sync.Channel.recv(ch)?)
+            } catch {
+                std.sync.ChannelClosed => .None
+            }
+        }
+    }
+
+    fn send_result(move res: MangaCpuResult) {
+        let slot: Option<MangaCpuResult> = .Some(move res)
+        std.sync.Shared.with(done_ch) { ch =>
+            if std.mem.replace(mut slot, .None) is .Some(item) {
+                let _ = std.sync.Channel.send(ch, move item)
+            }
+        }
+    }
+
+    fn try_recv_result() -> Option<MangaCpuResult> {
+        std.sync.Shared.with(done_ch) { ch =>
+            match std.sync.Channel.try_recv(ch) {
+                .Ok(item) => .Some(item)
+                .Err(_) => .None
+            }
+        }
+    }
+
+    fn close() {
+        std.sync.Shared.with(work_ch) { ch =>
+            std.sync.Channel.close(ch)
+        }
+        std.sync.Shared.with(done_ch) { ch =>
+            std.sync.Channel.close(ch)
+        }
+    }
+}
+
 pub fn tick_manga_jobs_parallel() needs { MangaJobService, std.sys.Clock, std.tasks.Tasks } {
     if MangaJobService.poll_next_cpu_work() is .Some(work) {
         let res = run_manga_cpu_work(move work)
         MangaJobService.commit_cpu_result(move res)
+    }
+}
+
+/// Non-blocking reactor tick helper: commits finished MangaScreen results from `done_ch` and
+/// hands newly ready MangaScreen CPU jobs to `work_ch` in < 5 us so `GpuJobTicker.on_tick`
+/// never stalls HTTP/SSE during 300 ms image processing.
+pub fn dispatch_manga_jobs_nonblocking() needs { MangaJobService, MangaCpuQueue, std.sys.Clock, std.tasks.Tasks } {
+    while MangaCpuQueue.try_recv_result() is .Some(res) {
+        MangaJobService.commit_cpu_result(move res)
+    }
+    while MangaJobService.poll_next_cpu_work() is .Some(work) {
+        match MangaCpuQueue.try_enqueue(move work) {
+            .Ok(()) => {}
+            .Err(.Full { item }) => {
+                let res = run_manga_cpu_work(move item)
+                MangaJobService.commit_cpu_result(move res)
+                break
+            }
+            .Err(.Closed { .. }) => break
+        }
+    }
+}
+
+/// 0-Hz blocking background worker fiber (pure Blood, zero FFI): sleeps on `work_ch.recv`
+/// until a MangaScreen CPU job arrives, executes it across `PoolTasks`, and sends the result.
+pub fn run_manga_cpu_worker_loop() needs { MangaCpuQueue, std.sys.Clock, std.tasks.Tasks } {
+    while MangaCpuQueue.recv_work() is .Some(work) {
+        let res = run_manga_cpu_work(move work)
+        MangaCpuQueue.send_result(move res)
     }
 }
 

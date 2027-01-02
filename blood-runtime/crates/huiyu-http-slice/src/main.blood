@@ -218,6 +218,7 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             GpuJobService.Live,
             OrtService.Live,
             VoiceService.Live,
+            MangaCpuQueue.Live,
             MangaJobService.Live,
             SdRenderService.Live,
             NetDownloadService.Live,
@@ -241,7 +242,7 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                 provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native("", ""), CatalogApi.Fixture, CatalogApi.Http.App, MainParityService.Live, RemoteRelayService.Live, GpuCatalogExchange } {
                     provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
                         std.sys.Stdio.write_out("READY DIST 127.0.0.1:${port}\n")?
-                        http.serve_exchange(port, serve_opts)?
+                        serve_exchange_with_manga_worker(port, serve_opts)?
                     }
                 }
             } else if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-rw" || args[1] == "--live-stateless") {
@@ -257,7 +258,7 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                     provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, MainParityService.Live, RemoteRelayService.Live, GpuCatalogExchange } {
                         provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
                             std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
-                            http.serve_exchange(port, serve_opts)?
+                            serve_exchange_with_manga_worker(port, serve_opts)?
                         }
                     }
                 } else if args[1] == "--live-rw" {
@@ -265,14 +266,14 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                         provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), huiyu_sqlite_ffi.SqliteCatalog.NativeRw(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, MainParityService.Live, RemoteRelayService.Live, GpuCatalogExchange } {
                             provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
                                 std.sys.Stdio.write_out("READY LIVE_RW_DIST 127.0.0.1:${port}\n")?
-                                http.serve_exchange(port, serve_opts)?
+                                serve_exchange_with_manga_worker(port, serve_opts)?
                             }
                         }
                     } else {
                         provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), huiyu_sqlite_ffi.SqliteCatalog.NativeRw(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, MainParityService.Live, RemoteRelayService.Live, GpuCatalogExchange } {
                             provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
                                 std.sys.Stdio.write_out("READY LIVE_RW 127.0.0.1:${port}\n")?
-                                http.serve_exchange(port, serve_opts)?
+                                serve_exchange_with_manga_worker(port, serve_opts)?
                             }
                         }
                     }
@@ -281,14 +282,14 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                         provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, MainParityService.Live, RemoteRelayService.Live, GpuCatalogExchange } {
                             provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
                                 std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
-                                http.serve_exchange(port, serve_opts)?
+                                serve_exchange_with_manga_worker(port, serve_opts)?
                             }
                         }
                     } else {
                         provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, MainParityService.Live, RemoteRelayService.Live, GpuCatalogExchange } {
                             provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
                                 std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
-                                http.serve_exchange(port, serve_opts)?
+                                serve_exchange_with_manga_worker(port, serve_opts)?
                             }
                         }
                     }
@@ -297,13 +298,29 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                 provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native("", ""), CatalogApi.Fixture, CatalogApi.Http.App, MainParityService.Live, RemoteRelayService.Live, GpuCatalogExchange } {
                     provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
                         std.sys.Stdio.write_out("READY 127.0.0.1:${port}\n")?
-                        http.serve_exchange(port, serve_opts)?
+                        serve_exchange_with_manga_worker(port, serve_opts)?
                     }
                 }
             }
         }
     }
     0u8
+}
+
+/// Runs `http.serve_exchange` on the parent reactor thread while a forked FFI-free `PoolTasks`
+/// worker sleeps at 0 Hz on `MangaCpuQueue` and executes MangaScreen SIMD pipelines off-reactor.
+priv fn serve_exchange_with_manga_worker(
+    port: u16,
+    opts: http.ServeOptions,
+) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.tasks.Tasks, http.Exchange, http.Ticker, http.SseHub, http.WorkerLane, http.PipeLane, MangaCpuQueue } fails { std.sys.IoError, http.RouteConflict } {
+    scope {
+        let worker = fork { run_manga_cpu_worker_loop() }
+        defer {
+            MangaCpuQueue.close()
+            std.tasks.Task.join_ok(move worker)
+        }
+        http.serve_exchange(port, opts)?
+    }
 }
 
 priv fn bench_median_us(mut v: Vec<u64>) -> f64 {

@@ -245,7 +245,7 @@ pub enum MaskMatch {
     Exact(u8)
 }
 
-/// Zero-closure scanline CCL matching `mask` according to `matcher` with 4- or 8-connectivity.
+/// Zero-closure SIMD-accelerated scanline CCL matching `mask` according to `matcher`.
 @overflow(wrap)
 pub fn components_runs_u8(
     mask: [u8],
@@ -263,37 +263,75 @@ pub fn components_runs_u8(
     let parent = Vec.with_capacity<u32>(h * 4)
     let prev_start: u64 = 0
     let prev_end: u64 = 0
+    let z32 = std.simd.u8x32.splat(0u8)
     for y in 0..h {
         let row = mask[y * w..(y + 1) * w]
         let cur_start = runs.len()
         let x: u64 = 0
         match matcher {
             .Exact(target) => {
+                let tv = std.simd.u8x32.splat(target)
                 while x < w {
-                    if row[x] != target {
-                        x += 1
-                    } else {
-                        let x0 = x
-                        x += 1
-                        while x < w && row[x] == target { x += 1 }
-                        let id = runs.len().to_u32()
-                        runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
-                        parent.push(id)
+                    while x + 32 <= w {
+                        let v = std.simd.u8x32.load_slice(row, x)
+                        let m = std.simd.boolx32.bitmask(v == tv)
+                        if m == 0u32 {
+                            x += 32
+                        } else {
+                            x += std.u32.trailing_zeros(m).to_u64()
+                            break
+                        }
                     }
+                    while x < w && row[x] != target { x += 1 }
+                    if x >= w { break }
+                    let x0 = x
+                    x += 1
+                    while x + 32 <= w {
+                        let v = std.simd.u8x32.load_slice(row, x)
+                        let m = std.simd.boolx32.bitmask(v != tv)
+                        if m == 0u32 {
+                            x += 32
+                        } else {
+                            x += std.u32.trailing_zeros(m).to_u64()
+                            break
+                        }
+                    }
+                    while x < w && row[x] == target { x += 1 }
+                    let id = runs.len().to_u32()
+                    runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
+                    parent.push(id)
                 }
             }
             .NonZero => {
                 while x < w {
-                    if row[x] == 0u8 {
-                        x += 1
-                    } else {
-                        let x0 = x
-                        x += 1
-                        while x < w && row[x] != 0u8 { x += 1 }
-                        let id = runs.len().to_u32()
-                        runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
-                        parent.push(id)
+                    while x + 32 <= w {
+                        let v = std.simd.u8x32.load_slice(row, x)
+                        let m = std.simd.boolx32.bitmask(v != z32)
+                        if m == 0u32 {
+                            x += 32
+                        } else {
+                            x += std.u32.trailing_zeros(m).to_u64()
+                            break
+                        }
                     }
+                    while x < w && row[x] == 0u8 { x += 1 }
+                    if x >= w { break }
+                    let x0 = x
+                    x += 1
+                    while x + 32 <= w {
+                        let v = std.simd.u8x32.load_slice(row, x)
+                        let m = std.simd.boolx32.bitmask(v == z32)
+                        if m == 0u32 {
+                            x += 32
+                        } else {
+                            x += std.u32.trailing_zeros(m).to_u64()
+                            break
+                        }
+                    }
+                    while x < w && row[x] != 0u8 { x += 1 }
+                    let id = runs.len().to_u32()
+                    runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
+                    parent.push(id)
                 }
             }
         }
@@ -305,7 +343,7 @@ pub fn components_runs_u8(
     finalize_runs(mut runs, mut parent, keep, on_run)
 }
 
-/// Zero-closure scanline CCL directly over `(blurred, local)` for `ink_layer` pass 1.
+/// Zero-closure AVX2 scanline CCL directly over `(blurred, local)` for `ink_layer` pass 1.
 @overflow(wrap)
 priv fn components_runs_ink_cand(
     blurred: [f32],
@@ -321,30 +359,61 @@ priv fn components_runs_ink_cand(
     let parent = Vec.with_capacity<u32>(h * 4)
     let prev_start: u64 = 0
     let prev_end: u64 = 0
+    let off_v = std.simd.f32x8.splat(0.07f32)
+    let cap_v = std.simd.f32x8.splat(0.65f32)
     for y in 0..h {
         let brow = blurred[y * w..(y + 1) * w]
         let lrow = local[y * w..(y + 1) * w]
         let cur_start = runs.len()
         let x: u64 = 0
         while x < w {
-            let bv = brow[x]
-            if !(bv < lrow[x] - 0.07f32 && bv < 0.65f32) {
-                x += 1
-            } else {
-                let x0 = x
-                x += 1
-                while x < w {
-                    let b2 = brow[x]
-                    if b2 < lrow[x] - 0.07f32 && b2 < 0.65f32 {
-                        x += 1
-                    } else {
-                        break
-                    }
+            while x + 8 <= w {
+                let bv = std.simd.f32x8.load_slice(brow, x)
+                let lv = std.simd.f32x8.load_slice(lrow, x)
+                let m1 = std.simd.boolx8.bitmask(bv < std.simd.f32x8.sub(lv, off_v))
+                let m2 = std.simd.boolx8.bitmask(bv < cap_v)
+                let m = m1 & m2
+                if m == 0u32 {
+                    x += 8
+                } else {
+                    x += std.u32.trailing_zeros(m).to_u64()
+                    break
                 }
-                let id = runs.len().to_u32()
-                runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
-                parent.push(id)
             }
+            while x < w {
+                let bv = brow[x]
+                if bv < lrow[x] - 0.07f32 && bv < 0.65f32 {
+                    break
+                }
+                x += 1
+            }
+            if x >= w { break }
+            let x0 = x
+            x += 1
+            while x + 8 <= w {
+                let bv = std.simd.f32x8.load_slice(brow, x)
+                let lv = std.simd.f32x8.load_slice(lrow, x)
+                let m1 = std.simd.boolx8.bitmask(bv < std.simd.f32x8.sub(lv, off_v))
+                let m2 = std.simd.boolx8.bitmask(bv < cap_v)
+                let inv = (m1 & m2) ^ 0xFFu32
+                if inv == 0u32 {
+                    x += 8
+                } else {
+                    x += std.u32.trailing_zeros(inv).to_u64()
+                    break
+                }
+            }
+            while x < w {
+                let b2 = brow[x]
+                if b2 < lrow[x] - 0.07f32 && b2 < 0.65f32 {
+                    x += 1
+                } else {
+                    break
+                }
+            }
+            let id = runs.len().to_u32()
+            runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
+            parent.push(id)
         }
         let cur_end = runs.len()
         link_scanline(runs, mut parent, prev_start, prev_end, cur_start, cur_end, true)
@@ -411,17 +480,40 @@ pub fn ink_layer_fast(luma: [f32], size: Size, k: f64, solid: [u8]) -> Vec<u8> n
 
 @overflow(wrap)
 priv fn erode_h_row(src: [u8], sbase: u64, mut dst: [u8], dbase: u64, w: u64, left: u64, right: u64) {
-    if left == 1 && right == 0 && w >= 2 {
-        dst[dbase] = src[sbase]
-        for x in 1..w {
-            dst[dbase + x] = src[sbase + x - 1] & src[sbase + x]
+    if w > left + right + 32 {
+        for x in 0..left {
+            let lo = sat_sub(x, left)
+            let hi = min_u64(x + right, w - 1)
+            let ok: u8 = 1u8
+            for k in lo..=hi {
+                if src[sbase + k] == 0u8 { ok = 0u8; break }
+            }
+            dst[dbase + x] = ok
         }
-    } else if left == 1 && right == 1 && w >= 3 {
-        dst[dbase] = src[sbase] & src[sbase + 1]
-        for x in 1..(w - 1) {
-            dst[dbase + x] = src[sbase + x - 1] & src[sbase + x] & src[sbase + x + 1]
+        let inner_end = w - right
+        let x = left
+        let one_v = std.simd.u8x32.splat(1u8)
+        while x + 32 <= inner_end {
+            let acc = std.simd.u8x32.min(std.simd.u8x32.load_slice(src, sbase + x - left), one_v)
+            let d: u64 = 1
+            let span = left + right
+            while d <= span {
+                acc = std.simd.u8x32.min(acc, std.simd.u8x32.load_slice(src, sbase + x - left + d))
+                d += 1
+            }
+            std.simd.u8x32.store_slice(acc, mut dst, dbase + x)
+            x += 32
         }
-        dst[dbase + w - 1] = src[sbase + w - 2] & src[sbase + w - 1]
+        while x < w {
+            let lo = sat_sub(x, left)
+            let hi = min_u64(x + right, w - 1)
+            let ok: u8 = 1u8
+            for k in lo..=hi {
+                if src[sbase + k] == 0u8 { ok = 0u8; break }
+            }
+            dst[dbase + x] = ok
+            x += 1
+        }
     } else {
         for x in 0..w {
             let lo = sat_sub(x, left)
@@ -435,6 +527,37 @@ priv fn erode_h_row(src: [u8], sbase: u64, mut dst: [u8], dbase: u64, w: u64, le
             }
             dst[dbase + x] = ok
         }
+    }
+}
+
+@overflow(wrap)
+priv fn erode_v_row(across: [u8], mut dst: [u8], dbase: u64, y: u64, w: u64, h: u64, left: u64, right: u64) {
+    let ylo = sat_sub(y, left)
+    let yhi = min_u64(y + right, h - 1)
+    let x: u64 = 0
+    let one_v = std.simd.u8x32.splat(1u8)
+    while x + 32 <= w {
+        let acc = std.simd.u8x32.min(std.simd.u8x32.load_slice(across, ylo * w + x), one_v)
+        let yy = ylo + 1
+        while yy <= yhi {
+            acc = std.simd.u8x32.min(acc, std.simd.u8x32.load_slice(across, yy * w + x))
+            yy += 1
+        }
+        std.simd.u8x32.store_slice(acc, mut dst, dbase + x)
+        x += 32
+    }
+    while x < w {
+        let ok: u8 = 1u8
+        let yy = ylo
+        while yy <= yhi {
+            if across[yy * w + x] == 0u8 {
+                ok = 0u8
+                break
+            }
+            yy += 1
+        }
+        dst[dbase + x] = ok
+        x += 1
     }
 }
 
@@ -467,34 +590,7 @@ pub fn erode(src: [u8], size: Size, width: u64) -> Vec<u8> needs { std.tasks.Tas
     let out = Vec.filled<u8>(n, 0u8)
     if n < 32_768 || h <= 1 {
         for y in 0..h {
-            let dbase = y * w
-            if left == 1 && right == 0 && h >= 2 {
-                if y == 0 {
-                    for x in 0..w { out[dbase + x] = across[x] }
-                } else {
-                    let pbase = (y - 1) * w
-                    for x in 0..w { out[dbase + x] = across[pbase + x] & across[dbase + x] }
-                }
-            } else if left == 1 && right == 1 && h >= 3 {
-                let pbase = sat_sub(y, 1) * w
-                let nbase = min_u64(y + 1, h - 1) * w
-                for x in 0..w {
-                    out[dbase + x] = across[pbase + x] & across[dbase + x] & across[nbase + x]
-                }
-            } else {
-                let ylo = sat_sub(y, left)
-                let yhi = min_u64(y + right, h - 1)
-                for x in 0..w {
-                    let ok: u8 = 1u8
-                    for yy in ylo..=yhi {
-                        if across[yy * w + x] == 0u8 {
-                            ok = 0u8
-                            break
-                        }
-                    }
-                    out[dbase + x] = ok
-                }
-            }
+            erode_v_row(across, mut out, y * w, y, w, h, left, right)
         }
     } else {
         std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
@@ -502,35 +598,7 @@ pub fn erode(src: [u8], size: Size, width: u64) -> Vec<u8> needs { std.tasks.Tas
             let rows = dst.len() / w
             for ly in 0..rows {
                 let y = base_y + ly
-                let dbase = ly * w
-                let cbase = y * w
-                if left == 1 && right == 0 && h >= 2 {
-                    if y == 0 {
-                        for x in 0..w { dst[dbase + x] = across[cbase + x] }
-                    } else {
-                        let pbase = (y - 1) * w
-                        for x in 0..w { dst[dbase + x] = across[pbase + x] & across[cbase + x] }
-                    }
-                } else if left == 1 && right == 1 && h >= 3 {
-                    let pbase = sat_sub(y, 1) * w
-                    let nbase = min_u64(y + 1, h - 1) * w
-                    for x in 0..w {
-                        dst[dbase + x] = across[pbase + x] & across[cbase + x] & across[nbase + x]
-                    }
-                } else {
-                    let ylo = sat_sub(y, left)
-                    let yhi = min_u64(y + right, h - 1)
-                    for x in 0..w {
-                        let ok: u8 = 1u8
-                        for yy in ylo..=yhi {
-                            if across[yy * w + x] == 0u8 {
-                                ok = 0u8
-                                break
-                            }
-                        }
-                        dst[dbase + x] = ok
-                    }
-                }
+                erode_v_row(across, mut dst, ly * w, y, w, h, left, right)
             }
         }
     }

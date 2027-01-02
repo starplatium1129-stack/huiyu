@@ -26,14 +26,20 @@ pub fn levels_adjust(rgb: [u8], size: Size, opts: LevelsOptions) -> Vec<f32> nee
     let raw_range = opts.white - opts.black
     let range = (if raw_range > 0.001 { raw_range } else { 0.001 }).to_f32()
     let inv_gamma = (1.0 / opts.gamma).to_f32()
+    let r_lut = Vec.with_capacity<f32>(256)
+    let g_lut = Vec.with_capacity<f32>(256)
+    let b_lut = Vec.with_capacity<f32>(256)
+    for i in 0..256 {
+        let u = i.to_f32() / 255.0f32
+        r_lut.push(0.299f32 * u)
+        g_lut.push(0.587f32 * u)
+        b_lut.push(0.114f32 * u)
+    }
     let out = Vec.filled<f32>(n, 0.0f32)
     if n < 32_768 || size.h <= 1 {
         for i in 0..n {
             let p = i * 3
-            let r = rgb[p].to_f32() / 255.0f32
-            let g = rgb[p + 1].to_f32() / 255.0f32
-            let b = rgb[p + 2].to_f32() / 255.0f32
-            let v = std.f32.clamp((0.299f32 * r + 0.587f32 * g + 0.114f32 * b - black) / range, 0.0f32, 1.0f32)
+            let v = std.f32.clamp((r_lut[rgb[p].to_u64()] + g_lut[rgb[p + 1].to_u64()] + b_lut[rgb[p + 2].to_u64()] - black) / range, 0.0f32, 1.0f32)
             out[i] = std.f32.pow(v, inv_gamma)
         }
         return out
@@ -45,10 +51,7 @@ pub fn levels_adjust(rgb: [u8], size: Size, opts: LevelsOptions) -> Vec<f32> nee
         let count = dst.len()
         for i in 0..count {
             let p = (base_px + i) * 3
-            let r = rgb[p].to_f32() / 255.0f32
-            let g = rgb[p + 1].to_f32() / 255.0f32
-            let b = rgb[p + 2].to_f32() / 255.0f32
-            let v = std.f32.clamp((0.299f32 * r + 0.587f32 * g + 0.114f32 * b - black) / range, 0.0f32, 1.0f32)
+            let v = std.f32.clamp((r_lut[rgb[p].to_u64()] + g_lut[rgb[p + 1].to_u64()] + b_lut[rgb[p + 2].to_u64()] - black) / range, 0.0f32, 1.0f32)
             dst[i] = std.f32.pow(v, inv_gamma)
         }
     }
@@ -139,22 +142,34 @@ pub fn print_look_rgb8(
     strength: f32,
     k: f64,
 ) -> Vec<u8> needs { std.tasks.Tasks } {
+    let w = size.w
+    let h = size.h
     let n = size.len()
     let base_r: f32 = if paper == "off-white" { 251.0f32 } else if paper == "cream" { 246.0f32 } else { 255.0f32 }
     let base_g: f32 = if paper == "off-white" { 250.0f32 } else if paper == "cream" { 243.0f32 } else { 255.0f32 }
     let base_b: f32 = if paper == "off-white" { 247.0f32 } else if paper == "cream" { 236.0f32 } else { 255.0f32 }
     let fibre: f32 = if paper == "off-white" { 1.5f32 } else if paper == "cream" { 3.0f32 } else { 0.0f32 }
+    let band = choose_band(h, n)
 
     let alpha = Vec.filled<f32>(n, 0.0f32)
-    for i in 0..n {
-        alpha[i] = if ink[i] != 0u8 { 1.0f32 } else { 0.0f32 }
+    if n < 32_768 || h <= 1 {
+        for i in 0..n {
+            alpha[i] = if ink[i] != 0u8 { 1.0f32 } else { 0.0f32 }
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut alpha, band * w) { chunk_idx, mut dst =>
+            let base = chunk_idx * band * w
+            let len = dst.len()
+            for i in 0..len {
+                dst[i] = if ink[base + i] != 0u8 { 1.0f32 } else { 0.0f32 }
+            }
+        }
     }
     if strength > 0.0f32 {
         let blurred = gaussian(alpha.view_of(), size, 0.6 * k * strength.to_f64())
-        let w = size.w
         let cell = max_u64((16.0 * k).to_u64(), 1)
         let gw = (w + cell - 1) / cell + 1
-        let gh = (size.h + cell - 1) / cell + 1
+        let gh = (h + cell - 1) / cell + 1
         let grid = Vec.filled<f32>(gw * gh, 1.0f32)
         for gy in 0..gh {
             let grow = gy * gw
@@ -163,53 +178,103 @@ pub fn print_look_rgb8(
                 grid[grow + gx] = 1.0f32 - 0.05f32 * strength * (0.5f32 + 0.5f32 * std.f32.tanh(density))
             }
         }
-        for y in 0..size.h {
-            let row = y * w
-            let grow = (y / cell) * gw
-            for x in 0..w {
-                let a = std.f32.clamp((blurred[row + x] - 0.35f32) / 0.4f32, 0.0f32, 1.0f32)
-                alpha[row + x] = a * grid[grow + (x / cell)]
+        let gx_lut = Vec.with_capacity<u64>(w)
+        for x in 0..w { gx_lut.push(x / cell) }
+        if n < 32_768 || h <= 1 {
+            for y in 0..h {
+                let row = y * w
+                let grow = (y / cell) * gw
+                for x in 0..w {
+                    let a = std.f32.clamp((blurred[row + x] - 0.35f32) / 0.4f32, 0.0f32, 1.0f32)
+                    alpha[row + x] = a * grid[grow + gx_lut[x]]
+                }
+            }
+        } else {
+            std.tasks.par_for_chunks_mut(mut alpha, band * w) { chunk_idx, mut dst =>
+                let base_y = chunk_idx * band
+                let rows = dst.len() / w
+                for ly in 0..rows {
+                    let y = base_y + ly
+                    let srow = y * w
+                    let drow = ly * w
+                    let grow = (y / cell) * gw
+                    for x in 0..w {
+                        let a = std.f32.clamp((blurred[srow + x] - 0.35f32) / 0.4f32, 0.0f32, 1.0f32)
+                        dst[drow + x] = a * grid[grow + gx_lut[x]]
+                    }
+                }
             }
         }
     }
 
     let out = Vec.filled<u8>(n * 3, 255u8)
-    let w = size.w
     let ink_r = 26.0f32 * strength
     let ink_g = 25.0f32 * strength
     let ink_b = 28.0f32 * strength
-    for y in 0..size.h {
-        let row = y * w
-        let fy = y / 2
-        let cached_fx: u64 = 0xFFFFFFFFFFFFFFFFu64
-        let cached_noise: f32 = 0.0f32
-        for x in 0..w {
-            let idx = row + x
-            let a = alpha[idx]
-            let inv_a = 1.0f32 - a
-            let noise_val = if fibre > 0.0f32 {
-                let fx = x / 2
-                if fx != cached_fx {
-                    cached_fx = fx
-                    cached_noise = fibre * hash_normal_sample(fx, fy, 0xC6A4A793u64)
+    let alpha_ro = alpha.view_of()
+    if n < 32_768 || h <= 1 {
+        for y in 0..h {
+            let row = y * w
+            let fy = y / 2
+            let cached_fx: u64 = 0xFFFFFFFFFFFFFFFFu64
+            let cached_noise: f32 = 0.0f32
+            for x in 0..w {
+                let idx = row + x
+                let a = alpha_ro[idx]
+                let inv_a = 1.0f32 - a
+                let noise_val = if fibre > 0.0f32 {
+                    let fx = x / 2
+                    if fx != cached_fx {
+                        cached_fx = fx
+                        cached_noise = fibre * hash_normal_sample(fx, fy, 0xC6A4A793u64)
+                    }
+                    cached_noise
+                } else {
+                    0.0f32
                 }
-                cached_noise
-            } else {
-                0.0f32
+                let p = idx * 3
+                out[p] = std.f32.round_ties_even(std.f32.clamp((base_r + noise_val) * inv_a + ink_r * a, 0.0f32, 255.0f32)).to_u8()
+                out[p + 1] = std.f32.round_ties_even(std.f32.clamp((base_g + noise_val) * inv_a + ink_g * a, 0.0f32, 255.0f32)).to_u8()
+                out[p + 2] = std.f32.round_ties_even(std.f32.clamp((base_b + noise_val) * inv_a + ink_b * a, 0.0f32, 255.0f32)).to_u8()
             }
-            let r = std.f32.round_ties_even(std.f32.clamp((base_r + noise_val) * inv_a + ink_r * a, 0.0f32, 255.0f32)).to_u8()
-            let g = std.f32.round_ties_even(std.f32.clamp((base_g + noise_val) * inv_a + ink_g * a, 0.0f32, 255.0f32)).to_u8()
-            let b = std.f32.round_ties_even(std.f32.clamp((base_b + noise_val) * inv_a + ink_b * a, 0.0f32, 255.0f32)).to_u8()
-            let p = idx * 3
-            out[p] = r
-            out[p + 1] = g
-            out[p + 2] = b
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut out, band * w * 3) { chunk_idx, mut dst =>
+            let base_y = chunk_idx * band
+            let rows = dst.len() / (w * 3)
+            for ly in 0..rows {
+                let y = base_y + ly
+                let srow = y * w
+                let drow = ly * w * 3
+                let fy = y / 2
+                let cached_fx: u64 = 0xFFFFFFFFFFFFFFFFu64
+                let cached_noise: f32 = 0.0f32
+                for x in 0..w {
+                    let a = alpha_ro[srow + x]
+                    let inv_a = 1.0f32 - a
+                    let noise_val = if fibre > 0.0f32 {
+                        let fx = x / 2
+                        if fx != cached_fx {
+                            cached_fx = fx
+                            cached_noise = fibre * hash_normal_sample(fx, fy, 0xC6A4A793u64)
+                        }
+                        cached_noise
+                    } else {
+                        0.0f32
+                    }
+                    let p = drow + x * 3
+                    dst[p] = std.f32.round_ties_even(std.f32.clamp((base_r + noise_val) * inv_a + ink_r * a, 0.0f32, 255.0f32)).to_u8()
+                    dst[p + 1] = std.f32.round_ties_even(std.f32.clamp((base_g + noise_val) * inv_a + ink_g * a, 0.0f32, 255.0f32)).to_u8()
+                    dst[p + 2] = std.f32.round_ties_even(std.f32.clamp((base_b + noise_val) * inv_a + ink_b * a, 0.0f32, 255.0f32)).to_u8()
+                }
+            }
         }
     }
     out
 }
 
 /// Converts external RGB pen-lines image into `[0..1]` pen stroke intensity (`black_on_white`: dark=stroke).
+@overflow(wrap)
 pub fn external_pen_map(
     rgb: [u8],
     src_size: Size,
@@ -227,26 +292,42 @@ pub fn external_pen_map(
     if src_size.w == dst_size.w && src_size.h == dst_size.h {
         return raw
     }
+    let dw = dst_size.w
+    let sw = src_size.w
+    let x0_lut = Vec.with_capacity<u64>(dw)
+    let x1_lut = Vec.with_capacity<u64>(dw)
+    let fx_lut = Vec.with_capacity<f32>(dw)
+    let max_sx = (sw - 1).to_f64()
+    let scale_x = sw.to_f64() / dw.to_f64()
+    for x in 0..dw {
+        let sx = (x.to_f64() + 0.5) * scale_x - 0.5
+        let sx_c = if sx < 0.0 { 0.0 } else if sx > max_sx { max_sx } else { sx }
+        let x0 = std.f64.floor(sx_c).to_u64()
+        x0_lut.push(x0)
+        x1_lut.push(min_u64(x0 + 1, sw - 1))
+        fx_lut.push((sx_c - x0.to_f64()).to_f32())
+    }
     let out = Vec.filled<f32>(dst_size.len(), 0.0f32)
+    let max_sy = (src_size.h - 1).to_f64()
+    let scale_y = src_size.h.to_f64() / dst_size.h.to_f64()
     for y in 0..dst_size.h {
-        let sy = (y.to_f64() + 0.5) * src_size.h.to_f64() / dst_size.h.to_f64() - 0.5
-        let sy_c = if sy < 0.0 { 0.0 } else if sy > (src_size.h - 1).to_f64() { (src_size.h - 1).to_f64() } else { sy }
+        let sy = (y.to_f64() + 0.5) * scale_y - 0.5
+        let sy_c = if sy < 0.0 { 0.0 } else if sy > max_sy { max_sy } else { sy }
         let y0 = std.f64.floor(sy_c).to_u64()
         let y1 = min_u64(y0 + 1, src_size.h - 1)
         let fy = (sy_c - y0.to_f64()).to_f32()
-        for x in 0..dst_size.w {
-            let sx = (x.to_f64() + 0.5) * src_size.w.to_f64() / dst_size.w.to_f64() - 0.5
-            let sx_c = if sx < 0.0 { 0.0 } else if sx > (src_size.w - 1).to_f64() { (src_size.w - 1).to_f64() } else { sx }
-            let x0 = std.f64.floor(sx_c).to_u64()
-            let x1 = min_u64(x0 + 1, src_size.w - 1)
-            let fx = (sx_c - x0.to_f64()).to_f32()
-            let v00 = raw[y0 * src_size.w + x0]
-            let v10 = raw[y0 * src_size.w + x1]
-            let v01 = raw[y1 * src_size.w + x0]
-            let v11 = raw[y1 * src_size.w + x1]
-            let top = v00 * (1.0f32 - fx) + v10 * fx
-            let bot = v01 * (1.0f32 - fx) + v11 * fx
-            out[y * dst_size.w + x] = top * (1.0f32 - fy) + bot * fy
+        let om_fy = 1.0f32 - fy
+        let r0 = y0 * sw
+        let r1 = y1 * sw
+        let drow = y * dw
+        for x in 0..dw {
+            let x0 = x0_lut[x]
+            let x1 = x1_lut[x]
+            let fx = fx_lut[x]
+            let om_fx = 1.0f32 - fx
+            let top = raw[r0 + x0] * om_fx + raw[r0 + x1] * fx
+            let bot = raw[r1 + x0] * om_fx + raw[r1 + x1] * fx
+            out[drow + x] = top * om_fy + bot * fy
         }
     }
     out

@@ -12,22 +12,34 @@ namespace huiyu_control
 
 const REDACTED: str = "[redacted]"
 
+@inline
+@overflow(wrap)
 priv fn to_ascii_lower(b: u8) -> u8 {
     if b >= 'A' && b <= 'Z' { b + 32u8 } else { b }
 }
 
+@inline
+@overflow(wrap)
 priv fn is_ascii_ws(b: u8) -> bool {
     b == ' ' || b == '\t' || b == '\n' || b == '\r' || b == 0x0Bu8 || b == 0x0Cu8
 }
 
+@inline
+@overflow(wrap)
 priv fn is_ascii_word(b: u8) -> bool {
-    (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '_'
+    let lo = b | 0x20u8
+    (lo >= 'a' && lo <= 'z') || (b >= '0' && b <= '9') || b == '_'
 }
 
+@inline
+@overflow(wrap)
 priv fn is_ascii_hex(b: u8) -> bool {
-    (b >= '0' && b <= '9') || (b >= 'a' && b <= 'f') || (b >= 'A' && b <= 'F')
+    let lo = b | 0x20u8
+    (b >= '0' && b <= '9') || (lo >= 'a' && lo <= 'f')
 }
 
+@inline
+@overflow(wrap)
 priv fn starts_with_icase(bs: [u8], pos: u64, lit: str) -> bool {
     let n = lit.len()
     if pos + n > bs.len() {
@@ -41,6 +53,7 @@ priv fn starts_with_icase(bs: [u8], pos: u64, lit: str) -> bool {
     true
 }
 
+@overflow(wrap)
 priv fn slice_contains_icase(bs: [u8], start: u64, end: u64, lit: str) -> bool {
     let n = lit.len()
     if n == 0u64 {
@@ -68,6 +81,8 @@ priv fn slice_contains_icase(bs: [u8], start: u64, end: u64, lit: str) -> bool {
 }
 
 /// Checks if byte position `pos` has a preceding word character (including non-ASCII UTF-8 word bytes).
+@inline
+@overflow(wrap)
 priv fn prev_is_word(bs: [u8], pos: u64) -> bool {
     if pos == 0u64 {
         return false
@@ -91,6 +106,8 @@ priv fn prev_is_word(bs: [u8], pos: u64) -> bool {
     true
 }
 
+@inline
+@overflow(wrap)
 priv fn curr_is_word(bs: [u8], pos: u64) -> bool {
     if pos >= bs.len() {
         return false
@@ -109,16 +126,16 @@ priv fn curr_is_word(bs: [u8], pos: u64) -> bool {
 }
 
 /// Branch 1 & 2: `https://[^\s]+trycloudflare\.com[^\s]*` or `https?://[^\s/@]+:[^\s/@]+@`
+@overflow(wrap)
 priv fn match_http_secret(bs: [u8], i: u64) -> u64 {
     let n = bs.len()
     if i + 7u64 >= n {
         return 0u64
     }
-    let b0 = to_ascii_lower(bs[i])
-    if b0 != 'h' || to_ascii_lower(bs[i + 1u64]) != 't' || to_ascii_lower(bs[i + 2u64]) != 't' || to_ascii_lower(bs[i + 3u64]) != 'p' {
+    if (bs[i + 1u64] | 0x20u8) != 't' || (bs[i + 2u64] | 0x20u8) != 't' || (bs[i + 3u64] | 0x20u8) != 'p' {
         return 0u64
     }
-    let is_https = to_ascii_lower(bs[i + 4u64]) == 's'
+    let is_https = (bs[i + 4u64] | 0x20u8) == 's'
     let scheme_end = if is_https {
         if i + 8u64 > n || bs[i + 5u64] != ':' || bs[i + 6u64] != '/' || bs[i + 7u64] != '/' {
             return 0u64
@@ -171,17 +188,17 @@ priv fn match_http_secret(bs: [u8], i: u64) -> u64 {
 }
 
 /// Branch 3: `bearer\s+[^\s,;"']+`
+@overflow(wrap)
 priv fn match_bearer(bs: [u8], i: u64) -> u64 {
     let n = bs.len()
     if i + 8u64 > n {
         return 0u64
     }
-    if to_ascii_lower(bs[i]) != 'b'
-        || to_ascii_lower(bs[i + 1u64]) != 'e'
-        || to_ascii_lower(bs[i + 2u64]) != 'a'
-        || to_ascii_lower(bs[i + 3u64]) != 'r'
-        || to_ascii_lower(bs[i + 4u64]) != 'e'
-        || to_ascii_lower(bs[i + 5u64]) != 'r'
+    if (bs[i + 1u64] | 0x20u8) != 'e'
+        || (bs[i + 2u64] | 0x20u8) != 'a'
+        || (bs[i + 3u64] | 0x20u8) != 'r'
+        || (bs[i + 4u64] | 0x20u8) != 'e'
+        || (bs[i + 5u64] | 0x20u8) != 'r'
     {
         return 0u64
     }
@@ -205,39 +222,53 @@ priv fn match_bearer(bs: [u8], i: u64) -> u64 {
 }
 
 /// Branch 4: `\b(?:token|aics_token|api[-_]?key|password|secret|authorization)["']?\s*[:=]\s*(?:"[^"]*"|'[^']*'|[^\s,;&]+)`
+@overflow(wrap)
 priv fn match_kv_secret(bs: [u8], i: u64) -> u64 {
     let n = bs.len()
-    let b0 = to_ascii_lower(bs[i])
+    if i + 6u64 > n {
+        return 0u64
+    }
+    let b0 = bs[i] | 0x20u8
+    let b1 = bs[i + 1u64] | 0x20u8
     let kw_end: u64 = 0u64
     if b0 == 't' {
-        if i + 5u64 <= n
-            && to_ascii_lower(bs[i + 1u64]) == 'o'
-            && to_ascii_lower(bs[i + 2u64]) == 'k'
-            && to_ascii_lower(bs[i + 3u64]) == 'e'
-            && to_ascii_lower(bs[i + 4u64]) == 'n'
+        if b1 == 'o'
+            && (bs[i + 2u64] | 0x20u8) == 'k'
+            && (bs[i + 3u64] | 0x20u8) == 'e'
+            && (bs[i + 4u64] | 0x20u8) == 'n'
         {
             kw_end = i + 5u64
         }
     } else if b0 == 'a' {
-        if starts_with_icase(bs, i, "aics_token") {
-            kw_end = i + 10u64
-        } else if starts_with_icase(bs, i, "authorization") {
-            kw_end = i + 13u64
-        } else if starts_with_icase(bs, i, "api") {
-            let p = i + 3u64
-            if p < n && (bs[p] == '-' || bs[p] == '_') {
-                p += 1u64
+        if b1 == 'i' {
+            if starts_with_icase(bs, i, "aics_token") {
+                kw_end = i + 10u64
             }
-            if starts_with_icase(bs, p, "key") {
-                kw_end = p + 3u64
+        } else if b1 == 'u' {
+            if starts_with_icase(bs, i, "authorization") {
+                kw_end = i + 13u64
+            }
+        } else if b1 == 'p' {
+            if (bs[i + 2u64] | 0x20u8) == 'i' {
+                let p = i + 3u64
+                if p < n && (bs[p] == '-' || bs[p] == '_') {
+                    p += 1u64
+                }
+                if p + 3u64 <= n
+                    && (bs[p] | 0x20u8) == 'k'
+                    && (bs[p + 1u64] | 0x20u8) == 'e'
+                    && (bs[p + 2u64] | 0x20u8) == 'y'
+                {
+                    kw_end = p + 3u64
+                }
             }
         }
     } else if b0 == 'p' {
-        if starts_with_icase(bs, i, "password") {
+        if b1 == 'a' && starts_with_icase(bs, i, "password") {
             kw_end = i + 8u64
         }
     } else if b0 == 's' {
-        if starts_with_icase(bs, i, "secret") {
+        if b1 == 'e' && starts_with_icase(bs, i, "secret") {
             kw_end = i + 6u64
         }
     }
@@ -290,12 +321,28 @@ priv fn match_kv_secret(bs: [u8], i: u64) -> u64 {
 }
 
 /// Branch 5: `\b[a-f0-9]{32,}\b`
+@overflow(wrap)
 priv fn match_hex32(bs: [u8], i: u64) -> u64 {
     let n = bs.len()
-    if i + 32u64 > n || !is_ascii_hex(bs[i]) || prev_is_word(bs, i) {
+    if i + 32u64 > n || !is_ascii_hex(bs[i + 31u64]) || !is_ascii_hex(bs[i + 15u64]) || !is_ascii_hex(bs[i]) || prev_is_word(bs, i) {
         return 0u64
     }
-    let j = i + 1u64
+    let d0_v = std.simd.u8x32.splat('0')
+    let d9_v = std.simd.u8x32.splat('9')
+    let la_v = std.simd.u8x32.splat('a')
+    let lf_v = std.simd.u8x32.splat('f')
+    let j = i
+    while j + 32u64 <= n {
+        let v = std.simd.u8x32.load_slice(bs, j)
+        let lo = std.simd.u8x32.to_ascii_lower(v)
+        let hm = std.simd.boolx32.bitmask(((v >= d0_v) & (v <= d9_v)) | ((lo >= la_v) & (lo <= lf_v)))
+        if hm == 0xFFFFFFFFu32 {
+            j += 32u64
+        } else {
+            j += std.u32.trailing_zeros(hm ^ 0xFFFFFFFFu32).to_u64()
+            break
+        }
+    }
     while j < n && is_ascii_hex(bs[j]) {
         j += 1u64
     }
@@ -305,37 +352,124 @@ priv fn match_hex32(bs: [u8], i: u64) -> u64 {
     0u64
 }
 
+@inline
+@overflow(wrap)
+priv fn match_at_pos(bs: [u8], pos: u64) -> u64 {
+    let b = bs[pos]
+    let lo = b | 0x20u8
+    if lo == 'h' {
+        return match_http_secret(bs, pos)
+    }
+    if lo == 'b' {
+        let e = match_bearer(bs, pos)
+        return if e > pos { e } else { match_hex32(bs, pos) }
+    }
+    if lo == 't' || lo == 'a' || lo == 'p' || lo == 's' {
+        let e = match_kv_secret(bs, pos)
+        return if e > pos { e } else if lo == 'a' { match_hex32(bs, pos) } else { 0u64 }
+    }
+    if is_ascii_hex(b) {
+        return match_hex32(bs, pos)
+    }
+    0u64
+}
+
+@overflow(wrap)
 priv fn redact_patterns(input: str) -> str {
     let bs = std.bytes.of_str(input)
     let n = bs.len()
     let out: Option<std.bytes.Bytes> = .None
     let last_emit: u64 = 0u64
     let i: u64 = 0u64
-    while i < n {
-        let b = bs[i]
-        let end: u64 = 0u64
-        if b == 'h' || b == 'H' {
-            end = match_http_secret(bs.view_of(), i)
-        } else if b == 'b' || b == 'B' {
-            end = match_bearer(bs.view_of(), i)
-            if end == 0u64 {
-                end = match_hex32(bs.view_of(), i)
+
+    let hi_v = std.simd.u8x32.splat(0x80u8)
+    let d0_v = std.simd.u8x32.splat('0')
+    let d9_v = std.simd.u8x32.splat('9')
+    let la_v = std.simd.u8x32.splat('a')
+    let lf_v = std.simd.u8x32.splat('f')
+    let lz_v = std.simd.u8x32.splat('z')
+    let us_v = std.simd.u8x32.splat('_')
+    let lh_v = std.simd.u8x32.splat('h')
+    let lb_v = std.simd.u8x32.splat('b')
+    let lt_v = std.simd.u8x32.splat('t')
+    let lp_v = std.simd.u8x32.splat('p')
+    let ls_v = std.simd.u8x32.splat('s')
+
+    while i + 32u64 <= n {
+        let v = std.simd.u8x32.load_slice(bs, i)
+        if std.simd.boolx32.bitmask(v >= hi_v) != 0u32 {
+            // Non-ASCII chunk: process with exact UTF-8 word boundary semantics.
+            let chunk_end = i + 32u64
+            while i < chunk_end {
+                let end = match_at_pos(bs, i)
+                if end > i {
+                    let buf = match move out {
+                        .Some(existing) => existing
+                        .None => std.bytes.Bytes.with_capacity(n)
+                    }
+                    if i > last_emit {
+                        buf.push_bytes(bs[last_emit..i])
+                    }
+                    buf.push_str(REDACTED)
+                    out = .Some(move buf)
+                    last_emit = end
+                    i = end
+                    break
+                }
+                i += 1u64
             }
-        } else if b == 't' || b == 'T' || b == 'a' || b == 'A' || b == 'p' || b == 'P' || b == 's' || b == 'S' {
-            end = match_kv_secret(bs.view_of(), i)
-            if end == 0u64 && (b == 'a' || b == 'A') {
-                end = match_hex32(bs.view_of(), i)
-            }
-        } else if is_ascii_hex(b) {
-            end = match_hex32(bs.view_of(), i)
+            continue
         }
+        let lo = std.simd.u8x32.to_ascii_lower(v)
+        let is_digit = (v >= d0_v) & (v <= d9_v)
+        let is_word_v = ((lo >= la_v) & (lo <= lz_v)) | is_digit | (v == us_v)
+        let word_mask = std.simd.boolx32.bitmask(is_word_v)
+        let prev_w: u32 = if i > 0u64 && prev_is_word(bs, i) { 1u32 } else { 0u32 }
+        let word_start = word_mask & (((word_mask << 1u32) | prev_w) ^ 0xFFFFFFFFu32)
+        let hb_mask = std.simd.boolx32.bitmask((lo == lh_v) | (lo == lb_v))
+        let kv_mask = std.simd.boolx32.bitmask((lo == lt_v) | (lo == la_v) | (lo == lp_v) | (lo == ls_v))
+        let hex_cand: u32 = if is_ascii_hex(bs[i + 31u64]) {
+            let hex_mask = std.simd.boolx32.bitmask(is_digit | ((lo >= la_v) & (lo <= lf_v)))
+            word_start & hex_mask
+        } else {
+            0u32
+        }
+        let cand = hb_mask | (word_start & kv_mask) | hex_cand
+        let matched = false
+        while cand != 0u32 {
+            let tz = std.u32.trailing_zeros(cand).to_u64()
+            let pos = i + tz
+            let end = match_at_pos(bs, pos)
+            if end > pos {
+                let buf = match move out {
+                    .Some(existing) => existing
+                    .None => std.bytes.Bytes.with_capacity(n)
+                }
+                if pos > last_emit {
+                    buf.push_bytes(bs[last_emit..pos])
+                }
+                buf.push_str(REDACTED)
+                out = .Some(move buf)
+                last_emit = end
+                i = end
+                matched = true
+                break
+            }
+            cand = cand & (cand - 1u32)
+        }
+        if !matched {
+            i += 32u64
+        }
+    }
+    while i < n {
+        let end = match_at_pos(bs, i)
         if end > i {
             let buf = match move out {
                 .Some(existing) => existing
                 .None => std.bytes.Bytes.with_capacity(n)
             }
             if i > last_emit {
-                buf.push_bytes(bs.view_of()[last_emit..i])
+                buf.push_bytes(bs[last_emit..i])
             }
             buf.push_str(REDACTED)
             out = .Some(move buf)
@@ -348,7 +482,7 @@ priv fn redact_patterns(input: str) -> str {
     match move out {
         .Some(buf) => {
             if last_emit < n {
-                buf.push_bytes(bs.view_of()[last_emit..n])
+                buf.push_bytes(bs[last_emit..n])
             }
             buf.to_str() ?? input.clone()
         }
@@ -356,14 +490,74 @@ priv fn redact_patterns(input: str) -> str {
     }
 }
 
+@overflow(wrap)
+priv fn contains_secret_simd(haystack: str, needle: str) -> bool {
+    let hbs = std.bytes.of_str(haystack)
+    let nbs = std.bytes.of_str(needle)
+    let hn = hbs.len()
+    let nn = nbs.len()
+    if nn == 0u64 { return true }
+    if nn > hn { return false }
+    let first = nbs[0u64]
+    let last = nbs[nn - 1u64]
+    let limit = hn - nn + 1u64
+    let f_v = std.simd.u8x32.splat(first)
+    let l_v = std.simd.u8x32.splat(last)
+    let i: u64 = 0u64
+    while i + 32u64 <= limit {
+        let vf = std.simd.u8x32.load_slice(hbs, i)
+        let vl = std.simd.u8x32.load_slice(hbs, i + nn - 1u64)
+        let m = std.simd.boolx32.bitmask((vf == f_v) & (vl == l_v))
+        while m != 0u32 {
+            let pos = i + std.u32.trailing_zeros(m).to_u64()
+            let k: u64 = 1u64
+            while k + 1u64 < nn && hbs[pos + k] == nbs[k] {
+                k += 1u64
+            }
+            if k + 1u64 >= nn {
+                return true
+            }
+            m = m & (m - 1u32)
+        }
+        i += 32u64
+    }
+    while i < limit {
+        if hbs[i] == first && hbs[i + nn - 1u64] == last {
+            let k: u64 = 1u64
+            while k + 1u64 < nn && hbs[i + k] == nbs[k] {
+                k += 1u64
+            }
+            if k + 1u64 >= nn {
+                return true
+            }
+        }
+        i += 1u64
+    }
+    false
+}
+
 pub fn redact(message: str, secrets: [str]) -> str {
-    let cur = message.clone()
+    let owned: Option<str> = .None
     for secret in secrets {
-        if !secret.is_empty() && cur.contains(secret) {
-            cur = cur.replace(secret, REDACTED)
+        if !secret.is_empty() {
+            match owned {
+                .Some(cur) => {
+                    if contains_secret_simd(cur, secret) {
+                        owned = .Some(cur.replace(secret, REDACTED))
+                    }
+                }
+                .None => {
+                    if contains_secret_simd(message, secret) {
+                        owned = .Some(message.replace(secret, REDACTED))
+                    }
+                }
+            }
         }
     }
-    redact_patterns(cur)
+    match owned {
+        .Some(cur) => redact_patterns(cur)
+        .None => redact_patterns(message)
+    }
 }
 
 priv fn gen_alnum_token(mut random: std.Tape, len: u64) -> str {

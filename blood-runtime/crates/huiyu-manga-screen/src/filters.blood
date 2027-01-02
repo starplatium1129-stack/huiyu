@@ -38,36 +38,72 @@ priv fn gaussian_row_horiz(
         let inner = w - 2 * radius
         let r = radius
         let cwv = std.simd.f32x8.splat(center_w)
-        let i0: u64 = 0
-        while i0 + 8 <= inner {
-            let sv = std.simd.f32x8.load_slice(source, r + i0)
-            std.simd.f32x8.store_slice(std.simd.f32x8.mul(sv, cwv), mut dst, dbase + r + i0)
-            i0 += 8
-        }
-        while i0 < inner {
-            dst[dbase + r + i0] = source[r + i0] * center_w
-            i0 += 1
-        }
-        for offset in 1..=r {
-            let weight = kernel[r + offset]
-            let lbase = r - offset
-            let rbase = r + offset
-            let wv = std.simd.f32x8.splat(weight)
-            let i: u64 = 0
-            while i + 8 <= inner {
-                let dst_v = std.simd.f32x8.load_slice(dst, dbase + r + i)
-                let lv = std.simd.f32x8.load_slice(source, lbase + i)
-                let rv = std.simd.f32x8.load_slice(source, rbase + i)
-                let sum_lr = std.simd.f32x8.add(lv, rv)
-                let prod = std.simd.f32x8.mul(sum_lr, wv)
-                let next_v = std.simd.f32x8.add(dst_v, prod)
-                std.simd.f32x8.store_slice(next_v, mut dst, dbase + r + i)
-                i += 8
+        let i: u64 = 0
+        // Register-blocked 4x8 AVX2 loop (32 floats = 2 cache lines): keep 4 YMM accumulators across all taps, store dst ONCE.
+        while i + 32 <= inner {
+            let base = r + i
+            let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(source, base), cwv)
+            let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(source, base + 8), cwv)
+            let acc2 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(source, base + 16), cwv)
+            let acc3 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(source, base + 24), cwv)
+            for offset in 1..=r {
+                let wv = std.simd.f32x8.splat(kernel[r + offset])
+                let lv0 = std.simd.f32x8.load_slice(source, base - offset)
+                let rv0 = std.simd.f32x8.load_slice(source, base + offset)
+                acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(lv0, rv0), wv))
+                let lv1 = std.simd.f32x8.load_slice(source, base + 8 - offset)
+                let rv1 = std.simd.f32x8.load_slice(source, base + 8 + offset)
+                acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(std.simd.f32x8.add(lv1, rv1), wv))
+                let lv2 = std.simd.f32x8.load_slice(source, base + 16 - offset)
+                let rv2 = std.simd.f32x8.load_slice(source, base + 16 + offset)
+                acc2 = std.simd.f32x8.add(acc2, std.simd.f32x8.mul(std.simd.f32x8.add(lv2, rv2), wv))
+                let lv3 = std.simd.f32x8.load_slice(source, base + 24 - offset)
+                let rv3 = std.simd.f32x8.load_slice(source, base + 24 + offset)
+                acc3 = std.simd.f32x8.add(acc3, std.simd.f32x8.mul(std.simd.f32x8.add(lv3, rv3), wv))
             }
-            while i < inner {
-                dst[dbase + r + i] = dst[dbase + r + i] + (source[lbase + i] + source[rbase + i]) * weight
-                i += 1
+            std.simd.f32x8.store_slice(acc0, mut dst, dbase + base)
+            std.simd.f32x8.store_slice(acc1, mut dst, dbase + base + 8)
+            std.simd.f32x8.store_slice(acc2, mut dst, dbase + base + 16)
+            std.simd.f32x8.store_slice(acc3, mut dst, dbase + base + 24)
+            i += 32
+        }
+        while i + 16 <= inner {
+            let base = r + i
+            let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(source, base), cwv)
+            let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(source, base + 8), cwv)
+            for offset in 1..=r {
+                let wv = std.simd.f32x8.splat(kernel[r + offset])
+                let lv0 = std.simd.f32x8.load_slice(source, base - offset)
+                let rv0 = std.simd.f32x8.load_slice(source, base + offset)
+                let lv1 = std.simd.f32x8.load_slice(source, base + 8 - offset)
+                let rv1 = std.simd.f32x8.load_slice(source, base + 8 + offset)
+                acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(lv0, rv0), wv))
+                acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(std.simd.f32x8.add(lv1, rv1), wv))
             }
+            std.simd.f32x8.store_slice(acc0, mut dst, dbase + base)
+            std.simd.f32x8.store_slice(acc1, mut dst, dbase + base + 8)
+            i += 16
+        }
+        while i + 8 <= inner {
+            let base = r + i
+            let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(source, base), cwv)
+            for offset in 1..=r {
+                let wv = std.simd.f32x8.splat(kernel[r + offset])
+                let lv = std.simd.f32x8.load_slice(source, base - offset)
+                let rv = std.simd.f32x8.load_slice(source, base + offset)
+                acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(lv, rv), wv))
+            }
+            std.simd.f32x8.store_slice(acc0, mut dst, dbase + base)
+            i += 8
+        }
+        while i < inner {
+            let base = r + i
+            let acc = source[base] * center_w
+            for offset in 1..=r {
+                acc = acc + (source[base - offset] + source[base + offset]) * kernel[r + offset]
+            }
+            dst[dbase + base] = acc
+            i += 1
         }
         for x in 0..r {
             let acc = source[xs[x + r]] * center_w
@@ -108,39 +144,76 @@ priv fn gaussian_row_vert(
 ) requires dbase + w <= dst.len() && kernel.len() >= 2 * radius + 1 && ys.len() > y + 2 * radius {
     let center_w = kernel[radius]
     let cbase = ys[y + radius] * w
-    let cslice = across[cbase..cbase + w]
-    let i: u64 = 0
     let cwv = std.simd.f32x8.splat(center_w)
-    while i + 8 <= w {
-        let cv = std.simd.f32x8.load_slice(cslice, i)
-        std.simd.f32x8.store_slice(std.simd.f32x8.mul(cv, cwv), mut dst, dbase + i)
-        i += 8
-    }
-    while i < w {
-        dst[dbase + i] = cslice[i] * center_w
-        i += 1
-    }
-    for offset in 1..=radius {
-        let tbase = ys[y + radius - offset] * w
-        let bbase = ys[y + radius + offset] * w
-        let tslice = across[tbase..tbase + w]
-        let bslice = across[bbase..bbase + w]
-        let weight = kernel[radius + offset]
-        let wv = std.simd.f32x8.splat(weight)
-        let j: u64 = 0
-        while j + 8 <= w {
-            let dv = std.simd.f32x8.load_slice(dst, dbase + j)
-            let tv = std.simd.f32x8.load_slice(tslice, j)
-            let bv = std.simd.f32x8.load_slice(bslice, j)
-            let sum_tb = std.simd.f32x8.add(tv, bv)
-            let prod = std.simd.f32x8.mul(sum_tb, wv)
-            std.simd.f32x8.store_slice(std.simd.f32x8.add(dv, prod), mut dst, dbase + j)
-            j += 8
+    let j: u64 = 0
+    while j + 32 <= w {
+        let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(across, cbase + j), cwv)
+        let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(across, cbase + j + 8), cwv)
+        let acc2 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(across, cbase + j + 16), cwv)
+        let acc3 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(across, cbase + j + 24), cwv)
+        for offset in 1..=radius {
+            let tbase = ys[y + radius - offset] * w
+            let bbase = ys[y + radius + offset] * w
+            let wv = std.simd.f32x8.splat(kernel[radius + offset])
+            let tv0 = std.simd.f32x8.load_slice(across, tbase + j)
+            let bv0 = std.simd.f32x8.load_slice(across, bbase + j)
+            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(tv0, bv0), wv))
+            let tv1 = std.simd.f32x8.load_slice(across, tbase + j + 8)
+            let bv1 = std.simd.f32x8.load_slice(across, bbase + j + 8)
+            acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(std.simd.f32x8.add(tv1, bv1), wv))
+            let tv2 = std.simd.f32x8.load_slice(across, tbase + j + 16)
+            let bv2 = std.simd.f32x8.load_slice(across, bbase + j + 16)
+            acc2 = std.simd.f32x8.add(acc2, std.simd.f32x8.mul(std.simd.f32x8.add(tv2, bv2), wv))
+            let tv3 = std.simd.f32x8.load_slice(across, tbase + j + 24)
+            let bv3 = std.simd.f32x8.load_slice(across, bbase + j + 24)
+            acc3 = std.simd.f32x8.add(acc3, std.simd.f32x8.mul(std.simd.f32x8.add(tv3, bv3), wv))
         }
-        while j < w {
-            dst[dbase + j] = dst[dbase + j] + (tslice[j] + bslice[j]) * weight
-            j += 1
+        std.simd.f32x8.store_slice(acc0, mut dst, dbase + j)
+        std.simd.f32x8.store_slice(acc1, mut dst, dbase + j + 8)
+        std.simd.f32x8.store_slice(acc2, mut dst, dbase + j + 16)
+        std.simd.f32x8.store_slice(acc3, mut dst, dbase + j + 24)
+        j += 32
+    }
+    while j + 16 <= w {
+        let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(across, cbase + j), cwv)
+        let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(across, cbase + j + 8), cwv)
+        for offset in 1..=radius {
+            let tbase = ys[y + radius - offset] * w
+            let bbase = ys[y + radius + offset] * w
+            let wv = std.simd.f32x8.splat(kernel[radius + offset])
+            let tv0 = std.simd.f32x8.load_slice(across, tbase + j)
+            let bv0 = std.simd.f32x8.load_slice(across, bbase + j)
+            let tv1 = std.simd.f32x8.load_slice(across, tbase + j + 8)
+            let bv1 = std.simd.f32x8.load_slice(across, bbase + j + 8)
+            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(tv0, bv0), wv))
+            acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(std.simd.f32x8.add(tv1, bv1), wv))
         }
+        std.simd.f32x8.store_slice(acc0, mut dst, dbase + j)
+        std.simd.f32x8.store_slice(acc1, mut dst, dbase + j + 8)
+        j += 16
+    }
+    while j + 8 <= w {
+        let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(across, cbase + j), cwv)
+        for offset in 1..=radius {
+            let tbase = ys[y + radius - offset] * w
+            let bbase = ys[y + radius + offset] * w
+            let wv = std.simd.f32x8.splat(kernel[radius + offset])
+            let tv = std.simd.f32x8.load_slice(across, tbase + j)
+            let bv = std.simd.f32x8.load_slice(across, bbase + j)
+            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(tv, bv), wv))
+        }
+        std.simd.f32x8.store_slice(acc0, mut dst, dbase + j)
+        j += 8
+    }
+    while j < w {
+        let acc = across[cbase + j] * center_w
+        for offset in 1..=radius {
+            let tbase = ys[y + radius - offset] * w
+            let bbase = ys[y + radius + offset] * w
+            acc = acc + (across[tbase + j] + across[bbase + j]) * kernel[radius + offset]
+        }
+        dst[dbase + j] = acc
+        j += 1
     }
 }
 
@@ -515,49 +588,86 @@ priv fn bilateral_y_blur_row(
     mut dst_row: [f32],
 ) requires dst_row.len() >= row_elems && ks.len() > rg && gys.len() > gy + 2 * rg {
     let cbase = gy * row_elems
-    let cslice = grid[cbase..cbase + row_elems]
     let w0 = ks[0]
     let w0v = std.simd.f32x8.splat(w0)
-    let i: u64 = 0
-    while i + 8 <= row_elems {
-        let cv = std.simd.f32x8.load_slice(cslice, i)
-        std.simd.f32x8.store_slice(std.simd.f32x8.mul(cv, w0v), mut dst_row, i)
-        i += 8
-    }
-    while i < row_elems {
-        dst_row[i] = cslice[i] * w0
-        i += 1
-    }
-    for o in 1..=rg {
-        let kw = ks[o]
-        let kwv = std.simd.f32x8.splat(kw)
-        let tbase = gys[gy + rg - o] * row_elems
-        let bbase = gys[gy + rg + o] * row_elems
-        let tslice = grid[tbase..tbase + row_elems]
-        let bslice = grid[bbase..bbase + row_elems]
-        let j: u64 = 0
-        while j + 8 <= row_elems {
-            let dv = std.simd.f32x8.load_slice(dst_row, j)
-            let tv = std.simd.f32x8.load_slice(tslice, j)
-            let bv = std.simd.f32x8.load_slice(bslice, j)
-            let sum_tb = std.simd.f32x8.add(tv, bv)
-            let prod = std.simd.f32x8.mul(sum_tb, kwv)
-            std.simd.f32x8.store_slice(std.simd.f32x8.add(dv, prod), mut dst_row, j)
-            j += 8
+    let j: u64 = 0
+    while j + 32 <= row_elems {
+        let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(grid, cbase + j), w0v)
+        let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(grid, cbase + j + 8), w0v)
+        let acc2 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(grid, cbase + j + 16), w0v)
+        let acc3 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(grid, cbase + j + 24), w0v)
+        for o in 1..=rg {
+            let kwv = std.simd.f32x8.splat(ks[o])
+            let tbase = gys[gy + rg - o] * row_elems
+            let bbase = gys[gy + rg + o] * row_elems
+            let tv0 = std.simd.f32x8.load_slice(grid, tbase + j)
+            let bv0 = std.simd.f32x8.load_slice(grid, bbase + j)
+            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(tv0, bv0), kwv))
+            let tv1 = std.simd.f32x8.load_slice(grid, tbase + j + 8)
+            let bv1 = std.simd.f32x8.load_slice(grid, bbase + j + 8)
+            acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(std.simd.f32x8.add(tv1, bv1), kwv))
+            let tv2 = std.simd.f32x8.load_slice(grid, tbase + j + 16)
+            let bv2 = std.simd.f32x8.load_slice(grid, bbase + j + 16)
+            acc2 = std.simd.f32x8.add(acc2, std.simd.f32x8.mul(std.simd.f32x8.add(tv2, bv2), kwv))
+            let tv3 = std.simd.f32x8.load_slice(grid, tbase + j + 24)
+            let bv3 = std.simd.f32x8.load_slice(grid, bbase + j + 24)
+            acc3 = std.simd.f32x8.add(acc3, std.simd.f32x8.mul(std.simd.f32x8.add(tv3, bv3), kwv))
         }
-        while j < row_elems {
-            dst_row[j] = dst_row[j] + (tslice[j] + bslice[j]) * kw
-            j += 1
+        std.simd.f32x8.store_slice(acc0, mut dst_row, j)
+        std.simd.f32x8.store_slice(acc1, mut dst_row, j + 8)
+        std.simd.f32x8.store_slice(acc2, mut dst_row, j + 16)
+        std.simd.f32x8.store_slice(acc3, mut dst_row, j + 24)
+        j += 32
+    }
+    while j + 16 <= row_elems {
+        let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(grid, cbase + j), w0v)
+        let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(grid, cbase + j + 8), w0v)
+        for o in 1..=rg {
+            let kwv = std.simd.f32x8.splat(ks[o])
+            let tbase = gys[gy + rg - o] * row_elems
+            let bbase = gys[gy + rg + o] * row_elems
+            let tv0 = std.simd.f32x8.load_slice(grid, tbase + j)
+            let bv0 = std.simd.f32x8.load_slice(grid, bbase + j)
+            let tv1 = std.simd.f32x8.load_slice(grid, tbase + j + 8)
+            let bv1 = std.simd.f32x8.load_slice(grid, bbase + j + 8)
+            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(tv0, bv0), kwv))
+            acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(std.simd.f32x8.add(tv1, bv1), kwv))
         }
+        std.simd.f32x8.store_slice(acc0, mut dst_row, j)
+        std.simd.f32x8.store_slice(acc1, mut dst_row, j + 8)
+        j += 16
+    }
+    while j + 8 <= row_elems {
+        let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(grid, cbase + j), w0v)
+        for o in 1..=rg {
+            let kwv = std.simd.f32x8.splat(ks[o])
+            let tbase = gys[gy + rg - o] * row_elems
+            let bbase = gys[gy + rg + o] * row_elems
+            let tv = std.simd.f32x8.load_slice(grid, tbase + j)
+            let bv = std.simd.f32x8.load_slice(grid, bbase + j)
+            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(tv, bv), kwv))
+        }
+        std.simd.f32x8.store_slice(acc0, mut dst_row, j)
+        j += 8
+    }
+    while j < row_elems {
+        let acc = grid[cbase + j] * w0
+        for o in 1..=rg {
+            let tbase = gys[gy + rg - o] * row_elems
+            let bbase = gys[gy + rg + o] * row_elems
+            acc = acc + (grid[tbase + j] + grid[bbase + j]) * ks[o]
+        }
+        dst_row[j] = acc
+        j += 1
     }
 }
 
 /// Fused L2-Resident 3D Bilateral Grid (bit-exact with `bilateral`):
-/// - Pass 1 (per `gy` row): Splat each cell into a 168-byte L1 array -> Z-blur into an 86 KiB
-///   L2 row buffer -> X-blur straight into `scratch.grid[gy]`. Eliminates 2 global passes and
-///   58.7 MiB `blurred_z` allocation.
-/// - Pass 2 (per `y` band): Sliding 2-row parity-indexed Y-blur (`row_even`/`row_odd`, 172 KiB L2)
-///   + Trilinear slice with precomputed X-LUT. Keeps all slice lookups L2-resident!
+/// - Pass 1 (per `gy` row): Sparse-Z-range splat into zero-padded L1 array -> branchless AVX2
+///   Z-blur over active `[min_z-rz .. max_z+rz]` into L2 row buffer -> 4x8 register-blocked AVX2
+///   X-blur straight into `scratch.grid[gy]`.
+/// - Pass 2 (per `y` band): Sliding 2-row parity-indexed 4x8 register-blocked Y-blur
+///   + L1-tiled 8-wide AVX2 (`vdivps` + `f32x4` gathers) trilinear slice across rows sharing `(gy0, gy1)`.
 @overflow(wrap)
 pub fn bilateral_fast(
     src: [f32],
@@ -573,12 +683,27 @@ pub fn bilateral_fast(
     let w = size.w
     let h = size.h
     let n = size.len()
-    let lo = std.f32.INFINITY
-    let hi = std.f32.NEG_INFINITY
-    for i in 0..n {
-        let p = src[i]
+    let lo_v0 = std.simd.f32x8.splat(std.f32.INFINITY)
+    let hi_v0 = std.simd.f32x8.splat(std.f32.NEG_INFINITY)
+    let lo_v1 = lo_v0
+    let hi_v1 = hi_v0
+    let si: u64 = 0
+    while si + 16 <= n {
+        let a = std.simd.f32x8.load_slice(src, si)
+        let b = std.simd.f32x8.load_slice(src, si + 8)
+        lo_v0 = std.simd.f32x8.min(lo_v0, a)
+        hi_v0 = std.simd.f32x8.max(hi_v0, a)
+        lo_v1 = std.simd.f32x8.min(lo_v1, b)
+        hi_v1 = std.simd.f32x8.max(hi_v1, b)
+        si += 16
+    }
+    let lo = std.simd.f32x8.reduce_min(std.simd.f32x8.min(lo_v0, lo_v1))
+    let hi = std.simd.f32x8.reduce_max(std.simd.f32x8.max(hi_v0, hi_v1))
+    while si < n {
+        let p = src[si]
         if p < lo { lo = p }
         if p > hi { hi = p }
+        si += 1
     }
     let span = hi - lo
     if span < std.f32.EPSILON {
@@ -618,24 +743,31 @@ pub fn bilateral_fast(
     let gxs = reflected(gw, rg)
     let gys = reflected(gh, rg)
 
-    // Pass 1: Fused Splat (L1 168B) -> Z-blur (L2 86KiB) -> X-blur (write grid[gy] once).
+    // Pass 1: Fused Sparse-Z Splat (L1) -> Branchless AVX2 Z-blur (L2) -> 4x8 Register-blocked AVX2 X-blur.
     let max_zf = (gd - 1).to_f32()
     let max_z0 = gd - 2
     let kz0 = kz[0]
     let ks0 = ks[0]
+    let pad_floats = rz * 2
+    // Extra +16 floats at the end guarantee safe f32x8 reads for any cell_floats.
+    let padded_cell_len = pad_floats + cell_floats + pad_floats + 16
     let gband = choose_band(gh, gh * gw)
     std.tasks.par_for_chunks_mut(mut scratch.grid, gband * row_elems) { band_idx, mut band_rows =>
         let base_gy = band_idx * gband
         let num_gy = band_rows.len() / row_elems
-        let cell_splat = Vec.filled<f32>(cell_floats, 0.0f32)
+        let cell_splat = Vec.filled<f32>(padded_cell_len, 0.0f32)
         let row_z = Vec.filled<f32>(row_elems, 0.0f32)
+        let kz0v = std.simd.f32x8.splat(kz0)
+        let ks0v = std.simd.f32x8.splat(ks0)
+        let zero_v = std.simd.f32x8.splat(0.0f32)
         for lgy in 0..num_gy {
             let gy = base_gy + lgy
             let y0 = gy * ss
             let y1 = min_u64(y0 + ss, h)
-            // Splat + Z-blur per spatial column cell gx
+            // Splat + Sparse-Range Branchless AVX2 Z-blur per spatial column cell gx
             for gx in 0..gw {
-                for j in 0..cell_floats { cell_splat[j] = 0.0f32 }
+                let min_z: u64 = gd
+                let max_z: u64 = 0
                 let x0 = gx * ss
                 let x1 = min_u64(x0 + ss, w)
                 for y in y0..y1 {
@@ -644,9 +776,12 @@ pub fn bilateral_fast(
                         let v = src[srow_base + x]
                         let zf = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_zf)
                         let z0 = min_u64(zf.to_u64(), max_z0)
+                        if z0 < min_z { min_z = z0 }
+                        let z1 = z0 + 1
+                        if z1 > max_z { max_z = z1 }
                         let fz = zf - z0.to_f32()
                         let w0 = 1.0f32 - fz
-                        let p0 = z0 * 2
+                        let p0 = pad_floats + z0 * 2
                         cell_splat[p0] = cell_splat[p0] + w0 * v
                         cell_splat[p0 + 1] = cell_splat[p0 + 1] + w0
                         cell_splat[p0 + 2] = cell_splat[p0 + 2] + fz * v
@@ -654,70 +789,162 @@ pub fn bilateral_fast(
                     }
                 }
                 let cell_off = gx * cell_floats
-                for z in 0..gd {
-                    let p = z * 2
-                    let sv = cell_splat[p] * kz0
-                    let sw = cell_splat[p + 1] * kz0
-                    let right_span = gd - 1 - z
-                    let max_o = min_u64(rz, max_u64(z, right_span))
-                    for o in 1..=max_o {
-                        let kw = kz[o]
-                        if z >= o {
-                            let lp = (z - o) * 2
-                            sv = sv + cell_splat[lp] * kw
-                            sw = sw + cell_splat[lp + 1] * kw
-                        }
-                        if z + o < gd {
-                            let rp = (z + o) * 2
-                            sv = sv + cell_splat[rp] * kw
-                            sw = sw + cell_splat[rp + 1] * kw
-                        }
+                if min_z >= gd {
+                    let zc: u64 = 0
+                    while zc + 8 <= cell_floats {
+                        std.simd.f32x8.store_slice(zero_v, mut row_z, cell_off + zc)
+                        zc += 8
                     }
-                    row_z[cell_off + p] = sv
-                    row_z[cell_off + p + 1] = sw
+                    while zc < cell_floats {
+                        row_z[cell_off + zc] = 0.0f32
+                        zc += 1
+                    }
+                } else {
+                    let out_z_lo = sat_sub(min_z, rz)
+                    let out_z_hi = min_u64(max_z + rz, gd - 1)
+                    let f_lo = out_z_lo * 2
+                    let f_hi = (out_z_hi + 1) * 2
+                    let zc: u64 = 0
+                    while zc + 8 <= f_lo {
+                        std.simd.f32x8.store_slice(zero_v, mut row_z, cell_off + zc)
+                        zc += 8
+                    }
+                    while zc < f_lo {
+                        row_z[cell_off + zc] = 0.0f32
+                        zc += 1
+                    }
+                    let jz = f_lo
+                    while jz + 16 <= f_hi {
+                        let c0 = pad_floats + jz
+                        let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(cell_splat, c0), kz0v)
+                        let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(cell_splat, c0 + 8), kz0v)
+                        for o in 1..=rz {
+                            let kwv = std.simd.f32x8.splat(kz[o])
+                            let off2 = o * 2
+                            let lv0 = std.simd.f32x8.load_slice(cell_splat, c0 - off2)
+                            let rv0 = std.simd.f32x8.load_slice(cell_splat, c0 + off2)
+                            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(lv0, kwv))
+                            acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(rv0, kwv))
+                            let lv1 = std.simd.f32x8.load_slice(cell_splat, c0 + 8 - off2)
+                            let rv1 = std.simd.f32x8.load_slice(cell_splat, c0 + 8 + off2)
+                            acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(lv1, kwv))
+                            acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(rv1, kwv))
+                        }
+                        std.simd.f32x8.store_slice(acc0, mut row_z, cell_off + jz)
+                        std.simd.f32x8.store_slice(acc1, mut row_z, cell_off + jz + 8)
+                        jz += 16
+                    }
+                    while jz + 8 <= f_hi {
+                        let center_idx = pad_floats + jz
+                        let acc = std.simd.f32x8.mul(std.simd.f32x8.load_slice(cell_splat, center_idx), kz0v)
+                        for o in 1..=rz {
+                            let kwv = std.simd.f32x8.splat(kz[o])
+                            let off2 = o * 2
+                            let lv = std.simd.f32x8.load_slice(cell_splat, center_idx - off2)
+                            let rv = std.simd.f32x8.load_slice(cell_splat, center_idx + off2)
+                            acc = std.simd.f32x8.add(acc, std.simd.f32x8.mul(lv, kwv))
+                            acc = std.simd.f32x8.add(acc, std.simd.f32x8.mul(rv, kwv))
+                        }
+                        std.simd.f32x8.store_slice(acc, mut row_z, cell_off + jz)
+                        jz += 8
+                    }
+                    while jz < f_hi {
+                        let center_idx = pad_floats + jz
+                        let acc = cell_splat[center_idx] * kz0
+                        for o in 1..=rz {
+                            let kw = kz[o]
+                            let off2 = o * 2
+                            acc = acc + cell_splat[center_idx - off2] * kw
+                            acc = acc + cell_splat[center_idx + off2] * kw
+                        }
+                        row_z[cell_off + jz] = acc
+                        jz += 1
+                    }
+                    let zt = f_hi
+                    while zt + 8 <= cell_floats {
+                        std.simd.f32x8.store_slice(zero_v, mut row_z, cell_off + zt)
+                        zt += 8
+                    }
+                    while zt < cell_floats {
+                        row_z[cell_off + zt] = 0.0f32
+                        zt += 1
+                    }
+                    // Clear only the touched [min_z..=max_z] slice of cell_splat.
+                    let clr_lo = pad_floats + min_z * 2
+                    let clr_hi = pad_floats + (max_z + 1) * 2
+                    let ci = clr_lo
+                    while ci + 8 <= clr_hi {
+                        std.simd.f32x8.store_slice(zero_v, mut cell_splat, ci)
+                        ci += 8
+                    }
+                    while ci < clr_hi {
+                        cell_splat[ci] = 0.0f32
+                        ci += 1
+                    }
                 }
             }
-            // X-blur row_z (hot in L2) -> band_rows[lgy]
+            // 4x8 Register-blocked AVX2 X-blur row_z (hot in L2) -> band_rows[lgy] (single store!)
             let drow_base = lgy * row_elems
             for gx in 0..gw {
                 let dst_off = drow_base + gx * cell_floats
                 let c_off = gx * cell_floats
-                let j0: u64 = 0
-                let w0v = std.simd.f32x8.splat(ks0)
-                while j0 + 8 <= cell_floats {
-                    let cv = std.simd.f32x8.load_slice(row_z, c_off + j0)
-                    std.simd.f32x8.store_slice(std.simd.f32x8.mul(cv, w0v), mut band_rows, dst_off + j0)
-                    j0 += 8
+                let j: u64 = 0
+                while j + 32 <= cell_floats {
+                    let acc0 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(row_z, c_off + j), ks0v)
+                    let acc1 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(row_z, c_off + j + 8), ks0v)
+                    let acc2 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(row_z, c_off + j + 16), ks0v)
+                    let acc3 = std.simd.f32x8.mul(std.simd.f32x8.load_slice(row_z, c_off + j + 24), ks0v)
+                    for o in 1..=rg {
+                        let kwv = std.simd.f32x8.splat(ks[o])
+                        let lx = gxs[gx + rg - o] * cell_floats
+                        let rx = gxs[gx + rg + o] * cell_floats
+                        let lv0 = std.simd.f32x8.load_slice(row_z, lx + j)
+                        let rv0 = std.simd.f32x8.load_slice(row_z, rx + j)
+                        acc0 = std.simd.f32x8.add(acc0, std.simd.f32x8.mul(std.simd.f32x8.add(lv0, rv0), kwv))
+                        let lv1 = std.simd.f32x8.load_slice(row_z, lx + j + 8)
+                        let rv1 = std.simd.f32x8.load_slice(row_z, rx + j + 8)
+                        acc1 = std.simd.f32x8.add(acc1, std.simd.f32x8.mul(std.simd.f32x8.add(lv1, rv1), kwv))
+                        let lv2 = std.simd.f32x8.load_slice(row_z, lx + j + 16)
+                        let rv2 = std.simd.f32x8.load_slice(row_z, rx + j + 16)
+                        acc2 = std.simd.f32x8.add(acc2, std.simd.f32x8.mul(std.simd.f32x8.add(lv2, rv2), kwv))
+                        let lv3 = std.simd.f32x8.load_slice(row_z, lx + j + 24)
+                        let rv3 = std.simd.f32x8.load_slice(row_z, rx + j + 24)
+                        acc3 = std.simd.f32x8.add(acc3, std.simd.f32x8.mul(std.simd.f32x8.add(lv3, rv3), kwv))
+                    }
+                    std.simd.f32x8.store_slice(acc0, mut band_rows, dst_off + j)
+                    std.simd.f32x8.store_slice(acc1, mut band_rows, dst_off + j + 8)
+                    std.simd.f32x8.store_slice(acc2, mut band_rows, dst_off + j + 16)
+                    std.simd.f32x8.store_slice(acc3, mut band_rows, dst_off + j + 24)
+                    j += 32
                 }
-                while j0 < cell_floats {
-                    band_rows[dst_off + j0] = row_z[c_off + j0] * ks0
-                    j0 += 1
-                }
-                for o in 1..=rg {
-                    let kw = ks[o]
-                    let lx = gxs[gx + rg - o] * cell_floats
-                    let rx = gxs[gx + rg + o] * cell_floats
-                    let kwv = std.simd.f32x8.splat(kw)
-                    let j: u64 = 0
-                    while j + 8 <= cell_floats {
-                        let dv = std.simd.f32x8.load_slice(band_rows, dst_off + j)
+                while j + 8 <= cell_floats {
+                    let acc = std.simd.f32x8.mul(std.simd.f32x8.load_slice(row_z, c_off + j), ks0v)
+                    for o in 1..=rg {
+                        let kwv = std.simd.f32x8.splat(ks[o])
+                        let lx = gxs[gx + rg - o] * cell_floats
+                        let rx = gxs[gx + rg + o] * cell_floats
                         let lv = std.simd.f32x8.load_slice(row_z, lx + j)
                         let rv = std.simd.f32x8.load_slice(row_z, rx + j)
-                        let sum_lr = std.simd.f32x8.add(lv, rv)
-                        let prod = std.simd.f32x8.mul(sum_lr, kwv)
-                        std.simd.f32x8.store_slice(std.simd.f32x8.add(dv, prod), mut band_rows, dst_off + j)
-                        j += 8
+                        acc = std.simd.f32x8.add(acc, std.simd.f32x8.mul(std.simd.f32x8.add(lv, rv), kwv))
                     }
-                    while j < cell_floats {
-                        band_rows[dst_off + j] = band_rows[dst_off + j] + (row_z[lx + j] + row_z[rx + j]) * kw
-                        j += 1
+                    std.simd.f32x8.store_slice(acc, mut band_rows, dst_off + j)
+                    j += 8
+                }
+                while j < cell_floats {
+                    let acc = row_z[c_off + j] * ks0
+                    for o in 1..=rg {
+                        let lx = gxs[gx + rg - o] * cell_floats
+                        let rx = gxs[gx + rg + o] * cell_floats
+                        acc = acc + (row_z[lx + j] + row_z[rx + j]) * ks[o]
                     }
+                    band_rows[dst_off + j] = acc
+                    j += 1
                 }
             }
         }
     }
 
-    // Pass 2: Sliding 2-row L2-resident Y-blur + Trilinear Slice with X-LUT.
+    // Pass 2: Sliding 2-row L2-resident Y-blur + L1-tiled 8-wide AVX2 Trilinear Slice with X-LUT.
     let inv_ss = 1.0f32 / ss.to_f32()
     let max_gx = (gw - 1).to_f32()
     let max_gy = (gh - 1).to_f32()
@@ -740,6 +967,7 @@ pub fn bilateral_fast(
     let grid_ro = scratch.grid.view_of()
     let out = Vec.filled<f32>(n, 0.0f32)
     let band = choose_band(h, n)
+    let gd_m1 = gd - 1
     std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
         let base_y = chunk_idx * band
         let rows = dst.len() / w
@@ -747,14 +975,39 @@ pub fn bilateral_fast(
         let row_odd = Vec.filled<f32>(row_elems, 0.0f32)
         let even_gy = gh
         let odd_gy = gh
-        for ly in 0..rows {
-            let y = base_y + ly
-            let fy = std.f32.clamp((y.to_f32() + 0.5f32) * inv_ss - 0.5f32, 0.0f32, max_gy)
-            let gy0 = min_u64(fy.to_u64(), gh - 1)
+        let wy0_buf = Vec.filled<f32>(ss + 2, 0.0f32)
+        let wy1_buf = Vec.filled<f32>(ss + 2, 0.0f32)
+        let eps_v = std.simd.f32x8.splat(1e-6f32)
+        let sv_buf: [f32; 8] = [0.0f32; 8]
+        let sw_buf: [f32; 8] = [0.0f32; 8]
+        let ly: u64 = 0
+        while ly < rows {
+            let y0 = base_y + ly
+            let fy0 = std.f32.clamp((y0.to_f32() + 0.5f32) * inv_ss - 0.5f32, 0.0f32, max_gy)
+            let gy0 = min_u64(fy0.to_u64(), gh - 1)
             let gy1 = min_u64(gy0 + 1, gh - 1)
-            let ty = fy - gy0.to_f32()
-            let wy0 = 1.0f32 - ty
-            let wy1 = ty
+            let gy0_f = gy0.to_f32()
+
+            // Group consecutive rows sharing the exact same (gy0, gy1) and hoist wy0/wy1 once.
+            wy0_buf[0] = 1.0f32 - (fy0 - gy0_f)
+            wy1_buf[0] = fy0 - gy0_f
+            let ly_end = ly + 1
+            while ly_end < rows {
+                let yn = base_y + ly_end
+                let fyn = std.f32.clamp((yn.to_f32() + 0.5f32) * inv_ss - 0.5f32, 0.0f32, max_gy)
+                let gyn0 = min_u64(fyn.to_u64(), gh - 1)
+                let gyn1 = min_u64(gyn0 + 1, gh - 1)
+                if gyn0 != gy0 || gyn1 != gy1 {
+                    break
+                }
+                let ty = fyn - gy0_f
+                let gi = ly_end - ly
+                if gi < wy0_buf.len() {
+                    wy0_buf[gi] = 1.0f32 - ty
+                    wy1_buf[gi] = ty
+                }
+                ly_end += 1
+            }
 
             if (gy0 & 1) == 0 {
                 if even_gy != gy0 {
@@ -781,44 +1034,123 @@ pub fn bilateral_fast(
 
             let r0 = if (gy0 & 1) == 0 { row_even.view_of() } else { row_odd.view_of() }
             let r1 = if (gy1 & 1) == 0 { row_even.view_of() } else { row_odd.view_of() }
-            let srow = src[y * w..(y + 1) * w]
-            let dbase = ly * w
-            for x in 0..w {
-                let v = srow[x]
-                let gx0_off = gx0_lut[x]
-                let gx1_off = gx1_lut[x]
-                let wx0 = wx0_lut[x]
-                let wx1 = wx1_lut[x]
 
-                let fz = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_gz)
-                let gz0 = min_u64(fz.to_u64(), gd - 1)
-                let gz1 = min_u64(gz0 + 1, gd - 1)
-                let tz = fz - gz0.to_f32()
-                let wz0 = 1.0f32 - tz
-                let wz1 = tz
+            // Tile X in 128-pixel strips (~14 KiB of r0+r1) across all rows sharing (gy0, gy1).
+            let x_tile: u64 = 0
+            while x_tile < w {
+                let x_end = min_u64(x_tile + 128, w)
+                for cur_ly in ly..ly_end {
+                    let y = base_y + cur_ly
+                    let gi = cur_ly - ly
+                    let wy0 = wy0_buf[gi]
+                    let wy1 = wy1_buf[gi]
+                    let sbase = y * w
+                    let dbase = cur_ly * w
+                    let x = x_tile
+                    while x + 8 <= x_end {
+                        for k in 0..8 {
+                            let xk = x + k
+                            let v = src[sbase + xk]
+                            let fz = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_gz)
+                            let gz0 = min_u64(fz.to_u64(), gd_m1)
+                            let tz = fz - gz0.to_f32()
+                            let wz0 = 1.0f32 - tz
+                            let wz1 = tz
+                            let wx0 = wx0_lut[xk]
+                            let wx1 = wx1_lut[xk]
+                            let w00 = wy0 * wx0
+                            let w01 = wy0 * wx1
+                            let w10 = wy1 * wx0
+                            let w11 = wy1 * wx1
+                            let gx0_off = gx0_lut[xk]
+                            let gx1_off = gx1_lut[xk]
+                            let gz0_2 = gz0 * 2
+                            if gz0 < gd_m1 {
+                                let wz_v = std.simd.f32x4.from_array([wz0, wz0, wz1, wz1])
+                                let m00 = std.simd.f32x4.mul(std.simd.f32x4.load_slice(r0, gx0_off + gz0_2), wz_v)
+                                let m01 = std.simd.f32x4.mul(std.simd.f32x4.load_slice(r0, gx1_off + gz0_2), wz_v)
+                                let m10 = std.simd.f32x4.mul(std.simd.f32x4.load_slice(r1, gx0_off + gz0_2), wz_v)
+                                let m11 = std.simd.f32x4.mul(std.simd.f32x4.load_slice(r1, gx1_off + gz0_2), wz_v)
+                                sv_buf[k] = w00 * (std.simd.f32x4.lane(m00, 0) + std.simd.f32x4.lane(m00, 2))
+                                    + w01 * (std.simd.f32x4.lane(m01, 0) + std.simd.f32x4.lane(m01, 2))
+                                    + w10 * (std.simd.f32x4.lane(m10, 0) + std.simd.f32x4.lane(m10, 2))
+                                    + w11 * (std.simd.f32x4.lane(m11, 0) + std.simd.f32x4.lane(m11, 2))
+                                sw_buf[k] = w00 * (std.simd.f32x4.lane(m00, 1) + std.simd.f32x4.lane(m00, 3))
+                                    + w01 * (std.simd.f32x4.lane(m01, 1) + std.simd.f32x4.lane(m01, 3))
+                                    + w10 * (std.simd.f32x4.lane(m10, 1) + std.simd.f32x4.lane(m10, 3))
+                                    + w11 * (std.simd.f32x4.lane(m11, 1) + std.simd.f32x4.lane(m11, 3))
+                            } else {
+                                let p00 = gx0_off + gz0_2
+                                let p01 = gx1_off + gz0_2
+                                sv_buf[k] = w00 * (r0[p00] * wz0 + r0[p00] * wz1)
+                                    + w01 * (r0[p01] * wz0 + r0[p01] * wz1)
+                                    + w10 * (r1[p00] * wz0 + r1[p00] * wz1)
+                                    + w11 * (r1[p01] * wz0 + r1[p01] * wz1)
+                                sw_buf[k] = w00 * (r0[p00 + 1] * wz0 + r0[p00 + 1] * wz1)
+                                    + w01 * (r0[p01 + 1] * wz0 + r0[p01 + 1] * wz1)
+                                    + w10 * (r1[p00 + 1] * wz0 + r1[p00 + 1] * wz1)
+                                    + w11 * (r1[p01 + 1] * wz0 + r1[p01 + 1] * wz1)
+                            }
+                        }
+                        let vv = std.simd.f32x8.load_slice(src, sbase + x)
+                        let sv_v = std.simd.f32x8.load_slice(sv_buf, 0)
+                        let sw_v = std.simd.f32x8.load_slice(sw_buf, 0)
+                        let out_v = std.simd.f32x8.select(sw_v > eps_v, std.simd.f32x8.div(sv_v, sw_v), vv)
+                        std.simd.f32x8.store_slice(out_v, mut dst, dbase + x)
+                        x += 8
+                    }
+                    while x < x_end {
+                        let v = src[sbase + x]
+                        let gx0_off = gx0_lut[x]
+                        let gx1_off = gx1_lut[x]
+                        let wx0 = wx0_lut[x]
+                        let wx1 = wx1_lut[x]
 
-                let w00 = wy0 * wx0
-                let w01 = wy0 * wx1
-                let w10 = wy1 * wx0
-                let w11 = wy1 * wx1
+                        let fz = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_gz)
+                        let gz0 = min_u64(fz.to_u64(), gd_m1)
+                        let tz = fz - gz0.to_f32()
+                        let wz0 = 1.0f32 - tz
+                        let wz1 = tz
 
-                let gz0_2 = gz0 * 2
-                let gz1_2 = gz1 * 2
-                let p00_0 = gx0_off + gz0_2
-                let p00_1 = gx0_off + gz1_2
-                let p01_0 = gx1_off + gz0_2
-                let p01_1 = gx1_off + gz1_2
+                        let w00 = wy0 * wx0
+                        let w01 = wy0 * wx1
+                        let w10 = wy1 * wx0
+                        let w11 = wy1 * wx1
 
-                let sv = w00 * (r0[p00_0] * wz0 + r0[p00_1] * wz1)
-                    + w01 * (r0[p01_0] * wz0 + r0[p01_1] * wz1)
-                    + w10 * (r1[p00_0] * wz0 + r1[p00_1] * wz1)
-                    + w11 * (r1[p01_0] * wz0 + r1[p01_1] * wz1)
-                let sw = w00 * (r0[p00_0 + 1] * wz0 + r0[p00_1 + 1] * wz1)
-                    + w01 * (r0[p01_0 + 1] * wz0 + r0[p01_1 + 1] * wz1)
-                    + w10 * (r1[p00_0 + 1] * wz0 + r1[p00_1 + 1] * wz1)
-                    + w11 * (r1[p01_0 + 1] * wz0 + r1[p01_1 + 1] * wz1)
-                dst[dbase + x] = if sw > 1e-6f32 { sv / sw } else { v }
+                        let gz0_2 = gz0 * 2
+                        if gz0 < gd_m1 {
+                            let c00 = std.simd.f32x4.load_slice(r0, gx0_off + gz0_2)
+                            let c01 = std.simd.f32x4.load_slice(r0, gx1_off + gz0_2)
+                            let c10 = std.simd.f32x4.load_slice(r1, gx0_off + gz0_2)
+                            let c11 = std.simd.f32x4.load_slice(r1, gx1_off + gz0_2)
+                            let sv = w00 * (std.simd.f32x4.lane(c00, 0) * wz0 + std.simd.f32x4.lane(c00, 2) * wz1)
+                                + w01 * (std.simd.f32x4.lane(c01, 0) * wz0 + std.simd.f32x4.lane(c01, 2) * wz1)
+                                + w10 * (std.simd.f32x4.lane(c10, 0) * wz0 + std.simd.f32x4.lane(c10, 2) * wz1)
+                                + w11 * (std.simd.f32x4.lane(c11, 0) * wz0 + std.simd.f32x4.lane(c11, 2) * wz1)
+                            let sw = w00 * (std.simd.f32x4.lane(c00, 1) * wz0 + std.simd.f32x4.lane(c00, 3) * wz1)
+                                + w01 * (std.simd.f32x4.lane(c01, 1) * wz0 + std.simd.f32x4.lane(c01, 3) * wz1)
+                                + w10 * (std.simd.f32x4.lane(c10, 1) * wz0 + std.simd.f32x4.lane(c10, 3) * wz1)
+                                + w11 * (std.simd.f32x4.lane(c11, 1) * wz0 + std.simd.f32x4.lane(c11, 3) * wz1)
+                            dst[dbase + x] = if sw > 1e-6f32 { sv / sw } else { v }
+                        } else {
+                            let p00 = gx0_off + gz0_2
+                            let p01 = gx1_off + gz0_2
+                            let sv = w00 * (r0[p00] * wz0 + r0[p00] * wz1)
+                                + w01 * (r0[p01] * wz0 + r0[p01] * wz1)
+                                + w10 * (r1[p00] * wz0 + r1[p00] * wz1)
+                                + w11 * (r1[p01] * wz0 + r1[p01] * wz1)
+                            let sw = w00 * (r0[p00 + 1] * wz0 + r0[p00 + 1] * wz1)
+                                + w01 * (r0[p01 + 1] * wz0 + r0[p01 + 1] * wz1)
+                                + w10 * (r1[p00 + 1] * wz0 + r1[p00 + 1] * wz1)
+                                + w11 * (r1[p01 + 1] * wz0 + r1[p01 + 1] * wz1)
+                            dst[dbase + x] = if sw > 1e-6f32 { sv / sw } else { v }
+                        }
+                        x += 1
+                    }
+                }
+                x_tile = x_end
             }
+            ly = ly_end
         }
     }
     out
@@ -1057,21 +1389,72 @@ pub fn value_map(luma: [f32], ink: [u8], size: Size, k: f64) -> Vec<f32> needs {
     bilateral(value, size, radius, 9.0 * k)
 }
 
-/// Optimized `value_map`: dual-channel Gaussian + shared `BilateralScratch` across both passes.
+/// Optimized `value_map`: parallel mask/light init + dual-channel Gaussian + parallel AVX2 divide + shared `BilateralScratch`.
 @overflow(wrap)
 pub fn value_map_fast(luma: [f32], ink: [u8], size: Size, k: f64) -> Vec<f32> needs { std.tasks.Tasks } {
     let n = size.len()
-    let mask = Vec.filled<f32>(n, 0.0f32)
-    let light = Vec.filled<f32>(n, 0.0f32)
-    for i in 0..n {
-        let m = if ink[i] == 0u8 { 1.0f32 } else { 0.0f32 }
-        mask[i] = m
-        light[i] = luma[i] * m
+    let w = size.w
+    let band = choose_band(size.h, n)
+    let (mask, light): (Vec<f32>, Vec<f32>) = if n < 32_768 || size.h <= 1 {
+        let m_out = Vec.filled<f32>(n, 0.0f32)
+        let l_out = Vec.filled<f32>(n, 0.0f32)
+        for i in 0..n {
+            let m = if ink[i] == 0u8 { 1.0f32 } else { 0.0f32 }
+            m_out[i] = m
+            l_out[i] = luma[i] * m
+        }
+        (m_out, l_out)
+    } else {
+        all {
+            {
+                let m_out = Vec.filled<f32>(n, 0.0f32)
+                std.tasks.par_for_chunks_mut(mut m_out, band * w) { chunk_idx, mut dst =>
+                    let base = chunk_idx * band * w
+                    let len = dst.len()
+                    for i in 0..len {
+                        dst[i] = if ink[base + i] == 0u8 { 1.0f32 } else { 0.0f32 }
+                    }
+                }
+                m_out
+            },
+            {
+                let l_out = Vec.filled<f32>(n, 0.0f32)
+                std.tasks.par_for_chunks_mut(mut l_out, band * w) { chunk_idx, mut dst =>
+                    let base = chunk_idx * band * w
+                    let len = dst.len()
+                    for i in 0..len {
+                        dst[i] = if ink[base + i] == 0u8 { luma[base + i] } else { 0.0f32 }
+                    }
+                }
+                l_out
+            },
+        }
     }
     let (normal, value) = gaussian_pair(mask, light, size, 2.5 * k)
-    for i in 0..n {
-        let denom = std.f32.max(normal[i], 1e-3f32)
-        value[i] = value[i] / denom
+    let eps_v = std.simd.f32x8.splat(1e-3f32)
+    if n < 32_768 || size.h <= 1 {
+        for i in 0..n {
+            let denom = std.f32.max(normal[i], 1e-3f32)
+            value[i] = value[i] / denom
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut value, band * w) { chunk_idx, mut dst =>
+            let base = chunk_idx * band * w
+            let len = dst.len()
+            let i: u64 = 0
+            while i + 8 <= len {
+                let nv = std.simd.f32x8.load_slice(normal, base + i)
+                let denom = std.simd.f32x8.max(nv, eps_v)
+                let vv = std.simd.f32x8.load_slice(dst, i)
+                std.simd.f32x8.store_slice(std.simd.f32x8.div(vv, denom), mut dst, i)
+                i += 8
+            }
+            while i < len {
+                let denom = std.f32.max(normal[base + i], 1e-3f32)
+                dst[i] = dst[i] / denom
+                i += 1
+            }
+        }
     }
     let radius = max_u64(odd_radius(k, 9.0), 1)
     let scratch = BilateralScratch.new()

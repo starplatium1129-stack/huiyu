@@ -100,15 +100,16 @@ pub fn choose_band(h: u64, total_pixels: u64) -> u64 needs { std.tasks.Tasks } {
 @overflow(wrap)
 pub fn luma_bt601(rgb: [u8], size: Size) -> Vec<f32> needs { std.tasks.Tasks } {
     let n = size.len()
+    let lut: [f32; 256] = [0.0f32; 256]
+    for v in 0u64..256u64 {
+        lut[v] = v.to_u32().to_f32() / 255.0f32
+    }
     let out = Vec.filled<f32>(n, 0.0f32)
     if n < 32_768 || size.h <= 1 {
         for i in 0..n {
             let p = i * 3
-            let r = rgb[p].to_u32()
-            let g = rgb[p + 1].to_u32()
-            let b = rgb[p + 2].to_u32()
-            let y8 = (9798u32 * r + 19235u32 * g + 3735u32 * b + 16384u32) >> 15
-            out[i] = y8.to_f32() / 255.0f32
+            let y8 = (9798u32 * rgb[p].to_u32() + 19235u32 * rgb[p + 1].to_u32() + 3735u32 * rgb[p + 2].to_u32() + 16384u32) >> 15
+            out[i] = lut[y8.to_u64()]
         }
         return out
     }
@@ -117,13 +118,25 @@ pub fn luma_bt601(rgb: [u8], size: Size) -> Vec<f32> needs { std.tasks.Tasks } {
     std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
         let base_px = chunk_idx * band * w
         let count = dst.len()
-        for i in 0..count {
-            let p = (base_px + i) * 3
-            let r = rgb[p].to_u32()
-            let g = rgb[p + 1].to_u32()
-            let b = rgb[p + 2].to_u32()
-            let y8 = (9798u32 * r + 19235u32 * g + 3735u32 * b + 16384u32) >> 15
-            dst[i] = y8.to_f32() / 255.0f32
+        let i: u64 = 0
+        let p = base_px * 3
+        while i + 4 <= count {
+            let y0 = (9798u32 * rgb[p].to_u32() + 19235u32 * rgb[p + 1].to_u32() + 3735u32 * rgb[p + 2].to_u32() + 16384u32) >> 15
+            let y1 = (9798u32 * rgb[p + 3].to_u32() + 19235u32 * rgb[p + 4].to_u32() + 3735u32 * rgb[p + 5].to_u32() + 16384u32) >> 15
+            let y2 = (9798u32 * rgb[p + 6].to_u32() + 19235u32 * rgb[p + 7].to_u32() + 3735u32 * rgb[p + 8].to_u32() + 16384u32) >> 15
+            let y3 = (9798u32 * rgb[p + 9].to_u32() + 19235u32 * rgb[p + 10].to_u32() + 3735u32 * rgb[p + 11].to_u32() + 16384u32) >> 15
+            dst[i] = lut[y0.to_u64()]
+            dst[i + 1] = lut[y1.to_u64()]
+            dst[i + 2] = lut[y2.to_u64()]
+            dst[i + 3] = lut[y3.to_u64()]
+            i += 4
+            p += 12
+        }
+        while i < count {
+            let y8 = (9798u32 * rgb[p].to_u32() + 19235u32 * rgb[p + 1].to_u32() + 3735u32 * rgb[p + 2].to_u32() + 16384u32) >> 15
+            dst[i] = lut[y8.to_u64()]
+            i += 1
+            p += 3
         }
     }
     out
@@ -317,28 +330,64 @@ pub fn finish_fast(rgb: [u8], size: Size, options: FinishOptions, pen: Option<[f
     let white_lines = options.white_lines
     let pen_threshold = options.pen_threshold
 
+    let w = size.w
+    let band = choose_band(size.h, n)
     let luma = luma_bt601(rgb, size)
     let blurred_solid = gaussian(luma, size, 1.5 * k)
     let solid = Vec.filled<u8>(n, 0u8)
-    for i in 0..n {
-        if blurred_solid[i] < 0.22f32 {
-            solid[i] = 1u8
+    let th022 = std.simd.f32x8.splat(0.22f32)
+    std.tasks.par_for_chunks_mut(mut solid, band * w) { chunk_idx, mut dst =>
+        let base = chunk_idx * band * w
+        let len = dst.len()
+        let i: u64 = 0
+        while i + 8 <= len {
+            let m = std.simd.boolx8.bitmask(std.simd.f32x8.load_slice(blurred_solid, base + i) < th022)
+            dst[i] = (m & 1u32).to_u8()
+            dst[i + 1] = ((m >> 1) & 1u32).to_u8()
+            dst[i + 2] = ((m >> 2) & 1u32).to_u8()
+            dst[i + 3] = ((m >> 3) & 1u32).to_u8()
+            dst[i + 4] = ((m >> 4) & 1u32).to_u8()
+            dst[i + 5] = ((m >> 5) & 1u32).to_u8()
+            dst[i + 6] = ((m >> 6) & 1u32).to_u8()
+            dst[i + 7] = ((m >> 7) & 1u32).to_u8()
+            i += 8
+        }
+        while i < len {
+            if blurred_solid[base + i] < 0.22f32 { dst[i] = 1u8 }
+            i += 1
         }
     }
     let ink = ink_layer_fast(luma, size, k, solid)
     let strokes = Vec.filled<u8>(n, 0u8)
     match pen {
         .Some(pen_slice) => {
-            for i in 0..n {
-                if (ink[i] != 0u8 && solid[i] == 0u8) || pen_slice[i] > pen_threshold {
-                    strokes[i] = 1u8
+            std.tasks.par_for_chunks_mut(mut strokes, band * w) { chunk_idx, mut dst =>
+                let base = chunk_idx * band * w
+                let len = dst.len()
+                for i in 0..len {
+                    if (ink[base + i] != 0u8 && solid[base + i] == 0u8) || pen_slice[base + i] > pen_threshold {
+                        dst[i] = 1u8
+                    }
                 }
             }
         }
         .None => {
-            for i in 0..n {
-                if ink[i] != 0u8 && solid[i] == 0u8 {
-                    strokes[i] = 1u8
+            let z32 = std.simd.u8x32.splat(0u8)
+            std.tasks.par_for_chunks_mut(mut strokes, band * w) { chunk_idx, mut dst =>
+                let base = chunk_idx * band * w
+                let len = dst.len()
+                let i: u64 = 0
+                while i + 32 <= len {
+                    let iv = std.simd.u8x32.load_slice(ink, base + i)
+                    let sv = std.simd.u8x32.load_slice(solid, base + i)
+                    let m_ink = std.simd.boolx32.select_u8(iv != z32, 1u8, 0u8)
+                    let m_ns = std.simd.boolx32.select_u8(sv == z32, 1u8, 0u8)
+                    std.simd.u8x32.store_slice(std.simd.u8x32.min(m_ink, m_ns), mut dst, i)
+                    i += 32
+                }
+                while i < len {
+                    if ink[base + i] != 0u8 && solid[base + i] == 0u8 { dst[i] = 1u8 }
+                    i += 1
                 }
             }
         }
@@ -347,37 +396,80 @@ pub fn finish_fast(rgb: [u8], size: Size, options: FinishOptions, pen: Option<[f
     let level = tone_plan(value, size, k, white, (white + black) / 2.0, black, 600.0)
     let areas: [f32; 4] = [0.0f32, options.light_tone, options.dark_tone, 1.0f32]
     let cover = Vec.filled<f32>(n, 0.0f32)
-    for i in 0..n {
-        cover[i] = areas[level[i].to_u64()]
+    std.tasks.par_for_chunks_mut(mut cover, band * w) { chunk_idx, mut dst =>
+        let base = chunk_idx * band * w
+        let len = dst.len()
+        for i in 0..len {
+            dst[i] = areas[level[base + i].to_u64()]
+        }
     }
     if gradation > 0.0f32 {
         let smooth = gaussian(value, size, 3.0 * k)
         let spread = region_spread_rle(level, smooth, size)
         let blend_raw = Vec.filled<f32>(n, 0.0f32)
-        for i in 0..n {
-            let t = std.f32.clamp((spread[i] - 0.03f32) / 0.05f32, 0.0f32, 1.0f32) * gradation
-            blend_raw[i] = t
+        let c03 = std.simd.f32x8.splat(0.03f32)
+        let c05 = std.simd.f32x8.splat(0.05f32)
+        let grad_v = std.simd.f32x8.splat(gradation)
+        std.tasks.par_for_chunks_mut(mut blend_raw, band * w) { chunk_idx, mut dst =>
+            let base = chunk_idx * band * w
+            let len = dst.len()
+            let i: u64 = 0
+            while i + 8 <= len {
+                let sv = std.simd.f32x8.load_slice(spread, base + i)
+                let q = std.simd.f32x8.div(std.simd.f32x8.sub(sv, c03), c05)
+                let clamped = std.simd.f32x8.clamp(q, 0.0f32, 1.0f32)
+                std.simd.f32x8.store_slice(std.simd.f32x8.mul(clamped, grad_v), mut dst, i)
+                i += 8
+            }
+            while i < len {
+                dst[i] = std.f32.clamp((spread[base + i] - 0.03f32) / 0.05f32, 0.0f32, 1.0f32) * gradation
+                i += 1
+            }
         }
         let blend = gaussian(blend_raw, size, 4.0 * k)
         let range = (white - black).to_f32()
         let white_f = white.to_f32()
-        for i in 0..n {
-            let b = blend[i]
-            let grad_val = std.f32.clamp((white_f - smooth[i]) / range, 0.0f32, 1.0f32)
-            cover[i] = cover[i] * (1.0f32 - b) + grad_val * b
+        let white_v = std.simd.f32x8.splat(white_f)
+        let range_v = std.simd.f32x8.splat(range)
+        let one_fv = std.simd.f32x8.splat(1.0f32)
+        std.tasks.par_for_chunks_mut(mut cover, band * w) { chunk_idx, mut dst =>
+            let base = chunk_idx * band * w
+            let len = dst.len()
+            let i: u64 = 0
+            while i + 8 <= len {
+                let bv = std.simd.f32x8.load_slice(blend, base + i)
+                let smv = std.simd.f32x8.load_slice(smooth, base + i)
+                let gv = std.simd.f32x8.clamp(std.simd.f32x8.div(std.simd.f32x8.sub(white_v, smv), range_v), 0.0f32, 1.0f32)
+                let cv = std.simd.f32x8.load_slice(dst, i)
+                let om_b = std.simd.f32x8.sub(one_fv, bv)
+                let res = std.simd.f32x8.add(std.simd.f32x8.mul(cv, om_b), std.simd.f32x8.mul(gv, bv))
+                std.simd.f32x8.store_slice(res, mut dst, i)
+                i += 8
+            }
+            while i < len {
+                let b = blend[base + i]
+                let grad_val = std.f32.clamp((white_f - smooth[base + i]) / range, 0.0f32, 1.0f32)
+                dst[i] = dst[i] * (1.0f32 - b) + grad_val * b
+                i += 1
+            }
         }
     }
     let page = print_screen_fast(cover, size, size.w.to_f64() / options.screen_lines)
-    for i in 0..n {
-        if ink[i] != 0u8 || strokes[i] != 0u8 {
-            page[i] = 1u8
-        }
-    }
     if white_lines > 0.0 {
         let beta = Vec.filled<u8>(n, 0u8)
-        for i in 0..n {
-            if level[i] == 3u8 {
-                beta[i] = 1u8
+        let three_v = std.simd.u8x32.splat(3u8)
+        std.tasks.par_for_chunks_mut(mut beta, band * w) { chunk_idx, mut dst =>
+            let base = chunk_idx * band * w
+            let len = dst.len()
+            let i: u64 = 0
+            while i + 32 <= len {
+                let lv = std.simd.u8x32.load_slice(level, base + i)
+                std.simd.u8x32.store_slice(std.simd.boolx32.select_u8(lv == three_v, 1u8, 0u8), mut dst, i)
+                i += 32
+            }
+            while i < len {
+                if level[base + i] == 3u8 { dst[i] = 1u8 }
+                i += 1
             }
         }
         let beta_eroded = erode(beta, size, 2 * odd_radius(k, 3.0) + 1)
@@ -385,9 +477,11 @@ pub fn finish_fast(rgb: [u8], size: Size, options: FinishOptions, pen: Option<[f
             .Some(pen_slice) => {
                 let c = Vec.filled<u8>(n, 0u8)
                 let thresh = (1.0 - white_lines).to_f32()
-                for i in 0..n {
-                    if pen_slice[i] > thresh {
-                        c[i] = 1u8
+                std.tasks.par_for_chunks_mut(mut c, band * w) { chunk_idx, mut dst =>
+                    let base = chunk_idx * band * w
+                    let len = dst.len()
+                    for i in 0..len {
+                        if pen_slice[base + i] > thresh { dst[i] = 1u8 }
                     }
                 }
                 c
@@ -395,13 +489,55 @@ pub fn finish_fast(rgb: [u8], size: Size, options: FinishOptions, pen: Option<[f
             .None => strokes
         }
         let cut = white_cut(candidates, size, k)
-        for i in 0..n {
-            let is_black = (page[i] != 0u8 || beta_eroded[i] != 0u8) && !(beta_eroded[i] != 0u8 && cut[i] != 0u8)
-            page[i] = if is_black { 1u8 } else { 0u8 }
+        // Fused final pass: ink/strokes OR + white_lines composite + polarity invert in ONE pass!
+        let z32 = std.simd.u8x32.splat(0u8)
+        std.tasks.par_for_chunks_mut(mut page, band * w) { chunk_idx, mut dst =>
+            let base = chunk_idx * band * w
+            let len = dst.len()
+            let i: u64 = 0
+            while i + 32 <= len {
+                let pv = std.simd.u8x32.load_slice(dst, i)
+                let iv = std.simd.u8x32.load_slice(ink, base + i)
+                let stv = std.simd.u8x32.load_slice(strokes, base + i)
+                let bv = std.simd.u8x32.load_slice(beta_eroded, base + i)
+                let cv = std.simd.u8x32.load_slice(cut, base + i)
+                let p1 = std.simd.u8x32.max(std.simd.u8x32.max(pv, iv), stv)
+                let any_black = std.simd.u8x32.max(p1, bv)
+                let keep_white_cut = std.simd.u8x32.min(bv, cv)
+                let m_black = std.simd.boolx32.select_u8(any_black != z32, 1u8, 0u8)
+                let m_nocut = std.simd.boolx32.select_u8(keep_white_cut == z32, 1u8, 0u8)
+                let is_black = std.simd.u8x32.min(m_black, m_nocut)
+                // Invert: 0 -> 1, 1 -> 0
+                std.simd.u8x32.store_slice(std.simd.boolx32.select_u8(is_black == z32, 1u8, 0u8), mut dst, i)
+                i += 32
+            }
+            while i < len {
+                let p1 = dst[i] != 0u8 || ink[base + i] != 0u8 || strokes[base + i] != 0u8
+                let is_black = (p1 || beta_eroded[base + i] != 0u8) && !(beta_eroded[base + i] != 0u8 && cut[base + i] != 0u8)
+                dst[i] = if is_black { 0u8 } else { 1u8 }
+                i += 1
+            }
         }
-    }
-    for i in 0..n {
-        page[i] = if page[i] == 0u8 { 1u8 } else { 0u8 }
+    } else {
+        let z32 = std.simd.u8x32.splat(0u8)
+        std.tasks.par_for_chunks_mut(mut page, band * w) { chunk_idx, mut dst =>
+            let base = chunk_idx * band * w
+            let len = dst.len()
+            let i: u64 = 0
+            while i + 32 <= len {
+                let pv = std.simd.u8x32.load_slice(dst, i)
+                let iv = std.simd.u8x32.load_slice(ink, base + i)
+                let stv = std.simd.u8x32.load_slice(strokes, base + i)
+                let any_black = std.simd.u8x32.max(std.simd.u8x32.max(pv, iv), stv)
+                std.simd.u8x32.store_slice(std.simd.boolx32.select_u8(any_black == z32, 1u8, 0u8), mut dst, i)
+                i += 32
+            }
+            while i < len {
+                let is_black = dst[i] != 0u8 || ink[base + i] != 0u8 || strokes[base + i] != 0u8
+                dst[i] = if is_black { 0u8 } else { 1u8 }
+                i += 1
+            }
+        }
     }
     page
 }

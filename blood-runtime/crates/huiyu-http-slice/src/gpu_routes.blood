@@ -638,151 +638,127 @@ priv fn dispatch_catalog_exchange_inner(
     mut req: http.Request,
     _body: http.CompletedBody,
 ) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, std.tasks.Tasks, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
-        if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
-            return sd_outcome
-        }
-        if handle_chat_cli_route(meta, mut req) is .Some(chat_outcome) {
-            return chat_outcome
-        }
-        if handle_net_route(meta, mut req) is .Some(net_outcome) {
-            return net_outcome
-        }
-        if handle_ort_route(meta, mut req) is .Some(ort_outcome) {
-            return ort_outcome
-        }
-        if handle_workspace_route(meta, mut req) is .Some(ws_outcome) {
-            return ws_outcome
-        }
-        if handle_compat_image_route(meta, mut req) is .Some(img_outcome) {
-            return img_outcome
-        }
-        if handle_compat_chat_route(meta, mut req) is .Some(ch_outcome) {
-            return ch_outcome
-        }
-        if handle_resource_setup_route(meta, mut req) is .Some(res_outcome) {
-            return res_outcome
-        }
-        if handle_studio_models_route(meta, mut req) is .Some(mm_outcome) {
-            return mm_outcome
-        }
-        if handle_catalog_maintenance_route(meta, mut req) is .Some(maint_outcome) {
-            return maint_outcome
-        }
-        if handle_voice_route(meta, mut req) is .Some(voice_outcome) {
-            return voice_outcome
-        }
-        if handle_video_route(meta, mut req) is .Some(video_outcome) {
-            return video_outcome
-        }
-        if handle_daily_compat_route(meta, mut req) is .Some(dc_outcome) {
-            return dc_outcome
-        }
-        if handle_custom_anima_route(meta, mut req) is .Some(ca_outcome) {
-            return ca_outcome
-        }
-        if handle_main_parity_route(meta, mut req) is .Some(mp_outcome) {
-            return mp_outcome
-        }
-        if handle_live2d_import_route(meta, mut req) is .Some(l2d_outcome) {
-            return l2d_outcome
-        }
-        if handle_remote_relay_route(meta, mut req) is .Some(rem_outcome) {
-            return rem_outcome
-        }
-        if handle_static_route(meta, mut req) is .Some(static_outcome) {
-            return static_outcome
-        }
-        if meta.route_id == ROUTE_VRAM_SCHEDULER {
-            let query = try {
-                std.text.from_utf8_slice(req.query())?
-            } catch {
-                std.Malformed { .. } => return .Reply(http.Response.error_json(400u16, "BAD_QUERY", "invalid utf-8 query"))
-            }
-            let resp = build_vram_scheduler_response(query)
-            return .Reply(http.Response.json(200u16, resp))
-        }
-
-        if meta.route_id == ROUTE_GPU_JOBS_START {
-            let body_bytes = req.body_bytes()
-            let parsed = if body_bytes.len() == 0u64 {
-                StartGpuJobRequest {}
-            } else {
-                try {
-                    let s = std.text.from_utf8_slice(body_bytes)?
-                    std.json.decode<StartGpuJobRequest>(s)?
+    // O(1) bucket dispatch: every route handler owns a strictly disjoint 100-ID block
+    // (10000..11899), and CatalogApi / health routes (< 10000) jump straight to http.App.handle
+    // without probing 18 handlers or scanning static headers.
+    let bucket = meta.route_id / 100u32
+    let handled: Option<http.Outcome> = match bucket {
+        101u32 => handle_sd_route(meta, mut req)
+        102u32 => handle_chat_cli_route(meta, mut req)
+        103u32 => handle_net_route(meta, mut req)
+        104u32 => handle_ort_route(meta, mut req)
+        105u32 => handle_static_route(meta, mut req)
+        106u32 => handle_workspace_route(meta, mut req)
+        107u32 => handle_compat_image_route(meta, mut req)
+        108u32 => handle_compat_chat_route(meta, mut req)
+        109u32 => handle_resource_setup_route(meta, mut req)
+        110u32 => handle_studio_models_route(meta, mut req)
+        111u32 => handle_catalog_maintenance_route(meta, mut req)
+        112u32 => handle_voice_route(meta, mut req)
+        113u32 => handle_video_route(meta, mut req)
+        114u32 => handle_daily_compat_route(meta, mut req)
+        115u32 => handle_main_parity_route(meta, mut req)
+        116u32 => handle_custom_anima_route(meta, mut req)
+        117u32 => handle_remote_relay_route(meta, mut req)
+        118u32 => handle_live2d_import_route(meta, mut req)
+        100u32 => {
+            if meta.route_id == ROUTE_VRAM_SCHEDULER {
+                let query = try {
+                    std.text.from_utf8_slice(req.query())?
                 } catch {
-                    std.Malformed { .. } => return .Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body"))
-                    std.json.Bad { .. } => return .Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid start job json"))
+                    std.Malformed { .. } => return .Reply(http.Response.error_json(400u16, "BAD_QUERY", "invalid utf-8 query"))
+                }
+                let resp = build_vram_scheduler_response(query)
+                return .Reply(http.Response.json(200u16, resp))
+            }
+
+            if meta.route_id == ROUTE_GPU_JOBS_START {
+                let body_bytes = req.body_bytes()
+                let parsed = if body_bytes.len() == 0u64 {
+                    StartGpuJobRequest {}
+                } else {
+                    try {
+                        let s = std.text.from_utf8_slice(body_bytes)?
+                        std.json.decode<StartGpuJobRequest>(s)?
+                    } catch {
+                        std.Malformed { .. } => return .Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body"))
+                        std.json.Bad { .. } => return .Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid start job json"))
+                    }
+                }
+                let resp = try {
+                    GpuJobService.start(parsed)?
+                } catch {
+                    huiyu_gpu_ffi.GpuError { code, message } => {
+                        let status: u16 = if code == 409i32 { 409u16 } else { 503u16 }
+                        return .Reply(http.Response.error_json(status, "GPU_JOB_START_FAILED", message))
+                    }
+                }
+                return .Reply(http.Response.json(200u16, resp))
+            }
+
+            if meta.route_id == ROUTE_GPU_JOB_STATUS {
+                let .Some(job_id) = req.param(0u64) else {
+                    return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
+                }
+                match GpuJobService.get_status(job_id) {
+                    .Some(wire) => return .Reply(http.Response.json(200u16, wire))
+                    .None => return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
                 }
             }
-            let resp = try {
-                GpuJobService.start(parsed)?
-            } catch {
-                huiyu_gpu_ffi.GpuError { code, message } => {
-                    let status: u16 = if code == 409i32 { 409u16 } else { 503u16 }
-                    return .Reply(http.Response.error_json(status, "GPU_JOB_START_FAILED", message))
+
+            if meta.route_id == ROUTE_GPU_JOB_EVENTS {
+                let .Some(job_id) = req.param(0u64) else {
+                    return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
+                }
+                let .Some(initial_wire) = GpuJobService.get_status(job_id) else {
+                    return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
+                }
+                let subscribed = http.SseHub.subscribe(meta.conn_id, job_topic(job_id))
+                if !subscribed {
+                    return .Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers"))
+                }
+                let _ = http.SseHub.push_to(meta.conn_id, wire_to_sse_frame(initial_wire))
+                return .Sse {
+                    head: http.ResponseHead.sse(),
+                    config: http.SseConfig { heartbeat_ms: 15000u64 },
                 }
             }
-            return .Reply(http.Response.json(200u16, resp))
-        }
 
-        if meta.route_id == ROUTE_GPU_JOB_STATUS {
-            let .Some(job_id) = req.param(0u64) else {
-                return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
-            }
-            match GpuJobService.get_status(job_id) {
-                .Some(wire) => return .Reply(http.Response.json(200u16, wire))
-                .None => return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
-            }
-        }
-
-        if meta.route_id == ROUTE_GPU_JOB_EVENTS {
-            let .Some(job_id) = req.param(0u64) else {
-                return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
-            }
-            let .Some(initial_wire) = GpuJobService.get_status(job_id) else {
-                return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
-            }
-            let subscribed = http.SseHub.subscribe(meta.conn_id, job_topic(job_id))
-            if !subscribed {
-                return .Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers"))
-            }
-            let _ = http.SseHub.push_to(meta.conn_id, wire_to_sse_frame(initial_wire))
-            return .Sse {
-                head: http.ResponseHead.sse(),
-                config: http.SseConfig { heartbeat_ms: 15000u64 },
-            }
-        }
-
-        if meta.route_id == ROUTE_GPU_JOB_CANCEL_DEL || meta.route_id == ROUTE_GPU_JOB_CANCEL_POST {
-            let .Some(job_id) = req.param(0u64) else {
-                return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
-            }
-            let ok = GpuJobService.cancel(job_id)
-            if !ok {
-                if GpuJobService.get_status(job_id) is .Some(_) {
-                    return .Reply(http.Response.json(200u16, CancelGpuJobResponse {
-                        ok: true,
-                        job_id,
-                        cancel_requested: false,
-                    }))
+            if meta.route_id == ROUTE_GPU_JOB_CANCEL_DEL || meta.route_id == ROUTE_GPU_JOB_CANCEL_POST {
+                let .Some(job_id) = req.param(0u64) else {
+                    return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
                 }
-                return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
+                let ok = GpuJobService.cancel(job_id)
+                if !ok {
+                    if GpuJobService.get_status(job_id) is .Some(_) {
+                        return .Reply(http.Response.json(200u16, CancelGpuJobResponse {
+                            ok: true,
+                            job_id,
+                            cancel_requested: false,
+                        }))
+                    }
+                    return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
+                }
+                // Fast-path flush: if the C worker exits within 2 ms (typically 19-31 us via SetEvent),
+                // release VramLease & publish SSE 'cancelled' immediately without waiting for the
+                // 15.6 ms Windows WSAPoll timer quantum; slower CUDA kernels fall back to GpuJobTicker.
+                if GpuJobService.wait_job(job_id, 2u32) {
+                    publish_sse_batch(GpuJobService.poll_and_collect_events())
+                }
+                return .Reply(http.Response.json(200u16, CancelGpuJobResponse {
+                    ok: true,
+                    job_id,
+                    cancel_requested: true,
+                }))
             }
-            // Fast-path flush: if the C worker exits within 2 ms (typically 19-31 us via SetEvent),
-            // release VramLease & publish SSE 'cancelled' immediately without waiting for the
-            // 15.6 ms Windows WSAPoll timer quantum; slower CUDA kernels fall back to GpuJobTicker.
-            if GpuJobService.wait_job(job_id, 2u32) {
-                publish_sse_batch(GpuJobService.poll_and_collect_events())
-            }
-            return .Reply(http.Response.json(200u16, CancelGpuJobResponse {
-                ok: true,
-                job_id,
-                cancel_requested: true,
-            }))
+            .None
         }
-
-        .Reply(http.App.handle(mut req))
+        _ => .None
+    }
+    match handled {
+        .Some(outcome) => outcome
+        .None => .Reply(http.App.handle(mut req))
+    }
 }
 
 priv fn publish_sse_batch(batch: Vec<SseDispatch>) needs { http.SseHub } {
@@ -792,12 +768,13 @@ priv fn publish_sse_batch(batch: Vec<SseDispatch>) needs { http.SseHub } {
     }
 }
 
-/// Reactor tick driver: polls active C/CUDA workers lock-free, releases linear `VramLease`
-/// + `NativeJob` on terminal states, and fans out SSE frames outside any tracked mutex.
-pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, OrtOffloadService, http.SseHub, std.sys.Clock, std.tasks.Tasks } {
+/// Reactor tick driver: polls active C/CUDA workers lock-free, dispatches ready MangaScreen CPU
+/// jobs non-blocking onto the dedicated `std.sync.Channel` worker (0 ms reactor stall), releases
+/// linear `VramLease` + `NativeJob` on terminal states, and fans out SSE frames outside locks.
+pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, MangaCpuQueue, OrtOffloadService, http.SseHub, std.sys.Clock, std.tasks.Tasks } {
     fn on_tick(_now_ms: u64) -> http.TickAction {
         OrtOffloadService.tick_poll()
-        tick_manga_jobs_parallel()
+        dispatch_manga_jobs_nonblocking()
         publish_sse_batch(MangaJobService.poll_and_collect_events())
         publish_sse_batch(GpuJobService.poll_and_collect_events())
         publish_sse_batch(SdRenderService.poll_and_collect_events())
