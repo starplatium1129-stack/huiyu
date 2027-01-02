@@ -289,6 +289,152 @@ pub fn parse_tts_query_request(query: str) -> VoiceTtsRequestWire {
     }
 }
 
+pub fn parse_tts_json_request(body: str) -> Result<VoiceTtsRequestWire, str> {
+    let trimmed = body.trim()
+    if trimmed.is_empty() {
+        return .Ok(VoiceTtsRequestWire { text: "こんにちは、今日もよろしくお願いします。" })
+    }
+    if !trimmed.starts_with("{") {
+        return .Err("invalid tts json")
+    }
+    let text = extract_json_str_field(trimmed, "text") ?? ""
+    let voice = extract_json_str_field(trimmed, "voice")
+        ?? extract_json_str_field(trimmed, "speaker")
+        ?? "nene"
+    let raw_emo = extract_json_str_field(trimmed, "emotion") ?? ""
+    let ref_emo = extract_json_str_field(trimmed, "referenceEmotion") ?? ""
+    let emotion = if !raw_emo.is_empty() { raw_emo } else { ref_emo }
+    let language = extract_json_str_field(trimmed, "language") ?? "ja"
+    let expected_engine_id = extract_json_str_field(trimmed, "expectedEngineId") ?? "irodori"
+    let device = extract_json_str_field(trimmed, "device") ?? "auto"
+    let steps = extract_json_u64_field(trimmed, "steps") ?? 4u64
+    let seed = extract_json_u64_field(trimmed, "seed") ?? 42u64
+    let speed = match extract_json_str_field(trimmed, "speed") {
+        .Some(sp) => if !sp.trim().is_empty() { sp.trim() } else { "1.0" }
+        .None => match extract_raw_json_field(trimmed, "speed") {
+            .Some(raw_sp) => {
+                let clean = raw_sp.trim()
+                if !clean.is_empty() && clean != "null" { clean } else { "1.0" }
+            }
+            .None => "1.0"
+        }
+    }
+    let instructions = extract_json_str_field(trimmed, "instructions") ?? ""
+    let max_seconds = extract_json_u64_field(trimmed, "maxSeconds") ?? 0u64
+    .Ok(VoiceTtsRequestWire {
+        text,
+        voice,
+        emotion,
+        language,
+        expected_engine_id,
+        device,
+        steps,
+        seed,
+        speed,
+        instructions,
+        max_seconds,
+    })
+}
+
+priv fn push_u16_le(mut out: Vec<u8>, v: u16) {
+    out.push((v & 0xffu16).to_u8())
+    out.push(((v >> 8u16) & 0xffu16).to_u8())
+}
+
+priv fn push_u32_le(mut out: Vec<u8>, v: u32) {
+    out.push((v & 0xffu32).to_u8())
+    out.push(((v >> 8u32) & 0xffu32).to_u8())
+    out.push(((v >> 16u32) & 0xffu32).to_u8())
+    out.push(((v >> 24u32) & 0xffu32).to_u8())
+}
+
+/// Normalizes any verified RIFF/WAVE PCM16 mono buffer into a canonical 44-byte WAV header
+/// so strict client decoders (`VoicePcmStream` wholeWave mode) never reject extra chunks.
+pub fn normalize_pcm_wav_44(wav_bytes: [u8]) -> Option<Vec<u8>> {
+    let .Ok((pcm, rate, _dur)) = extract_pcm_from_wav(wav_bytes) else {
+        return .None
+    }
+    let data_sz = pcm.len()
+    if data_sz == 0u64 || data_sz > 256u64 * 1024u64 * 1024u64 {
+        return .None
+    }
+    let out = Vec.with_capacity<u8>(44u64 + data_sz)
+    // "RIFF"
+    out.push(0x52u8); out.push(0x49u8); out.push(0x46u8); out.push(0x46u8)
+    push_u32_le(mut out, (36u64 + data_sz).to_u32())
+    // "WAVEfmt "
+    out.push(0x57u8); out.push(0x41u8); out.push(0x56u8); out.push(0x45u8)
+    out.push(0x66u8); out.push(0x6du8); out.push(0x74u8); out.push(0x20u8)
+    push_u32_le(mut out, 16u32)
+    push_u16_le(mut out, 1u16)
+    push_u16_le(mut out, 1u16)
+    push_u32_le(mut out, rate)
+    push_u32_le(mut out, rate * 2u32)
+    push_u16_le(mut out, 2u16)
+    push_u16_le(mut out, 16u16)
+    // "data"
+    out.push(0x64u8); out.push(0x61u8); out.push(0x74u8); out.push(0x61u8)
+    push_u32_le(mut out, data_sz.to_u32())
+    for i in 0u64..data_sz {
+        out.push(pcm[i])
+    }
+    .Some(out)
+}
+
+pub fn voice_is_valid_engine_id(eng: str) -> bool {
+    eng == "off" || eng == "system" || eng == "openai-tts" || eng == "voxcpm2" || eng == "irodori-tts"
+}
+
+pub fn voice_persist_root(cfg: WorkspaceConfig) -> str {
+    if !cfg.runtime_root.is_empty() {
+        cfg.runtime_root.clone()
+    } else {
+        cfg.workspace_dir.clone()
+    }
+}
+
+pub fn read_configured_tts_engine(persist_root: str) -> Option<str> needs { std.sys.Fs } {
+    if persist_root.is_empty() { return .None }
+    let gw = mp_read_gateway_config_text(persist_root)
+    match extract_json_str_field(gw, "ttsEngine") {
+        .Some(eng) => if voice_is_valid_engine_id(eng) { .Some(eng) } else { .None }
+        .None => .None
+    }
+}
+
+pub fn read_tts_api_public_json(persist_root: str) -> str needs { std.sys.Fs } {
+    let gw = if !persist_root.is_empty() { mp_read_gateway_config_text(persist_root) } else { "{}" }
+    let sec = extract_raw_json_field(gw, "ttsApi") ?? "{}"
+    let base_url = (extract_json_str_field(sec, "baseUrl") ?? "").trim()
+    let model = (extract_json_str_field(sec, "model") ?? "").trim()
+    let voice_nene = (extract_json_str_field(sec, "voiceNene") ?? "").trim()
+    let voice_natsume = (extract_json_str_field(sec, "voiceNatsume") ?? "").trim()
+    let default_voice = (extract_json_str_field(sec, "defaultVoice") ?? "").trim()
+    let raw_fmt = (extract_json_str_field(sec, "responseFormat") ?? "mp3").trim()
+    let fmt = if raw_fmt == "wav" || raw_fmt == "opus" || raw_fmt == "aac" { raw_fmt } else { "mp3" }
+    let api_key = (extract_json_str_field(sec, "apiKey") ?? "").trim()
+    let has_key = !api_key.is_empty()
+    "{\"baseUrl\":${std.json.encode(base_url)},\"model\":${std.json.encode(model)},\"voiceNene\":${std.json.encode(voice_nene)},\"voiceNatsume\":${std.json.encode(voice_natsume)},\"defaultVoice\":${std.json.encode(default_voice)},\"responseFormat\":${std.json.encode(fmt)},\"hasApiKey\":${has_key}}"
+}
+
+pub fn irodori_candidate_revision(char_id: str, wav_path: str) -> str needs { std.sys.Fs } {
+    let sz = file_size_or_none(wav_path) ?? 0u64
+    "irodori-${char_id}-${sz}"
+}
+
+priv fn read_irodori_candidate_enabled(gw_cfg: str, char_id: str, eligible: bool) -> bool {
+    if extract_raw_json_field(gw_cfg, "irodoriVoices") is .Some(iv) {
+        if extract_raw_json_field(iv, char_id) is .Some(entry) {
+            if extract_raw_json_field(entry, "enabled") is .Some(raw_en) {
+                let t = raw_en.trim()
+                if t == "true" { return true }
+                if t == "false" { return false }
+            }
+        }
+    }
+    eligible
+}
+
 pub fn extract_pcm_from_wav(wav_bytes: [u8]) -> Result<(Vec<u8>, u32, u64), str> {
     let .Some(info) = huiyu_media_core.inspect_wave(wav_bytes, .PcmOnly) else {
         return .Err("IRODORI_INVALID_WAV: output failed RIFF/WAVE PCM validation")
@@ -641,6 +787,7 @@ pub service VoiceService {
     fn get_status() -> TtsStatusResponse
     fn is_vram_resident() -> bool
     fn get_setup_status() -> VoiceSetupStatusResponse
+    fn get_setup_status_json() -> str
     fn list_voices() -> VoiceListResponse
     fn prepare(req: VoicePrepareRequestWire) -> VoicePrepareResponseWire
     fn probe_irodori() -> IrodoriProbeResponseWire
@@ -699,33 +846,39 @@ priv fn build_tts_status(
     state: view std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>>,
 ) -> TtsStatusResponse needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
     let cfg = WorkspaceEnv.config()
-    let voice_root = discover_voice_root(cfg.models_dir)
-    let runner_path = discover_irodori_runner(cfg.models_dir)
+    let persist_root = voice_persist_root(cfg)
+    let eff_models = if !cfg.models_dir.is_empty() { cfg.models_dir.clone() } else { resolve_effective_models_root("") }
+    let voice_root = discover_voice_root(eff_models)
+    let runner_path = discover_irodori_runner(eff_models)
     let model_path = discover_irodori_model(voice_root)
     let runner_ok = !runner_path.is_empty()
     let model_ok = !model_path.is_empty()
     let vox = discover_voxcpm_status(voice_root)
     let profiles = discover_voice_profiles(voice_root)
+    let gw_cfg = if !persist_root.is_empty() { mp_read_gateway_config_text(persist_root) } else { "{}" }
     let voices_map: Map<str, bool> = Map.new()
     for i in 0u64..profiles.len() {
-        voices_map.insert(profiles[i].id.clone(), true)
+        let pid = profiles[i].id.clone()
+        voices_map.insert(pid.clone(), read_irodori_candidate_enabled(gw_cfg, pid, true))
     }
-    if !cfg.runtime_root.is_empty() {
-        let gw_cfg = mp_read_gateway_config_text(cfg.runtime_root)
-        if extract_raw_json_field(gw_cfg, "voices") is .Some(vsec) {
-            let vkeys = extract_top_level_json_keys(vsec)
-            for vi in 0u64..vkeys.len() {
-                voices_map.insert(vkeys[vi].clone(), true)
-            }
-        }
-        if extract_raw_json_field(gw_cfg, "irodoriVoices") is .Some(ivsec) {
-            let ivkeys = extract_top_level_json_keys(ivsec)
-            for vi in 0u64..ivkeys.len() {
-                voices_map.insert(ivkeys[vi].clone(), true)
+    if extract_raw_json_field(gw_cfg, "voices") is .Some(vsec) {
+        let vkeys = extract_top_level_json_keys(vsec)
+        for vi in 0u64..vkeys.len() {
+            let vk = vkeys[vi].clone()
+            if voices_map.lookup(vk).is_none() {
+                voices_map.insert(vk, true)
             }
         }
     }
-    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    if extract_raw_json_field(gw_cfg, "irodoriVoices") is .Some(ivsec) {
+        let ivkeys = extract_top_level_json_keys(ivsec)
+        for vi in 0u64..ivkeys.len() {
+            let ivk = ivkeys[vi].clone()
+            let en = read_irodori_candidate_enabled(gw_cfg, ivk, true)
+            voices_map.insert(ivk, en)
+        }
+    }
+    let (_gpu_be, dev) = huiyu_gpu_ffi.gpu_probe_auto(0i32)
     let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
     let snap = huiyu_control.InferenceMemorySnapshot {
         total_vram: dev.total_vram,
@@ -736,6 +889,8 @@ priv fn build_tts_status(
     let last_dev = std.sync.Shared.with_mutex(state) { mut s => s.last_device.clone() }
     let wire_dev = if last_dev.starts_with("Vulkan") || last_dev == "CPU" || last_dev == "cpu" {
         last_dev
+    } else if dev.cuda_ok || dev.vulkan_ok {
+        "Vulkan0"
     } else {
         "CPU"
     }
@@ -747,13 +902,24 @@ priv fn build_tts_status(
         "ready"
     }
     let irodori_ok = runner_ok && model_ok
-    let avail = irodori_ok || vox.available
-    let engine_id = if irodori_ok {
-        "irodori-tts"
-    } else if vox.available {
-        "voxcpm2"
+    let configured_engine = read_configured_tts_engine(persist_root)
+    let engine_id = match configured_engine {
+        .Some(eng) => eng
+        .None => if irodori_ok { "irodori-tts" } else if vox.available { "voxcpm2" } else { "system" }
+    }
+    let tts_api_sec = extract_raw_json_field(gw_cfg, "ttsApi") ?? "{}"
+    let api_ready = !(extract_json_str_field(tts_api_sec, "baseUrl") ?? "").trim().is_empty()
+        && !(extract_json_str_field(tts_api_sec, "model") ?? "").trim().is_empty()
+    let avail = if engine_id == "off" {
+        false
+    } else if engine_id == "system" {
+        true
+    } else if engine_id == "openai-tts" {
+        api_ready
+    } else if engine_id == "voxcpm2" {
+        vox.available
     } else {
-        "off"
+        irodori_ok
     }
     TtsStatusResponse {
         ok: true,
@@ -789,8 +955,9 @@ priv fn run_voice_synthesize(
         return .Err("VOICE_TEXT_TOO_LONG: text exceeds 2000 bytes")
     }
     let cfg = WorkspaceEnv.config()
-    let voice_root = discover_voice_root(cfg.models_dir)
-    let runner_path = discover_irodori_runner(cfg.models_dir)
+    let eff_models = if !cfg.models_dir.is_empty() { cfg.models_dir.clone() } else { resolve_effective_models_root("") }
+    let voice_root = discover_voice_root(eff_models)
+    let runner_path = discover_irodori_runner(eff_models)
     let model_path = discover_irodori_model(voice_root)
     if runner_path.is_empty() {
         return .Err("IRODORI_RUNNER_MISSING: speech.exe not found")
@@ -847,7 +1014,7 @@ priv fn run_voice_synthesize(
         "auto"
     }
     let steps_clamped = if req.steps == 0u64 { 4u64 } else if req.steps > 16u64 { 16u64 } else { req.steps }
-    let lang = if req.language.is_empty() { "ja" } else { req.language.clone() }
+    let lang = if req.language == "ja" || req.language == "auto" { req.language.clone() } else { "ja" }
     let speed_arg = if req.speed.is_empty() { "1.0" } else { req.speed.clone() }
 
     let cmd = std.sys.command(runner_path)
@@ -894,10 +1061,14 @@ priv fn run_voice_synthesize(
         return .Err("IRODORI_SYNTH_FAILED: speech.exe returned non-zero exit status")
     }
 
-    let wav_bytes = try {
+    let raw_wav_bytes = try {
         std.sys.Fs.read(out_wav)?
     } catch {
         std.sys.IoError { .. } => return .Err("IRODORI_OUTPUT_MISSING: synthesized wav missing")
+    }
+    let wav_bytes = match normalize_pcm_wav_44(raw_wav_bytes.view_of()) {
+        .Some(norm) => norm
+        .None => return .Err("IRODORI_INVALID_WAV: output failed pure-Blood RIFF/WAVE PCM validation")
     }
     let .Some(info) = huiyu_media_core.inspect_wave(wav_bytes.view_of(), .PcmOnly) else {
         return .Err("IRODORI_INVALID_WAV: output failed pure-Blood RIFF/WAVE PCM validation")
@@ -1020,6 +1191,118 @@ pub layer VoiceService.Live: VoiceService
             voxcpm2: st.voxcpm2,
             profiles,
         }
+    }
+
+    fn get_setup_status_json() -> str {
+        let cfg = WorkspaceEnv.config()
+        let persist_root = voice_persist_root(cfg)
+        let eff_models = if !cfg.models_dir.is_empty() { cfg.models_dir.clone() } else { resolve_effective_models_root("") }
+        let voice_root = discover_voice_root(eff_models)
+        let st = build_tts_status(state)
+        let profiles = discover_voice_profiles(voice_root)
+        let gw_cfg = if !persist_root.is_empty() { mp_read_gateway_config_text(persist_root) } else { "{}" }
+        let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
+        let ws_path = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let tts_api_json = read_tts_api_public_json(persist_root)
+
+        let vox_model_dir = st.voxcpm2.model_dir.clone()
+        let vox_has_vae = !vox_model_dir.is_empty() && voice_file_exists(std.path.join(vox_model_dir, "audiovae.safetensors"))
+        let vox_has_q4 = !vox_model_dir.is_empty() && voice_file_exists(std.path.join(vox_model_dir, "model.q4.safetensors"))
+        let vox_has_bf16 = !vox_model_dir.is_empty() && voice_file_exists(std.path.join(vox_model_dir, "model.safetensors"))
+        let vox_base_ok = vox_has_q4 || vox_has_bf16
+        let cuda_dir = std.path.join(std.path.join(eff_models, "_runners"), "cuda-runtime")
+        let shared_cuda_ok = !eff_models.is_empty() && voice_dir_exists(cuda_dir)
+        let vox_runner_dir = std.path.join(std.path.join(eff_models, "_runners"), "voxcpm2")
+        let vox_bin_ok = st.voxcpm2.distribution_present || (!eff_models.is_empty() && voice_dir_exists(vox_runner_dir))
+
+        // Build `profiles` map (`Record<string, VoiceProfileCheck>`) + `irodori.profileCandidates`
+        let all_ids: Vec<str> = []
+        let seen_nene = false
+        let seen_natsume = false
+        for pi in 0u64..profiles.len() {
+            let id = profiles[pi].id.clone()
+            if id == "nene" { seen_nene = true }
+            if id == "natsume" { seen_natsume = true }
+            all_ids.push(id)
+        }
+        if !seen_nene { all_ids.push("nene") }
+        if !seen_natsume { all_ids.push("natsume") }
+        if extract_raw_json_field(gw_cfg, "voices") is .Some(vsec) {
+            let vkeys = extract_top_level_json_keys(vsec)
+            for vi in 0u64..vkeys.len() {
+                if !all_ids.contains(vkeys[vi]) {
+                    all_ids.push(vkeys[vi].clone())
+                }
+            }
+        }
+
+        let prof_buf = std.bytes.Bytes.with_capacity(512u64)
+        let cand_buf = std.bytes.Bytes.with_capacity(512u64)
+        prof_buf.push_byte('{')
+        cand_buf.push_byte('{')
+        let prof_cnt: u64 = 0u64
+        let cand_cnt: u64 = 0u64
+        let voices_sec = extract_raw_json_field(gw_cfg, "voices") ?? "{}"
+        for idx in 0u64..all_ids.len() {
+            let cid = all_ids[idx].clone()
+            let saved_obj = extract_raw_json_field(voices_sec, cid) ?? "{}"
+            let saved_ref = strip_win_verbatim_prefix((extract_json_str_field(saved_obj, "refAudioPath") ?? "").trim())
+            let saved_lora = strip_win_verbatim_prefix((extract_json_str_field(saved_obj, "loraWeightsPath") ?? "").trim())
+            let saved_gpt = strip_win_verbatim_prefix((extract_json_str_field(saved_obj, "gptWeightsPath") ?? "").trim())
+            let saved_sovits = strip_win_verbatim_prefix((extract_json_str_field(saved_obj, "sovitsWeightsPath") ?? "").trim())
+            let saved_prompt = (extract_json_str_field(saved_obj, "promptText") ?? "").trim()
+            let saved_lang = (extract_json_str_field(saved_obj, "promptLang") ?? "ja").trim()
+            let saved_name = (extract_json_str_field(saved_obj, "displayName") ?? "").trim()
+            let disp_name = if !saved_name.is_empty() {
+                saved_name
+            } else if cid == "nene" {
+                "绫地宁宁"
+            } else if cid == "natsume" {
+                "四季夏目"
+            } else {
+                cid.clone()
+            }
+            let disc_wav = ""
+            let disc_emos: Vec<str> = []
+            for pi in 0u64..profiles.len() {
+                if profiles[pi].id == cid {
+                    disc_wav = profiles[pi].default_wav.clone()
+                    disc_emos = profiles[pi].emotions.clone()
+                    break
+                }
+            }
+            let eff_ref = if !saved_ref.is_empty() && voice_file_exists(saved_ref) {
+                saved_ref.clone()
+            } else if !disc_wav.is_empty() {
+                disc_wav.clone()
+            } else {
+                saved_ref.clone()
+            }
+            let ref_present = !eff_ref.is_empty() && voice_file_exists(eff_ref)
+            let lora_present = !saved_lora.is_empty() && voice_file_exists(saved_lora)
+            let gpt_present = !saved_gpt.is_empty() && voice_file_exists(saved_gpt)
+            let sovits_present = !saved_sovits.is_empty() && voice_file_exists(saved_sovits)
+            let configured = ref_present || lora_present || !saved_prompt.is_empty()
+
+            if prof_cnt > 0u64 { prof_buf.push_byte(',') }
+            prof_buf.push_str("${std.json.encode(cid)}:{\"configured\":${configured},\"displayName\":${std.json.encode(disp_name)},\"emotions\":${std.json.encode(disc_emos)},\"gptWeights\":{\"path\":${std.json.encode(saved_gpt)},\"present\":${gpt_present}},\"sovitsWeights\":{\"path\":${std.json.encode(saved_sovits)},\"present\":${sovits_present}},\"loraWeights\":{\"path\":${std.json.encode(saved_lora)},\"present\":${lora_present}},\"loraConfigPresent\":${lora_present},\"refAudio\":{\"path\":${std.json.encode(eff_ref)},\"present\":${ref_present}},\"promptText\":${std.json.encode(saved_prompt)},\"promptLang\":${std.json.encode(saved_lang)}}")
+            prof_cnt += 1u64
+
+            let rev = irodori_candidate_revision(cid, eff_ref)
+            let en = read_irodori_candidate_enabled(gw_cfg, cid, ref_present)
+            let reason_part = if !ref_present { ",\"reason\":\"IRODORI_REFERENCE_MISSING\"" } else { "" }
+            if cand_cnt > 0u64 { cand_buf.push_byte(',') }
+            cand_buf.push_str("${std.json.encode(cid)}:{\"eligible\":${ref_present},\"enabled\":${en},\"revision\":${std.json.encode(rev)}${reason_part}}")
+            cand_cnt += 1u64
+        }
+        prof_buf.push_byte('}')
+        cand_buf.push_byte('}')
+        let profiles_json = prof_buf.to_str() catch { std.Malformed { .. } => "{}" }
+        let cands_json = cand_buf.to_str() catch { std.Malformed { .. } => "{}" }
+
+        let irodori_json = "{\"phase\":${std.json.encode(st.irodori.phase)},\"runnerPresent\":${st.irodori.runner_present},\"modelPresent\":${st.irodori.model_present},\"protocol\":${st.irodori.protocol},\"version\":${std.json.encode(st.irodori.version)},\"device\":${std.json.encode(st.irodori.device)},\"runnerPath\":${std.json.encode(st.irodori.runner_path)},\"modelPath\":${std.json.encode(st.irodori.model_path)},\"profileCandidates\":${cands_json}}"
+        let checks_json = "{\"gptSovitsDir\":false,\"gptSovitsEnv\":false,\"ttsInferConfig\":false,\"profilesJson\":${!profiles.is_empty()},\"voxcpmBaseModel\":${vox_base_ok},\"voxcpmAudioVaeSafetensors\":${vox_has_vae},\"voxcpmNativeQuantModel\":${vox_has_q4},\"voxcpmNativeBin\":${vox_bin_ok},\"sharedCudaRuntime\":${shared_cuda_ok},\"irodoriRunner\":${st.irodori.runner_present},\"irodoriModel\":${st.irodori.model_present},\"voxcpmModel\":${st.voxcpm2.available},\"referencesReady\":${!profiles.is_empty()},\"hostHeadroomOk\":${huiyu_control.voice_host_headroom(host_opt)},\"coexistLaunchOk\":${st.coexist_ok}}"
+        "{\"ok\":true,\"engineId\":${std.json.encode(st.engine_id)},\"workspacePath\":${std.json.encode(ws_path)},\"voiceRoot\":${std.json.encode(voice_root)},\"ttsApi\":${tts_api_json},\"profiles\":${profiles_json},\"irodori\":${irodori_json},\"voxcpm2\":${std.json.encode(st.voxcpm2)},\"checks\":${checks_json},\"packs\":[]}"
     }
 
     fn list_voices() -> VoiceListResponse {
@@ -1207,7 +1490,7 @@ pub layer VoiceService.Live: VoiceService
             "auto"
         }
         let steps_clamped = if req.steps == 0u64 { 4u64 } else if req.steps > 16u64 { 16u64 } else { req.steps }
-        let lang = if req.language.is_empty() { "ja" } else { req.language.clone() }
+        let lang = if req.language == "ja" || req.language == "auto" { req.language.clone() } else { "ja" }
         let speed_arg = if req.speed.is_empty() { "1.0" } else { req.speed.clone() }
         let sec_flag = if req.max_seconds > 0u64 && req.max_seconds <= 60u64 { " --seconds ${req.max_seconds}" } else { "" }
         let inst_flag = if !req.instructions.trim().is_empty() { " --instructions ${voice_quote_arg(req.instructions.trim())}" } else { "" }
@@ -1298,7 +1581,7 @@ pub fn handle_voice_route(
         return .Some(.Reply(http.Response.json(200u16, VoiceService.get_status())))
     }
     if meta.route_id == ROUTE_VOICE_SETUP_STATUS {
-        return .Some(.Reply(http.Response.json(200u16, VoiceService.get_setup_status())))
+        return .Some(.Reply(ws_json_response(200u16, VoiceService.get_setup_status_json())))
     }
     if meta.route_id == ROUTE_VOICE_VOICES {
         return .Some(.Reply(http.Response.json(200u16, VoiceService.list_voices())))
@@ -1336,12 +1619,14 @@ pub fn handle_voice_route(
             if body_bytes.len() == 0u64 {
                 VoiceTtsRequestWire { text: "こんにちは、今日もよろしくお願いします。" }
             } else {
-                try {
-                    let s = std.text.from_utf8_slice(body_bytes)?
-                    std.json.decode<VoiceTtsRequestWire>(s)?
+                let s = try {
+                    std.text.from_utf8_slice(body_bytes)?
                 } catch {
                     std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
-                    std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid tts json")))
+                }
+                match parse_tts_json_request(s) {
+                    .Ok(v) => v
+                    .Err(m) => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", m)))
                 }
             }
         }

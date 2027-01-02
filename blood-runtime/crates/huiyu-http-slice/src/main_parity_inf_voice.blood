@@ -678,13 +678,28 @@ priv fn mp_dispatch(
     if rid == ROUTE_MP_IRODORI_PROFILE_POST {
         let body_str = mp_body_text(req.body.view_of())
         let enabled = dc_extract_bool_or(body_str, "enabled", false)
-        let rev = (extract_json_str_field(body_str, "expectedRevision") ?? "blood-irodori-v1").trim()
+        let rev = (extract_json_str_field(body_str, "expectedRevision") ?? "").trim()
         if rev.is_empty() || rev.len() > 256u64 {
             return http.Response.error_json(400u16, "INVALID_REVISION", "expectedRevision 不能为空")
         }
-        let patch = "{\"irodoriVoices\":{${std.json.encode(req.p0)}:{\"enabled\":${enabled},\"revision\":${std.json.encode(rev)}}}}"
-        let _ = mp_merge_gateway_config(cfg.runtime_root, patch)
-        return ws_json_response(200u16, "{\"ok\":true,\"candidate\":{\"eligible\":true,\"enabled\":${enabled},\"revision\":${std.json.encode(rev)}}}")
+        let persist_root = voice_persist_root(cfg)
+        let eff_models = if !cfg.models_dir.is_empty() { cfg.models_dir.clone() } else { resolve_effective_models_root("") }
+        let voice_root = discover_voice_root(eff_models)
+        let ref_wav = match pick_reference_wav_from_config(persist_root, req.p0, "") {
+            .Some(p) => p
+            .None => pick_reference_wav(voice_root, req.p0, "") ?? ""
+        }
+        let eligible = !ref_wav.is_empty() && dc_file_exists(ref_wav)
+        if enabled && !eligible {
+            return http.Response.error_json(409u16, "IRODORI_REFERENCE_MISSING", "缺少有效的角色参考音频，无法启用")
+        }
+        let actual_rev = irodori_candidate_revision(req.p0, ref_wav)
+        if rev != actual_rev {
+            return http.Response.error_json(409u16, "REVISION_MISMATCH", "角色参考音状态已变化，请刷新后重试")
+        }
+        let patch = "{\"irodoriVoices\":{${std.json.encode(req.p0)}:{\"enabled\":${enabled},\"revision\":${std.json.encode(actual_rev)}}}}"
+        let _ = mp_merge_gateway_config(persist_root, patch)
+        return ws_json_response(200u16, "{\"ok\":true,\"candidate\":{\"eligible\":${eligible},\"enabled\":${enabled},\"revision\":${std.json.encode(actual_rev)}}}")
     }
     if rid == ROUTE_MP_VOICE_PROFILE_PUT || rid == ROUTE_MP_IRODORI_PROFILE_PUT {
         let body_str = mp_body_text(req.body.view_of())

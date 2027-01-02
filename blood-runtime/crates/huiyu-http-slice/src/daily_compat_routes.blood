@@ -1,5 +1,12 @@
 namespace huiyu_http_slice
 
+pub struct ControlTunnelSnapshot {
+    pub share_link_available: bool
+    pub tunnel_status: str
+    pub tunnel_managed: bool
+    pub tunnel_available: bool
+}
+
 pub service DailyCompatService {
     fn inference_status() -> InferenceStatusWireResp
     fn inference_setup_plan_json(model_id_opt: Option<str>) -> str
@@ -14,7 +21,7 @@ pub service DailyCompatService {
     fn keyframe_status() -> KeyframeStatusWireResp
     fn upload_controlled_image(subdir: str, prefix: str, raw: [u8]) -> Result<ImageRawUploadWire, str>
     fn control_diagnostics() -> ControlDiagnosticsWire
-    fn control_status_json() -> str
+    fn control_status_json(tunnel: ControlTunnelSnapshot) -> str
     fn control_logs_json(query: str) -> str
     fn set_preference(auto_start_voice: bool) -> ControlPrefRespWire
     fn set_mode(mode: str) -> Result<ControlActionOkWire, (u16, str, str)>
@@ -301,7 +308,7 @@ pub layer DailyCompatService.Live: DailyCompatService
         }
     }
 
-    fn control_status_json() -> str {
+    fn control_status_json(tunnel: ControlTunnelSnapshot) -> str {
         dc_ensure_config_loaded(state)
         let cfg = WorkspaceEnv.config()
         let (started, cur_mode, auto_voice) = std.sync.Shared.with_mutex(state) { s =>
@@ -321,9 +328,10 @@ pub layer DailyCompatService.Live: DailyCompatService
         } else {
             "{}"
         }
+        let tts_api_json = read_tts_api_public_json(persist_root)
         let port_u64 = cfg.port.to_u64()
         let mode_busy = qsnap.active_model.is_some() || qsnap.prewarming
-        "{\"ok\":true,\"running\":true,\"runtime\":\"blood-native\",\"mode\":${std.json.encode(cur_mode)},\"autoStartVoice\":${auto_voice},\"sdOnline\":${has_models},\"comfyOnline\":false,\"imageProvider\":\"native\",\"nativeRuntimeFilesReady\":${has_models},\"ttsOnline\":${tts_st.online},\"ollamaOnline\":false,\"llama\":{\"online\":false,\"managed\":false,\"host\":\"\"},\"ollamaModels\":[],\"ollamaVram\":0,\"webuiManaged\":false,\"comfyManaged\":false,\"modeBusy\":${mode_busy},\"gpuWaiting\":${qsnap.waiting},\"operation\":${op_json},\"sdHost\":\"\",\"comfyHost\":\"\",\"ttsHost\":\"\",\"ollamaHost\":\"\",\"localLink\":\"http://127.0.0.1:${port_u64}\",\"shareLinkAvailable\":false,\"tunnelStatus\":\"disabled\",\"tunnelManaged\":false,\"tunnelAvailable\":false,\"uptime\":${uptime_s},\"voices\":${voices_raw},\"scripts\":{\"voiceStart\":false,\"voiceStop\":false,\"webui\":false,\"comfy\":false}}"
+        "{\"ok\":true,\"running\":true,\"runtime\":\"blood-native\",\"mode\":${std.json.encode(cur_mode)},\"autoStartVoice\":${auto_voice},\"sdOnline\":${has_models},\"comfyOnline\":false,\"imageProvider\":\"native\",\"nativeRuntimeFilesReady\":${has_models},\"ttsOnline\":${tts_st.online},\"ttsEngine\":${std.json.encode(tts_st.engine_id)},\"ttsApi\":${tts_api_json},\"ollamaOnline\":false,\"llama\":{\"online\":false,\"managed\":false,\"host\":\"\"},\"ollamaModels\":[],\"ollamaVram\":0,\"webuiManaged\":false,\"comfyManaged\":false,\"modeBusy\":${mode_busy},\"gpuWaiting\":${qsnap.waiting},\"operation\":${op_json},\"sdHost\":\"\",\"comfyHost\":\"\",\"ttsHost\":\"\",\"ollamaHost\":\"\",\"localLink\":\"http://127.0.0.1:${port_u64}\",\"shareLinkAvailable\":${tunnel.share_link_available},\"tunnelStatus\":${std.json.encode(tunnel.tunnel_status)},\"tunnelManaged\":${tunnel.tunnel_managed},\"tunnelAvailable\":${tunnel.tunnel_available},\"uptime\":${uptime_s},\"voices\":${voices_raw},\"scripts\":{\"voiceStart\":false,\"voiceStop\":false,\"webui\":false,\"comfy\":false}}"
     }
 
     fn control_logs_json(query: str) -> str {
@@ -568,7 +576,7 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_daily_compat_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { DailyCompatService, ResourceSetupService, ControlLogService, ChatHostService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
+) -> Option<http.Outcome> needs { DailyCompatService, RemoteRelayService, ResourceSetupService, ControlLogService, ChatHostService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
     if meta.route_id < 11401u32 || meta.route_id > 11444u32 {
         return .None
     }
@@ -642,7 +650,19 @@ pub fn handle_daily_compat_route(
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.control_diagnostics())))
     }
     if meta.route_id == ROUTE_CONTROL_STATUS_LIVE || meta.route_id == ROUTE_CONTROL_STATUS_ALIAS {
-        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.control_status_json())))
+        let sl = RemoteRelayService.share_link_json()
+        let share_avail = dc_extract_bool_or(sl, "available", false)
+        let raw_t_status = extract_json_str_field(sl, "tunnelStatus") ?? "disabled"
+        let t_status = if raw_t_status == "active" || raw_t_status == "connecting" || raw_t_status == "waiting" { raw_t_status } else { "disabled" }
+        let t_managed = dc_extract_bool_or(sl, "tunnelManaged", false)
+        let t_avail = dc_extract_bool_or(sl, "tunnelAvailable", false)
+        let snap = ControlTunnelSnapshot {
+            share_link_available: share_avail,
+            tunnel_status: t_status,
+            tunnel_managed: t_managed,
+            tunnel_available: t_avail,
+        }
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.control_status_json(snap))))
     }
     if meta.route_id == ROUTE_CONTROL_LOGS_LIVE {
         let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
@@ -651,11 +671,18 @@ pub fn handle_daily_compat_route(
     }
     if meta.route_id == ROUTE_CONTROL_CONFIG_POST {
         let cfg = WorkspaceEnv.config()
-        let persist_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { cfg.workspace_dir.clone() }
+        let persist_root = voice_persist_root(cfg)
         let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => "{}" }
         let _ = mp_merge_gateway_config(persist_root, body_str)
-        ControlLogService.push("info", "control", "Gateway config merged to disk")
-        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "config saved" })))
+        if extract_raw_json_field(body_str, "ttsApi") is .Some(api_sec) {
+            if dc_extract_bool_or(api_sec, "clearApiKey", false) {
+                let _ = mp_merge_gateway_config(persist_root, "{\"ttsApi\":{\"apiKey\":\"\"}}")
+            }
+        }
+        let eff_engine = VoiceService.get_status().engine_id
+        let api_pub = read_tts_api_public_json(persist_root)
+        ControlLogService.push("info", "control", "Gateway config merged to disk (ttsEngine=${eff_engine})")
+        return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"message\":\"config saved\",\"ttsEngine\":${std.json.encode(eff_engine)},\"ttsApi\":${api_pub}}")))
     }
     if meta.route_id == ROUTE_CONTROL_PREF {
         let body = try {
@@ -704,21 +731,23 @@ pub fn handle_daily_compat_route(
         if !dc_extract_bool_or(body_str, "enableTunnel", true) {
             return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "公网分享保持关闭" })))
         }
-        return .Some(.Reply(http.Response.error_json(409u16, "TUNNEL_NOT_CONFIGURED", "尚未配置远程分享隧道（Remote Relay）")))
+        return .Some(.Reply(RemoteRelayService.tunnel_start()))
     }
     if meta.route_id == ROUTE_CONTROL_STOP {
-        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "公网分享通道已保持停止" })))
+        return .Some(.Reply(RemoteRelayService.tunnel_stop()))
     }
     if meta.route_id == ROUTE_VOICE_EXISTING_PROFILES || meta.route_id == ROUTE_VOICE_PROFILES_LIST {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.existing_voice_profiles())))
     }
     if meta.route_id == ROUTE_VOICE_TTS_STREAM {
-        let parsed = try {
-            let s = std.text.from_utf8_slice(req.body_bytes())?
-            std.json.decode<VoiceTtsRequestWire>(s)?
+        let s = try {
+            std.text.from_utf8_slice(req.body_bytes())?
         } catch {
             std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
-            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid tts-stream json")))
+        }
+        let parsed = match parse_tts_json_request(s) {
+            .Ok(v) => v
+            .Err(m) => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", m)))
         }
         match VoiceService.synthesize(parsed) {
             .Ok(out) => {

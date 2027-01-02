@@ -12,7 +12,7 @@ namespace huiyu_desktop_shell
 const SHELL_APP_VERSION: str = "0.2.6"
 const SHELL_RELEASE_URL: str = "https://github.com/starplatium1129-stack/huiyu/releases"
 const SHELL_UPDATE_ENDPOINT: str = "https://github.com/starplatium1129-stack/huiyu/releases/latest/download/latest.json"
-const SHELL_UPDATE_PUBKEY: str = "RWRBHSRCoNYFZu/vx7mGF9S7ceaWyO3JXyVNs+yyUIFmQpLNKDDDpJzE"
+const SHELL_UPDATE_PUBKEY: str = "RWRBHSRCoNYFZu/vx7mGF9S7ceaWyO3JXyVNs+yyUIFmQpLNKDQDpJzE"
 
 priv struct ShellAppContext {
     pub trusted_origin: str
@@ -2046,7 +2046,16 @@ priv fn handle_shell_ipc(
     if msg.cmd == "native_ui_config_get" {
         let cfg_path = if !ctx.config_root.is_empty() { std.path.join(ctx.config_root, "native-ui.json") } else { "" }
         let cfg = load_native_ui_routes(cfg_path)
-        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "native_ui_config_get", std.json.encode(cfg))
+        let exe_dir = get_exe_dir() ?? "."
+        let ui_exe = std.path.join(std.path.join(exe_dir, "Engine"), "huiyu-ui-app.exe")
+        let avail_s = if fs_exists_quiet(ui_exe) { "true" } else { "false" }
+        let enc = std.json.encode(cfg)
+        let payload = if enc.starts_with("{") {
+            "{\"available\":${avail_s},${enc[1u64..enc.len()]}"
+        } else {
+            enc
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "native_ui_config_get", payload)
         return
     }
     if msg.cmd == "native_ui_config_set" {
@@ -3047,13 +3056,11 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             fs_mkdir_quiet(ws_root)
             ensure_pre_blood_backup(std.path.join(ws_root, "huiyu.sqlite3"))
 
+            let catalog_dir = std.path.join(runtime_root, "content")
             let catalog_path = if !cfg.catalog_path.is_empty() {
                 cfg.catalog_path.clone()
             } else {
-                std.path.join(std.path.join(runtime_root, "content"), "catalog.sqlite")
-            }
-            if cfg.catalog_read_write {
-                ensure_pre_blood_backup(catalog_path)
+                std.path.join(catalog_dir, "catalog.sqlite")
             }
 
             let res_dir = std.path.join(exe_dir, "Resources")
@@ -3078,6 +3085,19 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             } else {
                 std.path.join(exe_dir, "data")
             }
+            // Preserve pre-Blood backup only for pre-existing user catalogs, never duplicating a brand-new seeded copy.
+            if cfg.catalog_read_write {
+                ensure_pre_blood_backup(catalog_path)
+            }
+            // Fresh installation bootstrap: copy bundled catalog-initial.sqlite into user AppData
+            // only when no existing catalog.sqlite is present (never overwrites existing user data).
+            let bundled_cat_dir = std.path.join(data_dir, "catalog")
+            let bundled_cat_init = std.path.join(bundled_cat_dir, "catalog-initial.sqlite")
+            let bundled_seed = std.path.join(bundled_cat_dir, "seed.sqlite")
+            if !catalog_path.is_empty() && !fs_exists_quiet(catalog_path) && fs_exists_quiet(bundled_cat_init) {
+                fs_mkdir_quiet(catalog_dir)
+                let _ = try { std.sys.Fs.copy_file(bundled_cat_init, catalog_path)?; 1u64 } catch { std.sys.IoError { .. } => 0u64 }
+            }
             let eng_gw = std.path.join(std.path.join(exe_dir, "Engine"), "huiyu-runtime.exe")
             let gw_exe = if fs_exists_quiet(eng_gw) {
                 eng_gw
@@ -3093,7 +3113,11 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             let cat_flag = if cfg.catalog_read_write { "--live-rw" } else { "--live" }
             let extra_flags = "--dist \"${dist_dir}\" --assets-dir \"${assets_dir}\" --data-dir \"${data_dir}\" --runtime-root \"${runtime_root}\" --ai-workspace-dir \"${ai_workspace_dir}\" --workspace-dir \"${ws_root}\" --models-dir \"${models_dir}\" --workspace-token ${workspace_token} --workspace-id ${workspace_id} --runtime-epoch ${runtime_epoch}"
             if !catalog_path.is_empty() && fs_exists_quiet(catalog_path) {
-                gateway_cmd = "\"${gw_exe}\" ${port} ${cat_flag} \"${catalog_path}\" ${extra_flags}"
+                if fs_exists_quiet(bundled_seed) {
+                    gateway_cmd = "\"${gw_exe}\" ${port} ${cat_flag} \"${catalog_path}\" \"${bundled_seed}\" ${extra_flags}"
+                } else {
+                    gateway_cmd = "\"${gw_exe}\" ${port} ${cat_flag} \"${catalog_path}\" ${extra_flags}"
+                }
             } else {
                 gateway_cmd = "\"${gw_exe}\" ${port} ${extra_flags}"
             }

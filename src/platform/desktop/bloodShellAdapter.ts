@@ -660,6 +660,10 @@ export interface NativeUiRoutesConfig {
   settings: boolean
 }
 
+export interface NativeUiRoutesState extends NativeUiRoutesConfig {
+  available: boolean
+}
+
 export type NativeUiLaunchTarget =
   | 'studio'
   | 'monitor'
@@ -688,13 +692,14 @@ export function isBloodShellAvailable(): boolean {
   return Boolean(getBloodShellGlobal())
 }
 
-export async function getNativeUiRoutes(): Promise<NativeUiRoutesConfig> {
+export async function getNativeUiRoutes(): Promise<NativeUiRoutesState> {
   const shell = getBloodShellGlobal()
-  if (!shell) return { ...DEFAULT_NATIVE_UI_ROUTES }
+  if (!shell) return { ...DEFAULT_NATIVE_UI_ROUTES, available: false }
   const reply = await shell.invoke('native_ui_config_get')
-  if (!reply?.ok) return { ...DEFAULT_NATIVE_UI_ROUTES }
-  const parsed = parseJsonOrThrow<Partial<NativeUiRoutesConfig>>(reply.data, 'native_ui_config_get')
+  if (!reply?.ok) return { ...DEFAULT_NATIVE_UI_ROUTES, available: false }
+  const parsed = parseJsonOrThrow<Partial<NativeUiRoutesState>>(reply.data, 'native_ui_config_get')
   return {
+    available: parsed.available === true,
     monitor: Boolean(parsed.monitor),
     quickgen: Boolean(parsed.quickgen),
     resources: Boolean(parsed.resources),

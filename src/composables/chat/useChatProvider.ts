@@ -43,7 +43,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const checkingChatStatus = ref(false)
   const models = ref<ChatModel[]>([])
   const currentModel = ref('')
-  const chatProvider = ref<ChatProvider>('local')
+  const chatProvider = ref<ChatProvider>('api')
   const museStatus = ref<MuseChatStatus | null>(null)
   const checkingMuse = ref(false)
   const museStatusText = computed(() => {
@@ -65,9 +65,13 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const chatStatusText = useChatUiFeedback(feedbackText('checkLocal'))
   const statusKind = ref('')
 
+  function normalizeActiveProvider(provider: ChatProvider): ChatProvider {
+    return provider === 'strata' || provider === 'local' ? 'api' : provider
+  }
+
   function restoreSettings(state: ChatState, resetEditor = true) {
     currentModel.value = state.settings.model || ''
-    chatProvider.value = state.settings.provider === 'strata' ? 'api' : state.settings.provider
+    chatProvider.value = normalizeActiveProvider(state.settings.provider)
     apiBaseUrl.value = state.settings.apiBaseUrl
     apiModel.value = state.settings.apiModel
     apiKey.value = state.settings.apiKey
@@ -96,7 +100,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     const sameModel = next[2] === savedConnection[2] && next[3] === savedConnection[3]
     const vendor = sameModel ? savedConnection[5] as ApiVendor : chatApiVendorFor(next[2], next[3])
     if (clean) { restoreSettings(storage.state, false); apiVendor.value = vendor }
-    else if (next[1] !== savedConnection[1]) chatProvider.value = storage.state.settings.provider
+    else if (next[1] !== savedConnection[1]) chatProvider.value = normalizeActiveProvider(storage.state.settings.provider)
     savedConnection = [...next, vendor]
   })
   function settingsOwner() {
@@ -281,7 +285,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
 
   function setChatProvider(provider: ChatProvider) {
     if (isBusy.value) return
-    if (provider === 'strata') return
+    if (provider === 'strata' || provider === 'local') return
     if (chatProvider.value === provider) return
     if ((provider === 'muse' || provider === 'chatgpt') && !isLocalStudioHost()) return
     chatProvider.value = provider
@@ -294,9 +298,6 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       apiSettingsOpen.value = false
       setChatStatus(() => chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
       void chatGpt.refreshStatus(true)
-    } else if (provider === 'local') {
-      setChatStatus(() => localStatusText.value, ollamaOnline.value ? 'online' : '')
-      void refreshChatStatus()
     } else {
       apiSettingsOpen.value = false
     }

@@ -1,25 +1,31 @@
 ﻿<#
 .SYNOPSIS
-    Build the production zero-Rust Blood desktop distribution & NSIS installer for 绘遇 · HUIYU.
+    Build the production zero-Rust Blood desktop distribution & modern WPF installer for 绘遇 · HUIYU.
 .DESCRIPTION
-    Packages the full production layout matching `C:\Program Files\AI-CG-Studio`:
+    Packages the full production layout matching `C:\Program Files\HUIYU`:
       - `Huiyu.exe` (Blood + Win32/WebView2 GUI shell, PE Subsystem WINDOWS_GUI, zero console flash)
       - `Engine\huiyu-runtime.exe` (Blood zero-Rust HTTP/SQLite/CUDA/ORT/FFmpeg gateway)
+      - `Engine\huiyu-live2d-renderer.exe` (native C++/D3D11+BC7 Live2D renderer)
+      - `Bin\huiyu-cli.exe`, `Bin\cli-anything-huiyu.exe`, `Bin\huiyu-mcp.exe`
       - `WebView2Loader.dll`, `icon.ico`, `System\Icons\Huiyu.ico`
-      - `Resources\dist\` (latest Vue 3 frontend with Blood dual-track bridge)
-      - `Resources\assets\` & `Resources\data\` (full static assets & l10n)
-      - `huiyu-app.json` (`productionMode: true` -> directly attaches to real `%APPDATA%\com.aics.studio`,
-        `%LOCALAPPDATA%\com.aics.studio\EBWebView`, port 3124, real RW `catalog.sqlite`, real v9 `huiyu.sqlite3`,
-        real `gateway\config.json`, real `character-art`, and real `chat-cards.sqlite`).
-    Produces both:
-      1. Staged production folder: `runtime\blood-desktop-stage` (ready for `scripts\switch-to-blood-main.ps1`)
-      2. Standard Windows NSIS installer: `runtime\desktop-deploy-packages\HUIYU-Setup-Blood.exe`
+      - `Resources\dist\` (latest Vue 3 frontend with Blood desktop shell bridge)
+      - `Resources\assets\` & `Resources\data\` (strictly sourced from repository assets/data by default)
+      - `huiyu-app.json` (`productionMode: true`, `version` synced with package.json)
+    Produces:
+      1. Staged production folder: `runtime\blood-desktop-stage`
+      2. Production Windows installer wrapped in the modern WPF setup & uninstall UI:
+         `runtime\desktop-deploy-packages\HUIYU_<version>_x64-setup.exe` (or custom `-OutFile`)
 #>
 param(
     [switch]$SkipBuild,
     [switch]$SkipNsis,
+    [switch]$ClassicNsisOnly,
     [switch]$IncludeNativeUi,
-    [string]$DefaultInstallDir = "E:\HUIYU-Blood"
+    [switch]$IncludeCharacterReferences,
+    [string]$DefaultInstallDir = '$PROGRAMFILES64\HUIYU',
+    [string]$OutFile = "",
+    [string]$AssetsSource = "",
+    [string]$DataSource = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,12 +34,22 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $BloodRoot = Join-Path $RepoRoot "blood-runtime"
 $BenchDir = Join-Path $BloodRoot "target\bench"
 $DistDir = Join-Path $RepoRoot "dist"
-$AssetsDir = Join-Path $RepoRoot "assets"
-$DataDir = Join-Path $RepoRoot "data"
+$AssetsDir = if (-not [string]::IsNullOrWhiteSpace($AssetsSource)) { $AssetsSource } else { Join-Path $RepoRoot "assets" }
+$DataDir = if (-not [string]::IsNullOrWhiteSpace($DataSource)) { $DataSource } else { Join-Path $RepoRoot "data" }
 $IconPath = Join-Path $RepoRoot "assets\icons\huiyu.ico"
 $StageDir = Join-Path $RepoRoot "runtime\blood-desktop-stage"
 $OutDir = Join-Path $RepoRoot "runtime\desktop-deploy-packages"
-$OutExe = Join-Path $OutDir "HUIYU-Setup-Blood.exe"
+$PkgJson = Get-Content (Join-Path $RepoRoot "package.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+$Version = [string]$PkgJson.version
+if ($Version -notmatch '^\d+\.\d+\.\d+$') {
+    throw "package.json version must be semver x.y.z (got '$Version')"
+}
+$RawNsisExe = Join-Path $StageDir "HUIYU_${Version}_x64-nsis-payload.exe"
+$FinalOutExe = if (-not [string]::IsNullOrWhiteSpace($OutFile)) {
+    $OutFile
+} else {
+    Join-Path $OutDir "HUIYU_${Version}_x64-setup.exe"
+}
 
 # 1. Build Vue 3 dist & Blood binaries
 if (-not $SkipBuild) {
@@ -45,7 +61,7 @@ if (-not $SkipBuild) {
     } finally { Pop-Location }
 
     New-Item -ItemType Directory -Force -Path $BenchDir | Out-Null
-    Write-Host "[Production Blood] Building Blood gateway & desktop shell..." -ForegroundColor Cyan
+    Write-Host "[Production Blood] Building Blood gateway, desktop shell & CLI..." -ForegroundColor Cyan
     Push-Location $BloodRoot
     try {
         blood build --release --opt 3 --lto thin crates/huiyu-http-slice -o target/bench/huiyu_http_slice.exe
@@ -80,6 +96,7 @@ $LoaderDll = $env:HUIYU_WEBVIEW2_LOADER
 if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
     $candidates = @(
         (Join-Path $BenchDir "WebView2Loader.dll"),
+        "C:\Program Files\HUIYU\WebView2Loader.dll",
         "C:\Program Files\AI-CG-Studio\WebView2Loader.dll"
     )
     foreach ($c in $candidates) {
@@ -87,10 +104,10 @@ if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
     }
 }
 if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
-    throw "WebView2Loader.dll (x64) not found"
+    throw "WebView2Loader.dll (x64) not found (set HUIYU_WEBVIEW2_LOADER or place in blood-runtime\target\bench)"
 }
 
-# 3. Stage full production layout (matching C:\Program Files\AI-CG-Studio)
+# 3. Stage clean production layout strictly from repository build outputs
 if (Test-Path $StageDir) { Remove-Item -Recurse -Force $StageDir }
 New-Item -ItemType Directory -Force -Path `
     $StageDir, `
@@ -125,16 +142,38 @@ if ($IncludeNativeUi -and (Test-Path $NativeUiScript) -and (Test-Path $NativeUiW
 Copy-Item $LoaderDll (Join-Path $StageDir "WebView2Loader.dll") -Force
 Copy-Item $IconPath (Join-Path $StageDir "icon.ico") -Force
 Copy-Item $IconPath (Join-Path $StageDir "System\Icons\Huiyu.ico") -Force
+if (-not (Test-Path $DistDir)) { throw "dist/ missing; run npm run build first" }
 Copy-Item $DistDir (Join-Path $StageDir "Resources\dist") -Recurse -Force
-
-# Prefer production Program Files assets if present, else repo assets/data
-$AssetsSrc = if (Test-Path "C:\Program Files\AI-CG-Studio\Resources\assets") { "C:\Program Files\AI-CG-Studio\Resources\assets" } else { $AssetsDir }
-$DataSrc = if (Test-Path "C:\Program Files\AI-CG-Studio\Resources\data") { "C:\Program Files\AI-CG-Studio\Resources\data" } else { $DataDir }
-if (Test-Path $AssetsSrc) {
-    Copy-Item $AssetsSrc (Join-Path $StageDir "Resources\assets") -Recurse -Force
+if (Test-Path $AssetsDir) {
+    $StageAssetsDir = Join-Path $StageDir "Resources\assets"
+    New-Item -ItemType Directory -Force -Path $StageAssetsDir | Out-Null
+    Get-ChildItem -Path $AssetsDir -Force | ForEach-Object {
+        if (-not $IncludeCharacterReferences -and $_.PSIsContainer -and $_.Name -ieq "character-references") {
+            return
+        }
+        Copy-Item $_.FullName (Join-Path $StageAssetsDir $_.Name) -Recurse -Force
+    }
 }
-if (Test-Path $DataSrc) {
-    Copy-Item $DataSrc (Join-Path $StageDir "Resources\data") -Recurse -Force
+$NodeExe = Join-Path $RepoRoot "node_modules\node-win-x64\bin\node.exe"
+if (-not (Test-Path $NodeExe)) { $NodeExe = "node" }
+
+if (Test-Path $DataDir) {
+    $StageDataDir = Join-Path $StageDir "Resources\data"
+    New-Item -ItemType Directory -Force -Path $StageDataDir | Out-Null
+    Get-ChildItem -Path $DataDir -Force | ForEach-Object {
+        # Loose data/catalog shards are compiled into seed.sqlite & catalog-initial.sqlite below
+        if ($_.PSIsContainer -and $_.Name -ieq "catalog") {
+            return
+        }
+        Copy-Item $_.FullName (Join-Path $StageDataDir $_.Name) -Recurse -Force
+    }
+}
+# Generate validated SQLite catalog seed & initial DB so fresh Windows machines boot with full catalog immediately
+$CatalogDbScript = Join-Path $RepoRoot "scripts\maintenance\build-blood-catalog-db.ts"
+if (Test-Path $CatalogDbScript) {
+    Write-Host "[Production Blood] Building initial SQLite catalog & seed databases..." -ForegroundColor Cyan
+    & $NodeExe $CatalogDbScript "--out-dir=$(Join-Path $StageDir 'Resources\data\catalog')"
+    if ($LASTEXITCODE -ne 0) { throw "build-blood-catalog-db.ts failed (exit $LASTEXITCODE)" }
 }
 
 # Flip PE OptionalHeader.Subsystem from IMAGE_SUBSYSTEM_WINDOWS_CUI (3) -> IMAGE_SUBSYSTEM_WINDOWS_GUI (2)
@@ -157,6 +196,7 @@ Set-PeSubsystemGui (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe")
 
 # Write production huiyu-app.json (auto-resolves real %APPDATA%\com.aics.studio & %LOCALAPPDATA%\com.aics.studio\EBWebView)
 $appConfig = [ordered]@{
+    version = $Version
     productionMode = $true
     catalogReadWrite = $true
     tray = $true
@@ -168,13 +208,30 @@ $appConfig = [ordered]@{
     (New-Object System.Text.UTF8Encoding($false))
 )
 
+$StageBytes = (Get-ChildItem -Path $StageDir -Recurse -File | Measure-Object -Property Length -Sum).Sum
+$EstimatedKB = [Math]::Max(1024, [int][Math]::Ceiling($StageBytes / 1KB))
+
 $shellKB = [Math]::Round((Get-Item $AppExe).Length / 1KB, 1)
 $gwKB = [Math]::Round((Get-Item (Join-Path $StageDir "Engine\huiyu-runtime.exe")).Length / 1KB, 1)
-Write-Host "[Production Blood] Staged: $StageDir (Huiyu.exe ${shellKB} KiB, Engine\huiyu-runtime.exe ${gwKB} KiB)" -ForegroundColor Green
+Write-Host "[Production Blood] Staged v${Version}: $StageDir (Huiyu.exe ${shellKB} KiB, Engine\huiyu-runtime.exe ${gwKB} KiB, est ${EstimatedKB} KiB)" -ForegroundColor Green
 
 if ($SkipNsis) { exit 0 }
 
-# 4. Locate NSIS makensis.exe & compile installer
+# 4. Build modern WPF uninstaller helper (`HuiyuUninstaller.exe`) to embed into NSIS
+$NodeExe = Join-Path $RepoRoot "node_modules\node-win-x64\bin\node.exe"
+if (-not (Test-Path $NodeExe)) { $NodeExe = "node" }
+$ModernScript = Join-Path $RepoRoot "scripts\maintenance\build-modern-installer.ts"
+$ModernGenDir = Join-Path $RepoRoot "runtime\installer-modern-generated"
+$ModernUninstallerExe = Join-Path $ModernGenDir "HuiyuUninstaller.exe"
+
+if (-not $ClassicNsisOnly) {
+    Write-Host "[Production Blood] Building modern WPF uninstaller helper..." -ForegroundColor Cyan
+    & $NodeExe $ModernScript --uninstall
+    if ($LASTEXITCODE -ne 0) { throw "build-modern-installer.ts --uninstall failed (exit $LASTEXITCODE)" }
+    if (-not (Test-Path $ModernUninstallerExe)) { throw "HuiyuUninstaller.exe not produced at $ModernUninstallerExe" }
+}
+
+# 5. Locate NSIS makensis.exe & compile NSIS production payload
 $Makensis = (Get-Command makensis -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -ErrorAction SilentlyContinue)
 if ([string]::IsNullOrWhiteSpace($Makensis)) {
     $nsisCands = @(
@@ -200,24 +257,69 @@ $Live2dNsiLine = if (Test-Path (Join-Path $StageDir "Engine\huiyu-live2d-rendere
 } else {
     "    ; native Live2D D3D11+BC7 renderer binary not staged"
 }
+$ModernUninstBlock = if (-not $ClassicNsisOnly) {
+@"
+    IfSilent un_silent_start
+    InitPluginsDir
+    SetOutPath "`$PLUGINSDIR"
+    File "$ModernUninstallerExe"
+    ClearErrors
+    CopyFiles /SILENT "`$EXEPATH" "`$PLUGINSDIR\UninstallCore.exe"
+    IfErrors 0 +3
+      SetErrorLevel 1603
+      Quit
+    HideWindow
+    ClearErrors
+    ExecWait '"`$PLUGINSDIR\HuiyuUninstaller.exe" "--core=`$PLUGINSDIR\UninstallCore.exe" /D=`$INSTDIR' `$0
+    IfErrors 0 +3
+      SetErrorLevel 1603
+      Quit
+    SetErrorLevel `$0
+    Quit
+  un_silent_start:
+"@
+} else {
+    "    ; classic NSIS uninstaller mode"
+}
 
-# Build Chinese strings via Unicode code points so Windows PowerShell 5.1 never mangles UTF-8 without BOM into GBK mojibake
+# Build Chinese strings via Unicode code points so Windows PowerShell 5.1 never mangles UTF-8
 $HuiyuZh = ([char]0x7ED8) + ([char]0x9047)
 $LaunchZh = ([char]0x7ACB) + ([char]0x5373) + ([char]0x542F) + ([char]0x52A8)
-$AppNameNsi = "$HuiyuZh Blood"
-$ShortcutLnk = "$HuiyuZh Blood.lnk"
-$FinishRunText = "$LaunchZh $HuiyuZh Blood"
+$AppDisplayName = "$HuiyuZh $([char]0x00B7) HUIYU"
+$ShortcutName = "$HuiyuZh HUIYU"
+$LegacyBloodShortcut = "$HuiyuZh Blood.lnk"
+$FinishRunText = "$LaunchZh $ShortcutName"
+$NsisOutTarget = if ($ClassicNsisOnly) { $FinalOutExe } else { $RawNsisExe }
 
 $NsiPath = Join-Path $StageDir "installer.nsi"
 $NsiContent = @"
 Unicode True
 !include "MUI2.nsh"
+!include "FileFunc.nsh"
+!include "LogicLib.nsh"
+!include "x64.nsh"
 
-Name "$AppNameNsi"
-OutFile "$OutExe"
+!define PRODUCT_NAME "AI-CG-Studio"
+!define DISPLAY_NAME "$AppDisplayName"
+!define PUBLISHER "$ShortcutName"
+!define VERSION "$Version"
+!define ESTIMATEDSIZE "$EstimatedKB"
+!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AI-CG-Studio"
+!define WEBVIEW2_CLIENT "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+
+Name "`${DISPLAY_NAME}"
+OutFile "$NsisOutTarget"
 InstallDir "$DefaultInstallDir"
-RequestExecutionLevel user
+InstallDirRegKey HKLM "`${UNINSTKEY}" "InstallLocation"
+RequestExecutionLevel admin
 SetCompressor /SOLID lzma
+
+VIProductVersion "${Version}.0"
+VIAddVersionKey /LANG=2052 "ProductName" "`${DISPLAY_NAME}"
+VIAddVersionKey /LANG=2052 "CompanyName" "`${PUBLISHER}"
+VIAddVersionKey /LANG=2052 "FileDescription" "`${DISPLAY_NAME} Setup"
+VIAddVersionKey /LANG=2052 "FileVersion" "${Version}"
+VIAddVersionKey /LANG=2052 "ProductVersion" "${Version}"
 
 !define MUI_ICON "$IconPath"
 !define MUI_UNICON "$IconPath"
@@ -235,51 +337,258 @@ SetCompressor /SOLID lzma
 
 !insertmacro MUI_LANGUAGE "SimpChinese"
 
+Var NoShortcuts
+Var LaunchAfter
+Var IsUpdate
+Var DeleteUserData
+
+Function .onInit
+    SetRegView 64
+    StrCpy `$NoShortcuts "0"
+    StrCpy `$LaunchAfter "0"
+    StrCpy `$IsUpdate "0"
+
+    `${GetParameters} `$R0
+    ClearErrors
+    `${GetOptions} `$R0 "/NS" `$R1
+    `${IfNot} `${Errors}
+        StrCpy `$NoShortcuts "1"
+    `${EndIf}
+    ClearErrors
+    `${GetOptions} `$R0 "/R" `$R1
+    `${IfNot} `${Errors}
+        StrCpy `$LaunchAfter "1"
+    `${EndIf}
+    ClearErrors
+    `${GetOptions} `$R0 "/UPDATE" `$R1
+    `${IfNot} `${Errors}
+        StrCpy `$IsUpdate "1"
+    `${EndIf}
+    ClearErrors
+FunctionEnd
+
+Function CheckAppNotLocked
+    `${If} `${FileExists} "`$INSTDIR\Huiyu.exe"
+        ClearErrors
+        FileOpen `$R2 "`$INSTDIR\Huiyu.exe" a
+        `${If} `${Errors}
+            SetErrorLevel 1603
+            `${If} `${Silent}
+                Quit
+            `${Else}
+                Abort "Huiyu.exe is currently running. Please quit from the system tray and retry."
+            `${EndIf}
+        `${EndIf}
+        FileClose `$R2
+    `${EndIf}
+    `${If} `${FileExists} "`$INSTDIR\Engine\huiyu-runtime.exe"
+        ClearErrors
+        FileOpen `$R2 "`$INSTDIR\Engine\huiyu-runtime.exe" a
+        `${If} `${Errors}
+            SetErrorLevel 1603
+            `${If} `${Silent}
+                Quit
+            `${Else}
+                Abort "huiyu-runtime.exe is currently running. Please quit from the system tray and retry."
+            `${EndIf}
+        `${EndIf}
+        FileClose `$R2
+    `${EndIf}
+FunctionEnd
+
+Function EnsureWebView2
+    ; Check 64-bit / 32-bit HKLM and HKCU WebView2 Evergreen Runtime registry keys
+    ReadRegStr `$0 HKLM "SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\`${WEBVIEW2_CLIENT}" "pv"
+    `${If} `$0 != ""
+    `${AndIf} `$0 != "0.0.0.0"
+        Return
+    `${EndIf}
+    ReadRegStr `$0 HKLM "SOFTWARE\Microsoft\EdgeUpdate\Clients\`${WEBVIEW2_CLIENT}" "pv"
+    `${If} `$0 != ""
+    `${AndIf} `$0 != "0.0.0.0"
+        Return
+    `${EndIf}
+    ReadRegStr `$0 HKCU "SOFTWARE\Microsoft\EdgeUpdate\Clients\`${WEBVIEW2_CLIENT}" "pv"
+    `${If} `$0 != ""
+    `${AndIf} `$0 != "0.0.0.0"
+        Return
+    `${EndIf}
+
+    InitPluginsDir
+    nsExec::ExecToStack 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "try { Invoke-WebRequest -UseBasicParsing -Uri ''https://go.microsoft.com/fwlink/p/?LinkId=2124703'' -OutFile ''`$PLUGINSDIR\MicrosoftEdgeWebview2Setup.exe'' -TimeoutSec 60; exit 0 } catch { exit 1 }"'
+    Pop `$1
+    Pop `$2
+    `${If} `$1 != 0
+    `${OrIfNot} `${FileExists} "`$PLUGINSDIR\MicrosoftEdgeWebview2Setup.exe"
+        `${If} `${Silent}
+            SetErrorLevel 17001
+            Quit
+        `${Else}
+            Abort "Failed to download WebView2 Runtime bootstrapper."
+        `${EndIf}
+    `${EndIf}
+    ExecWait '"`$PLUGINSDIR\MicrosoftEdgeWebview2Setup.exe" /silent /install' `$1
+    `${If} `$1 != 0
+        `${If} `${Silent}
+            SetErrorLevel 17001
+            Quit
+        `${Else}
+            Abort "WebView2 Runtime installation failed (code `$1)."
+        `${EndIf}
+    `${EndIf}
+FunctionEnd
+
 Section "Main" SecMain
+    SetRegView 64
+    Call CheckAppNotLocked
+    Call EnsureWebView2
+
     SetOutPath "`$INSTDIR"
     File "$StageDir\Huiyu.exe"
     File "$StageDir\WebView2Loader.dll"
     File "$StageDir\icon.ico"
-    IfFileExists "`$INSTDIR\huiyu-app.json" skip_cfg 0
+    ; Always refresh huiyu-app.json version metadata while preserving user overrides if needed
     File "$StageDir\huiyu-app.json"
-skip_cfg:
+
     SetOutPath "`$INSTDIR\Bin"
     File /nonfatal "$StageDir\Bin\*.*"
+
     SetOutPath "`$INSTDIR\Engine"
     File "$StageDir\Engine\huiyu-runtime.exe"
 $Live2dNsiLine
 $NativeUiNsiLine
+
     SetOutPath "`$INSTDIR\System\Icons"
     File "$StageDir\System\Icons\Huiyu.ico"
+
+    ; Clean stale hashed frontend assets before writing current dist/
+    RMDir /r "`$INSTDIR\Resources\dist\_app"
     SetOutPath "`$INSTDIR\Resources\dist"
     File /r "$StageDir\Resources\dist\*.*"
+
     SetOutPath "`$INSTDIR\Resources\assets"
     File /r "$StageDir\Resources\assets\*.*"
+
     SetOutPath "`$INSTDIR\Resources\data"
     File /r "$StageDir\Resources\data\*.*"
 
-    ; Isolated Blood shortcut on current user's Desktop; never touches Rust's Program Files install or public shortcut
-    SetShellVarContext current
-    CreateShortCut "`$DESKTOP\$ShortcutLnk" "`$INSTDIR\Huiyu.exe" "" "`$INSTDIR\icon.ico" 0
-    WriteUninstaller "`$INSTDIR\Uninstall-Blood.exe"
+    WriteUninstaller "`$INSTDIR\uninstall.exe"
+
+    ; Write standard Windows Add/Remove Programs uninstall registration
+    WriteRegStr HKLM "`${UNINSTKEY}" "DisplayName" "`${DISPLAY_NAME}"
+    WriteRegStr HKLM "`${UNINSTKEY}" "DisplayVersion" "`${VERSION}"
+    WriteRegStr HKLM "`${UNINSTKEY}" "Publisher" "`${PUBLISHER}"
+    WriteRegStr HKLM "`${UNINSTKEY}" "InstallLocation" "`$INSTDIR"
+    WriteRegStr HKLM "`${UNINSTKEY}" "DisplayIcon" "`$INSTDIR\System\Icons\Huiyu.ico"
+    WriteRegStr HKLM "`${UNINSTKEY}" "UninstallString" '"`$INSTDIR\uninstall.exe"'
+    WriteRegStr HKLM "`${UNINSTKEY}" "QuietUninstallString" '"`$INSTDIR\uninstall.exe" /S'
+    WriteRegDWORD HKLM "`${UNINSTKEY}" "EstimatedSize" `${ESTIMATEDSIZE}
+    WriteRegDWORD HKLM "`${UNINSTKEY}" "NoModify" 1
+    WriteRegDWORD HKLM "`${UNINSTKEY}" "NoRepair" 1
+
+    `${If} `$NoShortcuts != "1"
+        SetShellVarContext all
+        CreateShortCut "`$DESKTOP\$ShortcutName.lnk" "`$INSTDIR\Huiyu.exe" "" "`$INSTDIR\System\Icons\Huiyu.ico" 0
+        CreateDirectory "`$SMPROGRAMS\$ShortcutName"
+        CreateShortCut "`$SMPROGRAMS\$ShortcutName\$ShortcutName.lnk" "`$INSTDIR\Huiyu.exe" "" "`$INSTDIR\System\Icons\Huiyu.ico" 0
+        CreateShortCut "`$SMPROGRAMS\$ShortcutName\Uninstall.lnk" "`$INSTDIR\uninstall.exe" "" "`$INSTDIR\System\Icons\Huiyu.ico" 0
+        ; Remove legacy isolated Blood desktop shortcut if present on current user's desktop
+        SetShellVarContext current
+        Delete "`$DESKTOP\$LegacyBloodShortcut"
+    `${EndIf}
+
+    System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
+
+    `${If} `$LaunchAfter == "1"
+        Exec '"`$INSTDIR\Huiyu.exe"'
+    `${EndIf}
 SectionEnd
 
+Function un.onInit
+    SetRegView 64
+    StrCpy `$DeleteUserData "0"
+    `${GetParameters} `$R0
+    ClearErrors
+    `${GetOptions} `$R0 "/HUIYU_DELETE_DATA" `$R1
+    `${IfNot} `${Errors}
+        StrCpy `$DeleteUserData "1"
+    `${EndIf}
+    ClearErrors
+$ModernUninstBlock
+FunctionEnd
+
 Section "Uninstall"
+    SetRegView 64
+
+    ; Refuse uninstall while Huiyu.exe or huiyu-runtime.exe is running
+    `${If} `${FileExists} "`$INSTDIR\Huiyu.exe"
+        ClearErrors
+        FileOpen `$R2 "`$INSTDIR\Huiyu.exe" a
+        `${If} `${Errors}
+            SetErrorLevel 1603
+            Quit
+        `${EndIf}
+        FileClose `$R2
+    `${EndIf}
+    `${If} `${FileExists} "`$INSTDIR\Engine\huiyu-runtime.exe"
+        ClearErrors
+        FileOpen `$R2 "`$INSTDIR\Engine\huiyu-runtime.exe" a
+        `${If} `${Errors}
+            SetErrorLevel 1603
+            Quit
+        `${EndIf}
+        FileClose `$R2
+    `${EndIf}
+
+    SetShellVarContext all
+    Delete "`$DESKTOP\$ShortcutName.lnk"
+    Delete "`$DESKTOP\AI-CG-Studio.lnk"
+    RMDir /r "`$SMPROGRAMS\$ShortcutName"
+    Delete "`$SMPROGRAMS\AI-CG-Studio.lnk"
     SetShellVarContext current
-    Delete "`$DESKTOP\$ShortcutLnk"
+    Delete "`$DESKTOP\$ShortcutName.lnk"
+    Delete "`$DESKTOP\$LegacyBloodShortcut"
+
     Delete "`$INSTDIR\Huiyu.exe"
-    Delete "`$INSTDIR\Engine\huiyu-runtime.exe"
-    Delete "`$INSTDIR\Engine\huiyu-live2d-renderer.exe"
-    Delete "`$INSTDIR\Engine\huiyu-ui-app.exe"
+    Delete "`$INSTDIR\WebView2Loader.dll"
+    Delete "`$INSTDIR\icon.ico"
     Delete "`$INSTDIR\huiyu-app.json"
+    Delete "`$INSTDIR\uninstall.exe"
     Delete "`$INSTDIR\Uninstall-Blood.exe"
+    RMDir /r "`$INSTDIR\Bin"
+    RMDir /r "`$INSTDIR\Engine"
+    RMDir /r "`$INSTDIR\Resources"
+    RMDir /r "`$INSTDIR\System"
+    RMDir "`$INSTDIR"
+
+    DeleteRegKey HKLM "`${UNINSTKEY}"
+    DeleteRegKey HKCU "`${UNINSTKEY}"
+
+    `${If} `$DeleteUserData == "1"
+        SetShellVarContext current
+        RMDir /r "`$APPDATA\com.aics.studio"
+        RMDir /r "`$LOCALAPPDATA\com.aics.studio"
+    `${EndIf}
+
+    System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 SectionEnd
 "@
 [System.IO.File]::WriteAllText($NsiPath, $NsiContent, (New-Object System.Text.UTF8Encoding($true)))
 
-Write-Host "[Production Blood] Compiling NSIS installer via $Makensis..." -ForegroundColor Cyan
+Write-Host "[Production Blood] Compiling NSIS payload via $Makensis..." -ForegroundColor Cyan
 & $Makensis /V2 $NsiPath
 if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
 
-$sizeMB = [Math]::Round((Get-Item $OutExe).Length / 1MB, 2)
-Write-Host "[Production Blood] Built installer: $OutExe ($sizeMB MB)" -ForegroundColor Green
+if ($ClassicNsisOnly) {
+    $sizeMB = [Math]::Round((Get-Item $FinalOutExe).Length / 1MB, 2)
+    Write-Host "[Production Blood] Built classic NSIS installer: $FinalOutExe ($sizeMB MB)" -ForegroundColor Green
+    exit 0
+}
+
+# 6. Wrap NSIS payload inside the modern WPF installer shell (`AyakiInstaller`)
+Write-Host "[Production Blood] Wrapping payload in modern WPF installer UI..." -ForegroundColor Cyan
+& $NodeExe $ModernScript --payload="$RawNsisExe" --nsis="$NsiPath" --output="$FinalOutExe"
+if ($LASTEXITCODE -ne 0) { throw "build-modern-installer.ts wrapper failed (exit $LASTEXITCODE)" }
+
+$sizeMB = [Math]::Round((Get-Item $FinalOutExe).Length / 1MB, 2)
+Write-Host "[Production Blood] Built modern Blood installer: $FinalOutExe ($sizeMB MB)" -ForegroundColor Green

@@ -305,57 +305,11 @@ priv fn rem_handle_dispatch_impl(
     }
 
     if rid == ROUTE_REM_TUNNEL_START {
-        return std.sync.Shared.with_mutex(shared) { mut st =>
-            rem_ensure_loaded(mut st)
-            rem_poll_tunnel_locked(mut st)
-            if (std.sys.Env.var("DISABLE_TUNNEL") ?? "") == "1" {
-                return http.Response.error_json(403u16, "TUNNEL_DISABLED", "已通过 DISABLE_TUNNEL=1 禁用远程隧道")
-            }
-            if st.tunnel.exec_handle != 0u64 {
-                return ws_json_response(200u16, rem_format_share_link_json(mut st))
-            }
-            let cf_bin = rem_discover_cloudflared()
-            if cf_bin.is_empty() {
-                return http.Response.error_json(503u16, "CLOUDFLARED_MISSING", "未找到 cloudflared，请安装或配置 CLOUDFLARED_PATH")
-            }
-            let cfg = WorkspaceEnv.config()
-            let port_u64 = cfg.port.to_u64()
-            let invite_b = try { huiyu_net_ffi.NetRuntime.random_bytes(16u64)? } catch { huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CSPRNG_FAILED", message) }
-            let invite = base64url_encode_nopad(invite_b.view_of())
-            let cmd = "\"${cf_bin}\" tunnel --no-autoupdate --url http://127.0.0.1:${port_u64}"
-            let handle = try {
-                huiyu_net_ffi.NetRuntime.exec_start(cmd, "", 86_400_000u32)?
-            } catch {
-                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(503u16, "TUNNEL_START_FAILED", message)
-            }
-            st.tunnel = RemoteTunnelRuntime {
-                exec_handle: handle,
-                managed: false,
-                origin_url: "",
-                invite_secret: invite,
-                status: "connecting",
-                last_error: .None,
-                started_at_ms: now_ms,
-            }
-            ControlLogService.push("info", "tunnel", "Started cloudflared quick tunnel on port ${port_u64}")
-            ws_json_response(202u16, rem_format_share_link_json(mut st))
-        }
+        return rem_tunnel_start_impl(shared, now_ms)
     }
 
     if rid == ROUTE_REM_TUNNEL_STOP {
-        return std.sync.Shared.with_mutex(shared) { mut st =>
-            rem_ensure_loaded(mut st)
-            if st.tunnel.exec_handle != 0u64 {
-                let _ = huiyu_net_ffi.NetRuntime.exec_cancel(st.tunnel.exec_handle)
-                huiyu_net_ffi.NetRuntime.exec_close(st.tunnel.exec_handle)
-                st.tunnel.exec_handle = 0u64
-            }
-            st.tunnel.status = "disabled"
-            st.tunnel.origin_url = ""
-            st.tunnel.last_error = .None
-            ControlLogService.push("info", "tunnel", "Stopped cloudflared tunnel")
-            ws_json_response(200u16, rem_format_share_link_json(mut st))
-        }
+        return rem_tunnel_stop_impl(shared)
     }
 
     if rid == ROUTE_REM_INBOX_ENQUEUE {

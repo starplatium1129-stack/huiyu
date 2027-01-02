@@ -66,13 +66,6 @@
                 @click="emit('set-provider', 'chatgpt')"
               >ChatGPT</button>
               <button
-                type="button"
-                :class="{ active: chatProvider === 'local' }"
-                :aria-pressed="chatProvider === 'local'"
-                :disabled="busy"
-                @click="emit('set-provider', 'local')"
-              >{{ m('ollama') }}</button>
-              <button
                 v-if="isLocalHost"
                 type="button"
                 :class="{ active: chatProvider === 'muse' }"
@@ -132,27 +125,6 @@
             <AsyncPanel v-else-if="chatGpt" class="rcs-async-block" :loader="loadChatGptPlanSettings" :label="m('planSettings')" v-slot="{ component }">
               <component :is="component" :auth="chatGpt" :busy="busy" @switch-api="emit('set-provider', 'api')" />
             </AsyncPanel>
-          </div>
-
-          <div v-else-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="rcs-channel-stage">
-            <p class="rcs-hint">{{ m('localSectionHint') }}</p>
-            <div class="rcs-inline-bar">
-              <AsyncPanel class="rcs-model-picker" :loader="loadChatModelPicker" :label="m('localPicker')" v-slot="{ component }">
-                <component
-                  :is="component"
-                  :model-value="currentModel"
-                  :disabled="busy || !ollamaOnline || !models.length"
-                  :label="m('chooseLocal')"
-                  :placeholder="ollamaOnline ? (models.length ? m('search') : m('noModels')) : m('offline')"
-                  :options="models.map(item => ({ value: item.name, label: item.name + (item.parameters ? ' · ' + item.parameters : '') }))"
-                  @update:model-value="emit('update:currentModel', String($event))"
-                />
-              </AsyncPanel>
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || checkingLocal" @click="emit('refresh-local')">
-                {{ checkingLocal ? m('checking') : m('redetect') }}
-              </button>
-            </div>
-            <p v-if="localStatusText" class="rcs-status-note" role="status">{{ localStatusText }}</p>
           </div>
 
           <div v-else v-content-motion:right="chatProvider" class="rcs-channel-stage">
@@ -412,7 +384,6 @@ import type { MuseChatStatus } from '@/types/companion'
 
 type SettingsTab = 'connection' | 'capabilities' | 'room'
 
-const loadChatModelPicker = () => import('@/components/ChatModelPicker.vue')
 const loadChatApiSettings = () => import('@/components/ChatApiSettings.vue')
 const loadChatGptPlanSettings = () => import('@/components/ChatGptPlanSettings.vue')
 const loadSpeechPopover = () => import('@/components/ui/StudioPopover.vue')
@@ -430,11 +401,6 @@ const props = defineProps<{
   museStatusText: string
   checkingMuse: boolean
   chatGpt?: ChatGptAuthController
-  ollamaOnline: boolean
-  localStatusText?: string
-  checkingLocal?: boolean
-  models: Array<{ name: string; parameters?: string }>
-  currentModel: string
   reasoning: string
   companionTools: boolean
   webSearchEnabled: boolean
@@ -464,8 +430,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: []
   'set-provider': [provider: ChatProvider]
-  'update:currentModel': [model: string]
-  'refresh-local': []
   'refresh-muse': []
   'toggle-api-settings': []
   'update:apiVendor': [value: ApiVendor]
@@ -531,9 +495,6 @@ const activeModelSummary = computed(() => {
   }
   if (props.chatProvider === 'chatgpt') {
     return props.chatGpt?.ready.value ? `ChatGPT · ${props.chatGpt.selectedModelName.value}` : 'ChatGPT'
-  }
-  if (props.chatProvider === 'local') {
-    return props.currentModel || m('ollama')
   }
   return 'Muse'
 })

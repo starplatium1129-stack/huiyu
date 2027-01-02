@@ -37,7 +37,7 @@
         <strong>{{ displayedModel?.label || 'MiniMax H3' }}</strong>
       </div>
       <div class="video-engine-state" role="status">
-        <span>{{ status ? (nativeVideo ? t('nativeEngine') : 'ComfyUI') : t('engineUnconfirmed') }}</span>
+        <span>{{ status ? t('nativeEngine') : t('engineUnconfirmed') }}</span>
         <span class="video-status-pill" :data-state="environmentState">{{ environmentLabel }}</span>
       </div>
       <div class="video-environment-actions">

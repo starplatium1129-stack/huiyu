@@ -22,6 +22,7 @@ const ROUTE_CAT_CHECK_ALIAS: u32 = 11109u32
 const ROUTE_MAINT_RECOVERY_STATUS: u32 = 11110u32
 const ROUTE_MAINT_HOME_HERO_POST: u32 = 11111u32
 const ROUTE_CHAR_REF_PROFILE: u32 = 11112u32
+const ROUTE_MAINT_SHOWCASE_POST: u32 = 11113u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -96,6 +97,7 @@ pub fn register_catalog_maintenance_routes(mut b: http.RouterBuilder) fails { ht
     b.add(.Get, "/api/catalog/maintenance/export", ROUTE_CAT_MAINT_EXPORT)?
     b.add(.Get, "/api/maintenance/home-hero", ROUTE_MAINT_HOME_HERO)?
     b.add(.Post, "/api/maintenance/home-hero", ROUTE_MAINT_HOME_HERO_POST)?
+    b.add(.Post, "/api/maintenance/showcase", ROUTE_MAINT_SHOWCASE_POST)?
     b.add(.Get, "/api/maintenance/recovery-status", ROUTE_MAINT_RECOVERY_STATUS)?
     b.add(.Get, "/api/character-reference-profile/{id}", ROUTE_CHAR_REF_PROFILE)?
 }
@@ -130,6 +132,82 @@ priv fn valid_reference_id(id: str) -> bool {
         if !ok { return false }
     }
     true
+}
+
+priv fn split_json_array_objects(arr_raw: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let bs = std.bytes.of_str(arr_raw)
+    let n = bs.len()
+    let i: u64 = 0u64
+    let in_str = false
+    let esc = false
+    let depth: i32 = 0i32
+    let start: u64 = 0u64
+    while i < n {
+        let c = bs[i]
+        if in_str {
+            if esc {
+                esc = false
+            } else if c == '\\' {
+                esc = true
+            } else if c == '"' {
+                in_str = false
+            }
+        } else if c == '"' {
+            in_str = true
+        } else if c == '{' {
+            if depth == 0i32 {
+                start = i
+            }
+            depth += 1i32
+        } else if c == '}' {
+            if depth > 0i32 {
+                depth -= 1i32
+                if depth == 0i32 {
+                    out.push(arr_raw[start..(i + 1u64)].clone())
+                }
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+priv struct ShowcaseManifestEntryUpdate {
+    id: str
+    image_rel: str
+    thumb_rel: str
+}
+
+priv fn upsert_showcase_manifest_entry(existing_mf: str, entry: ShowcaseManifestEntryUpdate) -> str {
+    let entries_raw = extract_raw_json_field(existing_mf, "entries") ?? "[]"
+    let objs = split_json_array_objects(entries_raw)
+    let new_patch = "{\"id\":${std.json.encode(entry.id)},\"image\":${std.json.encode(entry.image_rel)},\"thumb\":${std.json.encode(entry.thumb_rel)}}"
+    let next_objs: Vec<str> = []
+    let replaced = false
+    for idx in 0u64..objs.len() {
+        let item = objs[idx].clone()
+        if extract_json_str_field(item, "id") == .Some(entry.id.clone()) {
+            next_objs.push(huiyu_workspace_core.merge_json_objects(item, new_patch, false))
+            replaced = true
+        } else {
+            next_objs.push(item)
+        }
+    }
+    if !replaced {
+        next_objs.push(new_patch)
+    }
+    let count = next_objs.len()
+    let joined = "["
+    for idx in 0u64..count {
+        if idx > 0u64 {
+            joined = "${joined},"
+        }
+        joined = "${joined}${next_objs[idx]}"
+    }
+    joined = "${joined}]"
+    let patch = "{\"entries\":${joined},\"entryCount\":${count},\"sceneCount\":${count}}"
+    huiyu_workspace_core.merge_json_objects(existing_mf, patch, false)
 }
 
 pub fn handle_catalog_maintenance_route(
@@ -343,6 +421,70 @@ pub fn handle_catalog_maintenance_route(
             return .Some(.Reply(http.Response.error_json(503u16, "MAINTENANCE_IO_ERROR", "failed to write home-hero.json")))
         }
         return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"version\":${next_ver},\"character\":${std.json.encode(char_id)},\"reset\":${is_reset},\"updatedAt\":${std.json.encode(now_rfc)}}")))
+    }
+
+    if meta.route_id == ROUTE_MAINT_SHOWCASE_POST {
+        let cfg = WorkspaceEnv.config()
+        let root = if !cfg.showcase_dir.is_empty() {
+            cfg.showcase_dir.clone()
+        } else if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "showcase")
+        } else {
+            return .Some(.Reply(http.Response.error_json(503u16, "MAINTENANCE_UNAVAILABLE", "showcase directory not configured")))
+        }
+        let body_str = try {
+            std.text.from_utf8_slice(req.body_bytes())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", "invalid utf-8 body")))
+        }
+        let id = (extract_json_str_field(body_str, "id") ?? "").trim()
+        if !valid_reference_id(id) {
+            return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", "需要合法场景或蓝图 ID")))
+        }
+        let raw_img = extract_json_str_field(body_str, "image") ?? ""
+        let img_bytes = match decode_data_url_or_b64(raw_img) {
+            .Ok(bs) => bs
+            .Err(m) => return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", m)))
+        }
+        let raw_thumb = (extract_json_str_field(body_str, "thumbnail") ?? "").trim()
+        let thumb_bytes = if !raw_thumb.is_empty() {
+            match decode_data_url_or_b64(raw_thumb) {
+                .Ok(bs) => bs
+                .Err(m) => return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", m)))
+            }
+        } else {
+            img_bytes.clone()
+        }
+        if img_bytes.len() > 15u64 * 1024u64 * 1024u64 || thumb_bytes.len() > 3u64 * 1024u64 * 1024u64 {
+            return .Some(.Reply(http.Response.error_json(413u16, "MAINTENANCE_IMAGE_TOO_LARGE", "原图必须在 15MB 以内，缩略图必须在 3MB 以内")))
+        }
+        let images_dir = std.path.join(root, "images")
+        let thumbs_dir = std.path.join(root, "thumbs")
+        let _ = ws_try_mkdir(images_dir)
+        let _ = ws_try_mkdir(thumbs_dir)
+        let img_path = std.path.join(images_dir, "${id}.jpg")
+        let thumb_path = std.path.join(thumbs_dir, "${id}.jpg")
+        if !ws_try_write_bytes(img_path, img_bytes) || !ws_try_write_bytes(thumb_path, thumb_bytes) {
+            return .Some(.Reply(http.Response.error_json(503u16, "MAINTENANCE_IO_ERROR", "failed to write showcase image or thumbnail")))
+        }
+        let _ = try { std.sys.Fs.remove(std.path.join(images_dir, "${id}.png"))?; true } catch { std.sys.IoError { .. } => false }
+        let _ = try { std.sys.Fs.remove(std.path.join(images_dir, "${id}.webp"))?; true } catch { std.sys.IoError { .. } => false }
+        let _ = try { std.sys.Fs.remove(std.path.join(thumbs_dir, "${id}.png"))?; true } catch { std.sys.IoError { .. } => false }
+        let _ = try { std.sys.Fs.remove(std.path.join(thumbs_dir, "${id}.webp"))?; true } catch { std.sys.IoError { .. } => false }
+
+        let mf_path = std.path.join(root, "manifest.json")
+        let existing_mf = try { std.sys.Fs.read_text(mf_path)? } catch { std.sys.IoError { .. } => "{\"version\":23,\"entries\":[]}", std.Malformed { .. } => "{\"version\":23,\"entries\":[]}" }
+        let file_rel = "images/${id}.jpg"
+        let thumb_rel = "thumbs/${id}.jpg"
+        let updated_mf = upsert_showcase_manifest_entry(existing_mf, ShowcaseManifestEntryUpdate {
+            id: id.clone(),
+            image_rel: file_rel.clone(),
+            thumb_rel: thumb_rel.clone(),
+        })
+        if !ws_try_write_text(mf_path, updated_mf) {
+            return .Some(.Reply(http.Response.error_json(503u16, "MAINTENANCE_IO_ERROR", "failed to write showcase manifest.json")))
+        }
+        return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"file\":${std.json.encode(file_rel)},\"thumb\":${std.json.encode(thumb_rel)},\"backup\":\"\",\"message\":\"样张与轻量缩略图已安全保存\"}")))
     }
 
     if meta.route_id == ROUTE_MAINT_RECOVERY_STATUS {

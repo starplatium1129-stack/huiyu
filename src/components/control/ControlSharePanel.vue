@@ -52,8 +52,8 @@
         <span v-if="tunnelActive" class="security-note">{{ controlSharePanelText('security', { value: tunnelManaged ? controlSharePanelText('manualStop') : controlSharePanelText('temporaryChanges') }) }}</span>
       </div>
 
-      <!-- 前端构建：分享伺服 dist/，源码改动后需重建 -->
-      <details class="build-card" :data-stale="webBuildStale ? 'true' : 'false'">
+      <!-- 前端构建：仅当开发服务器提供 webBuild 状态时显示 -->
+      <details v-if="webBuild" class="build-card" :data-stale="webBuildStale ? 'true' : 'false'">
         <StudioDisclosureSummary>
           <span>{{ controlSharePanelText('webBuild') }}</span>
           <span class="share-build-meta" :data-stale="webBuildStale ? 'true' : 'false'" :data-fresh="webBuildFresh ? 'true' : 'false'">{{ buildLabel }}</span>

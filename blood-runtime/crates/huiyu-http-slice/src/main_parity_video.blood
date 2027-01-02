@@ -259,7 +259,7 @@ priv fn mp_dispatch_video(
         let scale_i = if scale_n == 4i64 { 4i64 } else { 2i64 }
         let win_i = extract_json_f64_or(raw_b, "windowSize", 1.0f64).to_i64()
         let fps_i = extract_json_f64_or(raw_b, "fps", 24.0f64).to_i64()
-        let out_dir = std.path.join(if cfg.data_dir.is_empty() { "." } else { cfg.data_dir }, "seedvr2-outputs")
+        let out_dir = resolve_seedvr2_outputs_dir(cfg)
         let _ = try { std.sys.Fs.make_dir_all(out_dir)?; true } catch { std.sys.IoError { .. } => false }
         let safe_id = if mp_safe_segment(req.p0) { req.p0.clone() } else { "job" }
         let fname = "sv2-${safe_id}-${scale_i}x-${now_ms}.mp4"

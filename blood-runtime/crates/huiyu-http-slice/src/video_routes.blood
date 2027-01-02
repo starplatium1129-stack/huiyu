@@ -282,6 +282,8 @@ pub fn discover_h3_runner(models_dir: str) -> str needs { std.sys.Env, std.sys.F
             }
         }
     }
+    let pf_huiyu_h3 = "C:\\Program Files\\HUIYU\\Tools\\h3\\native\\huiyu-h3.exe"
+    if video_file_exists(pf_huiyu_h3) { return pf_huiyu_h3 }
     let pf_h3 = "C:\\Program Files\\AI-CG-Studio\\Tools\\h3\\native\\huiyu-h3.exe"
     if video_file_exists(pf_h3) { return pf_h3 }
     ""
@@ -301,7 +303,6 @@ pub fn discover_shared_cuda_dir(models_dir: str) -> str needs { std.sys.Fs } {
     if !models_dir.is_empty() {
         cands.push(std.path.join(std.path.join(models_dir, "_runners"), "cuda-runtime"))
     }
-    cands.push("E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\cuda-runtime")
     for i in 0u64..cands.len() {
         let root = cands[i].clone()
         if !video_dir_exists(root) { continue }

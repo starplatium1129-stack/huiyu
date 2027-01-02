@@ -1041,12 +1041,14 @@ priv fn submit_offload_exec_route(
             if bs.len() == 0u64 {
                 VoiceTtsRequestWire { text: "こんにちは、今日もよろしくお願いします。" }
             } else {
-                try {
-                    let s = std.text.from_utf8_slice(bs)?
-                    std.json.decode<VoiceTtsRequestWire>(s)?
+                let s = try {
+                    std.text.from_utf8_slice(bs)?
                 } catch {
                     std.Malformed { .. } => return .Err(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body"))
-                    std.json.Bad { .. } => return .Err(http.Response.error_json(400u16, "BAD_JSON", "invalid tts json"))
+                }
+                match parse_tts_json_request(s) {
+                    .Ok(v) => v
+                    .Err(m) => return .Err(http.Response.error_json(400u16, "BAD_JSON", m))
                 }
             }
         }
@@ -1133,7 +1135,7 @@ priv fn submit_offload_exec_route(
             if !dc_file_exists(vid_path) {
                 return .Err(http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet"))
             }
-            let out_dir = std.path.join(if cfg.data_dir.is_empty() { "." } else { cfg.data_dir }, "seedvr2-outputs")
+            let out_dir = resolve_seedvr2_outputs_dir(cfg)
             let _ = try { std.sys.Fs.make_dir_all(out_dir)?; true } catch { std.sys.IoError { .. } => false }
             let scale_i: i64 = if scale_f == 4i32 { 4i64 } else { 2i64 }
             let safe_id = if mp_safe_segment(job_id_param) { job_id_param.clone() } else { "job" }
@@ -1527,8 +1529,11 @@ priv fn build_completed_exec_reply(
                 return http.Response.error_json(503u16, "VOICE_SYNTH_FAILED", "Irodori speech.exe failed (state=${snap.state}, rc=${snap.exit_code}): ${snap.output}")
             }
             let wav_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(meta.out_path)?) } catch { std.sys.IoError { .. } => .None }
-            let .Some(wav_bytes) = wav_opt else {
+            let .Some(raw_wav_bytes) = wav_opt else {
                 return http.Response.error_json(503u16, "VOICE_OUTPUT_MISSING", "synthesized wav missing")
+            }
+            let .Some(wav_bytes) = normalize_pcm_wav_44(raw_wav_bytes.view_of()) else {
+                return http.Response.error_json(503u16, "VOICE_INVALID_WAV", "output failed RIFF/WAVE PCM validation")
             }
             let .Some(info) = huiyu_media_core.inspect_wave(wav_bytes.view_of(), .PcmOnly) else {
                 return http.Response.error_json(503u16, "VOICE_INVALID_WAV", "output failed RIFF/WAVE PCM validation")

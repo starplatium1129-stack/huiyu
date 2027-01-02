@@ -39,7 +39,7 @@ async function buildBrandAssets() {
     offset += png.length;
   });
   fs.writeFileSync(path.join(directory, 'icon.ico'), Buffer.concat([header, ...entries]));
-  const controls = path.join(ROOT, 'desktop-tauri/src-tauri/installer/modern/controls.svg');
+  const controls = path.join(ROOT, 'scripts/installer/modern/controls.svg');
   const source = fs.readFileSync(controls, 'utf8');
   if (!/<path id="atelier" d="[^"]+"/.test(source)) throw new Error('Installer brand anchor missing');
   fs.writeFileSync(controls, source.replace(/<path id="atelier" d="[^"]+"/, `<path id="atelier" d="${outline}"`));

@@ -514,7 +514,7 @@ const ids = {
 .voice-field-span { grid-column: 1 / -1; }
 .voice-field label, .voice-legend { padding: 0; font-size: var(--fs-label-xs); font-weight: 600; color: var(--text-secondary); }
 .voice-panel .voice-format-segments.studio-segments[role] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.voice-panel .voice-engine-segments.studio-segments[role] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.voice-panel .voice-engine-segments.studio-segments[role] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .voice-key-row { display: flex; gap: var(--s-2); align-items: center; }
 .voice-key-row .input { flex: 1; min-inline-size: 0; }
 .voice-inline-check { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--text-secondary); font-size: var(--fs-label-xs); }
@@ -577,8 +577,8 @@ const ids = {
   .voice-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container (max-width: 560px) {
-  .voice-form-grid, .voice-env-grid,
-  .voice-panel .voice-engine-segments.studio-segments[role] { grid-template-columns: minmax(0, 1fr); }
+  .voice-form-grid, .voice-env-grid { grid-template-columns: minmax(0, 1fr); }
+  .voice-panel .voice-engine-segments.studio-segments[role] { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
   .voice-mode-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

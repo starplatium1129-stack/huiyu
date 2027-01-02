@@ -104,7 +104,7 @@ const aspectOptions = computed<Array<{
 @reference "../../assets/css/tailwind.css";
 .video-choice-group { @apply tw:grid tw:gap-s-2; }
 .video-quality-row { @apply tw:grid tw:gap-s-2 tw:mt-s-4; }
-.video-quality-grid { @apply tw:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); @apply tw:gap-s-2; }
+.video-quality-grid { @apply tw:grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); @apply tw:gap-s-2; }
 .video-quality-grid button {
   @apply tw:grid tw:gap-[4px] tw:min-h-[66px]; padding: var(--s-2) var(--s-3);
   border:1px solid transparent; @apply tw:rounded-md;
@@ -123,6 +123,6 @@ const aspectOptions = computed<Array<{
 .shot-options small { @apply tw:mt-[3px] tw:text-muted tw:text-label-xs tw:leading-body; }
 .shot-identity-field { @apply tw:grid tw:gap-s-2 tw:mt-s-4; }
 @container (max-width:620px) {
-  .video-quality-grid { grid-template-columns:minmax(0,1fr); }
+  .video-quality-grid { grid-auto-flow: row; grid-template-columns:minmax(0,1fr); }
 }
 </style>

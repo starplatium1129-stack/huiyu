@@ -149,11 +149,15 @@ export function useVoiceConfigPanel(options?: {
       const data = await voiceApi.getSetupStatus({ signal: read.signal })
       if (read.signal.aborted || owner !== runtimeResourceIdentity()) return
       if (receipt && receipt.workspacePath !== data.workspacePath) throw new Error(tComposablesVoice('vcpOtherWorkspace'))
-      setupStatus.value = data
+      const normalizedProfiles = data.profiles && typeof data.profiles === 'object' && !Array.isArray(data.profiles)
+        ? data.profiles
+        : {}
+      const normalizedData: VoiceSetupStatus = { ...data, profiles: normalizedProfiles }
       if (receipt?.kind === 'install-native-runner') {
+        setupStatus.value = normalizedData
         // A repair only installs runtime files. It must not change the selected
         // engine, overwrite API drafts or claim that voice models are ready.
-        const checks = data.checks
+        const checks = normalizedData.checks
         if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
           setupError.value = tComposablesVoice('vcpNativeRunnerMissing')
         } else {
@@ -163,29 +167,30 @@ export function useVoiceConfigPanel(options?: {
         }
         return
       }
-      if (!isTtsEngine(data.engineId)) throw new Error(tComposablesVoice('vcpConfirmEngineFailed'))
+      if (!isTtsEngine(normalizedData.engineId)) throw new Error(tComposablesVoice('vcpConfirmEngineFailed'))
+      setupStatus.value = normalizedData
       engineKnown.value = true
-      if (status) status.ttsEngine.value = data.engineId
-      standaloneEngine.value = data.engineId
+      if (status) status.ttsEngine.value = normalizedData.engineId
+      standaloneEngine.value = normalizedData.engineId
       if (receiptMissing.value || receipt?.kind === 'prepare-voice-engine') {
         receiptMissing.value = false
         localError.value = ''
         options?.onChanged?.()
       }
       if (receipt?.kind === 'prepare-voice-engine') {
-        const checks = data.checks
+        const checks = normalizedData.checks
         const ready = checks.voxcpmNativeBin && checks.sharedCudaRuntime && checks.voxcpmBaseModel
           && checks.voxcpmAudioVaeSafetensors && !checks.voxcpmMissingModelFiles?.length
-        if (receipt.voiceEngine !== data.engineId) {
+        if (receipt.voiceEngine !== normalizedData.engineId) {
           setupError.value = tComposablesVoice('vcpPrepMismatch')
         } else if (!ready || !planVerified) {
           setupError.value = tComposablesVoice('vcpPrepPartial')
         } else {
-          notice.value = tComposablesVoice('vcpPrepEnabled', { engine: ENGINE_LABELS[data.engineId] })
+          notice.value = tComposablesVoice('vcpPrepEnabled', { engine: ENGINE_LABELS[normalizedData.engineId] })
         }
         return
       }
-      syncApiFields(data.ttsApi)
+      syncApiFields(normalizedData.ttsApi)
       initialSynced = true
     } catch (error) {
       if (!read.signal.aborted) setupError.value = readError(error, receipt ? tComposablesVoice('vcpRecheckFailed') : tComposablesVoice('vcpReadStatusFailed'))
@@ -195,27 +200,33 @@ export function useVoiceConfigPanel(options?: {
   }
 
   const profileEntries = computed(() => {
-    const profiles = setupStatus.value?.profiles ?? {}
-    return Object.entries(profiles).map(([id, check]) => {
-      const ready = check.configured && (
+    const raw = setupStatus.value?.profiles
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return []
+    return Object.entries(raw).flatMap(([id, check]) => {
+      if (!check || typeof check !== 'object') return []
+      const loraPresent = Boolean(check.loraWeights?.present)
+      const loraPath = check.loraWeights?.path ?? ''
+      const refPresent = Boolean(check.refAudio?.present)
+      const configured = Boolean(check.configured)
+      const ready = configured && (
         localEngine.value === 'voxcpm2'
-          ? check.loraWeights.present && check.loraConfigPresent !== false && check.refAudio.present
-          : check.refAudio.present
+          ? loraPresent && check.loraConfigPresent !== false && refPresent
+          : refPresent
       )
-      const missing = localEngine.value === 'voxcpm2' && !ready && (check.configured || check.loraWeights.path)
-        ? [!check.loraWeights.present && tComposablesVoice('vcpLoraWeights'), check.loraConfigPresent === false && 'lora_config.json',
-            !check.refAudio.present && tComposablesVoice('vcpRefAudio'), !check.promptText && tComposablesVoice('vcpRefText')].filter(Boolean).join('、')
+      const missing = localEngine.value === 'voxcpm2' && !ready && (configured || loraPath)
+        ? [!loraPresent && tComposablesVoice('vcpLoraWeights'), check.loraConfigPresent === false && 'lora_config.json',
+            !refPresent && tComposablesVoice('vcpRefAudio'), !check.promptText && tComposablesVoice('vcpRefText')].filter(Boolean).join('、')
         : ''
-      return {
+      return [{
         id, missing,
         displayName: check.displayName?.trim() || id,
         catalogId: check.catalogId?.trim() || '',
-        emotions: check.emotions ?? [],
-        configured: check.configured,
+        emotions: Array.isArray(check.emotions) ? check.emotions : [],
+        configured,
         ready,
         builtin: id === 'nene' || id === 'natsume',
         check,
-      }
+      }]
     })
   })
 

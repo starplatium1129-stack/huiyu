@@ -673,7 +673,7 @@ pub fn register_studio_models_routes(mut b: http.RouterBuilder) fails { http.Rou
 pub fn handle_studio_models_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { MultiModelService, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, std.sys.Fs, std.sys.Clock, std.tasks.Tasks } {
+) -> Option<http.Outcome> needs { MultiModelService, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, std.sys.Env, std.sys.Fs, std.sys.Clock, std.tasks.Tasks } {
     if meta.route_id < 11001u32 || meta.route_id > 11020u32 {
         return .None
     }
@@ -683,7 +683,7 @@ pub fn handle_studio_models_route(
             return .Some(.Reply(http.Response.error_json(400u16, "INVALID_OUTPUT_NAME", "invalid seedvr2 output filename")))
         }
         let cfg = WorkspaceEnv.config()
-        let out_dir = std.path.join(if cfg.data_dir.is_empty() { "." } else { cfg.data_dir }, "seedvr2-outputs")
+        let out_dir = resolve_seedvr2_outputs_dir(cfg)
         let full_path = std.path.join(out_dir, fname)
         if !ws_path_exists(full_path) {
             return .Some(.Reply(http.Response.error_json(404u16, "OUTPUT_NOT_FOUND", "seedvr2 output not found")))

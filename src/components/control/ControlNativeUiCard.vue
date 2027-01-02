@@ -55,7 +55,8 @@ import {
   type NativeUiRoutesConfig,
 } from '@/platform/desktop/bloodShellAdapter'
 
-const available = isBloodShellAvailable()
+const shellReady = isBloodShellAvailable()
+const available = ref(false)
 const routes = ref<NativeUiRoutesConfig>({ ...DEFAULT_NATIVE_UI_ROUTES })
 const saving = ref(false)
 const launching = ref(false)
@@ -77,10 +78,23 @@ const routeItems: ReadonlyArray<{ key: RouteKey; labelKey: ControlServicesPanelM
 const enabledCount = computed(() => routeItems.filter(item => routes.value[item.key]).length)
 
 onMounted(async () => {
-  if (!available) return
+  if (!shellReady) return
   try {
-    routes.value = await getNativeUiRoutes()
-  } catch { /* retain safe default */ }
+    const state = await getNativeUiRoutes()
+    available.value = state.available
+    if (state.available) {
+      routes.value = {
+        monitor: state.monitor,
+        quickgen: state.quickgen,
+        resources: state.resources,
+        catalog: state.catalog,
+        gallery: state.gallery,
+        chat: state.chat,
+        video: state.video,
+        settings: state.settings,
+      }
+    }
+  } catch { /* retain safe hidden default when Engine\huiyu-ui-app.exe is absent */ }
 })
 
 async function toggleRoute(key: RouteKey, nextValue: boolean) {

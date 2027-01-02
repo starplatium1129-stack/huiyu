@@ -50,6 +50,15 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
         }
     }
 
+    fn tunnel_start() -> http.Response {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        rem_tunnel_start_impl(shared, now_ms)
+    }
+
+    fn tunnel_stop() -> http.Response {
+        rem_tunnel_stop_impl(shared)
+    }
+
     fn chat_bridge_status_json() -> str {
         let now_ms = std.time.wall_ns() / 1_000_000i64
         std.sync.Shared.with_mutex(shared) { mut st =>

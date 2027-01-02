@@ -198,7 +198,7 @@
             <ArchiveIcon name="gear" />
             <span>{{ setupTitle }}</span>
             <button
-              v-if="chatProvider === 'local' || (chatReady && voiceCapabilityState === 'offline')"
+              v-if="chatReady && voiceCapabilityState === 'offline'"
               class="companion-setup-action"
               type="button"
               :disabled="preparingRoom"

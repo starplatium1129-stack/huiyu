@@ -60,11 +60,23 @@ priv fn dgl_quote_arg(s: str) -> str {
     "\"${escaped}\""
 }
 
-pub fn resolve_dgl_sr_tmp_root(cfg: WorkspaceConfig) -> str needs { std.sys.Env, std.sys.Fs } {
-    let base_raw = if !cfg.data_dir.is_empty() {
-        cfg.data_dir.clone()
-    } else if !cfg.workspace_dir.is_empty() {
+pub fn resolve_seedvr2_outputs_dir(cfg: WorkspaceConfig) -> str needs { std.sys.Env } {
+    let base_raw = if !cfg.workspace_dir.is_empty() {
         cfg.workspace_dir.clone()
+    } else if !cfg.runtime_root.is_empty() {
+        cfg.runtime_root.clone()
+    } else {
+        std.sys.Env.var("TEMP") ?? (std.sys.Env.var("TMP") ?? ".")
+    }
+    std.path.join(base_raw, "seedvr2-outputs")
+}
+
+pub fn resolve_dgl_sr_tmp_root(cfg: WorkspaceConfig) -> str needs { std.sys.Env, std.sys.Fs } {
+    // Never write temporary SeedVR2 frames into `cfg.data_dir` (which is read-only under `C:\Program Files\HUIYU\Resources\data`).
+    let base_raw = if !cfg.workspace_dir.is_empty() {
+        cfg.workspace_dir.clone()
+    } else if !cfg.runtime_root.is_empty() {
+        cfg.runtime_root.clone()
     } else {
         std.sys.Env.var("TEMP") ?? (std.sys.Env.var("TMP") ?? ".")
     }

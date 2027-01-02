@@ -44,8 +44,7 @@
             <component :is="component" v-else-if="roomPanel === 'settings'"
               :active-char="activeChar" :chat-provider="chatProvider" :chat-ready="chatReady" :busy="busy"
               :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText" :checking-muse="checkingMuse"
-              :chat-gpt="chatGpt" :ollama-online="ollamaOnline" :local-status-text="localStatusText" :checking-local="checkingChatStatus"
-              :models="models" :current-model="currentModel" :reasoning="reasoning" :companion-tools="companionTools" :web-search-enabled="webSearchEnabled"
+              :chat-gpt="chatGpt" :reasoning="reasoning" :companion-tools="companionTools" :web-search-enabled="webSearchEnabled"
               :api-settings-open="apiSettingsOpen" :api-vendor="apiVendor" :api-base-url="apiBaseUrl" :api-model="apiModel" :api-key="apiKey"
               :credentials-loading="storage.credentialsLoading.value" :api-config-hint="apiConfigHint"
               :use-host-config="useHostConfig" :host-api-configured="hostApiConfigured" :host-api-model="hostApiModel" :host-api-base-url="hostApiBaseUrl"
@@ -54,8 +53,7 @@
               :speech-settings-open="speechSettingsOpen" :room-background-entry="roomBackground.entry.value" :room-background-missing="roomBackground.imageMissing.value"
               :card-import-locked="cardImportLocked"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel"
-              @set-provider="setChatProvider" @update:current-model="currentModel = $event"
-              @refresh-local="refreshChatStatus" @refresh-muse="refreshMuseStatus"
+              @set-provider="setChatProvider" @refresh-muse="refreshMuseStatus"
               @toggle-api-settings="apiSettingsOpen = !apiSettingsOpen"
               @update:api-vendor="apiVendor = $event" @update:api-base-url="apiBaseUrl = $event" @update:api-model="apiModel = $event" @update:api-key="apiKey = $event"
               @save-api="saveApiSettings" @clear-api-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh"
@@ -201,8 +199,7 @@
           @select="handleStoryAction({ kind: 'switch-branch', branchId: $event })" />
         <div v-if="(!chatReady && !chatGptUsagePaused) || preparingRoom" class="room-setup">
           <strong><span class="room-setup-icon" aria-hidden="true"><ArchiveIcon name="model" /></span>{{ cs(chatProvider === 'chatgpt' && !preparingRoom ? chatGpt.statusText.value : setupTitle) }}</strong>
-          <button v-if="chatProvider === 'local'" class="btn btn-primary btn-sm" type="button" :disabled="preparingRoom" @click="prepareRoom">{{ preparingRoom ? c('preparing') : c('connectModel') }}</button>
-          <button v-else-if="chatProvider === 'chatgpt'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('chatGptSettings') }}</button>
+          <button v-if="chatProvider === 'chatgpt'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('chatGptSettings') }}</button>
           <button v-else-if="chatProvider === 'muse'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('viewMuse') }}</button>
           <button v-else class="btn btn-primary btn-sm" type="button" @click="apiSettingsOpen = true; openRoomPanel('settings')">{{ c('chooseModel') }}</button>
         </div>
@@ -380,9 +377,8 @@ const {
   chatError, chatErrorKind, chatErrorCode, voiceCapabilityState, voiceCapabilityText, refreshVoiceStatus,
   playingMid, isSpeaking, autoVoice, volume, preparingRoom, storage,
   branchId, storyBranches, storyBusy, handleStoryAction, canRegenerateMessage,
-  ollamaOnline, localStatusText, checkingChatStatus, refreshChatStatus,
   museStatus, museStatusText, checkingMuse, refreshMuseStatus, chatGpt,
-  models, currentModel, chatProvider, apiBaseUrl, hostApiBaseUrl, apiModel, apiKey, apiVendor,
+  currentModel, chatProvider, apiBaseUrl, hostApiBaseUrl, apiModel, apiKey, apiVendor,
   apiSettingsOpen, apiConfigHint, chatStatusText, statusKind, hostApiConfigured, hostApiModel,
   useHostConfig, apiConfigured, chatReady, isLocalHost, currentCharacter, affection,
   greetingIndex, currentGreetings, selectedGreeting, currentMessages,

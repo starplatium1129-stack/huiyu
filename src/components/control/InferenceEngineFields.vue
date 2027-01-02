@@ -108,11 +108,9 @@ function generateRemoteKey() {
 const engineOptions = computed(() => [
   { value: 'native', label: inferenceEngineFieldsText('native') },
   { value: 'remote', label: inferenceEngineFieldsText('remote') },
-  { value: 'comfy', label: 'ComfyUI' },
 ] as const)
 const videoEngineOptions = computed(() => [
   { value: 'native', label: inferenceEngineFieldsText('native') },
-  { value: 'comfy', label: 'ComfyUI' },
 ] as const)
 </script>
 

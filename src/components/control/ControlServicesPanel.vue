@@ -249,7 +249,7 @@ const serviceCards = computed<Array<{ key: ControlService; name: string; tech?: 
 <style scoped>
 .service-bento-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--s-3);
 }
 .service-bento-card {
