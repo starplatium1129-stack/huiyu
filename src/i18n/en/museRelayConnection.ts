@@ -11,6 +11,8 @@ export default {
   hide: "Hide key",
   show: "Show key",
   copyToken: "Copy X-Token",
+  copyMcpConfig: "Copy MCP config",
+  copyCliConnect: "Copy CLI connect command",
   checking: "Checking…",
   check: "Check relay status",
   capacity: "Temporary storage",

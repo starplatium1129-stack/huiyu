@@ -53,7 +53,16 @@ export async function uploadImages(entries) {
       return { ok: true, name: existing, reused: true, sha256: item.sha256, bytes: item.data.length, family: item.family, route: item.route }
     }
     if (connection().mode === 'relay') {
-      throw problem('CLI_RELAY_UPLOAD_UNSUPPORTED', 'HTTPS 中转仅支持已缓存参考图的 SHA-256 复用；上传新参考图需使用本机或 Tailscale 直连。')
+      if (item.data.length > 8 * 1024 * 1024) {
+        throw problem('CLI_RELAY_UPLOAD_TOO_LARGE', 'HTTPS 中转上传新参考图上限为 8 MiB；更大原图请使用本机或 Tailscale 直连。')
+      }
+      const mimeType = sniffMime(item.data)
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(mimeType)) {
+        throw problem('INVALID_INPUT_IMAGE', '仅支持 PNG、JPEG 或 WebP 参考图。')
+      }
+      const up = await api('POST', '/api/muse/inputs', { imageBase64: item.data.toString('base64'), mimeType }, { timeoutMs: 90_000 })
+      if (typeof up?.name !== 'string' || !up.name.length || up.name.length > 128) throw problem('CLI_RESPONSE_INVALID', '中转上传接口未返回有效的文件名。')
+      return { ok: true, name: up.name, reused: false, inputReuse: typeof up.inputReuse === 'boolean' ? up.inputReuse : null, sha256: item.sha256, bytes: item.data.length, family: item.family, route: item.route, transport: 'relay-json' }
     }
     const up = await apiRaw('POST', `/api/${item.route}/images/raw`, item.data, 'application/octet-stream', { timeoutMs: 90_000 })
     if (typeof up?.name !== 'string' || !up.name.length || up.name.length > 128) throw problem('CLI_RESPONSE_INVALID', '上传接口未返回有效的文件名。')

@@ -768,16 +768,34 @@ priv fn publish_sse_batch(batch: Vec<SseDispatch>) needs { http.SseHub } {
     }
 }
 
+priv fn batch_has_terminal_job(batch: Vec<SseDispatch>) -> bool {
+    for i in 0u64..batch.len() {
+        let d = batch[i].frame.data
+        if d.contains("\"state\":\"completed\"") || d.contains("\"state\":\"failed\"") || d.contains("\"state\":\"cancelled\"")
+            || d.contains("\"status\":\"succeeded\"") || d.contains("\"status\":\"failed\"") || d.contains("\"status\":\"cancelled\"") {
+            return true
+        }
+    }
+    false
+}
+
 /// Reactor tick driver: polls active C/CUDA workers lock-free, dispatches ready MangaScreen CPU
 /// jobs non-blocking onto the dedicated `std.sync.Channel` worker (0 ms reactor stall), releases
 /// linear `VramLease` + `NativeJob` on terminal states, and fans out SSE frames outside locks.
-pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, MangaCpuQueue, OrtOffloadService, http.SseHub, std.sys.Clock, std.tasks.Tasks } {
+pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, MangaCpuQueue, OrtOffloadService, RemoteRelayService, http.SseHub, std.sys.Clock, std.tasks.Tasks } {
     fn on_tick(_now_ms: u64) -> http.TickAction {
         OrtOffloadService.tick_poll()
         dispatch_manga_jobs_nonblocking()
-        publish_sse_batch(MangaJobService.poll_and_collect_events())
+        let manga_evs = MangaJobService.poll_and_collect_events()
+        let manga_done = batch_has_terminal_job(manga_evs)
+        publish_sse_batch(manga_evs)
         publish_sse_batch(GpuJobService.poll_and_collect_events())
-        publish_sse_batch(SdRenderService.poll_and_collect_events())
+        let sd_evs = SdRenderService.poll_and_collect_events()
+        let sd_done = batch_has_terminal_job(sd_evs)
+        publish_sse_batch(sd_evs)
+        if sd_done || manga_done {
+            RemoteRelayService.notify_job_finished()
+        }
         publish_sse_batch(NetDownloadService.poll_and_collect_events())
         publish_sse_batch(StudioTaskService.poll_and_collect_events())
         .Continue

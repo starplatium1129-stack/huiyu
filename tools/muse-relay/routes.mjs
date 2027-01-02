@@ -15,6 +15,7 @@ export const INTERROGATE_RUN = '/api/muse/interrogate'
 export const UPSCALE_PATH = '/api/muse/upscale'
 const DRAW_PREVIEW = '/api/muse/jobs/preview'
 export const INPUTS_LOOKUP_PATH = '/api/muse/inputs/lookup'
+export const INPUTS_UPLOAD_PATH = '/api/muse/inputs'
 export const HEALTH_PATH = '/api/muse/health'
 export const VIDEO_STATUS = '/api/muse/video/status'
 export const VIDEO_PREVIEW = '/api/muse/video/prompt/preview'
@@ -31,7 +32,7 @@ export const AGENT_RECONNECT_GRACE_MS = 6_000
 
 export const batchRoute = new RegExp('^/api/muse/batches/(' + ID + ')(?:/(' + ID + '))?$')
 export const receiveRoute = new RegExp('^/api/muse/batches/(' + ID + ')/original/([1-9][0-9]?)$')
-export const uploadRoute = /^\/_agent\/parts\/(anima|moss|qwen|creative|keyframe|manga)\/([a-f0-9]{32})\/(\d{1,3})$/
+export const uploadRoute = /^\/_agent\/(?:parts|upload)\/(anima|moss|qwen|creative|keyframe|manga)\/([a-f0-9]{32})\/(\d{1,3})$/
 export const directRoute = new RegExp('^/api/(?:anima|moss|qwen|creative|keyframe|manga)/(?:jobs|requests)/' + ID + '$')
 export const videoJobRoute = new RegExp('^/api/muse/video/(?:jobs|requests|batches|batch-requests)/' + ID + '$')
 export const videoResultRoute = new RegExp('^/api/muse/video/(?:jobs|batches)/' + ID + '/result$')
@@ -153,7 +154,7 @@ export function control(method, path) {
   if (path === VOICE_SYNTHESIZE) return method === 'POST'
   if (path === INTERROGATE_STATUS) return method === 'GET'
   if (path === INTERROGATE_RUN) return method === 'POST'
-  if (path === UPSCALE_PATH || path === DRAW_PREVIEW || path === INPUTS_LOOKUP_PATH) return method === 'POST'
+  if (path === UPSCALE_PATH || path === DRAW_PREVIEW || path === INPUTS_LOOKUP_PATH || path === INPUTS_UPLOAD_PATH) return method === 'POST'
   if (path === HEALTH_PATH || path === '/api/muse/gallery') return method === 'GET'
   if (path === VIDEO_STATUS) return method === 'GET'
   if (path === VIDEO_PREVIEW || path === VIDEO_INPUTS || path === VIDEO_JOBS || path === VIDEO_BATCHES) return method === 'POST'
@@ -196,7 +197,7 @@ export function validateRouteQuery(method, url) {
     }
     return problem(404, 'MUSE_ROUTE_NOT_FOUND', '找不到这个 Muse 接口')
   }
-  if (interrogatePath(path) || path === UPSCALE_PATH || path === DRAW_PREVIEW || path === HEALTH_PATH || path === INPUTS_LOOKUP_PATH) {
+  if (interrogatePath(path) || path === UPSCALE_PATH || path === DRAW_PREVIEW || path === HEALTH_PATH || path === INPUTS_LOOKUP_PATH || path === INPUTS_UPLOAD_PATH) {
     return url.search ? problem(400, 'INVALID_PARAMETER', '经中转调用此接口不支持 query 参数') : null
   }
   if (videoResultRoute.test(path)) {
@@ -256,11 +257,11 @@ export function parseAgentCapabilities(headers) {
 
 export function requiresRequestKey(method, path) {
   if (method !== 'POST') return false
-  return path !== INPUTS_LOOKUP_PATH && path !== DRAW_PREVIEW && path !== VIDEO_PREVIEW && path !== VIDEO_INPUTS && !videoConcatRoute.test(path)
+  return path !== INPUTS_LOOKUP_PATH && path !== INPUTS_UPLOAD_PATH && path !== DRAW_PREVIEW && path !== VIDEO_PREVIEW && path !== VIDEO_INPUTS && !videoConcatRoute.test(path)
 }
 
 export function largeBodyLimitFor(path) {
-  if (path === INTERROGATE_RUN || path === UPSCALE_PATH) return IMAGE_JSON_BODY
+  if (path === INTERROGATE_RUN || path === UPSCALE_PATH || path === INPUTS_UPLOAD_PATH) return IMAGE_JSON_BODY
   if (path === VIDEO_INPUTS) return VIDEO_INPUT_BODY
   if (path === VIDEO_BATCHES) return VIDEO_BATCH_BODY
   return null
@@ -278,7 +279,11 @@ export function validatePostBody(method, path, bytes) {
   if (qqMessagePath(path) && bytes.byteLength > CONTROL_BODY && typeof body?.image?.data !== 'string' && typeof body?.audio?.data !== 'string') {
     return { body: undefined, error: problem(413, 'MUSE_BODY_TOO_LARGE', '含图片或语音的消息可以超过 64 KiB') }
   }
-  if (path === INPUTS_LOOKUP_PATH) {
+  if (path === INPUTS_UPLOAD_PATH) {
+    if (!body || typeof body !== 'object' || Array.isArray(body) || (typeof body.imageBase64 !== 'string' && typeof body.image !== 'string')) {
+      return { body: undefined, error: problem(400, 'INVALID_REQUEST', 'JSON 参考图上传须包含 imageBase64 字段') }
+    }
+  } else if (path === INPUTS_LOOKUP_PATH) {
     if (!Array.isArray(body) || body.length > 16 || body.some(item => typeof item !== 'string' || !/^[0-9a-f]{64}$/.test(item))) {
       return { body: undefined, error: problem(400, 'INVALID_REQUEST', '请输入最多 16 个小写 SHA-256 哈希数组') }
     }

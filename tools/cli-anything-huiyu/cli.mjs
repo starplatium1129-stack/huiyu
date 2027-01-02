@@ -90,7 +90,7 @@ const commands = {
 const HISTORY_STATUSES = new Set(sp('waiting queued running cancelling succeeded failed cancelled interrupted completed'))
 const SCOPED_ACTIONS = new Set(sp('status key catalog detail models draw draw_preview batch upscale job errors cancel'))
 const BATCH_KEY_ACTIONS = new Set(sp('job errors cancel save preview draw batch upscale interrogate voice_say video_create video_job video_cancel video_batch video_concat video_retry'))
-const VISUAL_RECEIPT_ACTIONS = new Set(sp('preview job gallery_show save'))
+const VISUAL_RECEIPT_ACTIONS = new Set(sp('preview job gallery_show save draw'))
 
 const modCache = new Map()
 const load = name => modCache.get(name) ?? (modCache.set(name, import(`./${name}`)), modCache.get(name))
@@ -238,7 +238,7 @@ async function invokePayload(input, { hostMeta, mcp = false, inlinePreview = fal
       if (item !== undefined && (!['save', 'cancel', 'preview', 'job'].includes(action) || !Number.isSafeInteger(item) || item < 1)) throw new Error('item 仅用于 save、cancel、preview 或 job，序号从 1 开始。')
       if (params.semantic !== undefined && typeof params.semantic !== 'boolean') throw new Error('semantic 须为布尔值。')
       if (params.includePreview !== undefined || params.previewMaxEdge !== undefined) {
-        if (!['job', 'gallery_show', 'save'].includes(action)) throw new Error('仅 job、gallery_show 和 save 支持附带缩略图。')
+        if (!['job', 'gallery_show', 'save', 'draw'].includes(action)) throw new Error('仅 draw、job、gallery_show 和 save 支持附带缩略图。')
         if (params.includePreview !== undefined && typeof params.includePreview !== 'boolean') throw new Error('includePreview 须为布尔值。')
         if (params.previewMaxEdge !== undefined) muse.intRange(params.previewMaxEdge, 128, 768, 'previewMaxEdge')
       }
@@ -248,8 +248,26 @@ async function invokePayload(input, { hostMeta, mcp = false, inlinePreview = fal
         return await (await load('drawing.mjs')).previewDrawing(params)
       }
       const special = {
-        draw: () => muse.submit(params, muse.requestKey(batchKey), false),
-        batch: () => muse.submit(params, muse.requestKey(batchKey), true),
+        draw: async () => {
+          const { wait, includePreview, previewMaxEdge, outPath, timeout, singleConnection, ...drawParams } = params
+          if (wait !== undefined && typeof wait !== 'boolean') throw new Error('wait 须为布尔值。')
+          if (outPath !== undefined && (typeof outPath !== 'string' || !outPath.trim())) throw new Error('outPath 须为非空路径。')
+          const key = muse.requestKey(batchKey ?? drawParams.requestKey ?? muse.newRequestKey())
+          const submitted = await muse.submit(drawParams, key, false)
+          const shouldWait = Boolean(wait || includePreview || outPath)
+          if (!shouldWait) return submitted
+          const drawing = await load('drawing.mjs')
+          const settled = await drawing.waitForBatch(key, { timeout: muse.waitTimeout(timeout, 300), initial: submitted })
+          let receipt = settled
+          if (outPath && !settled.timedOut) {
+            receipt = { ...settled, ...await drawing.saveOneResult(settled, outPath, { singleConnection: Boolean(singleConnection) }) }
+          }
+          if (includePreview && !settled.timedOut) {
+            return (await load('media.mjs')).attachPreview(receipt, { batchKey: key, item: 1, maxEdge: previewMaxEdge }, previewContext)
+          }
+          return receipt
+        },
+        batch: () => muse.submit(params, muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()), true),
         upscale: async () => (await load('drawing.mjs')).submitUpscale(params, muse.requestKey(batchKey)),
         interrogate_status: async () => (await load('drawing.mjs')).interrogateStatus(),
         interrogate: async () => (await load('drawing.mjs')).interrogateJson(batchKey !== undefined ? { ...params, requestKey: muse.requestKey(batchKey) } : params),

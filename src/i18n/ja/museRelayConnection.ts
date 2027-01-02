@@ -11,6 +11,8 @@ export default {
   hide: "キーを隠す",
   show: "キーを表示",
   copyToken: "X-Token をコピー",
+  copyMcpConfig: "MCP 設定をコピー",
+  copyCliConnect: "CLI 接続コマンドをコピー",
   checking: "確認中…",
   check: "中継状態を確認",
   capacity: "一時保存容量",

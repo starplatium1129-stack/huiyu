@@ -87,15 +87,18 @@
   },
   {
     "name": "huiyu_draw",
-    "description": "绘图、预览、批量出图、取消与保存。提交前用 key 取号，重试沿用 batchKey。",
+    "description": "一键绘图、预览、批量出图、取消与保存。draw 支持传 wait=true 直接长轮询等完成、includePreview=true 直接返回视觉缩略图、outPath 并行校验保存原图；batchKey 可省略自动生成，重试或超时恢复沿用返回的 batchKey。",
     "inputSchema": {
       "type": "object",
       "properties": {
         "action": { "type": "string", "enum": ["draw", "draw_preview", "batch", "cancel", "save"] },
-        "batchKey": { "type": "string", "description": "draw/batch/cancel/save 的共享编号；draw_preview 省略。" },
+        "batchKey": { "type": "string", "description": "draw/batch/cancel/save 的共享编号（draw/batch 省略时自动生成并随回执返回）；draw_preview 省略。" },
         "item": { "type": "integer", "minimum": 1, "description": "cancel/save 单张 1-based 序号。" },
-        "includePreview": { "type": "boolean", "description": "save 归档后附上 JPEG 缩略图供视觉自检。" },
-        "previewMaxEdge": { "type": "integer", "minimum": 128, "maximum": 768, "description": "save 缩略图最大边像素（默认 512）。" },
+        "wait": { "type": "boolean", "description": "draw 提交后直接长轮询等待成图与传输完成（零额外工具轮次）。" },
+        "timeout": { "type": "integer", "minimum": 1, "description": "wait=true 时的最长等待秒数（默认 300）。" },
+        "outPath": { "type": "string", "description": "draw 传 outPath 会自动等待并 4 路并行校验保存原图 PNG 到目标路径。" },
+        "includePreview": { "type": "boolean", "description": "draw（自动等待）或 save 归档后附上 JPEG 缩略图供视觉自检。" },
+        "previewMaxEdge": { "type": "integer", "minimum": 128, "maximum": 768, "description": "缩略图最大边像素（默认 512）。" },
         "dryRun": { "type": "boolean" },
         "id": { "type": "string", "description": "目录场景/蓝图/服装 ID。" },
         "kind": { "type": "string", "enum": ["scene", "blueprint", "outfit", "prompt", "manga"] },

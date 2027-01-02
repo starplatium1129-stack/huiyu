@@ -533,7 +533,7 @@ priv fn rem_handle_dispatch_impl(
         return rem_handle_job_one(principal, req.p0, true, now_ms, req.is_muse_prefix)
     }
     if rid == ROUTE_REM_JOB_RESULT {
-        return rem_handle_job_result(principal, req.p0)
+        return rem_handle_job_result(principal, req.p0, req.query, req.range_hdr, req.if_range_hdr)
     }
     if rid == ROUTE_REM_BATCHES_CREATE {
         return rem_handle_batches_create(principal, body_str, now_ms)
@@ -544,11 +544,17 @@ priv fn rem_handle_dispatch_impl(
     if rid == ROUTE_REM_BATCH_DELETE {
         return rem_handle_batch_one(principal, req.p0, true, now_ms)
     }
+    if rid == ROUTE_REM_BATCH_ORIGINAL {
+        return rem_handle_batch_original(principal, req.p0, req.p1, req.query, req.range_hdr, req.if_range_hdr)
+    }
     if rid == ROUTE_REM_BATCH_ITEM_GET {
         return rem_handle_batch_item(principal, req.p0, req.p1, false, now_ms)
     }
     if rid == ROUTE_REM_BATCH_ITEM_DELETE {
         return rem_handle_batch_item(principal, req.p0, req.p1, true, now_ms)
+    }
+    if rid == ROUTE_REM_INPUTS_LOOKUP {
+        return rem_handle_inputs_lookup(body_str)
     }
     if rid == ROUTE_REM_INPUTS_UPLOAD {
         let raw_bytes: Vec<u8> = if body_str.trim().starts_with("{") {

@@ -2073,6 +2073,8 @@ typedef struct HuiyuMuseRelay {
     char *local_token;
     HINTERNET relay_sess;
     HINTERNET relay_conn;
+    HINTERNET poll_sess;
+    HINTERNET poll_conn;
     HINTERNET local_sess;
     HINTERNET local_conn;
     volatile LONG stop_flag;
@@ -2088,6 +2090,8 @@ static void muse_relay_release(HuiyuMuseRelay *r) {
     if (r->stop_event) CloseHandle(r->stop_event);
     if (r->relay_conn) WinHttpCloseHandle(r->relay_conn);
     if (r->relay_sess) WinHttpCloseHandle(r->relay_sess);
+    if (r->poll_conn) WinHttpCloseHandle(r->poll_conn);
+    if (r->poll_sess) WinHttpCloseHandle(r->poll_sess);
     if (r->local_conn) WinHttpCloseHandle(r->local_conn);
     if (r->local_sess) WinHttpCloseHandle(r->local_sess);
     free(r->relay_host);
@@ -2115,6 +2119,14 @@ typedef struct MuseSharedUploadBody {
     HuiyuMuseRelay *relay;
     uint8_t *data;
     size_t len;
+    size_t win_bytes;
+    uint64_t first_part;
+    LONG total_chunks;
+    volatile LONG next_chunk;
+    volatile LONG failed;
+    char fam[32];
+    char jid[64];
+    char res_sha[80];
 } MuseSharedUploadBody;
 
 static void muse_shared_upload_body_release(MuseSharedUploadBody *b) {
@@ -2123,23 +2135,6 @@ static void muse_shared_upload_body_release(MuseSharedUploadBody *b) {
     free(b->data);
     muse_relay_release(b->relay);
     free(b);
-}
-
-typedef struct MuseParallelUploadLane {
-    volatile LONG refcount;
-    MuseSharedUploadBody *shared_body;
-    char path[160];
-    char hdrs[1024];
-    size_t offset;
-    size_t len;
-    volatile LONG ok;
-} MuseParallelUploadLane;
-
-static void muse_parallel_upload_lane_release(MuseParallelUploadLane *lane) {
-    if (!lane) return;
-    if (InterlockedDecrement(&lane->refcount) != 0) return;
-    muse_shared_upload_body_release(lane->shared_body);
-    free(lane);
 }
 
 typedef struct MuseRelayCmdTask {
@@ -2426,28 +2421,64 @@ static int muse_http_exchange(
     );
 }
 
-static DWORD WINAPI muse_parallel_upload_lane_thread(LPVOID param) {
-    MuseParallelUploadLane *lane = (MuseParallelUploadLane *)param;
-    MuseSharedUploadBody *shared = lane->shared_body;
+static DWORD WINAPI muse_parallel_upload_worker_thread(LPVOID param) {
+    MuseSharedUploadBody *shared = (MuseSharedUploadBody *)param;
     HuiyuMuseRelay *r = shared->relay;
-    InterlockedExchange(&lane->ok, 0);
-    for (int attempt = 0; attempt < 2; ++attempt) {
-        if (InterlockedCompareExchange(&r->stop_flag, 0, 0) != 0) break;
-        uint16_t u_st = 0;
-        int urc = muse_http_exchange_conn(
-            r->relay_conn, r->relay_host, r->relay_port, r->relay_https,
-            "POST", lane->path, lane->hdrs,
-            shared->data + lane->offset, lane->len,
-            10000, 30000, 4096,
-            NULL, &u_st, NULL, NULL, NULL, 0, NULL, 0
-        );
-        if (urc == 0 && u_st >= 200 && u_st < 300) {
-            InterlockedExchange(&lane->ok, 1);
+    for (;;) {
+        if (InterlockedCompareExchange(&r->stop_flag, 0, 0) != 0 ||
+            InterlockedCompareExchange(&shared->failed, 0, 0) != 0) {
             break;
         }
-        if (attempt == 0) muse_sleep_interruptible(r, 250);
+        LONG idx = InterlockedIncrement(&shared->next_chunk) - 1;
+        if (idx >= shared->total_chunks) break;
+
+        size_t off = (size_t)idx * shared->win_bytes;
+        if (off >= shared->len) break;
+        size_t chunk_len = shared->len - off;
+        if (chunk_len > shared->win_bytes) chunk_len = shared->win_bytes;
+
+        uint8_t part_hex[65];
+        memset(part_hex, 0, sizeof(part_hex));
+        if (huiyu_net_sha256_bytes(shared->data + off, (uint64_t)chunk_len, part_hex) != 0) {
+            InterlockedExchange(&shared->failed, 1);
+            break;
+        }
+
+        uint64_t pnum = shared->first_part + (uint64_t)(off / (size_t)MUSE_RELAY_PART_BYTES);
+        char path[160];
+        char hdrs[1024];
+        snprintf(path, sizeof(path), "/_agent/parts/%s/%s/%llu",
+            shared->fam, shared->jid, (unsigned long long)pnum);
+        snprintf(hdrs, sizeof(hdrs),
+            "Authorization: Bearer %s\r\nUser-Agent: Huiyu-Muse/1.0\r\nContent-Type: application/octet-stream\r\nX-Result-Sha256: %s\r\nX-Part-Sha256: %s\r\n",
+            r->agent_token, shared->res_sha, (const char *)part_hex);
+
+        int ok = 0;
+        for (int attempt = 0; attempt < 2; ++attempt) {
+            if (InterlockedCompareExchange(&r->stop_flag, 0, 0) != 0 ||
+                InterlockedCompareExchange(&shared->failed, 0, 0) != 0) {
+                break;
+            }
+            uint16_t u_st = 0;
+            int urc = muse_http_exchange_conn(
+                r->relay_conn, r->relay_host, r->relay_port, r->relay_https,
+                "POST", path, hdrs,
+                shared->data + off, chunk_len,
+                10000, 30000, 4096,
+                NULL, &u_st, NULL, NULL, NULL, 0, NULL, 0
+            );
+            if (urc == 0 && u_st >= 200 && u_st < 300) {
+                ok = 1;
+                break;
+            }
+            if (attempt == 0) muse_sleep_interruptible(r, 200);
+        }
+        if (!ok) {
+            InterlockedExchange(&shared->failed, 1);
+            break;
+        }
     }
-    muse_parallel_upload_lane_release(lane);
+    muse_shared_upload_body_release(shared);
     return 0;
 }
 
@@ -2684,65 +2715,40 @@ static DWORD WINAPI muse_relay_cmd_worker(LPVOID param) {
                 shared->data = up_body;
                 shared->len = up_body_len;
                 up_body = NULL; // ownership transferred to refcounted shared body
+                shared->win_bytes = (size_t)MUSE_RELAY_UPLOAD_WINDOW_PARTS * (size_t)MUSE_RELAY_PART_BYTES;
+                shared->first_part = first_part;
+                shared->total_chunks = (LONG)((shared->len + shared->win_bytes - 1) / shared->win_bytes);
+                shared->next_chunk = 0;
+                shared->failed = 0;
+                snprintf(shared->fam, sizeof(shared->fam), "%s", fam);
+                snprintf(shared->jid, sizeof(shared->jid), "%s", jid);
+                snprintf(shared->res_sha, sizeof(shared->res_sha), "%s", res_sha);
 
-                upload_ok = 1;
-                size_t win_bytes = (size_t)MUSE_RELAY_UPLOAD_WINDOW_PARTS * (size_t)MUSE_RELAY_PART_BYTES;
-                // Upload up to MUSE_RELAY_PARALLEL_LANES (4) chunks concurrently over the shared HTTP/2 connection
-                for (size_t batch_off = 0; batch_off < shared->len && upload_ok; batch_off += win_bytes * (size_t)MUSE_RELAY_PARALLEL_LANES) {
-                    MuseParallelUploadLane *lanes[MUSE_RELAY_PARALLEL_LANES];
-                    HANDLE ths[MUSE_RELAY_PARALLEL_LANES];
-                    DWORD n_lanes = 0;
-                    for (DWORD li = 0; li < MUSE_RELAY_PARALLEL_LANES; ++li) {
-                        size_t off = batch_off + (size_t)li * win_bytes;
-                        if (off >= shared->len) break;
-                        size_t chunk_len = shared->len - off;
-                        if (chunk_len > win_bytes) chunk_len = win_bytes;
-                        uint8_t part_hex[65];
-                        memset(part_hex, 0, sizeof(part_hex));
-                        if (huiyu_net_sha256_bytes(shared->data + off, (uint64_t)chunk_len, part_hex) != 0) {
-                            upload_ok = 0;
-                            break;
-                        }
-                        MuseParallelUploadLane *lane = (MuseParallelUploadLane *)calloc(1, sizeof(MuseParallelUploadLane));
-                        if (!lane) {
-                            upload_ok = 0;
-                            break;
-                        }
-                        uint64_t pnum = first_part + (uint64_t)(off / (size_t)MUSE_RELAY_PART_BYTES);
-                        lane->refcount = 1; // worker's ref
-                        InterlockedIncrement(&shared->refcount);
-                        lane->shared_body = shared;
-                        snprintf(lane->path, sizeof(lane->path), "/_agent/upload/%s/%s/%llu", fam, jid, (unsigned long long)pnum);
-                        snprintf(lane->hdrs, sizeof(lane->hdrs),
-                            "Authorization: Bearer %s\r\nUser-Agent: Huiyu-Muse/1.0\r\nContent-Type: application/octet-stream\r\nX-Result-Sha256: %s\r\nX-Part-Sha256: %s\r\n",
-                            r->agent_token, res_sha, (const char *)part_hex);
-                        lane->offset = off;
-                        lane->len = chunk_len;
-                        lane->ok = 0;
-
-                        lanes[n_lanes] = lane;
-                        InterlockedIncrement(&lane->refcount); // thread's ref
-                        ths[n_lanes] = CreateThread(NULL, 0, muse_parallel_upload_lane_thread, lane, 0, NULL);
-                        if (!ths[n_lanes]) {
-                            // Fallback inline; drops thread's ref before returning
-                            muse_parallel_upload_lane_thread(lane);
-                        }
-                        n_lanes++;
-                    }
-                    for (DWORD li = 0; li < n_lanes; ++li) {
-                        if (ths[li]) {
-                            DWORD w = WaitForSingleObject(ths[li], 65000);
-                            CloseHandle(ths[li]);
-                            if (w != WAIT_OBJECT_0) {
-                                upload_ok = 0;
-                            }
-                        }
-                        if (InterlockedCompareExchange(&lanes[li]->ok, 0, 0) == 0) {
-                            upload_ok = 0;
-                        }
-                        muse_parallel_upload_lane_release(lanes[li]);
+                // Work-stealing pool of up to MUSE_RELAY_PARALLEL_LANES (4) concurrent HTTP/2 streams.
+                // Zero per-chunk thread churn, zero batch barriers, parallel CNG SHA-256 across cores.
+                DWORD n_workers = (DWORD)shared->total_chunks;
+                if (n_workers > MUSE_RELAY_PARALLEL_LANES) n_workers = MUSE_RELAY_PARALLEL_LANES;
+                HANDLE ths[MUSE_RELAY_PARALLEL_LANES];
+                DWORD spawned = 0;
+                for (DWORD wi = 0; wi < n_workers; ++wi) {
+                    InterlockedIncrement(&shared->refcount);
+                    HANDLE th = CreateThread(NULL, 0, muse_parallel_upload_worker_thread, shared, 0, NULL);
+                    if (th) {
+                        ths[spawned++] = th;
+                    } else {
+                        // Inline fallback when thread creation fails
+                        muse_parallel_upload_worker_thread(shared);
+                        break;
                     }
                 }
+                if (spawned > 0) {
+                    DWORD wr = WaitForMultipleObjects(spawned, ths, TRUE, 120000);
+                    for (DWORD wi = 0; wi < spawned; ++wi) CloseHandle(ths[wi]);
+                    if (wr < WAIT_OBJECT_0 || wr >= WAIT_OBJECT_0 + spawned) {
+                        InterlockedExchange(&shared->failed, 1);
+                    }
+                }
+                upload_ok = (InterlockedCompareExchange(&shared->failed, 0, 0) == 0) ? 1 : 0;
                 muse_shared_upload_body_release(shared);
             }
         }
@@ -2793,20 +2799,21 @@ static DWORD WINAPI muse_relay_poll_thread(LPVOID param) {
         "Authorization: Bearer %s\r\n"
         "User-Agent: Huiyu-Muse/1.0\r\n"
         "X-Muse-Part-Count: 16\r\n"
+        "X-Muse-Max-Parts: 256\r\n"
         "X-Muse-Parallel: 1\r\n"
         "X-Muse-Voice: 1\r\n"
         "X-Muse-Options: 1\r\n"
         "X-Muse-Capabilities: interrogate,upscale,video,gallery,health,keyframe,manga,cast,preview\r\n",
         r->agent_token);
 
-    int backoff_ms = 1000;
-    muse_sleep_interruptible(r, 500);
+    int backoff_ms = 500;
+    muse_sleep_interruptible(r, 200);
     while (InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
         uint16_t status = 0;
         uint8_t *cmd_body = NULL;
         size_t cmd_len = 0;
-        int rc = muse_http_exchange(
-            r->relay_host, r->relay_port, r->relay_https,
+        int rc = muse_http_exchange_conn(
+            r->poll_conn, r->relay_host, r->relay_port, r->relay_https,
             "POST", "/_agent/next", poll_hdrs,
             NULL, 0,
             10000, 22000, MUSE_RELAY_MAX_CMD_BYTES,
@@ -2820,11 +2827,19 @@ static DWORD WINAPI muse_relay_poll_thread(LPVOID param) {
         }
         if (rc != 0) {
             free(cmd_body);
+            // Recreate persistent poll connection on transport error so stale HTTP/2 sockets recover fast
+            if (r->poll_sess && InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
+                if (r->poll_conn) {
+                    WinHttpCloseHandle(r->poll_conn);
+                    r->poll_conn = NULL;
+                }
+                r->poll_conn = WinHttpConnect(r->poll_sess, r->relay_host, r->relay_port, 0);
+            }
             muse_sleep_interruptible(r, backoff_ms);
             if (backoff_ms < 8000) backoff_ms *= 2;
             continue;
         }
-        backoff_ms = 1000;
+        backoff_ms = 500;
         if (status == 204 || !cmd_body || cmd_len == 0) {
             free(cmd_body);
             continue;
@@ -2911,7 +2926,7 @@ int32_t huiyu_net_muse_relay_start(
     r->local_token[local_tok_len] = '\0';
     r->local_port = local_port;
 
-    // Persistent pooled HTTP/2 + Keep-Alive sessions for zero-handshake parallel uploads and local replies
+    // Persistent pooled HTTP/2 + Keep-Alive sessions for zero-handshake parallel uploads, long-polls, and local replies
     r->relay_sess = open_winhttp_session(10000, 30000);
     if (r->relay_sess) {
         DWORD http2_flag = WINHTTP_PROTOCOL_FLAG_HTTP2;
@@ -2919,6 +2934,12 @@ int32_t huiyu_net_muse_relay_start(
         DWORD max_conns = 16;
         WinHttpSetOption(r->relay_sess, WINHTTP_OPTION_MAX_CONNS_PER_SERVER, &max_conns, sizeof(max_conns));
         r->relay_conn = WinHttpConnect(r->relay_sess, r->relay_host, r->relay_port, 0);
+    }
+    r->poll_sess = open_winhttp_session(10000, 25000);
+    if (r->poll_sess) {
+        DWORD http2_flag = WINHTTP_PROTOCOL_FLAG_HTTP2;
+        WinHttpSetOption(r->poll_sess, WINHTTP_OPTION_ENABLE_HTTP_PROTOCOL, &http2_flag, sizeof(http2_flag));
+        r->poll_conn = WinHttpConnect(r->poll_sess, r->relay_host, r->relay_port, 0);
     }
     r->local_sess = open_winhttp_session(5000, 60000);
     if (r->local_sess) {
@@ -3008,4 +3029,391 @@ int32_t huiyu_net_current_exe_path(uint8_t *out_utf8, int32_t out_cap) {
     if (n <= 0 || n >= out_cap) return -3;
     out_utf8[n] = '\0';
     return (int32_t)n;
+}
+
+// ---------------------------------------------------------------------------
+// 11. Parallel HTTP/2 Verified Binary Downloader (for huiyu-cli / huiyu-mcp)
+// ---------------------------------------------------------------------------
+
+#define PARALLEL_DL_LANES 4u
+#define PARALLEL_DL_MIN_BYTES (1024u * 1024u)
+#define PARALLEL_DL_MAX_BYTES (32u * 1024u * 1024u)
+
+typedef struct ParallelRangeTask {
+    HINTERNET h_conn;
+    const wchar_t *wpath;
+    const wchar_t *wbase_hdrs;
+    const char *if_range_etag;
+    DWORD req_flags;
+    int32_t connect_ms;
+    int32_t recv_ms;
+    uint8_t *dst;
+    uint64_t offset;
+    uint64_t len;
+    uint64_t total_size;
+    volatile LONG *abort_flag;
+    volatile LONG *fallback_200;
+    uint16_t status;
+    int ok;
+} ParallelRangeTask;
+
+static DWORD WINAPI parallel_range_lane_thread(LPVOID param) {
+    ParallelRangeTask *t = (ParallelRangeTask *)param;
+    t->ok = 0;
+    t->status = 0;
+    if (InterlockedCompareExchange(t->abort_flag, 0, 0) != 0) return 0;
+
+    HINTERNET h_req = WinHttpOpenRequest(
+        t->h_conn, L"GET", t->wpath, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, t->req_flags
+    );
+    if (!h_req) {
+        InterlockedExchange(t->abort_flag, 1);
+        return 0;
+    }
+    WinHttpSetTimeouts(h_req, 0, t->connect_ms > 0 ? t->connect_ms : 10000, 15000, t->recv_ms > 0 ? t->recv_ms : 60000);
+    DWORD redir_policy = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
+    WinHttpSetOption(h_req, WINHTTP_OPTION_REDIRECT_POLICY, &redir_policy, sizeof(redir_policy));
+
+    if (t->wbase_hdrs && t->wbase_hdrs[0] != L'\0') {
+        WinHttpAddRequestHeaders(h_req, t->wbase_hdrs, (DWORD)-1, WINHTTP_ADDREQ_FLAG_ADD | WINHTTP_ADDREQ_FLAG_REPLACE);
+    }
+    char range_hdr[256];
+    if (t->if_range_etag && t->if_range_etag[0] != '\0') {
+        snprintf(range_hdr, sizeof(range_hdr), "Range: bytes=%llu-%llu\r\nIf-Range: \"%s\"\r\n",
+            (unsigned long long)t->offset, (unsigned long long)(t->offset + t->len - 1ULL), t->if_range_etag);
+    } else {
+        snprintf(range_hdr, sizeof(range_hdr), "Range: bytes=%llu-%llu\r\n",
+            (unsigned long long)t->offset, (unsigned long long)(t->offset + t->len - 1ULL));
+    }
+    wchar_t *wrange = utf8_to_wide_alloc(range_hdr, strlen(range_hdr));
+    if (wrange) {
+        WinHttpAddRequestHeaders(h_req, wrange, (DWORD)-1, WINHTTP_ADDREQ_FLAG_ADD | WINHTTP_ADDREQ_FLAG_REPLACE);
+        free(wrange);
+    }
+
+    BOOL sent = WinHttpSendRequest(h_req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0);
+    if (sent) sent = WinHttpReceiveResponse(h_req, NULL);
+    if (!sent) {
+        WinHttpCloseHandle(h_req);
+        InterlockedExchange(t->abort_flag, 1);
+        return 0;
+    }
+
+    DWORD st = 0, st_sz = sizeof(st);
+    WinHttpQueryHeaders(h_req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &st, &st_sz, WINHTTP_NO_HEADER_INDEX);
+    t->status = (uint16_t)st;
+    if (st == 200) {
+        // Server does not support 206 Partial Content; signal clean single-stream fallback
+        InterlockedExchange(t->fallback_200, 1);
+        InterlockedExchange(t->abort_flag, 1);
+        WinHttpCloseHandle(h_req);
+        return 0;
+    }
+    if (st != 206) {
+        WinHttpCloseHandle(h_req);
+        InterlockedExchange(t->abort_flag, 1);
+        return 0;
+    }
+
+    uint64_t got_total = 0;
+    while (got_total < t->len) {
+        if (InterlockedCompareExchange(t->abort_flag, 0, 0) != 0) break;
+        DWORD want = (DWORD)((t->len - got_total) > 262144ULL ? 262144ULL : (t->len - got_total));
+        DWORD got = 0;
+        if (!WinHttpReadData(h_req, t->dst + got_total, want, &got)) {
+            InterlockedExchange(t->abort_flag, 1);
+            break;
+        }
+        if (got == 0) break;
+        got_total += (uint64_t)got;
+    }
+    WinHttpCloseHandle(h_req);
+    if (got_total == t->len && InterlockedCompareExchange(t->abort_flag, 0, 0) == 0) {
+        t->ok = 1;
+    } else {
+        InterlockedExchange(t->abort_flag, 1);
+    }
+    return 0;
+}
+
+static int write_file_atomic_utf8(const char *out_path_utf8, const uint8_t *data, size_t len) {
+    wchar_t *wdst = utf8_to_wide_alloc(out_path_utf8, strlen(out_path_utf8));
+    if (!wdst) return -1;
+    // Create parent directory if missing (best-effort single level)
+    wchar_t *last_sep = wcsrchr(wdst, L'\\');
+    wchar_t *last_slash = wcsrchr(wdst, L'/');
+    if (last_slash && (!last_sep || last_slash > last_sep)) last_sep = last_slash;
+    if (last_sep && last_sep > wdst) {
+        wchar_t saved = *last_sep;
+        *last_sep = L'\0';
+        CreateDirectoryW(wdst, NULL);
+        *last_sep = saved;
+    }
+
+    size_t tmp_cap = wcslen(wdst) + 64;
+    wchar_t *wtmp = (wchar_t *)malloc(tmp_cap * sizeof(wchar_t));
+    if (!wtmp) { free(wdst); return -2; }
+    swprintf(wtmp, tmp_cap, L"%ls.%lu.%llu.tmp", wdst, (unsigned long)GetCurrentProcessId(), (unsigned long long)GetTickCount64());
+
+    HANDLE hf = CreateFileW(wtmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (hf == INVALID_HANDLE_VALUE) {
+        free(wtmp); free(wdst);
+        return -3;
+    }
+    size_t written_total = 0;
+    int w_ok = 1;
+    while (written_total < len) {
+        DWORD chunk = (DWORD)((len - written_total) > (4u * 1024u * 1024u) ? (4u * 1024u * 1024u) : (len - written_total));
+        DWORD wrote = 0;
+        if (!WriteFile(hf, data + written_total, chunk, &wrote, NULL) || wrote == 0) {
+            w_ok = 0;
+            break;
+        }
+        written_total += (size_t)wrote;
+    }
+    CloseHandle(hf);
+    if (!w_ok) {
+        DeleteFileW(wtmp);
+        free(wtmp); free(wdst);
+        return -4;
+    }
+    if (!MoveFileExW(wtmp, wdst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+        DeleteFileW(wtmp);
+        free(wtmp); free(wdst);
+        return -5;
+    }
+    free(wtmp);
+    free(wdst);
+    return 0;
+}
+
+// High-speed WinHTTP HTTP/2 verified binary downloader with automatic 4-way parallel Range
+// acceleration (>= 1 MiB) and hardware CNG SHA-256 + PNG magic verification + atomic file write.
+// `flags`: bit 0 = is_https, bit 1 = require_png, bit 2 = single_conn.
+// `out_meta2`: [0] = http_status, [1] = downloaded_bytes.
+int32_t huiyu_net_http_download_verified(
+    const uint8_t *host_ptr, int32_t host_len,
+    uint16_t port,
+    const uint8_t *path_ptr, int32_t path_len,
+    const uint8_t *hdrs_ptr, int32_t hdrs_len,
+    const uint8_t *out_path_ptr, int32_t out_path_len,
+    const uint8_t *exp_sha_ptr, int32_t exp_sha_len,
+    uint64_t expected_bytes,
+    int32_t timeout_ms,
+    uint32_t flags,
+    uint64_t *out_meta2,
+    uint8_t *out_sha64
+) {
+    if (!host_ptr || host_len <= 0 || !path_ptr || path_len <= 0 || !out_path_ptr || out_path_len <= 0 || !out_meta2 || !out_sha64) {
+        return -1;
+    }
+    out_meta2[0] = 0;
+    out_meta2[1] = 0;
+    memset(out_sha64, 0, 64);
+
+    if (expected_bytes > PARALLEL_DL_MAX_BYTES) return -2;
+
+    int is_https = (flags & 1u) != 0;
+    int require_png = (flags & 2u) != 0;
+    int single_conn = (flags & 4u) != 0;
+
+    wchar_t *whost = utf8_to_wide_alloc((const char *)host_ptr, (size_t)host_len);
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    wchar_t *whdrs = (hdrs_ptr && hdrs_len > 0) ? utf8_to_wide_alloc((const char *)hdrs_ptr, (size_t)hdrs_len) : NULL;
+    char *out_path = (char *)malloc((size_t)out_path_len + 1);
+    if (!whost || !wpath || !out_path) {
+        free(whost); free(wpath); free(whdrs); free(out_path);
+        return -3;
+    }
+    memcpy(out_path, out_path_ptr, (size_t)out_path_len);
+    out_path[out_path_len] = '\0';
+
+    char exp_sha[65];
+    exp_sha[0] = '\0';
+    if (exp_sha_ptr && exp_sha_len == 64) {
+        memcpy(exp_sha, exp_sha_ptr, 64);
+        exp_sha[64] = '\0';
+    }
+
+    int eff_timeout = timeout_ms > 0 ? timeout_ms : 60000;
+    HINTERNET h_sess = open_winhttp_session(10000, eff_timeout);
+    if (!h_sess) {
+        free(whost); free(wpath); free(whdrs); free(out_path);
+        return -4;
+    }
+    DWORD http2_flag = WINHTTP_PROTOCOL_FLAG_HTTP2;
+    WinHttpSetOption(h_sess, WINHTTP_OPTION_ENABLE_HTTP_PROTOCOL, &http2_flag, sizeof(http2_flag));
+    DWORD max_conns = 8;
+    WinHttpSetOption(h_sess, WINHTTP_OPTION_MAX_CONNS_PER_SERVER, &max_conns, sizeof(max_conns));
+    HINTERNET h_conn = WinHttpConnect(h_sess, whost, port, 0);
+    if (!h_conn) {
+        WinHttpCloseHandle(h_sess);
+        free(whost); free(wpath); free(whdrs); free(out_path);
+        return -5;
+    }
+
+    DWORD req_flags = is_https ? WINHTTP_FLAG_SECURE : 0;
+    uint8_t *buf = NULL;
+    size_t got_len = 0;
+    uint16_t final_status = 0;
+    int downloaded = 0;
+
+    // Fast path: 4-way parallel HTTP/2 Range download when expected_bytes >= 1 MiB
+    if (!single_conn && expected_bytes >= PARALLEL_DL_MIN_BYTES) {
+        buf = (uint8_t *)malloc((size_t)expected_bytes);
+        if (buf) {
+            ParallelRangeTask tasks[PARALLEL_DL_LANES];
+            HANDLE ths[PARALLEL_DL_LANES];
+            volatile LONG abort_flag = 0;
+            volatile LONG fallback_200 = 0;
+            uint64_t step = (expected_bytes + PARALLEL_DL_LANES - 1ULL) / PARALLEL_DL_LANES;
+            DWORD n_lanes = 0;
+            for (DWORD i = 0; i < PARALLEL_DL_LANES; ++i) {
+                uint64_t off = (uint64_t)i * step;
+                if (off >= expected_bytes) break;
+                uint64_t len = expected_bytes - off;
+                if (len > step) len = step;
+                memset(&tasks[n_lanes], 0, sizeof(tasks[n_lanes]));
+                tasks[n_lanes].h_conn = h_conn;
+                tasks[n_lanes].wpath = wpath;
+                tasks[n_lanes].wbase_hdrs = whdrs;
+                tasks[n_lanes].if_range_etag = exp_sha[0] ? exp_sha : NULL;
+                tasks[n_lanes].req_flags = req_flags;
+                tasks[n_lanes].connect_ms = 10000;
+                tasks[n_lanes].recv_ms = eff_timeout;
+                tasks[n_lanes].dst = buf + off;
+                tasks[n_lanes].offset = off;
+                tasks[n_lanes].len = len;
+                tasks[n_lanes].total_size = expected_bytes;
+                tasks[n_lanes].abort_flag = &abort_flag;
+                tasks[n_lanes].fallback_200 = &fallback_200;
+                ths[n_lanes] = CreateThread(NULL, 0, parallel_range_lane_thread, &tasks[n_lanes], 0, NULL);
+                if (!ths[n_lanes]) {
+                    parallel_range_lane_thread(&tasks[n_lanes]);
+                }
+                n_lanes++;
+            }
+            int all_ok = (n_lanes > 0) ? 1 : 0;
+            for (DWORD i = 0; i < n_lanes; ++i) {
+                if (ths[i]) {
+                    WaitForSingleObject(ths[i], (DWORD)(eff_timeout + 5000));
+                    CloseHandle(ths[i]);
+                }
+                if (!tasks[i].ok) all_ok = 0;
+                if (tasks[i].status != 0 && final_status == 0) final_status = tasks[i].status;
+            }
+            if (all_ok) {
+                downloaded = 1;
+                got_len = (size_t)expected_bytes;
+                final_status = 200;
+            } else {
+                free(buf);
+                buf = NULL;
+                if (!fallback_200 && final_status >= 400 && final_status < 500) {
+                    // Hard client error (401/403/404/410) — don't retry single-stream
+                    out_meta2[0] = final_status;
+                    WinHttpCloseHandle(h_conn);
+                    WinHttpCloseHandle(h_sess);
+                    free(whost); free(wpath); free(whdrs); free(out_path);
+                    return -10;
+                }
+            }
+        }
+    }
+
+    // Single-stream wire-speed HTTP/2 fallback (or small < 1 MiB files): 256 KiB reads, zero Sleep()
+    if (!downloaded) {
+        HINTERNET h_req = WinHttpOpenRequest(h_conn, L"GET", wpath, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, req_flags);
+        if (h_req) {
+            WinHttpSetTimeouts(h_req, 0, 10000, 15000, eff_timeout);
+            DWORD redir_policy = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
+            WinHttpSetOption(h_req, WINHTTP_OPTION_REDIRECT_POLICY, &redir_policy, sizeof(redir_policy));
+            if (whdrs && whdrs[0] != L'\0') {
+                WinHttpAddRequestHeaders(h_req, whdrs, (DWORD)-1, WINHTTP_ADDREQ_FLAG_ADD | WINHTTP_ADDREQ_FLAG_REPLACE);
+            }
+            BOOL ok = WinHttpSendRequest(h_req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0);
+            if (ok) ok = WinHttpReceiveResponse(h_req, NULL);
+            if (ok) {
+                DWORD st = 0, st_sz = sizeof(st);
+                WinHttpQueryHeaders(h_req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &st, &st_sz, WINHTTP_NO_HEADER_INDEX);
+                final_status = (uint16_t)st;
+                if (st == 200) {
+                    size_t cap = expected_bytes > 0 ? (size_t)expected_bytes : (256u * 1024u);
+                    buf = (uint8_t *)malloc(cap);
+                    if (buf) {
+                        int read_ok = 1;
+                        for (;;) {
+                            if (got_len + 262144u > cap) {
+                                size_t ncap = cap * 2;
+                                if (ncap < got_len + 262144u) ncap = got_len + 262144u;
+                                if (ncap > PARALLEL_DL_MAX_BYTES) ncap = PARALLEL_DL_MAX_BYTES;
+                                if (ncap <= got_len) { read_ok = 0; break; }
+                                uint8_t *nbuf = (uint8_t *)realloc(buf, ncap);
+                                if (!nbuf) { read_ok = 0; break; }
+                                buf = nbuf;
+                                cap = ncap;
+                            }
+                            DWORD want = (DWORD)((cap - got_len) > 262144u ? 262144u : (cap - got_len));
+                            DWORD got = 0;
+                            if (!WinHttpReadData(h_req, buf + got_len, want, &got)) { read_ok = 0; break; }
+                            if (got == 0) break;
+                            got_len += (size_t)got;
+                        }
+                        if (read_ok && got_len > 0) {
+                            downloaded = 1;
+                        } else {
+                            free(buf);
+                            buf = NULL;
+                        }
+                    }
+                }
+            }
+            WinHttpCloseHandle(h_req);
+        }
+    }
+
+    WinHttpCloseHandle(h_conn);
+    WinHttpCloseHandle(h_sess);
+    free(whost); free(wpath); free(whdrs);
+
+    out_meta2[0] = final_status;
+    if (!downloaded || !buf || got_len == 0) {
+        free(buf);
+        free(out_path);
+        return -11;
+    }
+    if (expected_bytes > 0 && got_len != (size_t)expected_bytes) {
+        free(buf);
+        free(out_path);
+        return -12;
+    }
+    if (require_png) {
+        static const uint8_t kPngSig[8] = { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
+        if (got_len < 8 || memcmp(buf, kPngSig, 8) != 0) {
+            free(buf);
+            free(out_path);
+            return -13;
+        }
+    }
+
+    uint8_t sha_hex[65];
+    memset(sha_hex, 0, sizeof(sha_hex));
+    if (huiyu_net_sha256_bytes(buf, (uint64_t)got_len, sha_hex) != 0) {
+        free(buf);
+        free(out_path);
+        return -14;
+    }
+    if (exp_sha[0] != '\0' && memcmp(sha_hex, exp_sha, 64) != 0) {
+        free(buf);
+        free(out_path);
+        return -15;
+    }
+    memcpy(out_sha64, sha_hex, 64);
+    out_meta2[1] = (uint64_t)got_len;
+
+    int wrc = write_file_atomic_utf8(out_path, buf, got_len);
+    free(buf);
+    free(out_path);
+    if (wrc != 0) return -16;
+    return 0;
 }

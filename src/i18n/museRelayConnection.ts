@@ -11,6 +11,8 @@ const messages = {
   hide: "隐藏密钥",
   show: "显示密钥",
   copyToken: "复制 X-Token",
+  copyMcpConfig: "复制 MCP 配置",
+  copyCliConnect: "复制 CLI 连接命令",
   checking: "检查中…",
   check: "检查中转状态",
   capacity: "暂存容量",

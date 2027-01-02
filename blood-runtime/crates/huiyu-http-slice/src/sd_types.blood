@@ -325,6 +325,7 @@ priv linear struct SdRenderStore {
     pub last_run_ms: Option<u64>
     pub finished: Map<str, SdJobWire>
     pub images: Map<str, Vec<u8>>
+    pub image_meta: Map<str, (u64, str)>
     pub previews: Map<str, Vec<u8>>
     pub preview_jpegs: Map<str, (str, Vec<u8>)>
     pub image_order: Vec<str>
@@ -502,7 +503,7 @@ priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.Gp
         cond_cache: _, cond_cache_hits: _, cond_prewarms: _,
         upscaler, loaded_upscaler_path: _,
         active, active_dgl, active_pixel_up, pending_queue: _, queue_paused: _, sd_cpp_loads: _, last_wait_ms: _, last_run_ms: _,
-        finished: _, images: _, previews: _, preview_jpegs: _, image_order: _, next_seq: _,
+        finished: _, images: _, image_meta: _, previews: _, preview_jpegs: _, image_order: _, next_seq: _,
         last_used_ns: _, last_pressure_check_ns: _, resident_reclaimable_bytes: _, resident_idle_ttl_ns: _,
     } = store
     match active_pixel_up {
@@ -569,6 +570,7 @@ priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>>
         last_run_ms: .None,
         finished: Map.new<str, SdJobWire>(),
         images: Map.new<str, Vec<u8>>(),
+        image_meta: Map.new<str, (u64, str)>(),
         previews: Map.new<str, Vec<u8>>(),
         preview_jpegs: Map.new<str, (str, Vec<u8>)>(),
         image_order: Vec.new<str>(),
@@ -648,10 +650,11 @@ priv fn put_active(mut slot: Option<ActiveSdJob>, move a: ActiveSdJob) needs { h
     }
 }
 
-priv fn cache_png_lru(mut st: SdRenderStore, job_id: str, move png: Vec<u8>) {
+priv fn cache_png_lru(mut st: SdRenderStore, job_id: str, move png: Vec<u8>, sha256: str) {
     if st.image_order.len() >= MAX_CACHED_PNGS {
         let oldest = st.image_order[0].clone()
         let _ = st.images.remove(oldest)
+        let _ = st.image_meta.remove(oldest)
         let _ = st.previews.remove(oldest)
         let _ = st.preview_jpegs.remove(oldest)
         let kept = Vec.with_capacity<str>(MAX_CACHED_PNGS)
@@ -660,6 +663,8 @@ priv fn cache_png_lru(mut st: SdRenderStore, job_id: str, move png: Vec<u8>) {
         }
         st.image_order = kept
     }
+    let sz = png.len()
     st.image_order.push(job_id.clone())
+    st.image_meta.insert(job_id.clone(), (sz, sha256.clone()))
     st.images.insert(job_id.clone(), move png)
 }

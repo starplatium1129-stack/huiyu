@@ -61,6 +61,19 @@ pub extern service NetNative {
     fn muse_relay_notify_finished(handle: u64) = "huiyu_net_muse_relay_notify_finished"
     fn muse_relay_stop(handle: u64) = "huiyu_net_muse_relay_stop"
     fn current_exe_path(@ptr mut out_utf8: [u8], out_cap: i32) -> i32 = "huiyu_net_current_exe_path"
+    fn http_download_verified(
+        @ptr host_ptr: [u8], host_len: i32,
+        port: u16,
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr hdrs_ptr: [u8], hdrs_len: i32,
+        @ptr out_path_ptr: [u8], out_path_len: i32,
+        @ptr exp_sha_ptr: [u8], exp_sha_len: i32,
+        expected_bytes: u64,
+        timeout_ms: i32,
+        flags: u32,
+        @ptr mut out_meta2: [u64],
+        @ptr mut out_sha64: [u8],
+    ) -> i32 = "huiyu_net_http_download_verified"
     fn blake2b512(@ptr data: [u8], len: u64, @ptr mut out64: [u8]) -> i32 = "huiyu_net_blake2b512"
     fn ed25519_verify(@ptr sig64: [u8], @ptr msg: [u8], msg_len: u64, @ptr pk32: [u8]) -> i32 = "huiyu_net_ed25519_verify"
     fn ed25519_sign_seed(@ptr seed32: [u8], @ptr msg: [u8], msg_len: u64, @ptr mut out_pk32: [u8], @ptr mut out_sig64: [u8]) -> i32 = "huiyu_net_ed25519_sign_seed"
@@ -636,6 +649,19 @@ pub fn DownloadJob.close(move j: DownloadJob) needs { NetNative } {
 
 /// Safe, FFI-encapsulated Blood service boundary for outbound WinHTTP TLS, CNG SHA-256,
 /// streaming OpenAI Responses SSE decoding, and async verified file downloads.
+@derive(Eq, Show)
+pub struct VerifiedDownloadRequest {
+    pub url: str
+    pub headers: str = ""
+    pub out_path: str
+    pub expected_sha256: str = ""
+    pub expected_bytes: u64 = 0u64
+    pub timeout_ms: i32 = 90000i32
+    pub allow_loopback_http: bool = false
+    pub require_png: bool = false
+    pub single_conn: bool = false
+}
+
 pub service NetRuntime {
     fn sha256_hex(data: [u8]) -> str fails { NetError }
     fn verify_minisign(pubkey_b64: str, minisig_text: str, payload: [u8]) -> MinisignVerified fails { NetError }
@@ -669,6 +695,7 @@ pub service NetRuntime {
     fn muse_relay_notify_finished(handle: u64)
     fn muse_relay_stop(handle: u64)
     fn current_exe_path() -> Option<str>
+    fn http_download_verified(req: VerifiedDownloadRequest) -> (u16, u64, str) fails { NetError }
 }
 
 priv fn process_sse_line(
@@ -1209,5 +1236,57 @@ pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
         } catch {
             std.Malformed { .. } => .None
         }
+    }
+
+    fn http_download_verified(req: VerifiedDownloadRequest) -> (u16, u64, str) fails { NetError } {
+        let parsed = parse_outbound_url(req.url, req.allow_loopback_http)?
+        verify_dns_public_if_remote(parsed)?
+        validate_sha256_hex_opt(req.expected_sha256)?
+        let host_b = std.bytes.of_str(parsed.host)
+        let path_b = std.bytes.of_str(parsed.path_and_query)
+        let hdr_b = std.bytes.of_str(req.headers)
+        let out_b = std.bytes.of_str(req.out_path)
+        let sha_b = std.bytes.of_str(req.expected_sha256)
+        let dummy: [u8; 1] = [0u8]
+        let flags: u32 = (if parsed.is_https { 1u32 } else { 0u32 })
+            | (if req.require_png { 2u32 } else { 0u32 })
+            | (if req.single_conn { 4u32 } else { 0u32 })
+        let out_m: [u64; 2] = [0u64; 2]
+        let out_sha: [u8; 64] = [0u8; 64]
+        let rc = NetNative.http_download_verified(
+            host_b.view_of(), host_b.len().to_i32(),
+            parsed.port,
+            path_b.view_of(), path_b.len().to_i32(),
+            if hdr_b.len() > 0u64 { hdr_b.view_of() } else { dummy[0u64..1u64] }, hdr_b.len().to_i32(),
+            out_b.view_of(), out_b.len().to_i32(),
+            if sha_b.len() > 0u64 { sha_b.view_of() } else { dummy[0u64..1u64] }, sha_b.len().to_i32(),
+            req.expected_bytes,
+            req.timeout_ms,
+            flags,
+            mut out_m,
+            mut out_sha,
+        )
+        let http_st = out_m[0u64].to_u16()
+        if rc != 0i32 {
+            if rc == -12i32 {
+                fail NetError.upstream("RESULT_SIZE_MISMATCH", "原图大小与回执不一致 (http=${http_st})")
+            }
+            if rc == -13i32 {
+                fail NetError.upstream("RESULT_NOT_PNG", "下载内容不是有效 PNG 文件")
+            }
+            if rc == -15i32 {
+                fail NetError.upstream("RESULT_SHA256_MISMATCH", "原图 SHA-256 校验不匹配")
+            }
+            if rc == -16i32 {
+                fail NetError.upstream("FILE_WRITE_FAILED", "原子写入目标文件失败：${req.out_path}")
+            }
+            fail NetError.upstream("DOWNLOAD_FAILED", "下载原图失败 (http=${http_st}, rc=${rc})")
+        }
+        let sha_str = try {
+            std.text.from_utf8_slice(out_sha)?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("SHA_UTF8_ERROR", "SHA-256 输出异常")
+        }
+        (http_st, out_m[1u64], sha_str)
     }
 }

@@ -109,11 +109,22 @@ priv fn rem_compile_cast_prompt(body_str: str) -> (str, Vec<str>) needs { Catalo
     }
     let ref_kind = (extract_json_str_field(body_str, "kind") ?? "").trim()
     let ref_id = (extract_json_str_field(body_str, "id") ?? extract_json_str_field(body_str, "sceneId") ?? "").trim()
-    if !ref_id.is_empty() && (ref_kind == "scene" || ref_kind == "blueprint" || ref_kind == "outfit" || !extract_json_str_field(body_str, "sceneId").is_none()) {
-        let eff_kind = if ref_kind == "blueprint" || ref_kind == "outfit" { ref_kind } else { "scene" }
-        if rem_catalog_prompt_snippet(eff_kind, ref_id) is .Some((lbl, pr)) {
-            parts.push(pr)
-            resolved.push("${eff_kind}:${ref_id}:${lbl}")
+    if !ref_id.is_empty() {
+        if ref_kind == "scene" || ref_kind == "blueprint" || ref_kind == "outfit" || ref_kind == "character" {
+            if rem_catalog_prompt_snippet(ref_kind, ref_id) is .Some((lbl, pr)) {
+                parts.push(pr)
+                resolved.push("${ref_kind}:${ref_id}:${lbl}")
+            }
+        } else {
+            // Auto-resolve `id` across scene -> blueprint -> outfit -> character when `kind` is omitted
+            let probe_kinds: [str; 4] = ["scene", "blueprint", "outfit", "character"]
+            for ki in 0u64..4u64 {
+                if rem_catalog_prompt_snippet(probe_kinds[ki], ref_id) is .Some((lbl, pr)) {
+                    parts.push(pr)
+                    resolved.push("${probe_kinds[ki]}:${ref_id}:${lbl}")
+                    break
+                }
+            }
         }
     }
 
@@ -483,12 +494,193 @@ priv fn rem_lookup_model_spec_compat(raw_model_id: str) -> Option<huiyu_contract
     .None
 }
 
+/// Resolves an uploaded input image filename (`muse-inputs` / `uploads` / `media`) to its local absolute path.
+priv fn rem_resolve_input_image_path(name: str) -> Option<str> needs { WorkspaceEnv, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore } {
+    let clean = name.trim()
+    if clean.is_empty() || clean.contains("..") || clean.contains("/") || clean.contains("\\") {
+        return .None
+    }
+    let cfg = WorkspaceEnv.config()
+    let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+    let p_muse = std.path.join(std.path.join(base, "muse-inputs"), clean)
+    if dc_file_exists(p_muse) { return .Some(p_muse) }
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    if !ws_root.is_empty() {
+        if resolve_uploaded_image_path(ws_root, clean) is .Some(p) {
+            return .Some(p)
+        }
+        let p_ws_muse = std.path.join(std.path.join(ws_root, "muse-inputs"), clean)
+        if dc_file_exists(p_ws_muse) { return .Some(p_ws_muse) }
+    }
+    .None
+}
+
+priv struct SdResultMetaLookup {
+    pub sd_jid: str
+    pub ws_root: str
+    pub route_family: str
+    pub req_key: str
+    pub now_ms: i64
+}
+
+/// Ensures a completed SD image is archived to `direct_outputs/{sd_job_id}.png` (once) and returns `(bytes, sha256)`
+/// using O(1) `SdRenderService.get_image_meta` without cloning or re-hashing on subsequent polls.
+priv fn rem_resolve_sd_result_meta(q: SdResultMetaLookup) -> Option<(u64, str)> needs { std.sys.Fs, huiyu_net_ffi.NetRuntime, SdRenderService } {
+    if SdRenderService.get_image_meta(q.sd_jid) is .Some((sz, sha)) {
+        if sz > 0u64 && !sha.is_empty() {
+            // Persist once to disk archive so LRU eviction (8 images) or restart never loses remote originals
+            if !q.ws_root.is_empty() {
+                let out_path = direct_output_disk_path(q.ws_root, q.sd_jid, false)
+                if !dc_file_exists(out_path) {
+                    if SdRenderService.get_image(q.sd_jid) is .Some(png) {
+                        save_direct_output_disk(q.ws_root, q.sd_jid, false, png)
+                        save_direct_job_disk(q.ws_root, DirectJobDisk {
+                            job_id: q.sd_jid.clone(),
+                            route_family: q.route_family.clone(),
+                            canonical_family: direct_route_to_canonical_family(q.route_family),
+                            request_key: q.req_key.clone(),
+                            epoch: "",
+                            settled: true,
+                            final_job_json: "",
+                            result_sha256: sha.clone(),
+                            result_bytes: sz,
+                            updated_at: q.now_ms,
+                        })
+                    }
+                }
+            }
+            return .Some((sz, sha))
+        }
+    }
+    if !q.ws_root.is_empty() {
+        let out_path = direct_output_disk_path(q.ws_root, q.sd_jid, false)
+        if dc_file_exists(out_path) {
+            if load_direct_job_disk(q.ws_root, q.sd_jid) is .Some(dj) {
+                if dj.result_bytes > 0u64 && !dj.result_sha256.is_empty() {
+                    return .Some((dj.result_bytes, dj.result_sha256))
+                }
+            }
+            let disk_sha_opt: Option<(str, u64)> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_file(out_path)?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+            if disk_sha_opt is .Some((d_sha, d_sz)) {
+                if d_sz > 0u64 && !d_sha.is_empty() {
+                    return .Some((d_sz, d_sha))
+                }
+            }
+        }
+    }
+    .None
+}
+
+/// Appends optional `loraId` / `styleLoraId` inline LoRA tags onto compiled prompt when not already present.
+priv fn rem_append_requested_loras(base_prompt: str, body_str: str) -> str {
+    let out = base_prompt.clone()
+    let lora_id = (extract_json_str_field(body_str, "loraId") ?? "").trim()
+    if !lora_id.is_empty() && !out.contains("<lora:${lora_id}:") {
+        let lstr = extract_json_f64_or(body_str, "loraStrength", 0.8f64)
+        out = if out.is_empty() { "<lora:${lora_id}:${lstr}>" } else { "${out}, <lora:${lora_id}:${lstr}>" }
+    }
+    let style_id = (extract_json_str_field(body_str, "styleLoraId") ?? "").trim()
+    if !style_id.is_empty() && !out.contains("<lora:${style_id}:") {
+        let sstr = extract_json_f64_or(body_str, "styleLoraStrength", 0.7f64)
+        out = if out.is_empty() { "<lora:${style_id}:${sstr}>" } else { "${out}, <lora:${style_id}:${sstr}>" }
+    }
+    out
+}
+
+/// Builds and submits a single `SdGenerateRequest` from a Muse job or batch-item JSON payload.
+/// Defaults Anima `teaCache` to `true` (`0.10`, bit-exact `max_diff=0`, ~40% faster) unless explicitly disabled.
+priv fn rem_submit_sd_from_body(
+    spec: huiyu_contracts.ImageModelSpec,
+    body_str: str,
+    compiled_prompt: str,
+) -> Result<SdGenerateAcceptedResponse, (u16, str)> needs { WorkspaceEnv, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService } {
+    let prompt_with_loras = rem_append_requested_loras(compiled_prompt, body_str)
+    let w = (extract_json_u64_field(body_str, "width") ?? 832u64).to_i32()
+    let h = (extract_json_u64_field(body_str, "height") ?? 1216u64).to_i32()
+    let steps = (extract_json_u64_field(body_str, "steps") ?? spec.steps).to_i32()
+    let cfg_val = extract_json_f64_or(body_str, "cfg", spec.cfg)
+    let upscaler = (extract_json_str_field(body_str, "hiresUpscaler") ?? extract_json_str_field(body_str, "upscaler") ?? extract_json_str_field(body_str, "upscale") ?? "").trim()
+    let low_up = huiyu_workspace_core.ascii_to_lower(upscaler)
+    let want_hires = (huiyu_workspace_core.extract_bool_field(body_str, "hiresFix") ?? false)
+        || (!low_up.is_empty() && low_up != "off" && low_up != "none")
+    let eff_up = if low_up == "ultrasharp" || low_up == "4x-ultrasharp" {
+        "4x-UltraSharp"
+    } else if low_up == "kandinsky" || low_up == "kandinsky-imagesr-2b" {
+        "kandinsky-imagesr-2b"
+    } else if low_up == "animesharpv2" || low_up == "2x-animesharpv2_mosr_sharp" {
+        "2x-AnimeSharpV2_MoSR_Sharp"
+    } else if low_up == "nomos2" || low_up == "4xnomos2_hq_mosr" {
+        "4xNomos2_hq_mosr"
+    } else if !upscaler.is_empty() && low_up != "off" && low_up != "none" {
+        upscaler.clone()
+    } else {
+        "Auto"
+    }
+    let h_scale = extract_json_f64_or(body_str, "hiresScale", 1.5f64)
+    let h_denoise = extract_json_f64_or(body_str, "hiresDenoise", 0.8f64)
+    let h_steps = (extract_json_u64_field(body_str, "hiresSteps") ?? 0u64).to_i32()
+    let h_cfg = extract_json_f64_or(body_str, "hiresCfg", 0.0f64)
+    let default_tc = spec.family == "anima"
+    let want_tc = huiyu_workspace_core.extract_bool_field(body_str, "teaCache") ?? default_tc
+    let tc_thresh = extract_json_f64_or(body_str, "teaCacheThresh", 0.10f64)
+    let neg = extract_json_str_field(body_str, "negativePrompt") ?? extract_json_str_field(body_str, "negative") ?? ""
+    let init_name = (extract_json_str_field(body_str, "initImage") ?? "").trim()
+    let init_path: Option<str> = if !init_name.is_empty() { rem_resolve_input_image_path(init_name) } else { .None }
+    let mask_name = (extract_json_str_field(body_str, "maskImage") ?? "").trim()
+    let mask_path: Option<str> = if !mask_name.is_empty() { rem_resolve_input_image_path(mask_name) } else { .None }
+    let denoise = extract_json_f64_or(body_str, "denoisingStrength", 0.75f64)
+    let mask_prompt = (extract_json_str_field(body_str, "maskPrompt") ?? "").trim()
+    let mask_thresh = extract_json_f64_or(body_str, "maskThreshold", 0.45f64)
+    let mask_grow = (extract_json_u64_field(body_str, "growMaskBy") ?? 8u64).to_u32()
+    let moss_sampler = (extract_json_str_field(body_str, "mossSampler") ?? "euler").trim()
+    let moss_accel = (extract_json_str_field(body_str, "mossAcceleration") ?? (if spec.family == "moss-image" { "spectrum" } else { "off" })).trim()
+    let moss_flex = extract_json_f64_or(body_str, "mossSpectrumFlexWindow", 0.0f64)
+
+    try {
+        let acc = SdRenderService.submit(SdGenerateRequest {
+            model_id: spec.id.clone(),
+            width: w,
+            height: h,
+            steps,
+            cfg: cfg_val,
+            denoising_strength: denoise,
+            seed: extract_json_i64_field(body_str, "seed") ?? -1i64,
+            prompt: prompt_with_loras,
+            negative_prompt: neg,
+            sampler: extract_json_str_field(body_str, "sampler") ?? spec.sampler,
+            scheduler: huiyu_contracts.map_sd_cpp_scheduler(extract_json_str_field(body_str, "scheduler") ?? spec.scheduler),
+            init_image_path: init_path,
+            mask_image_path: mask_path,
+            mask_prompt,
+            mask_grow,
+            mask_threshold: mask_thresh,
+            tea_cache: want_tc,
+            tea_cache_thresh: tc_thresh,
+            hires_fix: want_hires,
+            hires_scale: h_scale,
+            hires_upscaler: eff_up,
+            hires_denoise: h_denoise,
+            hires_steps: h_steps,
+            hires_cfg: h_cfg,
+            moss_sampler,
+            moss_acceleration: moss_accel,
+            moss_spectrum_flex_window: moss_flex,
+        })?
+        .Ok(acc)
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { code, message } => {
+            let st: u16 = if code == 400i32 { 400u16 } else if code == 404i32 { 404u16 } else if code == 429i32 { 429u16 } else if code == 501i32 { 501u16 } else { 503u16 }
+            .Err((st, message))
+        }
+    }
+}
+
 priv fn rem_handle_jobs_create(
     principal: RemoteAuthPrincipal,
     body_str: str,
     now_ms: i64,
     is_muse_prefix: bool,
-) -> http.Response needs { WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.WorkspaceStore, CatalogApi, SdRenderService, ControlLogService } {
+) -> http.Response needs { WorkspaceEnv, std.sys.Fs, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.WorkspaceStore, CatalogApi, SdRenderService, ControlLogService } {
     let req_key = (extract_json_str_field(body_str, "requestKey") ?? extract_json_str_field(body_str, "batchKey") ?? "").trim()
     if !huiyu_contracts.validate_remote_request_key(req_key) {
         return http.Response.error_json(400u16, "INVALID_REQUEST_KEY", "requestKey 必填且须为 1..=128 字符的安全 ASCII 标识")
@@ -506,6 +698,7 @@ priv fn rem_handle_jobs_create(
         .Err(m) => return http.Response.error_json(500u16, "HASH_FAILED", m)
     }
     let principal_id = "remote:${principal.client_id}"
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
     let existing_opt = try {
         huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key(principal_id, req_key)?
     } catch {
@@ -526,6 +719,7 @@ priv fn rem_handle_jobs_create(
         let ex_res_bytes: Option<u64> = .None
         let ex_res_sha: Option<str> = .None
         if ex_sd_id is .Some(jid) {
+            let fam = rem_result_route_family(ex.kind, ex_family, ex_model_id)
             if SdRenderService.get_status(jid) is .Some(wire) {
                 if wire.total_steps > 0u64 {
                     ex_prog = wire.current_step.to_f64() / wire.total_steps.to_f64()
@@ -533,21 +727,19 @@ priv fn rem_handle_jobs_create(
                 if wire.state == "succeeded" || wire.state == "completed" {
                     ex_status = "succeeded"
                     ex_prog = 1.0f64
-                    if SdRenderService.get_image(jid) is .Some(png) {
-                        let sz = png.len()
-                        let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
-                        if sz > 0u64 && sha_opt is .Some(sha) {
-                            ex_res_avail = true
-                            let fam = rem_result_route_family(ex.kind, ex_family, ex_model_id)
-                            ex_res_url = .Some("/api/${fam}/jobs/${jid}/result")
-                            ex_res_bytes = .Some(sz)
-                            ex_res_sha = .Some(sha)
-                        }
-                    }
                 } else if wire.state == "failed" || wire.state == "error" {
                     ex_status = "failed"
                 } else if wire.state == "cancelled" {
                     ex_status = "cancelled"
+                }
+            }
+            if ex_status == "succeeded" {
+                ex_prog = 1.0f64
+                if rem_resolve_sd_result_meta(SdResultMetaLookup { sd_jid: jid.clone(), ws_root: ws_root.clone(), route_family: fam.clone(), req_key: ex.request_key.clone(), now_ms }) is .Some((sz, sha)) {
+                    ex_res_avail = true
+                    ex_res_url = .Some("/api/${fam}/jobs/${jid}/result")
+                    ex_res_bytes = .Some(sz)
+                    ex_res_sha = .Some(sha)
                 }
             }
         }
@@ -580,60 +772,17 @@ priv fn rem_handle_jobs_create(
     let sd_job_id_opt: Option<str> = .None
     let sd_job_id_json = "null"
     let status = "queued"
-    if !dry_submit && !prompt.trim().is_empty() {
-        let w = (extract_json_u64_field(body_str, "width") ?? 832u64).to_i32()
-        let h = (extract_json_u64_field(body_str, "height") ?? 1216u64).to_i32()
-        let steps = (extract_json_u64_field(body_str, "steps") ?? spec.steps).to_i32()
-        let cfg_val = extract_json_f64_or(body_str, "cfg", spec.cfg)
-        let low_up = huiyu_workspace_core.ascii_to_lower(upscaler)
-        let want_hires = (huiyu_workspace_core.extract_bool_field(body_str, "hiresFix") ?? false)
-            || (!low_up.is_empty() && low_up != "off" && low_up != "none")
-        let eff_up = if low_up == "ultrasharp" || low_up == "4x-ultrasharp" {
-            "4x-UltraSharp"
-        } else if low_up == "kandinsky" || low_up == "kandinsky-imagesr-2b" {
-            "kandinsky-imagesr-2b"
-        } else if low_up == "animesharpv2" || low_up == "2x-animesharpv2_mosr_sharp" {
-            "2x-AnimeSharpV2_MoSR_Sharp"
-        } else if !upscaler.is_empty() && low_up != "off" && low_up != "none" {
-            upscaler.clone()
-        } else {
-            "Auto"
+    if !dry_submit {
+        if prompt.trim().is_empty() && (extract_json_str_field(body_str, "initImage") ?? "").trim().is_empty() {
+            return http.Response.error_json(400u16, "EMPTY_PROMPT", "缺少有效提示词、目录 ID 或参考图")
         }
-        let h_scale = extract_json_f64_or(body_str, "hiresScale", 1.5f64)
-        let h_denoise = extract_json_f64_or(body_str, "hiresDenoise", 0.8f64)
-        let h_steps = (extract_json_u64_field(body_str, "hiresSteps") ?? 0u64).to_i32()
-        let h_cfg = extract_json_f64_or(body_str, "hiresCfg", 0.0f64)
-        let want_tc = huiyu_workspace_core.extract_bool_field(body_str, "teaCache") ?? false
-        let tc_thresh = extract_json_f64_or(body_str, "teaCacheThresh", 0.10f64)
-        let sd_jid_opt: Option<str> = try {
-            let acc = SdRenderService.submit(SdGenerateRequest {
-                model_id: spec.id.clone(),
-                width: w,
-                height: h,
-                steps,
-                cfg: cfg_val,
-                seed: extract_json_i64_field(body_str, "seed") ?? -1i64,
-                prompt: prompt.clone(),
-                negative_prompt: extract_json_str_field(body_str, "negativePrompt") ?? "",
-                sampler: extract_json_str_field(body_str, "sampler") ?? spec.sampler,
-                scheduler: huiyu_contracts.map_sd_cpp_scheduler(extract_json_str_field(body_str, "scheduler") ?? spec.scheduler),
-                tea_cache: want_tc,
-                tea_cache_thresh: tc_thresh,
-                hires_fix: want_hires,
-                hires_scale: h_scale,
-                hires_upscaler: eff_up,
-                hires_denoise: h_denoise,
-                hires_steps: h_steps,
-                hires_cfg: h_cfg,
-            })?
-            .Some(acc.job_id)
-        } catch {
-            huiyu_sd_cpp_ffi.SdError { .. } => .None
-        }
-        if sd_jid_opt is .Some(jid) {
-            sd_job_id_opt = .Some(jid.clone())
-            sd_job_id_json = std.json.encode(jid)
-            status = "running"
+        match rem_submit_sd_from_body(spec, body_str, prompt) {
+            .Ok(acc) => {
+                sd_job_id_opt = .Some(acc.job_id.clone())
+                sd_job_id_json = std.json.encode(acc.job_id)
+                status = if acc.state == "queued" { "queued" } else { "running" }
+            }
+            .Err((st, msg)) => return http.Response.error_json(st, "SD_SUBMIT_FAILED", msg)
         }
     }
     let rec_json = "{\"taskId\":${std.json.encode(task_id)},\"requestKey\":${std.json.encode(req_key)},\"clientId\":${std.json.encode(principal.client_id)},\"clientKind\":${std.json.encode(principal.kind)},\"kind\":${std.json.encode(spec.family)},\"modelId\":${std.json.encode(spec.id)},\"family\":${std.json.encode(spec.family)},\"prompt\":${std.json.encode(prompt)},\"castResolved\":${std.json.encode(cast_resolved)},\"sdJobId\":${sd_job_id_json},\"payloadSha256\":${std.json.encode(payload_sha)},\"status\":${std.json.encode(status)},\"createdAt\":${now_ms}}"
@@ -773,7 +922,10 @@ priv fn rem_handle_job_one(
 priv fn rem_handle_job_result(
     principal: RemoteAuthPrincipal,
     key_or_id: str,
-) -> http.Response needs { huiyu_sqlite_ffi.WorkspaceStore, SdRenderService } {
+    query: str,
+    range_hdr: Option<str>,
+    if_range_hdr: Option<str>,
+) -> http.Response needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, SdRenderService } {
     let principal_id = "remote:${principal.client_id}"
     let by_key = try {
         huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key(principal_id, key_or_id)?
@@ -793,13 +945,9 @@ priv fn rem_handle_job_result(
     let .Some(sd_jid) = extract_json_str_field(row.record_json, "sdJobId") else {
         return http.Response.error_json(404u16, "REMOTE_RESULT_NOT_READY", "该远程任务尚未产生图片结果")
     }
-    if SdRenderService.get_image(sd_jid) is .Some(img_bytes) {
-        return http.Response {
-            status: 200u16,
-            content_type: "image/png",
-            headers: "Cache-Control: private, no-store\r\n",
-            body: http.Body.Bytes(move img_bytes),
-        }
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    if SdRenderService.get_image_meta(sd_jid).is_some() || (!ws_root.is_empty() && dc_file_exists(direct_output_disk_path(ws_root, sd_jid, false))) {
+        return serve_sd_image_result(sd_jid, ws_root, query, range_hdr, if_range_hdr)
     }
     if SdRenderService.get_status(sd_jid) is .Some(w) {
         if w.state == "queued" || w.state == "running" {
@@ -807,6 +955,104 @@ priv fn rem_handle_job_result(
         }
     }
     http.Response.error_json(404u16, "REMOTE_RESULT_NOT_READY", "远程任务结果不可用")
+}
+
+/// Direct-mode parity for `GET /api/muse/batches/{key}/original/{index}` (1-based) with `Range` 206 & `?part=N&count=M`.
+priv fn rem_handle_batch_original(
+    principal: RemoteAuthPrincipal,
+    batch_key: str,
+    index_str: str,
+    query: str,
+    range_hdr: Option<str>,
+    if_range_hdr: Option<str>,
+) -> http.Response needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, SdRenderService } {
+    let idx = std.num.parse_u64(index_str) catch { std.Malformed { .. } => 0u64, std.Overflow { .. } => 0u64 }
+    if idx < 1u64 {
+        return http.Response.error_json(400u16, "INVALID_ITEM_INDEX", "图片序号须为 >= 1 的整数")
+    }
+    let principal_id = "remote:${principal.client_id}"
+    let target_key = batch_key.clone()
+    let scoped_id = "${principal.client_id}:${batch_key}"
+    let plan_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(scoped_id)? } catch { e => return ws_db_err_response(e) }
+    if plan_opt is .Some(plan) {
+        if idx > plan.steps.len() {
+            return http.Response.error_json(404u16, "MUSE_ITEM_NOT_FOUND", "此批次没有这张图片")
+        }
+        target_key = plan.steps[idx - 1u64].request_key.clone()
+    } else if idx != 1u64 {
+        return http.Response.error_json(404u16, "MUSE_ITEM_NOT_FOUND", "单图批次仅支持第 1 张")
+    }
+    let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key(principal_id, target_key)? } catch { e => return ws_db_err_response(e) }
+    let .Some(row) = row_opt else {
+        return http.Response.error_json(404u16, "MUSE_BATCH_NOT_FOUND", "找不到远程批次：${batch_key}")
+    }
+    let .Some(sd_jid) = extract_json_str_field(row.record_json, "sdJobId") else {
+        return ws_json_response(202u16, "{\"pending\":true,\"resultAvailable\":false,\"statusPath\":${std.json.encode("/api/muse/batches/${batch_key}")},\"retryAfterSeconds\":2}")
+    }
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    if SdRenderService.get_image_meta(sd_jid).is_some() || (!ws_root.is_empty() && dc_file_exists(direct_output_disk_path(ws_root, sd_jid, false))) {
+        return serve_sd_image_result(sd_jid, ws_root, query, range_hdr, if_range_hdr)
+    }
+    if SdRenderService.get_status(sd_jid) is .Some(w) {
+        if w.state == "failed" || w.state == "error" || w.state == "cancelled" {
+            return http.Response.error_json(409u16, "MUSE_JOB_STOPPED", if !w.error.is_empty() { w.error } else { "出图任务已结束" })
+        }
+    }
+    ws_json_response(202u16, "{\"pending\":true,\"resultAvailable\":false,\"statusPath\":${std.json.encode("/api/muse/batches/${batch_key}")},\"retryAfterSeconds\":2}")
+}
+
+/// SHA-256 reference image deduplication lookup (`POST /api/muse/inputs/lookup`).
+priv fn rem_handle_inputs_lookup(body_str: str) -> http.Response needs { WorkspaceEnv, std.sys.Fs, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.WorkspaceStore } {
+    let doc = try { std.json.Doc.parse(body_str)? } catch { std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_REQUEST", "须提供最多 16 个小写 SHA-256 哈希数组") }
+    let root = doc.root()
+    if !root.is_array() || root.len() > 16u64 {
+        return http.Response.error_json(400u16, "INVALID_REQUEST", "须提供最多 16 个小写 SHA-256 哈希数组")
+    }
+    let wanted: Vec<str> = []
+    for i in 0u64..root.len() {
+        if root.at(i) is .Some(v) {
+            if v.as_str() is .Some(h) {
+                if h.len() == 64u64 { wanted.push(h) }
+            }
+        }
+    }
+    let matched: Map<str, str> = Map.new<str, str>()
+    let cfg = WorkspaceEnv.config()
+    let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    let dirs: [str; 2] = [std.path.join(base, "muse-inputs"), std.path.join(ws_root, "uploads")]
+    if !wanted.is_empty() {
+        for di in 0u64..2u64 {
+            if dirs[di].is_empty() { continue }
+            let entries: Vec<std.sys.DirEntry> = try { std.sys.Fs.list(dirs[di])? } catch { std.sys.IoError { .. } => [] }
+            for ei in 0u64..entries.len() {
+                let name = entries[ei].name
+                if name.ends_with(".png") || name.ends_with(".jpg") || name.ends_with(".jpeg") || name.ends_with(".webp") {
+                    let full = std.path.join(dirs[di], name)
+                    let fsha_opt: Option<(str, u64)> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_file(full)?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                    if fsha_opt is .Some((fsha, _)) {
+                        for wi in 0u64..wanted.len() {
+                            if wanted[wi] == fsha && !matched.contains(fsha) {
+                                matched.insert(fsha.clone(), name.clone())
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let buf = std.bytes.Bytes.with_capacity(256u64)
+    buf.push_str("{\"ok\":true,\"inputs\":{")
+    let emitted: u64 = 0u64
+    for wi in 0u64..wanted.len() {
+        if matched.lookup(wanted[wi]) is .Some(fname) {
+            if emitted > 0u64 { buf.push_byte(',') }
+            buf.push_str("${std.json.encode(wanted[wi])}:${std.json.encode(fname)}")
+            emitted += 1u64
+        }
+    }
+    buf.push_str("}}")
+    ws_json_response(200u16, buf.to_str() ?? "{\"ok\":true,\"inputs\":{}}")
 }
 
 priv fn rem_handle_batch_item(
@@ -850,59 +1096,129 @@ priv fn rem_handle_batches_create(
     principal: RemoteAuthPrincipal,
     body_str: str,
     now_ms: i64,
-) -> http.Response needs { huiyu_sqlite_ffi.WorkspaceStore, ControlLogService } {
-    let batch_key = (extract_json_str_field(body_str, "batchKey") ?? extract_json_str_field(body_str, "id") ?? "").trim()
+) -> http.Response needs { WorkspaceEnv, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, CatalogApi, SdRenderService, ControlLogService } {
+    let batch_key = (extract_json_str_field(body_str, "requestKey") ?? extract_json_str_field(body_str, "batchKey") ?? extract_json_str_field(body_str, "id") ?? "").trim()
     if !huiyu_contracts.validate_remote_request_key(batch_key) {
-        return http.Response.error_json(400u16, "INVALID_BATCH_KEY", "batchKey 必填且须为安全 ASCII 标识")
+        return http.Response.error_json(400u16, "INVALID_BATCH_KEY", "requestKey / batchKey 必填且须为安全 ASCII 标识")
     }
     let scoped_id = "${principal.client_id}:${batch_key}"
     let existing = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(scoped_id)? } catch { e => return ws_db_err_response(e) }
     if existing is .Some(plan) {
-        return ws_json_response(200u16, "{\"ok\":true,\"replayed\":true,\"batchKey\":${std.json.encode(batch_key)},\"batch\":${std.json.encode(plan)}}")
+        return ws_json_response(200u16, rem_format_multi_batch_json(principal, batch_key, plan, true, now_ms))
     }
     let doc = try {
         std.json.Doc.parse(body_str)?
     } catch {
         std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "批量请求 JSON 格式错误")
     }
-    let steps: Vec<huiyu_workspace_core.BatchStepState> = []
-    if doc.root().get("items") is .Some(arr) {
+    let root = doc.root()
+    let item_bodies: Vec<str> = []
+    if root.get("items") is .Some(arr) {
         let n = arr.len()
-        if n == 0u64 || n > 32u64 {
-            return http.Response.error_json(400u16, "INVALID_BATCH_ITEMS", "items 数量须在 1..=32 之间")
+        if n == 0u64 || n > 16u64 {
+            return http.Response.error_json(400u16, "INVALID_BATCH_ITEMS", "items 数量须在 1..=16 之间")
         }
         for i in 0u64..n {
             if arr.at(i) is .Some(item) {
-                let rk = match item.get("requestKey") {
-                    .Some(v) => v.as_str() ?? "${batch_key}-item-${i}"
-                    .None => "${batch_key}-item-${i}"
+                let merged = huiyu_workspace_core.merge_json_objects(body_str, item.encode(), false)
+                item_bodies.push(merged)
+            }
+        }
+    } else if root.get("ids") is .Some(ids_arr) {
+        let n = ids_arr.len()
+        if n == 0u64 || n > 16u64 {
+            return http.Response.error_json(400u16, "INVALID_BATCH_ITEMS", "ids 数量须在 1..=16 之间")
+        }
+        for i in 0u64..n {
+            if ids_arr.at(i) is .Some(v) {
+                let cid = (v.as_str() ?? "").trim()
+                if cid.is_empty() {
+                    return http.Response.error_json(400u16, "INVALID_BATCH_ITEMS", "ids 中包含空 ID")
                 }
-                let item_up = match item.get("upscaler") {
-                    .Some(v) => v.as_str() ?? ""
-                    .None => ""
-                }
-                if !item_up.is_empty() && huiyu_contracts.is_retired_upscaler(item_up) {
-                    return http.Response.error_json(400u16, "RETIRED_UPSCALER", "Remacri 已不再支持，请使用 2x-AnimeSharpV2_MoSR_Sharp、kandinsky-imagesr-2b 或 4x-UltraSharp")
-                }
-                let p_txt = match item.get("prompt") {
-                    .Some(v) => v.as_str() ?? ""
-                    .None => ""
-                }
-                steps.push(huiyu_workspace_core.BatchStepState {
-                    index: i,
-                    request_key: rk,
-                    state: "pending",
-                    input_json: "{\"prompt\":${std.json.encode(p_txt)}}",
-                })
+                let merged = huiyu_workspace_core.merge_json_objects(body_str, "{\"id\":${std.json.encode(cid)}}", false)
+                item_bodies.push(merged)
             }
         }
     } else {
-        return http.Response.error_json(400u16, "INVALID_BATCH_ITEMS", "批量请求缺少 items 数组")
+        return http.Response.error_json(400u16, "INVALID_BATCH_ITEMS", "批量请求缺少 items 或 ids 数组")
     }
+
+    let cfg = WorkspaceEnv.config()
+    let principal_id = "remote:${principal.client_id}"
+    let steps: Vec<huiyu_workspace_core.BatchStepState> = []
+    let dry_submit = huiyu_workspace_core.extract_bool_field(body_str, "queueOnly") ?? false
+
+    for i in 0u64..item_bodies.len() {
+        let ibody = item_bodies[i]
+        let item_up = (extract_json_str_field(ibody, "hiresUpscaler") ?? extract_json_str_field(ibody, "upscaler") ?? extract_json_str_field(ibody, "upscale") ?? "").trim()
+        if !item_up.is_empty() && huiyu_contracts.is_retired_upscaler(item_up) {
+            return http.Response.error_json(400u16, "RETIRED_UPSCALER", "Remacri 已不再支持，请使用 2x-AnimeSharpV2_MoSR_Sharp、kandinsky-imagesr-2b 或 4x-UltraSharp")
+        }
+        let mid = (extract_json_str_field(ibody, "modelId") ?? extract_json_str_field(ibody, "model") ?? "anima-miaomiao-v1.6-sdcpp").trim()
+        let .Some(spec) = rem_lookup_model_spec_compat(mid) else {
+            return http.Response.error_json(400u16, "UNKNOWN_MODEL", "未知模型 ID：${mid}")
+        }
+        let rk = "${batch_key}-item-${i + 1u64}"
+        let (prompt, cast_resolved) = rem_compile_cast_prompt(ibody)
+        let (child_tid, rev) = try {
+            huiyu_sqlite_ffi.WorkspaceStore.next_task_id_and_rev()?
+        } catch {
+            e => return ws_db_err_response(e)
+        }
+        let sd_jid_json = "null"
+        let item_status = "queued"
+        let item_err: Option<str> = .None
+        if !dry_submit {
+            if prompt.trim().is_empty() && (extract_json_str_field(ibody, "initImage") ?? "").trim().is_empty() {
+                item_status = "failed"
+                item_err = .Some("EMPTY_PROMPT")
+            } else {
+                match rem_submit_sd_from_body(spec, ibody, prompt) {
+                    .Ok(acc) => {
+                        sd_jid_json = std.json.encode(acc.job_id)
+                        item_status = if acc.state == "queued" { "queued" } else { "running" }
+                    }
+                    .Err((_, msg)) => {
+                        item_status = "failed"
+                        item_err = .Some(msg)
+                    }
+                }
+            }
+        }
+        let rec_json = "{\"taskId\":${std.json.encode(child_tid)},\"requestKey\":${std.json.encode(rk)},\"batchKey\":${std.json.encode(batch_key)},\"clientId\":${std.json.encode(principal.client_id)},\"clientKind\":${std.json.encode(principal.kind)},\"kind\":${std.json.encode(spec.family)},\"modelId\":${std.json.encode(spec.id)},\"family\":${std.json.encode(spec.family)},\"prompt\":${std.json.encode(prompt)},\"castResolved\":${std.json.encode(cast_resolved)},\"sdJobId\":${sd_jid_json},\"status\":${std.json.encode(item_status)},\"createdAt\":${now_ms}}"
+        try {
+            huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                task_id: child_tid.clone(),
+                principal_id: principal_id.clone(),
+                request_key: rk.clone(),
+                kind: spec.family.clone(),
+                provider: "remote-relay",
+                upstream_settled: item_status == "failed",
+                status: item_status.clone(),
+                recovery_state: "none",
+                runtime_epoch: cfg.runtime_epoch.clone(),
+                revision: rev,
+                created_at: now_ms,
+                updated_at: now_ms,
+                record_json: rec_json,
+            })?
+        } catch {
+            e => return ws_db_err_response(e)
+        }
+        steps.push(huiyu_workspace_core.BatchStepState {
+            index: i,
+            request_key: rk,
+            task_id: .Some(child_tid),
+            state: item_status,
+            input_json: "{\"prompt\":${std.json.encode(prompt)}}",
+            error_code: item_err,
+        })
+    }
+
     let total = steps.len()
     let plan = huiyu_workspace_core.ImageBatchPlan {
         id: scoped_id,
-        principal: "remote:${principal.client_id}",
+        principal: principal_id,
         kind: extract_json_str_field(body_str, "kind") ?? "anima",
         state: "running",
         revision: 1u64,
@@ -916,14 +1232,15 @@ priv fn rem_handle_batches_create(
     } catch {
         e => return ws_db_err_response(e)
     }
-    ControlLogService.push("info", "remote-relay", "Created remote batch ${batch_key} (${total} items, client=${principal.client_id})")
-    ws_json_response(202u16, "{\"ok\":true,\"replayed\":false,\"batchKey\":${std.json.encode(batch_key)},\"batch\":${std.json.encode(plan)}}")
+    ControlLogService.push("info", "remote-relay", "Created & dispatched remote batch ${batch_key} (${total} items, client=${principal.client_id})")
+    ws_json_response(202u16, rem_format_multi_batch_json(principal, batch_key, plan, false, now_ms))
 }
 
-priv fn rem_format_single_task_as_muse_batch(
+priv fn rem_format_task_row_item(
     row: huiyu_sqlite_ffi.WsTaskRow,
     now_ms: i64,
-) -> str needs { huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime } {
+) -> (str, str, str, str) needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime } {
+    // Returns (eff_status, item_json, job_json, sd_id_json)
     let sd_job_opt = extract_json_str_field(row.record_json, "sdJobId")
     let model_id = extract_json_str_field(row.record_json, "modelId") ?? "anima-miaomiao-v1.6-sdcpp"
     let rec_family = extract_json_str_field(row.record_json, "family") ?? row.kind.clone()
@@ -937,7 +1254,9 @@ priv fn rem_format_single_task_as_muse_batch(
     let fin_json = "null"
     let err_json = "null"
     let sd_id_json = match sd_job_opt { .Some(jid) => std.json.encode(jid), .None => "null" }
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
     if sd_job_opt is .Some(jid) {
+        let fam = rem_result_route_family(row.kind, eff_family, model_id)
         if SdRenderService.get_status(jid) is .Some(wire) {
             if wire.total_steps > 0u64 {
                 prog = wire.current_step.to_f64() / wire.total_steps.to_f64()
@@ -946,17 +1265,6 @@ priv fn rem_format_single_task_as_muse_batch(
                 eff_status = "succeeded"
                 prog = 1.0f64
                 fin_json = "${now_ms}"
-                if SdRenderService.get_image(jid) is .Some(png) {
-                    let sz = png.len()
-                    let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
-                    if sz > 0u64 && sha_opt is .Some(sha) {
-                        result_avail = true
-                        let fam = rem_result_route_family(row.kind, eff_family, model_id)
-                        res_url_json = std.json.encode("/api/${fam}/jobs/${jid}/result")
-                        res_bytes_json = "${sz}"
-                        res_sha_json = std.json.encode(sha)
-                    }
-                }
             } else if wire.state == "failed" || wire.state == "error" {
                 eff_status = "failed"
                 fin_json = "${now_ms}"
@@ -964,6 +1272,16 @@ priv fn rem_format_single_task_as_muse_batch(
             } else if wire.state == "cancelled" {
                 eff_status = "cancelled"
                 fin_json = "${now_ms}"
+            }
+        }
+        if eff_status == "succeeded" {
+            prog = 1.0f64
+            if fin_json == "null" { fin_json = "${row.updated_at}" }
+            if rem_resolve_sd_result_meta(SdResultMetaLookup { sd_jid: jid.clone(), ws_root: ws_root.clone(), route_family: fam.clone(), req_key: row.request_key.clone(), now_ms }) is .Some((sz, sha)) {
+                result_avail = true
+                res_url_json = std.json.encode("/api/${fam}/jobs/${jid}/result")
+                res_bytes_json = "${sz}"
+                res_sha_json = std.json.encode(sha)
             }
         }
     }
@@ -978,10 +1296,76 @@ priv fn rem_format_single_task_as_muse_batch(
             let _ = try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(updated)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
         }
     }
-    let st_path = "/api/muse/batches/${row.request_key}"
     let item_json = "{\"requestKey\":${std.json.encode(row.request_key)},\"id\":${sd_id_json},\"status\":${std.json.encode(eff_status)},\"progress\":${prog},\"finishedAt\":${fin_json},\"resultAvailable\":${result_avail},\"resultUrl\":${res_url_json},\"resultBytes\":${res_bytes_json},\"resultSha256\":${res_sha_json},\"error\":${err_json}}"
     let job_json = "{\"id\":${sd_id_json},\"status\":${std.json.encode(eff_status)},\"progress\":${prog},\"finishedAt\":${fin_json},\"resultAvailable\":${result_avail},\"resultUrl\":${res_url_json},\"resultBytes\":${res_bytes_json},\"resultSha256\":${res_sha_json},\"error\":${err_json},\"metadata\":{\"id\":${sd_id_json},\"modelId\":${std.json.encode(model_id)},\"family\":${std.json.encode(eff_family)},\"resultUrl\":${res_url_json}}}"
-    "{\"ok\":true,\"batchKey\":${std.json.encode(row.request_key)},\"statusPath\":${std.json.encode(st_path)},\"status\":${std.json.encode(eff_status)},\"items\":[${item_json}],\"job\":${job_json}}"
+    (eff_status, item_json, job_json, sd_id_json)
+}
+
+priv fn rem_format_multi_batch_json(
+    principal: RemoteAuthPrincipal,
+    batch_key: str,
+    plan: huiyu_workspace_core.ImageBatchPlan,
+    replayed: bool,
+    now_ms: i64,
+) -> str needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime } {
+    let principal_id = "remote:${principal.client_id}"
+    let items_buf = std.bytes.Bytes.with_capacity(512u64)
+    items_buf.push_byte('[')
+    let any_active = false
+    let any_succeeded = false
+    let any_failed = false
+    let all_cancelled = !plan.steps.is_empty()
+    for i in 0u64..plan.steps.len() {
+        if i > 0u64 { items_buf.push_byte(',') }
+        let stp = plan.steps[i]
+        let row_opt: Option<huiyu_sqlite_ffi.WsTaskRow> = try {
+            huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key(principal_id, stp.request_key)?
+        } catch {
+            huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None
+        }
+        match row_opt {
+            .Some(r) => {
+                let (eff_st, item_j, _, _) = rem_format_task_row_item(r, now_ms)
+                items_buf.push_str(item_j)
+                if eff_st == "queued" || eff_st == "running" || eff_st == "waiting" { any_active = true }
+                if eff_st == "succeeded" { any_succeeded = true }
+                if eff_st == "failed" { any_failed = true }
+                if eff_st != "cancelled" { all_cancelled = false }
+            }
+            .None => {
+                let st_s = if plan.state == "cancelled" { "cancelled" } else { stp.state.clone() }
+                let err_j = match stp.error_code { .Some(ec) => std.json.encode(ec), .None => "null" }
+                items_buf.push_str("{\"requestKey\":${std.json.encode(stp.request_key)},\"id\":null,\"status\":${std.json.encode(st_s)},\"progress\":0.0,\"finishedAt\":null,\"resultAvailable\":false,\"resultUrl\":null,\"resultBytes\":null,\"resultSha256\":null,\"error\":${err_j}}")
+                if st_s == "pending" || st_s == "queued" || st_s == "running" { any_active = true }
+                if st_s == "failed" { any_failed = true }
+                if st_s != "cancelled" { all_cancelled = false }
+            }
+        }
+    }
+    items_buf.push_byte(']')
+    let batch_status = if all_cancelled || plan.state == "cancelled" {
+        "cancelled"
+    } else if any_active {
+        "running"
+    } else if any_succeeded {
+        "succeeded"
+    } else if any_failed {
+        "failed"
+    } else {
+        plan.state.clone()
+    }
+    let st_path = "/api/muse/batches/${batch_key}"
+    let items_s = items_buf.to_str() ?? "[]"
+    "{\"ok\":true,\"replayed\":${replayed},\"batchKey\":${std.json.encode(batch_key)},\"requestKey\":${std.json.encode(batch_key)},\"statusPath\":${std.json.encode(st_path)},\"cancelPath\":${std.json.encode(st_path)},\"status\":${std.json.encode(batch_status)},\"items\":${items_s},\"batch\":${std.json.encode(plan)}}"
+}
+
+priv fn rem_format_single_task_as_muse_batch(
+    row: huiyu_sqlite_ffi.WsTaskRow,
+    now_ms: i64,
+) -> str needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime } {
+    let (eff_status, item_json, job_json, _) = rem_format_task_row_item(row, now_ms)
+    let st_path = "/api/muse/batches/${row.request_key}"
+    "{\"ok\":true,\"batchKey\":${std.json.encode(row.request_key)},\"statusPath\":${std.json.encode(st_path)},\"cancelPath\":${std.json.encode(st_path)},\"status\":${std.json.encode(eff_status)},\"items\":[${item_json}],\"job\":${job_json}}"
 }
 
 priv fn rem_handle_batch_one(
@@ -989,25 +1373,37 @@ priv fn rem_handle_batch_one(
     batch_key: str,
     do_cancel: bool,
     now_ms: i64,
-) -> http.Response needs { huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime } {
+) -> http.Response needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime } {
     let scoped_id = "${principal.client_id}:${batch_key}"
     let plan_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(scoped_id)? } catch { e => return ws_db_err_response(e) }
     match plan_opt {
         .Some(plan) => {
             if do_cancel {
+                let principal_id = "remote:${principal.client_id}"
                 let mut_p = plan.clone()
                 mut_p.state = "cancelled"
                 mut_p.outcome = .Some("cancelled")
                 mut_p.revision += 1u64
                 mut_p.updated_at = now_ms
+                for i in 0u64..mut_p.steps.len() {
+                    let rk = mut_p.steps[i].request_key
+                    if try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key(principal_id, rk)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None } is .Some(r) {
+                        if extract_json_str_field(r.record_json, "sdJobId") is .Some(jid) {
+                            let _ = SdRenderService.cancel(jid)
+                        }
+                    }
+                    if mut_p.steps[i].state != "succeeded" {
+                        mut_p.steps[i].state = "cancelled"
+                    }
+                }
                 try {
                     huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(mut_p)?
                 } catch {
                     e => return ws_db_err_response(e)
                 }
-                return ws_json_response(200u16, "{\"ok\":true,\"batchKey\":${std.json.encode(batch_key)},\"cancelled\":true,\"batch\":${std.json.encode(mut_p)}}")
+                return ws_json_response(200u16, rem_format_multi_batch_json(principal, batch_key, mut_p, false, now_ms))
             }
-            return ws_json_response(200u16, "{\"ok\":true,\"batchKey\":${std.json.encode(batch_key)},\"statusPath\":${std.json.encode("/api/muse/batches/${batch_key}")},\"batch\":${std.json.encode(plan)}}")
+            return ws_json_response(200u16, rem_format_multi_batch_json(principal, batch_key, plan, false, now_ms))
         }
         .None => {}
     }
@@ -1215,7 +1611,7 @@ priv fn rem_handle_preview_batch(
     principal: RemoteAuthPrincipal,
     batch_key: str,
     query: str,
-) -> http.Response needs { huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+) -> http.Response needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
     if !rem_is_owner_principal(principal) {
         return http.Response.error_json(403u16, "PREVIEW_OWNER_ONLY", "仅机主权限可读取视觉预览缩略图")
     }
@@ -1245,7 +1641,12 @@ priv fn rem_handle_preview_batch(
     let .Some(sd_jid) = extract_json_str_field(row.record_json, "sdJobId") else {
         return http.Response.error_json(409u16, "RESULT_UNAVAILABLE", "这一项尚无可读取的成图")
     }
-    let .Some(img_bytes) = SdRenderService.get_image(sd_jid) else {
+    let ws_root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    let img_opt: Option<Vec<u8>> = match SdRenderService.get_image(sd_jid) {
+        .Some(b) => .Some(b)
+        .None => load_direct_output_disk(ws_root, sd_jid, false)
+    }
+    let .Some(img_bytes) = img_opt else {
         return http.Response.error_json(409u16, "RESULT_UNAVAILABLE", "这一项尚无可读取的成图")
     }
     let enc = match rem_encode_visual_preview(img_bytes.view_of(), pq.max_edge, pq.quality) {
@@ -1438,6 +1839,17 @@ test "p0_legacy_rust_moss_dir_discovery_and_options" {
         assert rem_result_route_family("anima", "anima", "anima-miaomiao-harem-anime-2.9b-sdcpp") == "anima"
         assert rem_lookup_model_spec_compat("moss-miaomiao-base-v1.1") is .Some(_)
         assert rem_lookup_model_spec_compat("anima-miaomiao-harem-anime-2.9b-sdcpp") is .Some(_)
+
+        // Verify RFC 9110 image byte range parser handles >4 MiB open-ended ranges & 4-way slices accurately
+        let sz_6m: u64 = 6u64 * 1024u64 * 1024u64
+        let open_r = parse_image_byte_range("bytes=0-", sz_6m)
+        assert open_r.valid && open_r.satisfiable && open_r.start == 0u64 && open_r.end == sz_6m - 1u64
+        let resume_r = parse_image_byte_range("bytes=1048576-", sz_6m)
+        assert resume_r.valid && resume_r.satisfiable && resume_r.start == 1048576u64 && resume_r.end == sz_6m - 1u64
+        let slice_r = parse_image_byte_range("bytes=0-1048575", sz_6m)
+        assert slice_r.valid && slice_r.satisfiable && slice_r.start == 0u64 && slice_r.end == 1048575u64
+        let oob_r = parse_image_byte_range("bytes=6291456-", sz_6m)
+        assert oob_r.valid && !oob_r.satisfiable
 
         let _ = dc_remove_tree(test_root)
     }

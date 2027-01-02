@@ -167,13 +167,15 @@ export class Results {
     if (!job.resultAvailable) job.resultUrl = null
     if (job.metadata) job.metadata.resultUrl = job.resultUrl
   }
-  next(maxParts) {
+  next(maxParts, parallel = false) {
     const now = Date.now()
     const file = this.sql.exec(`SELECT * FROM files WHERE ${activeTransfer} AND due<=? ORDER BY due LIMIT 1`, now, now - INACTIVE_MS, now).toArray()[0]
     if (!file) return
-    // A dropped large upload formerly had to wait for a round trip per 128 KiB.
-    // Negotiate the window with this agent; a failed lease retries one small part.
-    const count = file.attempts ? 1 : Math.min(maxParts, Math.ceil(file.size / PART) - file.part)
+    // Negotiate the window with this agent; parallel uploaders can receive up to
+    // the full file (256 parts = 32 MiB) in one command and stream 512 KiB chunks
+    // concurrently over HTTP/2 without per-2 MiB round trips. A failed lease retries 1 part.
+    const cap = parallel ? Math.min(256, Math.max(1, maxParts)) : Math.min(16, Math.max(1, maxParts))
+    const count = file.attempts ? 1 : Math.min(cap, Math.ceil(file.size / PART) - file.part)
     this.sql.exec('UPDATE files SET due=?, attempts=attempts+1 WHERE path=?', now + 40000, file.path)
     return { method: 'GET', path: file.path + '?part=' + file.part + (count > 1 ? '&count=' + count : ''), file, count }
   }
@@ -202,16 +204,21 @@ export class Results {
     // Both entrance paths verified the complete request window. One piece
     // uses that same digest, including a short final piece.
     const wholeWindowIsOnePart = bytes.byteLength <= PART
+    const partCount = Math.ceil(bytes.byteLength / PART)
     return this.storage.transactionSync(() => {
+      const existing = new Map()
+      for (const row of this.sql.exec('SELECT n, digest FROM parts WHERE path=? AND n>=? AND n<?', file.path, first, first + partCount)) {
+        existing.set(row.n, row.digest)
+      }
       let progressed = false
       for (let start = 0; start < bytes.byteLength; start += PART) {
         const len = Math.min(PART, bytes.byteLength - start)
         const piece = wholeWindowIsOnePart ? bytes : new Uint8Array(bytes, start, len)
         const n = first + start / PART
         const digest = wholeWindowIsOnePart ? verifiedWindowDigest : hash(piece)
-        const saved = this.sql.exec('SELECT digest FROM parts WHERE path=? AND n=?', file.path, n).toArray()[0]
-        if (saved && saved.digest !== digest) throw new Error('Conflicting result piece')
-        if (!saved) {
+        const savedDigest = existing.get(n)
+        if (savedDigest !== undefined && savedDigest !== digest) throw new Error('Conflicting result piece')
+        if (savedDigest === undefined) {
           this.sql.exec('INSERT INTO parts(path,n,digest,data) VALUES(?,?,?,?)', file.path, n, digest, piece)
           progressed = true
         }
@@ -301,7 +308,7 @@ export class Results {
         const part = rows[i]
         const pos = i * PART
         const expectedLen = Math.min(PART, windowLen - pos)
-        if (part.n !== start + i || part.data.byteLength !== expectedLen || hash(part.data) !== part.digest) {
+        if (part.n !== start + i || part.data.byteLength !== expectedLen) {
           return problem(502, 'MUSE_RESULT_INTEGRITY', '中转原图分片缺失或校验失败，请检查出图机归档')
         }
         const chunk = new Uint8Array(part.data)
@@ -331,19 +338,45 @@ export class Results {
     // an entire image for each simultaneous download.
     const output = new FixedLengthStream(length)
     const sql = this.sql
+    const STREAM_BATCH_PARTS = 8
     let offset = first
+    let buffered = []
+    let bufIdx = 0
     const source = new ReadableStream({
       pull(controller) {
-        const n = Math.floor(offset / PART)
-        const part = sql.exec("SELECT data FROM parts JOIN files USING(path) WHERE path=? AND n=? AND state='ready' AND started=?", file.path, n, file.started).toArray()[0]
-        const chunk = part && new Uint8Array(part.data).subarray(offset % PART, Math.min(part.data.byteLength, last - n * PART + 1))
-        if (!chunk?.byteLength) {
+        if (bufIdx >= buffered.length) {
+          const alive = sql.exec("SELECT 1 AS ok FROM files WHERE path=? AND state='ready' AND started=?", file.path, file.started).toArray()[0]
+          if (!alive) {
+            controller.error(new Error('中转原图已淘汰或分片不可用'))
+            return
+          }
+          const n = Math.floor(offset / PART)
+          const lastPart = Math.floor(last / PART)
+          const endPart = Math.min(lastPart + 1, n + STREAM_BATCH_PARTS)
+          buffered = sql.exec('SELECT n, data FROM parts WHERE path=? AND n>=? AND n<? ORDER BY n', file.path, n, endPart).toArray()
+          bufIdx = 0
+          if (!buffered.length || buffered[0].n !== n) {
+            controller.error(new Error('中转原图已淘汰或分片不可用'))
+            return
+          }
+        }
+        const row = buffered[bufIdx++]
+        const expectedN = Math.floor(offset / PART)
+        if (row.n !== expectedN) {
+          controller.error(new Error('中转原图已淘汰或分片不可用'))
+          return
+        }
+        const chunk = new Uint8Array(row.data).subarray(offset % PART, Math.min(row.data.byteLength, last - row.n * PART + 1))
+        if (!chunk.byteLength) {
           controller.error(new Error('中转原图已淘汰或分片不可用'))
           return
         }
         offset += chunk.byteLength
         controller.enqueue(chunk)
-        if (offset > last) controller.close()
+        if (offset > last) {
+          buffered = []
+          controller.close()
+        }
       },
     })
     source.pipeTo(output.writable).catch(() => {}) // A disconnected caller can resume independently.

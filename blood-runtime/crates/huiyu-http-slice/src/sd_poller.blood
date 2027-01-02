@@ -105,7 +105,7 @@ priv fn sd_poll_and_collect_events_impl(
         let png_len = 0u64
         let final_w = target_w
         let final_h = target_h
-        let final_png: Option<Vec<u8>> = .None
+        let final_png: Option<(Vec<u8>, str)> = .None
 
         if cancel_requested || snap.state == 3u64 {
             final_state = "cancelled"
@@ -170,7 +170,8 @@ priv fn sd_poll_and_collect_events_impl(
                     match png_res {
                         .Ok(png) => {
                             png_len = png.len()
-                            final_png = .Some(move png)
+                            let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                            final_png = .Some((move png, sha_opt ?? ""))
                             final_state = "completed"
                         }
                         .Err(err) => {
@@ -194,8 +195,8 @@ priv fn sd_poll_and_collect_events_impl(
 
         return std.sync.Shared.with_mutex(state) { mut st =>
             let out: Vec<SseDispatch> = Vec.new<SseDispatch>()
-            if final_png is .Some(png) {
-                cache_png_lru(mut st, job_id.clone(), move png)
+            if final_png is .Some((png, sha)) {
+                cache_png_lru(mut st, job_id.clone(), move png, sha)
             }
             st.last_run_ms = .Some(run_ms)
             st.last_used_ns = end_ns
@@ -266,7 +267,8 @@ priv fn sd_poll_and_collect_events_impl(
                 match png_res {
                     .Ok(png) => {
                         png_len = png.len()
-                        cache_png_lru(mut st, job_id.clone(), move png)
+                        let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                        cache_png_lru(mut st, job_id.clone(), move png, sha_opt ?? "")
                         final_state = "completed"
                     }
                     .Err(err) => {
@@ -817,7 +819,8 @@ priv fn sd_poll_and_collect_events_impl(
                             match enc_res {
                                 .Ok(png) => {
                                     png_bytes = png.len()
-                                    cache_png_lru(mut st, job_id.clone(), move png)
+                                    let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                                    cache_png_lru(mut st, job_id.clone(), move png, sha_opt ?? "")
                                 }
                                 .Err(err) => {
                                     err_override = err.message

@@ -157,6 +157,187 @@ priv fn parse_batch_step_inputs(body_str: str) -> Vec<str> {
     inputs
 }
 
+/// Parses an RFC 9110 image `Range: bytes=start-end` header without the 4 MiB video cap,
+/// so resumable `bytes=N-` downloads and 4-way parallel Range downloads work at full speed.
+priv fn parse_image_byte_range(raw_range: str, total_size: u64) -> ByteRangeSpec {
+    let trimmed = raw_range.trim()
+    let low = huiyu_workspace_core.ascii_to_lower(trimmed)
+    if !low.starts_with("bytes=") || total_size == 0u64 {
+        return parse_http_byte_range(raw_range, total_size)
+    }
+    let spec = trimmed[6u64..trimmed.len()].trim()
+    if !spec.contains(",") && spec.ends_with("-") && spec.len() > 1u64 {
+        let left = spec[0u64..(spec.len() - 1u64)].trim()
+        let s = try {
+            std.num.parse_u64(left)?
+        } catch {
+            std.Malformed { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }
+            std.Overflow { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }
+        }
+        if s >= total_size {
+            return ByteRangeSpec { start: s, end: 0u64, valid: true, satisfiable: false }
+        }
+        return ByteRangeSpec { start: s, end: total_size - 1u64, valid: true, satisfiable: true }
+    }
+    parse_http_byte_range(raw_range, total_size)
+}
+
+/// High-speed SD/Muse PNG result responder:
+/// - Zero redundant full-file SHA-256 (reuses cached hash computed at PNG encode time)
+/// - Zero full-PNG clone for `?part=N&count=M` (up to 256 parts = 32 MiB) & HTTP `Range` (`206 Partial Content`)
+/// - Transparent disk archive fallback (`direct_outputs/{job_id}.png`) when evicted from RAM LRU
+priv fn serve_sd_image_result(
+    job_id: str,
+    ws_root: str,
+    query: str,
+    range_hdr: Option<str>,
+    if_range_hdr: Option<str>,
+) -> http.Response needs { std.sys.Fs, huiyu_net_ffi.NetRuntime, SdRenderService } {
+    // 1. Resolve (total_bytes, sha256, in_ram) with O(1) metadata lookup first
+    let in_ram = false
+    let total_bytes: u64 = 0u64
+    let sha = ""
+    let disk_path = direct_output_disk_path(ws_root, job_id, false)
+
+    if SdRenderService.get_image_meta(job_id) is .Some((sz, cached_sha)) {
+        in_ram = true
+        total_bytes = sz
+        sha = cached_sha
+    } else if !ws_root.is_empty() && dc_file_exists(disk_path) {
+        if load_direct_job_disk(ws_root, job_id) is .Some(dj) {
+            if !dj.result_sha256.is_empty() && dj.result_bytes > 0u64 {
+                total_bytes = dj.result_bytes
+                sha = dj.result_sha256
+            }
+        }
+        if total_bytes == 0u64 || sha.is_empty() {
+            let disk_res: Option<(str, u64)> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_file(disk_path)?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+            match disk_res {
+                .Some((d_sha, d_sz)) => {
+                    sha = d_sha
+                    total_bytes = d_sz
+                }
+                .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+            }
+        }
+    } else {
+        return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+    }
+
+    if total_bytes == 0u64 {
+        return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+    }
+
+    // 2. Segmented `?part=N[&count=M]` path (M up to 256 parts = 32 MiB whole-file in 1 loopback read)
+    if ws_query_param(query, "part") is .Some(part_s) {
+        let part_idx = std.num.parse_u64(part_s) catch { std.Malformed { .. } => 999_999_999u64, std.Overflow { .. } => 999_999_999u64 }
+        let count_raw = match ws_query_param(query, "count") {
+            .Some(cs) => std.num.parse_u64(cs) catch { std.Malformed { .. } => 1u64, std.Overflow { .. } => 1u64 }
+            .None => 1u64
+        }
+        let count = if count_raw < 1u64 { 1u64 } else if count_raw > 256u64 { 256u64 } else { count_raw }
+        let part_unit: u64 = 131_072u64
+        let offset = part_idx * part_unit
+        if offset >= total_bytes {
+            return http.Response.error_json(416u16, "INVALID_RANGE", "请求的分片超出文件范围")
+        }
+        let remain = total_bytes - offset
+        let want = count * part_unit
+        let take = if want < remain { want } else { remain }
+
+        let chunk: Vec<u8> = if in_ram {
+            match SdRenderService.get_image_slice(job_id, offset, take) {
+                .Some((c, _, _)) => c
+                .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+            }
+        } else {
+            let r_opt: Option<(Vec<u8>, u64)> = try { .Some(huiyu_net_ffi.NetRuntime.read_file_range(disk_path, offset, take)?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+            match r_opt {
+                .Some((c, _)) => c
+                .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+            }
+        }
+        let got_len = chunk.len()
+        // Zero-cost hash reuse when serving whole file in one window!
+        let part_sha_opt: Option<str> = if offset == 0u64 && got_len == total_bytes && !sha.is_empty() {
+            .Some(sha.clone())
+        } else {
+            try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(chunk.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        }
+        let part_sha = part_sha_opt ?? ""
+        let phdrs = "Cache-Control: private, no-store, no-transform\r\nAccept-Ranges: bytes\r\nETag: \"${sha}\"\r\nX-Result-Bytes: ${total_bytes}\r\nX-Result-Sha256: ${sha}\r\nX-Result-Offset: ${offset}\r\nX-Part-Sha256: ${part_sha}\r\nX-Part-Bytes: ${got_len}\r\n"
+        return http.Response {
+            status: 200u16,
+            content_type: "application/octet-stream",
+            headers: phdrs,
+            body: http.Body.Bytes(move chunk),
+        }
+    }
+
+    // 3. RFC 9110 `Range` + `If-Range` (`206 Partial Content` / `416 Range Not Satisfiable`)
+    let etag = "\"${sha}\""
+    if range_hdr is .Some(raw_range) {
+        let if_range_ok = match if_range_hdr {
+            .Some(ir) => ir.trim().is_empty() || ir.trim() == etag
+            .None => true
+        }
+        if if_range_ok && !raw_range.trim().is_empty() {
+            let br = parse_image_byte_range(raw_range, total_bytes)
+            if br.valid {
+                if !br.satisfiable {
+                    return http.Response {
+                        status: 416u16,
+                        content_type: "application/json; charset=utf-8",
+                        headers: "Cache-Control: private, no-store\r\nContent-Range: bytes */${total_bytes}\r\nETag: ${etag}\r\n",
+                        body: http.Body.Bytes(std.bytes.of_str("{\"ok\":false,\"code\":\"INVALID_RANGE\",\"message\":\"请求的字节范围超出文件大小\"}")),
+                    }
+                }
+                let rlen = br.end - br.start + 1u64
+                let slice_bytes: Vec<u8> = if in_ram {
+                    match SdRenderService.get_image_slice(job_id, br.start, rlen) {
+                        .Some((c, _, _)) => c
+                        .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+                    }
+                } else {
+                    let r_opt: Option<(Vec<u8>, u64)> = try { .Some(huiyu_net_ffi.NetRuntime.read_file_range(disk_path, br.start, rlen)?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                    match r_opt {
+                        .Some((c, _)) => c
+                        .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+                    }
+                }
+                let rhdrs = "Cache-Control: no-store\r\nAccept-Ranges: bytes\r\nETag: ${etag}\r\nContent-Range: bytes ${br.start}-${br.end}/${total_bytes}\r\nX-Result-Bytes: ${total_bytes}\r\nX-Result-Sha256: ${sha}\r\n"
+                return http.Response {
+                    status: 206u16,
+                    content_type: "image/png",
+                    headers: rhdrs,
+                    body: http.Body.Bytes(move slice_bytes),
+                }
+            }
+        }
+    }
+
+    // 4. Whole-file `200 OK`
+    let png_opt: Option<Vec<u8>> = if in_ram {
+        SdRenderService.get_image(job_id)
+    } else {
+        load_direct_output_disk(ws_root, job_id, false)
+    }
+    let .Some(png) = png_opt else {
+        return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
+    }
+    let hdrs = if !sha.is_empty() {
+        "Cache-Control: no-store\r\nAccept-Ranges: bytes\r\nETag: ${etag}\r\nX-Result-Bytes: ${total_bytes}\r\nX-Result-Sha256: ${sha}\r\n"
+    } else {
+        "Cache-Control: no-store\r\nAccept-Ranges: bytes\r\nX-Result-Bytes: ${total_bytes}\r\n"
+    }
+    http.Response {
+        status: 200u16,
+        content_type: "image/png",
+        headers: hdrs,
+        body: http.Body.Bytes(move png),
+    }
+}
+
 priv fn studio_task_dispatch(
     mut st: StudioTaskRuntimeState,
     route_id: u32,
@@ -165,6 +346,8 @@ priv fn studio_task_dispatch(
     query: str,
     session_hdr: Option<str>,
     idempotency_hdr: Option<str>,
+    range_hdr: Option<str>,
+    if_range_hdr: Option<str>,
     body: Vec<u8>,
 ) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
     let cfg = WorkspaceEnv.config()
@@ -684,56 +867,7 @@ priv fn studio_task_dispatch(
                 return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
             }
         }
-        let png_opt: Option<Vec<u8>> = match SdRenderService.get_image(param0) {
-            .Some(p) => .Some(p)
-            .None => load_direct_output_disk(ws_root, param0, false)
-        }
-        match png_opt {
-            .Some(png) => {
-                let total_bytes = png.len()
-                let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
-                let sha = sha_opt ?? ""
-                if ws_query_param(query, "part") is .Some(part_s) {
-                    let part_idx = std.num.parse_u64(part_s) catch { std.Malformed { .. } => 999_999_999u64, std.Overflow { .. } => 999_999_999u64 }
-                    let count_raw = match ws_query_param(query, "count") {
-                        .Some(cs) => std.num.parse_u64(cs) catch { std.Malformed { .. } => 1u64, std.Overflow { .. } => 1u64 }
-                        .None => 1u64
-                    }
-                    let count = if count_raw < 1u64 { 1u64 } else if count_raw > 16u64 { 16u64 } else { count_raw }
-                    let part_unit: u64 = 131_072u64
-                    let offset = part_idx * part_unit
-                    if offset >= total_bytes {
-                        return http.Response.error_json(416u16, "INVALID_RANGE", "请求的分片超出文件范围")
-                    }
-                    let remain = total_bytes - offset
-                    let want = count * part_unit
-                    let take = if want < remain { want } else { remain }
-                    let chunk = Vec.with_capacity<u8>(take)
-                    for i in 0u64..take { chunk.push(png[offset + i]) }
-                    let part_sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(chunk.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
-                    let part_sha = part_sha_opt ?? ""
-                    let phdrs = "Cache-Control: private, no-store, no-transform\r\nAccept-Ranges: bytes\r\nETag: \"${sha}\"\r\nX-Result-Bytes: ${total_bytes}\r\nX-Result-Sha256: ${sha}\r\nX-Result-Offset: ${offset}\r\nX-Part-Sha256: ${part_sha}\r\nX-Part-Bytes: ${take}\r\n"
-                    return http.Response {
-                        status: 200u16,
-                        content_type: "application/octet-stream",
-                        headers: phdrs,
-                        body: http.Body.Bytes(move chunk),
-                    }
-                }
-                let hdrs = if !sha.is_empty() {
-                    "Cache-Control: no-store\r\nAccept-Ranges: bytes\r\nETag: \"${sha}\"\r\nX-Result-Bytes: ${total_bytes}\r\nX-Result-Sha256: ${sha}\r\n"
-                } else {
-                    "Cache-Control: no-store\r\nAccept-Ranges: bytes\r\nX-Result-Bytes: ${total_bytes}\r\n"
-                }
-                return http.Response {
-                    status: 200u16,
-                    content_type: "image/png",
-                    headers: hdrs,
-                    body: http.Body.Bytes(move png),
-                }
-            }
-            .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "结果不存在")
-        }
+        return serve_sd_image_result(param0, ws_root, query, range_hdr, if_range_hdr)
     }
     if route_id == ROUTE_DIRECT_ANIMA_PREVIEW || route_id == ROUTE_DIRECT_CREATIVE_PREVIEW {
         match SdRenderService.get_preview(param0) {

@@ -71,7 +71,7 @@ export class MuseRelay extends DurableObject {
     this.nextAlarmAt = target
   }
   watch(key) {
-    this.sql.exec('INSERT OR IGNORE INTO batches(key,due,expires) VALUES(?,?,?)', key, Date.now() + 5000, Date.now() + TTL)
+    this.sql.exec('INSERT OR IGNORE INTO batches(key,due,expires) VALUES(?,?,?)', key, Date.now() + 1500, Date.now() + TTL)
   }
   save(batch) {
     if (!batchRoute.test(batch?.statusPath) || !Array.isArray(batch.items) || !batch.items.length) return
@@ -80,7 +80,7 @@ export class MuseRelay extends DurableObject {
     const active = batch.items.some(item => item.status !== 'succeeded' && !stopped.includes(item.status))
     this.watch(key)
     const now = Date.now()
-    this.sql.exec('UPDATE batches SET snapshot=?, due=? WHERE key=?', JSON.stringify({ ...batch, relayUpdatedAt: now }), active ? now + 4000 : null, key)
+    this.sql.exec('UPDATE batches SET snapshot=?, due=? WHERE key=?', JSON.stringify({ ...batch, relayUpdatedAt: now }), active ? now + 1500 : null, key)
     for (const item of batch.items) this.results.describe({ ...item, metadata: undefined }, true)
     this.notifyReceivers()
   }
@@ -111,7 +111,9 @@ export class MuseRelay extends DurableObject {
         if (!request.signal.aborted) {
           this.capabilities = parseAgentCapabilities(request.headers)
         }
-        return await this.next(request.signal, request.headers.get('X-Muse-Part-Count') === '16' ? 16 : 1, request.headers.get('X-Muse-Parallel') === '1')
+        const rawMax = Number(request.headers.get('X-Muse-Max-Parts'))
+        const maxParts = Number.isInteger(rawMax) && rawMax >= 1 ? Math.min(256, rawMax) : (request.headers.get('X-Muse-Part-Count') === '16' ? 16 : 1)
+        return await this.next(request.signal, maxParts, request.headers.get('X-Muse-Parallel') === '1')
       }
       const upload = uploadRoute.exec(url.pathname)
       if (upload && request.method === 'POST') {
@@ -405,7 +407,7 @@ export class MuseRelay extends DurableObject {
     if (batch) {
       this.sql.exec('UPDATE batches SET due=? WHERE key=?', now + 40000, batch.key)
       work = { method: 'GET', path: '/api/muse/batches/' + batch.key, batch: batch.key }
-    } else work = this.results.next(maxParts)
+    } else work = this.results.next(maxParts, parallel)
     if (!work) return
     const ticket = crypto.randomUUID()
     work.parallel = Boolean(work.file && work.count > 1 && parallel)
@@ -453,7 +455,7 @@ export class MuseRelay extends DurableObject {
     const mediaPart = Boolean(call && mediaPartPath(callBarePath))
     const status = Number(request.headers.get('X-Upstream-Status'))
     if (!Number.isInteger(status) || status < 200 || status > 599) return problem(400, 'INVALID_STATUS', '出图机状态码无效')
-    const bytes = await readBody(request, work?.file ? PART * work.count : 2 * 1024 * 1024)
+    const bytes = await readBody(request, work?.file ? (work.parallel ? 4096 : PART * Math.min(16, work.count)) : 2 * 1024 * 1024)
     if (work?.file) {
       if (work.parallel && status === 204) {
         this.sql.exec("UPDATE files SET due=?, attempts=0 WHERE path=? AND started=? AND state='transferring' AND part>=?", Date.now(), work.file.path, work.file.started, work.file.part + work.count)

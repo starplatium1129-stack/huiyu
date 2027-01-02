@@ -99,6 +99,30 @@ async function read() {
 }
 async function toggle() { shown.value = shown.value ? '' : await read() }
 async function copyKey() { const key = await read(); return !!key && copyText(key) }
+async function copyMcpConfig() {
+  const key = await read()
+  if (!key) return false
+  const config = {
+    mcpServers: {
+      huiyu: {
+        command: 'huiyu-mcp.exe',
+        args: [],
+        env: {
+          HUIYU_CLI_URL: props.url,
+          MUSE_TOKEN: key,
+        },
+      },
+    },
+  }
+  return copyText(JSON.stringify(config, null, 2))
+}
+async function copyCliConnect() {
+  const key = await read()
+  if (!key) return false
+  const safeUrl = props.url.replaceAll('"', '\\"')
+  const safeKey = key.replaceAll('"', '\\"')
+  return copyText(`huiyu-cli.exe connect --url "${safeUrl}" --token "${safeKey}"`)
+}
 </script>
 
 <template>
@@ -114,6 +138,10 @@ async function copyKey() { const key = await read(); return !!key && copyText(ke
       <input id="muse-relay-token" class="input input-mono" :type="shown ? 'text' : 'password'" :value="shown" :placeholder="museRelayConnectionText('hidden')" autocomplete="off" spellcheck="false" readonly />
       <button type="button" class="btn btn-quiet btn-sm" :aria-label="shown ? museRelayConnectionText('hideToken') : museRelayConnectionText('showToken')" :disabled="loading" @click="toggle">{{ loading ? museRelayConnectionText('loading') : shown ? museRelayConnectionText('hide') : museRelayConnectionText('show') }}</button>
       <StudioCopyButton class="btn btn-ghost btn-sm" :label="museRelayConnectionText('copyToken')" :content-key="url" :disabled="loading" :action="copyKey" />
+    </div>
+    <div class="muse-row">
+      <StudioCopyButton class="btn btn-ghost btn-sm" :label="museRelayConnectionText('copyMcpConfig')" :content-key="`${url}:mcp`" :disabled="loading" :action="copyMcpConfig" />
+      <StudioCopyButton class="btn btn-ghost btn-sm" :label="museRelayConnectionText('copyCliConnect')" :content-key="`${url}:cli`" :disabled="loading" :action="copyCliConnect" />
     </div>
     <p v-if="error" role="alert">{{ error }}</p>
     <div class="muse-status">

@@ -4,6 +4,8 @@ pub service SdRenderService {
     fn submit(req: SdGenerateRequest) -> SdGenerateAcceptedResponse fails { huiyu_sd_cpp_ffi.SdError }
     fn get_status(job_id: str) -> Option<SdJobWire>
     fn get_image(job_id: str) -> Option<Vec<u8>>
+    fn get_image_meta(job_id: str) -> Option<(u64, str)>
+    fn get_image_slice(job_id: str, offset: u64, max_len: u64) -> Option<(Vec<u8>, u64, str)>
     fn get_preview(job_id: str) -> Option<Vec<u8>>
     fn get_preview_jpeg(job_id: str) -> Option<(str, Vec<u8>)>
     fn cancel(job_id: str) -> bool
@@ -132,6 +134,31 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
     fn get_image(job_id: str) -> Option<Vec<u8>> {
         std.sync.Shared.with_mutex(state) { mut st =>
             st.images.lookup(job_id)
+        }
+    }
+
+    fn get_image_meta(job_id: str) -> Option<(u64, str)> {
+        std.sync.Shared.with_mutex(state) { st =>
+            st.image_meta.lookup(job_id)
+        }
+    }
+
+    fn get_image_slice(job_id: str, offset: u64, max_len: u64) -> Option<(Vec<u8>, u64, str)> {
+        std.sync.Shared.with_mutex(state) { st =>
+            let .Some(png) = st.images.get_view(job_id) else { return .None }
+            let total = png.len()
+            let sha = match st.image_meta.lookup(job_id) {
+                .Some((_, s)) => s
+                .None => ""
+            }
+            if offset >= total {
+                return .Some((Vec.new<u8>(), total, sha))
+            }
+            let remain = total - offset
+            let take = if max_len < remain { max_len } else { remain }
+            let buf = std.bytes.Bytes.with_capacity(take)
+            buf.push_bytes(png.view_of()[offset..(offset + take)])
+            .Some((std.bytes.Bytes.into_vec(move buf), total, sha))
         }
     }
 

@@ -2,7 +2,7 @@ namespace huiyu_http_slice
 
 pub service StudioTaskService {
     fn handle_request(route_id: u32, param0: str, param1: str, query: str, session_hdr: Option<str>, body: Vec<u8>) -> http.Response
-    fn handle_request_with_idempotency(route_id: u32, param0: str, param1: str, query: str, session_hdr: Option<str>, idempotency_hdr: Option<str>, body: Vec<u8>) -> http.Response
+    fn handle_request_with_idempotency(route_id: u32, param0: str, param1: str, query: str, session_hdr: Option<str>, idempotency_hdr: Option<str>, range_hdr: Option<str>, if_range_hdr: Option<str>, body: Vec<u8>) -> http.Response
     fn submit_companion_draw(session_hdr: Option<str>, body: Vec<u8>) -> http.Response
     fn poll_and_collect_events() -> Vec<SseDispatch>
     fn get_task_sse_initial(task_id: str, session_hdr: Option<str>) -> Result<str, http.Response>
@@ -406,7 +406,7 @@ pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys
         body: Vec<u8>,
     ) -> http.Response {
         std.sync.Shared.with_mutex(store) { mut st =>
-            studio_task_dispatch(mut st, route_id, param0, param1, query, session_hdr, .None, body)
+            studio_task_dispatch(mut st, route_id, param0, param1, query, session_hdr, .None, .None, .None, body)
         }
     }
 
@@ -417,10 +417,12 @@ pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys
         query: str,
         session_hdr: Option<str>,
         idempotency_hdr: Option<str>,
+        range_hdr: Option<str>,
+        if_range_hdr: Option<str>,
         body: Vec<u8>,
     ) -> http.Response {
         std.sync.Shared.with_mutex(store) { mut st =>
-            studio_task_dispatch(mut st, route_id, param0, param1, query, session_hdr, idempotency_hdr, body)
+            studio_task_dispatch(mut st, route_id, param0, param1, query, session_hdr, idempotency_hdr, range_hdr, if_range_hdr, body)
         }
     }
 
@@ -789,10 +791,11 @@ pub fn handle_compat_image_route(
         std.Malformed { .. } => .None
     }
     let query = q_opt ?? ""
+    let range_hdr = req.header("range")
+    let if_range_hdr = req.header("if-range")
     let body_slice = req.body_bytes()
-    let body: Vec<u8> = Vec.with_capacity(body_slice.len())
-    for i in 0u64..body_slice.len() {
-        body.push(body_slice[i])
-    }
-    .Some(.Reply(StudioTaskService.handle_request_with_idempotency(meta.route_id, param0, param1, query, session_hdr, idempotency_hdr, body)))
+    let body_b = std.bytes.Bytes.with_capacity(body_slice.len())
+    body_b.push_bytes(body_slice)
+    let body = std.bytes.Bytes.into_vec(move body_b)
+    .Some(.Reply(StudioTaskService.handle_request_with_idempotency(meta.route_id, param0, param1, query, session_hdr, idempotency_hdr, range_hdr, if_range_hdr, body)))
 }

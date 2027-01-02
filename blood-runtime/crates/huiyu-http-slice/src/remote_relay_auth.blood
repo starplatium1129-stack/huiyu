@@ -71,6 +71,8 @@ const ROUTE_REM_VOICE_SYNTH: u32 = 11761u32
 const ROUTE_REM_OPTIONS_COMPANION: u32 = 11762u32
 const ROUTE_REM_PREVIEW_BATCH: u32 = 11763u32
 const ROUTE_REM_GALLERY_PREVIEW: u32 = 11764u32
+const ROUTE_REM_BATCH_ORIGINAL: u32 = 11765u32
+const ROUTE_REM_INPUTS_LOOKUP: u32 = 11766u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -153,6 +155,8 @@ pub struct RemoteDispatchReq {
     pub alt_token_hdr: Option<str>
     pub agent_hdr: Option<str>
     pub session_hdr: Option<str>
+    pub range_hdr: Option<str> = .None
+    pub if_range_hdr: Option<str> = .None
     pub body: Vec<u8>
 }
 
@@ -162,6 +166,7 @@ pub service RemoteRelayService {
     fn share_link_json() -> str
     fn chat_bridge_status_json() -> str
     fn handle_muse_token(is_post: bool, body_str: str) -> http.Response
+    fn notify_job_finished()
 }
 
 priv fn new_remote_relay_shared() -> std.sync.Shared<std.sync.Mutex<RemoteRelayState>> {

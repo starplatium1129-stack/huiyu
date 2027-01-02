@@ -135,6 +135,13 @@ pub layer RemoteRelayService.Live: RemoteRelayService needs {
     fn handle(req: RemoteDispatchReq) -> http.Response {
         rem_handle_dispatch_impl(shared, req)
     }
+
+    fn notify_job_finished() {
+        let bh = std.sync.Shared.with_mutex(shared) { st => st.bridge_handle }
+        if bh != 0u64 {
+            huiyu_net_ffi.NetRuntime.muse_relay_notify_finished(bh)
+        }
+    }
 }
 
 pub fn register_remote_relay_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
@@ -177,9 +184,11 @@ pub fn register_remote_relay_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/remote/v1/batches", ROUTE_REM_BATCHES_CREATE)?
     b.add(.Get, "/api/remote/v1/batches/{key}", ROUTE_REM_BATCH_GET)?
     b.add(.Delete, "/api/remote/v1/batches/{key}", ROUTE_REM_BATCH_DELETE)?
+    b.add(.Get, "/api/remote/v1/batches/{key}/original/{index}", ROUTE_REM_BATCH_ORIGINAL)?
     b.add(.Get, "/api/remote/v1/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_GET)?
     b.add(.Delete, "/api/remote/v1/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_DELETE)?
     b.add(.Post, "/api/remote/v1/inputs", ROUTE_REM_INPUTS_UPLOAD)?
+    b.add(.Post, "/api/remote/v1/inputs/lookup", ROUTE_REM_INPUTS_LOOKUP)?
     b.add(.Get, "/api/remote/v1/inputs/{id}", ROUTE_REM_INPUT_GET)?
     b.add(.Post, "/api/remote/v1/upscale", ROUTE_REM_UPSCALE)?
     b.add(.Get, "/api/remote/v1/video/status", ROUTE_REM_VIDEO_STATUS)?
@@ -223,9 +232,11 @@ pub fn register_remote_relay_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/muse/batches", ROUTE_REM_BATCHES_CREATE + 100u32)?
     b.add(.Get, "/api/muse/batches/{key}", ROUTE_REM_BATCH_GET + 100u32)?
     b.add(.Delete, "/api/muse/batches/{key}", ROUTE_REM_BATCH_DELETE + 100u32)?
+    b.add(.Get, "/api/muse/batches/{key}/original/{index}", ROUTE_REM_BATCH_ORIGINAL + 100u32)?
     b.add(.Get, "/api/muse/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_GET + 100u32)?
     b.add(.Delete, "/api/muse/batches/{key}/{request}", ROUTE_REM_BATCH_ITEM_DELETE + 100u32)?
     b.add(.Post, "/api/muse/inputs", ROUTE_REM_INPUTS_UPLOAD + 100u32)?
+    b.add(.Post, "/api/muse/inputs/lookup", ROUTE_REM_INPUTS_LOOKUP + 100u32)?
     b.add(.Get, "/api/muse/inputs/{id}", ROUTE_REM_INPUT_GET + 100u32)?
     b.add(.Post, "/api/muse/upscale", ROUTE_REM_UPSCALE + 100u32)?
     b.add(.Get, "/api/muse/video/status", ROUTE_REM_VIDEO_STATUS + 100u32)?
@@ -276,9 +287,12 @@ pub fn handle_remote_relay_route(
         .None => req.header("user-agent")
     }
     let session_hdr = req.header("x-aics-workspace-session")
+    let range_hdr = req.header("range")
+    let if_range_hdr = req.header("if-range")
     let bs = req.body_bytes()
-    let body: Vec<u8> = Vec.with_capacity(bs.len())
-    for i in 0u64..bs.len() { body.push(bs[i]) }
+    let body_b = std.bytes.Bytes.with_capacity(bs.len())
+    body_b.push_bytes(bs)
+    let body = std.bytes.Bytes.into_vec(move body_b)
     .Some(.Reply(RemoteRelayService.handle(RemoteDispatchReq {
         route_id: canonical_rid,
         is_muse_prefix: in_muse,
@@ -289,6 +303,8 @@ pub fn handle_remote_relay_route(
         alt_token_hdr: alt_hdr,
         agent_hdr,
         session_hdr,
+        range_hdr,
+        if_range_hdr,
         body,
     })))
 }
