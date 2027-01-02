@@ -307,3 +307,19 @@ int32_t huiyu_sqlite_file_id(const char *path, uint64_t *out_id2) {
     return 0;
 }
 #endif
+
+#ifdef _WIN32
+static volatile LONG64 g_sqlite_ro_cursor = 0;
+
+uint64_t huiyu_sqlite_ro_slot_next(void) {
+    LONG64 v = InterlockedIncrement64(&g_sqlite_ro_cursor) - 1;
+    return ((uint64_t)v) & 3ULL;
+}
+#else
+static uint64_t g_sqlite_ro_cursor = 0;
+
+uint64_t huiyu_sqlite_ro_slot_next(void) {
+    return __atomic_fetch_add(&g_sqlite_ro_cursor, 1ULL, __ATOMIC_RELAXED) & 3ULL;
+}
+#endif
+

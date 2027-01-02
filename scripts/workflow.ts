@@ -161,8 +161,6 @@ const WORKFLOWS: RegisteredWorkflows = {
     run: { nature: ['read-only'], machine: ['node'], switches: { '--json': ['read-only'] }, resume: 'na', evidence: 'scripts/lib/workflow-runner.ts:7-21', unknown: [] } },
   'dev:web': { desc: '启动前端开发服务', cmd: ['npm', 'run', 'dev'],
     run: { nature: ['service'], machine: ['node'], switches: {}, resume: 'na', evidence: 'package.json scripts.dev', unknown: [] } },
-  'dev:server': { desc: '监视原生数据与脚本变更并重启开发网关', cmd: ['npm', 'run', 'dev:server'],
-    run: { nature: ['service', 'writes-product'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/dev-server.mts', unknown: [], notes: ['构建失败保留上一版网关；旧进程退出前不启动新实例'] } },
   'blood:start': { desc: '启动零 Rust Blood 桌面端（自托管网关 + Win32/WebView2 壳）', cmd: ['npm', 'run', 'start:blood'],
     run: { nature: ['service', 'writes-product'], machine: ['windows', 'node'], switches: {}, resume: 'na', evidence: 'scripts/launch-blood.ps1', unknown: [] } },
   'blood:check': { desc: '运行 Blood 后端与原生 UI workspace 静态检查、lint 与 UI 单元测试', cmd: ['npm', 'run', 'check:blood'],

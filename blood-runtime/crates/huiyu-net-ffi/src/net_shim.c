@@ -1503,6 +1503,8 @@ void huiyu_net_exec_close(uint64_t handle) {
 
 typedef struct HuiyuAsyncStream {
     SRWLOCK lock;
+    CONDITION_VARIABLE space_cv;
+    volatile LONG refcount;
     HANDLE thread;
     HINTERNET h_session;
     HINTERNET h_connect;
@@ -1528,6 +1530,18 @@ typedef struct HuiyuAsyncStream {
     char err_msg[256];
 } HuiyuAsyncStream;
 
+static void async_stream_release(HuiyuAsyncStream *s) {
+    if (!s) return;
+    if (InterlockedDecrement(&s->refcount) != 0) return;
+    free(s->ring);
+    free(s->wmethod);
+    free(s->whost);
+    free(s->wpath);
+    free(s->wheaders);
+    free(s->body);
+    free(s);
+}
+
 static void async_stream_set_err(HuiyuAsyncStream *s, const char *msg) {
     AcquireSRWLockExclusive(&s->lock);
     snprintf(s->err_msg, sizeof(s->err_msg), "%s", msg ? msg : "stream error");
@@ -1539,6 +1553,13 @@ static int async_stream_ring_push(HuiyuAsyncStream *s, const uint8_t *data, size
     while (off < len) {
         if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) return 0;
         AcquireSRWLockExclusive(&s->lock);
+        while (s->count == ASYNC_STREAM_RING_CAP && InterlockedCompareExchange(&s->cancelled, 0, 0) == 0) {
+            SleepConditionVariableSRW(&s->space_cv, &s->lock, 100, 0);
+        }
+        if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) {
+            ReleaseSRWLockExclusive(&s->lock);
+            return 0;
+        }
         size_t free_sp = ASYNC_STREAM_RING_CAP - s->count;
         if (free_sp > 0) {
             size_t take = (len - off) < free_sp ? (len - off) : free_sp;
@@ -1551,21 +1572,24 @@ static int async_stream_ring_push(HuiyuAsyncStream *s, const uint8_t *data, size
             s->tail = (s->tail + take) % ASYNC_STREAM_RING_CAP;
             s->count += take;
             off += take;
-            ReleaseSRWLockExclusive(&s->lock);
-        } else {
-            ReleaseSRWLockExclusive(&s->lock);
-            Sleep(2);
         }
+        ReleaseSRWLockExclusive(&s->lock);
     }
     return 1;
 }
 
 static DWORD WINAPI async_stream_worker(LPVOID param) {
     HuiyuAsyncStream *s = (HuiyuAsyncStream *)param;
+    if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) {
+        InterlockedExchange(&s->state, 3);
+        async_stream_release(s);
+        return 0;
+    }
     HINTERNET h_sess = open_winhttp_session(s->connect_ms, s->recv_ms);
     if (!h_sess) {
         async_stream_set_err(s, "WinHttpOpen failed");
         InterlockedExchange(&s->state, 2);
+        async_stream_release(s);
         return 0;
     }
     HINTERNET h_conn = WinHttpConnect(h_sess, s->whost, (INTERNET_PORT)s->port, 0);
@@ -1573,6 +1597,7 @@ static DWORD WINAPI async_stream_worker(LPVOID param) {
         WinHttpCloseHandle(h_sess);
         async_stream_set_err(s, "WinHttpConnect failed");
         InterlockedExchange(&s->state, 2);
+        async_stream_release(s);
         return 0;
     }
     DWORD open_flags = (s->flags & 1u) ? WINHTTP_FLAG_SECURE : 0u;
@@ -1582,6 +1607,7 @@ static DWORD WINAPI async_stream_worker(LPVOID param) {
         WinHttpCloseHandle(h_sess);
         async_stream_set_err(s, "WinHttpOpenRequest failed");
         InterlockedExchange(&s->state, 2);
+        async_stream_release(s);
         return 0;
     }
     configure_winhttp_request_timeouts(h_req, s->connect_ms, s->recv_ms);
@@ -1589,6 +1615,15 @@ static DWORD WINAPI async_stream_worker(LPVOID param) {
     WinHttpSetOption(h_req, WINHTTP_OPTION_REDIRECT_POLICY, &redir, sizeof(redir));
 
     AcquireSRWLockExclusive(&s->lock);
+    if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) {
+        ReleaseSRWLockExclusive(&s->lock);
+        WinHttpCloseHandle(h_req);
+        WinHttpCloseHandle(h_conn);
+        WinHttpCloseHandle(h_sess);
+        InterlockedExchange(&s->state, 3);
+        async_stream_release(s);
+        return 0;
+    }
     s->h_session = h_sess;
     s->h_connect = h_conn;
     s->h_request = h_req;
@@ -1611,12 +1646,18 @@ static DWORD WINAPI async_stream_worker(LPVOID param) {
         char emsg[128];
         snprintf(emsg, sizeof(emsg), "WinHTTP request failed (err=%lu)", (unsigned long)err);
         async_stream_set_err(s, emsg);
+        HINTERNET close_req = NULL;
         AcquireSRWLockExclusive(&s->lock);
-        if (s->h_request) { WinHttpCloseHandle(s->h_request); s->h_request = NULL; }
-        if (s->h_connect) { WinHttpCloseHandle(s->h_connect); s->h_connect = NULL; }
-        if (s->h_session) { WinHttpCloseHandle(s->h_session); s->h_session = NULL; }
+        close_req = s->h_request;
+        s->h_request = NULL;
+        s->h_connect = NULL;
+        s->h_session = NULL;
         ReleaseSRWLockExclusive(&s->lock);
+        if (close_req) WinHttpCloseHandle(close_req);
+        WinHttpCloseHandle(h_conn);
+        WinHttpCloseHandle(h_sess);
         InterlockedExchange(&s->state, InterlockedCompareExchange(&s->cancelled, 0, 0) ? 3 : 2);
+        async_stream_release(s);
         return 0;
     }
 
@@ -1665,11 +1706,16 @@ static DWORD WINAPI async_stream_worker(LPVOID param) {
         if (!async_stream_ring_push(s, buf, (size_t)got)) break;
     }
 
+    HINTERNET close_req = NULL;
     AcquireSRWLockExclusive(&s->lock);
-    if (s->h_request) { WinHttpCloseHandle(s->h_request); s->h_request = NULL; }
-    if (s->h_connect) { WinHttpCloseHandle(s->h_connect); s->h_connect = NULL; }
-    if (s->h_session) { WinHttpCloseHandle(s->h_session); s->h_session = NULL; }
+    close_req = s->h_request;
+    s->h_request = NULL;
+    s->h_connect = NULL;
+    s->h_session = NULL;
     ReleaseSRWLockExclusive(&s->lock);
+    if (close_req) WinHttpCloseHandle(close_req);
+    WinHttpCloseHandle(h_conn);
+    WinHttpCloseHandle(h_sess);
 
     if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) {
         InterlockedExchange(&s->state, 3);
@@ -1678,6 +1724,7 @@ static DWORD WINAPI async_stream_worker(LPVOID param) {
     } else {
         InterlockedExchange(&s->state, 1);
     }
+    async_stream_release(s);
     return 0;
 }
 
@@ -1697,6 +1744,8 @@ int32_t huiyu_net_async_stream_start(
     HuiyuAsyncStream *s = (HuiyuAsyncStream *)calloc(1, sizeof(HuiyuAsyncStream));
     if (!s) return -2;
     InitializeSRWLock(&s->lock);
+    InitializeConditionVariable(&s->space_cv);
+    s->refcount = 1;
     s->ring = (uint8_t *)malloc(ASYNC_STREAM_RING_CAP);
     s->wmethod = utf8_to_wide_alloc((const char *)method_ptr, (size_t)method_len);
     s->whost = utf8_to_wide_alloc((const char *)host_ptr, (size_t)host_len);
@@ -1710,16 +1759,18 @@ int32_t huiyu_net_async_stream_start(
         }
     }
     if (!s->ring || !s->wmethod || !s->whost || !s->wpath) {
-        free(s->ring); free(s->wmethod); free(s->whost); free(s->wpath); free(s->wheaders); free(s->body); free(s);
+        async_stream_release(s);
         return -3;
     }
     s->port = port;
     s->connect_ms = connect_ms;
     s->recv_ms = recv_ms;
     s->flags = flags;
+    InterlockedIncrement(&s->refcount); // worker thread's reference
     s->thread = CreateThread(NULL, 0, async_stream_worker, s, 0, NULL);
     if (!s->thread) {
-        free(s->ring); free(s->wmethod); free(s->whost); free(s->wpath); free(s->wheaders); free(s->body); free(s);
+        InterlockedDecrement(&s->refcount);
+        async_stream_release(s);
         return -4;
     }
     *out_handle = (uint64_t)(uintptr_t)s;
@@ -1734,8 +1785,10 @@ int32_t huiyu_net_async_stream_pull(
     if (!handle || !out_u64_2) return -1;
     HuiyuAsyncStream *s = (HuiyuAsyncStream *)(uintptr_t)handle;
     int32_t taken = 0;
+    int was_full = 0;
     AcquireSRWLockExclusive(&s->lock);
     if (dst && cap > 0 && s->count > 0) {
+        was_full = (s->count == ASYNC_STREAM_RING_CAP);
         size_t want = (size_t)cap < s->count ? (size_t)cap : s->count;
         size_t first = ASYNC_STREAM_RING_CAP - s->head;
         if (first > want) first = want;
@@ -1749,6 +1802,9 @@ int32_t huiyu_net_async_stream_pull(
     }
     size_t rem = s->count;
     ReleaseSRWLockExclusive(&s->lock);
+    if (was_full && taken > 0) {
+        WakeConditionVariable(&s->space_cv);
+    }
     LONG st = InterlockedCompareExchange(&s->state, 0, 0);
     // Keep reporting state=0 (running) while buffered ring bytes remain unread
     out_u64_2[0] = (rem > 0 && st == 1) ? 0ULL : (uint64_t)st;
@@ -1760,9 +1816,13 @@ int32_t huiyu_net_async_stream_cancel(uint64_t handle) {
     if (!handle) return 0;
     HuiyuAsyncStream *s = (HuiyuAsyncStream *)(uintptr_t)handle;
     InterlockedExchange(&s->cancelled, 1);
+    HINTERNET h_req = NULL;
     AcquireSRWLockExclusive(&s->lock);
-    if (s->h_request) { WinHttpCloseHandle(s->h_request); s->h_request = NULL; }
+    h_req = s->h_request;
+    s->h_request = NULL;
     ReleaseSRWLockExclusive(&s->lock);
+    WakeAllConditionVariable(&s->space_cv);
+    if (h_req) WinHttpCloseHandle(h_req);
     return 1;
 }
 
@@ -1775,13 +1835,8 @@ void huiyu_net_async_stream_close(uint64_t handle) {
         CloseHandle(s->thread);
         s->thread = NULL;
     }
-    free(s->ring);
-    free(s->wmethod);
-    free(s->whost);
-    free(s->wpath);
-    free(s->wheaders);
-    free(s->body);
-    free(s);
+    // Release caller's reference; if worker timed out in WinHTTP, worker safely frees struct on exit.
+    async_stream_release(s);
 }
 
 // ---------------------------------------------------------------------------
@@ -2459,7 +2514,7 @@ static int muse_parse_command_json(const uint8_t *json, size_t len, MuseRelayCmd
         if (c < 0x20 || c == 0x7f || c == '\\' || c == '#') return -6;
         if (c == '%' && q[1] && q[2]) {
             char h1 = q[1], h2 = q[2];
-            if ((h1 == '0' && (h2 == 'a' || h2 == 'A' || h2 == 'd' || h2 == 'D'))
+            if ((h1 == '0' && (h2 == '0' || h2 == 'a' || h2 == 'A' || h2 == 'd' || h2 == 'D'))
                 || (h1 == '5' && (h2 == 'c' || h2 == 'C'))
                 || (h1 == '2' && (h2 == 'e' || h2 == 'E'))) {
                 return -6;

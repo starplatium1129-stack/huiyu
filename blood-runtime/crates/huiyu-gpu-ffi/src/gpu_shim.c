@@ -76,6 +76,18 @@ typedef struct {
 } CachedDeviceSlot;
 
 typedef struct {
+    int32_t initialized;
+    int32_t dxgi_ok;
+    int32_t is_igpu;
+    uint32_t vendor_id;
+    uint64_t dedicated;
+    uint64_t shared;
+    IDXGIAdapter3 *adapter3;
+    char name[DEVICE_NAME_CAP];
+    char luid_id[DEVICE_PCI_CAP];
+} CachedDxgiSlot;
+
+typedef struct {
     HMODULE cuda_lib;
     HMODULE nvml_lib;
     HMODULE dxgi_lib;
@@ -97,6 +109,7 @@ typedef struct {
     CreateDXGIFactory1_fn CreateDXGIFactory1;
     SRWLOCK slot_lock;
     CachedDeviceSlot slots[MAX_CACHED_DEVICES];
+    CachedDxgiSlot dxgi_slots[MAX_CACHED_DEVICES];
 } GpuDriverState;
 
 static INIT_ONCE g_driver_once = INIT_ONCE_STATIC_INIT;
@@ -381,19 +394,24 @@ typedef struct {
     char luid_id[DEVICE_PCI_CAP];
 } DxgiProbeResult;
 
-static int32_t probe_dxgi_hardware_adapter(int32_t ordinal, DxgiProbeResult *out) {
-    ensure_drivers_loaded();
-    if (out == NULL || ordinal < 0) {
-        return -1;
+static void release_dxgi_slot_locked(CachedDxgiSlot *slot) {
+    if (slot->adapter3 != NULL) {
+        IDXGIAdapter3_Release(slot->adapter3);
+        slot->adapter3 = NULL;
     }
-    memset(out, 0, sizeof(*out));
+    memset(slot, 0, sizeof(*slot));
+}
+
+static int32_t populate_dxgi_slot_locked(int32_t ordinal, CachedDxgiSlot *slot) {
+    release_dxgi_slot_locked(slot);
+    slot->initialized = 1;
     if (!g_driver.dxgi_ready || g_driver.CreateDXGIFactory1 == NULL) {
-        return -1;
+        return 0;
     }
 
     IDXGIFactory1 *factory1 = NULL;
     if (FAILED(g_driver.CreateDXGIFactory1(&HUIYU_IID_IDXGIFactory1, (void **)&factory1)) || factory1 == NULL) {
-        return -1;
+        return 0;
     }
 
     IDXGIFactory6 *factory6 = NULL;
@@ -442,46 +460,98 @@ static int32_t probe_dxgi_hardware_adapter(int32_t ordinal, DxgiProbeResult *out
     }
 
     if (matched == NULL) {
-        if (factory6 != NULL) {
-            IDXGIFactory6_Release(factory6);
-        }
+        if (factory6 != NULL) IDXGIFactory6_Release(factory6);
         IDXGIFactory1_Release(factory1);
-        return -1;
+        return 0;
     }
 
     int wlen = WideCharToMultiByte(
-        CP_UTF8,
-        0,
-        matched_desc.Description,
-        -1,
-        out->name,
-        DEVICE_NAME_CAP - 1,
-        NULL,
-        NULL
+        CP_UTF8, 0, matched_desc.Description, -1,
+        slot->name, DEVICE_NAME_CAP - 1, NULL, NULL
     );
     if (wlen <= 0) {
-        out->name[0] = '\0';
+        slot->name[0] = '\0';
     } else {
-        out->name[DEVICE_NAME_CAP - 1] = '\0';
+        slot->name[DEVICE_NAME_CAP - 1] = '\0';
     }
 
-    out->vendor_id = (uint32_t)matched_desc.VendorId;
+    slot->vendor_id = (uint32_t)matched_desc.VendorId;
     snprintf(
-        out->luid_id,
-        DEVICE_PCI_CAP,
-        "luid:%08lx-%08lx:%04x",
+        slot->luid_id, DEVICE_PCI_CAP, "luid:%08lx-%08lx:%04x",
         (unsigned long)(uint32_t)matched_desc.AdapterLuid.HighPart,
         (unsigned long)(uint32_t)matched_desc.AdapterLuid.LowPart,
         (unsigned int)(matched_desc.VendorId & 0xFFFFu)
     );
-    out->luid_id[DEVICE_PCI_CAP - 1] = '\0';
+    slot->luid_id[DEVICE_PCI_CAP - 1] = '\0';
 
-    uint64_t dedicated = (uint64_t)matched_desc.DedicatedVideoMemory;
-    uint64_t shared = (uint64_t)matched_desc.SharedSystemMemory;
-    int32_t is_igpu = (dedicated < HUIYU_IGPU_DEDICATED_THRESHOLD && shared > dedicated) ? 1 : 0;
-    out->is_igpu = is_igpu;
+    slot->dedicated = (uint64_t)matched_desc.DedicatedVideoMemory;
+    slot->shared = (uint64_t)matched_desc.SharedSystemMemory;
+    slot->is_igpu = (slot->dedicated < HUIYU_IGPU_DEDICATED_THRESHOLD && slot->shared > slot->dedicated) ? 1 : 0;
 
     IDXGIAdapter3 *adapter3 = NULL;
+    if (SUCCEEDED(IDXGIAdapter1_QueryInterface(matched, &HUIYU_IID_IDXGIAdapter3, (void **)&adapter3)) && adapter3 != NULL) {
+        slot->adapter3 = adapter3;
+    }
+    slot->dxgi_ok = 1;
+
+    IDXGIAdapter1_Release(matched);
+    if (factory6 != NULL) IDXGIFactory6_Release(factory6);
+    IDXGIFactory1_Release(factory1);
+    return 1;
+}
+
+static int32_t probe_dxgi_hardware_adapter(int32_t ordinal, DxgiProbeResult *out) {
+    ensure_drivers_loaded();
+    if (out == NULL || ordinal < 0) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    if (!g_driver.dxgi_ready || g_driver.CreateDXGIFactory1 == NULL) {
+        return -1;
+    }
+
+    CachedDxgiSlot local;
+    memset(&local, 0, sizeof(local));
+    int own_adapter_ref = 0;
+
+    if (ordinal < MAX_CACHED_DEVICES) {
+        AcquireSRWLockShared(&g_driver.slot_lock);
+        if (g_driver.dxgi_slots[ordinal].initialized) {
+            local = g_driver.dxgi_slots[ordinal];
+            if (local.adapter3 != NULL) {
+                IDXGIAdapter3_AddRef(local.adapter3);
+                own_adapter_ref = 1;
+            }
+        }
+        ReleaseSRWLockShared(&g_driver.slot_lock);
+
+        if (!local.initialized) {
+            AcquireSRWLockExclusive(&g_driver.slot_lock);
+            if (!g_driver.dxgi_slots[ordinal].initialized) {
+                populate_dxgi_slot_locked(ordinal, &g_driver.dxgi_slots[ordinal]);
+            }
+            local = g_driver.dxgi_slots[ordinal];
+            if (local.adapter3 != NULL) {
+                IDXGIAdapter3_AddRef(local.adapter3);
+                own_adapter_ref = 1;
+            }
+            ReleaseSRWLockExclusive(&g_driver.slot_lock);
+        }
+    } else {
+        populate_dxgi_slot_locked(ordinal, &local);
+        own_adapter_ref = (local.adapter3 != NULL);
+    }
+
+    if (!local.dxgi_ok) {
+        if (own_adapter_ref && local.adapter3 != NULL) IDXGIAdapter3_Release(local.adapter3);
+        return -1;
+    }
+
+    memcpy(out->name, local.name, DEVICE_NAME_CAP);
+    memcpy(out->luid_id, local.luid_id, DEVICE_PCI_CAP);
+    out->vendor_id = local.vendor_id;
+    out->is_igpu = local.is_igpu;
+
     int32_t local_ok = 0;
     int32_t nonlocal_ok = 0;
     DXGI_QUERY_VIDEO_MEMORY_INFO local_info;
@@ -489,15 +559,49 @@ static int32_t probe_dxgi_hardware_adapter(int32_t ordinal, DxgiProbeResult *out
     memset(&local_info, 0, sizeof(local_info));
     memset(&nonlocal_info, 0, sizeof(nonlocal_info));
 
-    if (SUCCEEDED(IDXGIAdapter1_QueryInterface(matched, &HUIYU_IID_IDXGIAdapter3, (void **)&adapter3)) && adapter3 != NULL) {
-        if (SUCCEEDED(IDXGIAdapter3_QueryVideoMemoryInfo(adapter3, 0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &local_info))) {
+    if (local.adapter3 != NULL) {
+        HRESULT hr = IDXGIAdapter3_QueryVideoMemoryInfo(local.adapter3, 0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &local_info);
+        if (FAILED(hr) && ordinal < MAX_CACHED_DEVICES) {
+            // Re-resolve once in case of TDR / driver reset / display topology change.
+            if (own_adapter_ref) {
+                IDXGIAdapter3_Release(local.adapter3);
+                local.adapter3 = NULL;
+                own_adapter_ref = 0;
+            }
+            AcquireSRWLockExclusive(&g_driver.slot_lock);
+            populate_dxgi_slot_locked(ordinal, &g_driver.dxgi_slots[ordinal]);
+            local = g_driver.dxgi_slots[ordinal];
+            if (local.adapter3 != NULL) {
+                IDXGIAdapter3_AddRef(local.adapter3);
+                own_adapter_ref = 1;
+            }
+            ReleaseSRWLockExclusive(&g_driver.slot_lock);
+            if (local.dxgi_ok) {
+                memcpy(out->name, local.name, DEVICE_NAME_CAP);
+                memcpy(out->luid_id, local.luid_id, DEVICE_PCI_CAP);
+                out->vendor_id = local.vendor_id;
+                out->is_igpu = local.is_igpu;
+                if (local.adapter3 != NULL) {
+                    hr = IDXGIAdapter3_QueryVideoMemoryInfo(local.adapter3, 0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &local_info);
+                }
+            }
+        }
+        if (SUCCEEDED(hr)) {
             local_ok = 1;
         }
-        if (is_igpu && SUCCEEDED(IDXGIAdapter3_QueryVideoMemoryInfo(adapter3, 0, DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL, &nonlocal_info))) {
+        if (local.is_igpu && local.adapter3 != NULL &&
+            SUCCEEDED(IDXGIAdapter3_QueryVideoMemoryInfo(local.adapter3, 0, DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL, &nonlocal_info))) {
             nonlocal_ok = 1;
         }
-        IDXGIAdapter3_Release(adapter3);
     }
+
+    if (own_adapter_ref && local.adapter3 != NULL) {
+        IDXGIAdapter3_Release(local.adapter3);
+    }
+
+    uint64_t dedicated = local.dedicated;
+    uint64_t shared = local.shared;
+    int32_t is_igpu = local.is_igpu;
 
     if (is_igpu) {
         uint64_t local_budget = (local_ok && local_info.Budget > 0) ? (uint64_t)local_info.Budget : dedicated;
@@ -561,11 +665,6 @@ static int32_t probe_dxgi_hardware_adapter(int32_t ordinal, DxgiProbeResult *out
         }
     }
 
-    IDXGIAdapter1_Release(matched);
-    if (factory6 != NULL) {
-        IDXGIFactory6_Release(factory6);
-    }
-    IDXGIFactory1_Release(factory1);
     return (out->total_vram > 0) ? 0 : -1;
 }
 
@@ -704,6 +803,9 @@ typedef struct {
 static uint64_t sample_free_vram_u64(int32_t ordinal) {
     uint64_t pair[2] = {0, 0};
     if (huiyu_gpu_cuda_free_vram(ordinal, pair) == 0) {
+        return pair[1];
+    }
+    if (huiyu_gpu_vulkan_free_vram(ordinal, pair) == 0) {
         return pair[1];
     }
     return 0;

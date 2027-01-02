@@ -50,6 +50,151 @@ static int ort_cpu_has_avx2(void) {
 static int ort_cpu_has_avx2(void) { return 0; }
 #endif
 
+// Persistent CPU thread pool for ORT image pre/post-processing (Triangle resize, CLIPSeg blur).
+#ifndef ORT_EXTERNAL_CPU_POOL
+#define ORT_CPU_POOL_MAX_WORKERS 15u
+#define ORT_CPU_POOL_SPIN_ITERS 2000u
+
+typedef void (*ort_pool_fn_t)(uint32_t worker_idx, void *ctx);
+
+#ifdef _WIN32
+static inline LONG ort_atomic_load_long_acquire(const volatile LONG *p) {
+#if defined(__clang__) || defined(__GNUC__)
+    return __atomic_load_n(p, __ATOMIC_ACQUIRE);
+#else
+    return InterlockedCompareExchange((volatile LONG *)p, 0, 0);
+#endif
+}
+
+static inline void ort_atomic_store_long_release(volatile LONG *p, LONG v) {
+#if defined(__clang__) || defined(__GNUC__)
+    __atomic_store_n(p, v, __ATOMIC_RELEASE);
+#else
+    InterlockedExchange(p, v);
+#endif
+}
+
+typedef struct {
+    SRWLOCK dispatch_lock;
+    SRWLOCK state_lock;
+    CONDITION_VARIABLE wake_cv;
+    CONDITION_VARIABLE done_cv;
+    HANDLE threads[ORT_CPU_POOL_MAX_WORKERS];
+    uint32_t worker_count;
+    uint32_t active_workers;
+    ort_pool_fn_t fn;
+    void *ctx;
+    char _pad_gen[64];
+    volatile LONG generation;
+    char _pad_rem[64];
+    volatile LONG remaining;
+} OrtCpuPool;
+
+static INIT_ONCE g_ort_pool_once = INIT_ONCE_STATIC_INIT;
+static OrtCpuPool g_ort_pool;
+
+static DWORD WINAPI ort_cpu_pool_worker_proc(LPVOID arg) {
+    uint32_t idx = (uint32_t)(uintptr_t)arg;
+    LONG last_gen = 0;
+    for (;;) {
+        LONG cur_gen = ort_atomic_load_long_acquire(&g_ort_pool.generation);
+        if (cur_gen == last_gen) {
+            for (uint32_t s = 0u; s < ORT_CPU_POOL_SPIN_ITERS; ++s) {
+                YieldProcessor();
+                cur_gen = ort_atomic_load_long_acquire(&g_ort_pool.generation);
+                if (cur_gen != last_gen) break;
+            }
+        }
+        if (cur_gen == last_gen) {
+            AcquireSRWLockExclusive(&g_ort_pool.state_lock);
+            while ((cur_gen = ort_atomic_load_long_acquire(&g_ort_pool.generation)) == last_gen) {
+                SleepConditionVariableSRW(&g_ort_pool.wake_cv, &g_ort_pool.state_lock, INFINITE, 0);
+            }
+            ReleaseSRWLockExclusive(&g_ort_pool.state_lock);
+        }
+        last_gen = cur_gen;
+        if (idx < g_ort_pool.active_workers) {
+            g_ort_pool.fn(idx, g_ort_pool.ctx);
+            if (InterlockedDecrement(&g_ort_pool.remaining) == 0) {
+                AcquireSRWLockExclusive(&g_ort_pool.state_lock);
+                WakeConditionVariable(&g_ort_pool.done_cv);
+                ReleaseSRWLockExclusive(&g_ort_pool.state_lock);
+            }
+        }
+    }
+    return 0;
+}
+
+static BOOL CALLBACK ort_cpu_pool_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+    (void)once; (void)param; (void)ctx;
+    memset(&g_ort_pool, 0, sizeof(g_ort_pool));
+    InitializeSRWLock(&g_ort_pool.dispatch_lock);
+    InitializeSRWLock(&g_ort_pool.state_lock);
+    InitializeConditionVariable(&g_ort_pool.wake_cv);
+    InitializeConditionVariable(&g_ort_pool.done_cv);
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    uint32_t ncpu = si.dwNumberOfProcessors;
+    if (ncpu < 1u) ncpu = 1u;
+    if (ncpu > ORT_CPU_POOL_MAX_WORKERS + 1u) ncpu = ORT_CPU_POOL_MAX_WORKERS + 1u;
+    uint32_t spawned = 0u;
+    for (uint32_t i = 1u; i < ncpu; ++i) {
+        HANDLE h = CreateThread(NULL, 0, ort_cpu_pool_worker_proc, (LPVOID)(uintptr_t)(spawned + 1u), 0, NULL);
+        if (h != NULL) {
+            g_ort_pool.threads[spawned++] = h;
+        }
+    }
+    g_ort_pool.worker_count = spawned;
+    return TRUE;
+}
+
+static uint32_t ort_cpu_pool_max_parallelism(void) {
+    InitOnceExecuteOnce(&g_ort_pool_once, ort_cpu_pool_init_cb, NULL, NULL);
+    return g_ort_pool.worker_count + 1u;
+}
+
+static void ort_cpu_pool_run(ort_pool_fn_t fn, void *ctx, uint32_t total_workers) {
+    if (total_workers <= 1u) { fn(0u, ctx); return; }
+    InitOnceExecuteOnce(&g_ort_pool_once, ort_cpu_pool_init_cb, NULL, NULL);
+    uint32_t max_w = g_ort_pool.worker_count + 1u;
+    if (total_workers > max_w) total_workers = max_w;
+    if (total_workers <= 1u) { fn(0u, ctx); return; }
+
+    AcquireSRWLockExclusive(&g_ort_pool.dispatch_lock);
+    AcquireSRWLockExclusive(&g_ort_pool.state_lock);
+    g_ort_pool.fn = fn;
+    g_ort_pool.ctx = ctx;
+    g_ort_pool.active_workers = total_workers;
+    ort_atomic_store_long_release(&g_ort_pool.remaining, (LONG)(total_workers - 1u));
+    LONG next_gen = ort_atomic_load_long_acquire(&g_ort_pool.generation) + 1;
+    ort_atomic_store_long_release(&g_ort_pool.generation, next_gen);
+    ReleaseSRWLockExclusive(&g_ort_pool.state_lock);
+    WakeAllConditionVariable(&g_ort_pool.wake_cv);
+
+    fn(0u, ctx);
+
+    for (uint32_t s = 0u; s < ORT_CPU_POOL_SPIN_ITERS; ++s) {
+        if (ort_atomic_load_long_acquire(&g_ort_pool.remaining) == 0) break;
+        YieldProcessor();
+    }
+    if (ort_atomic_load_long_acquire(&g_ort_pool.remaining) > 0) {
+        AcquireSRWLockExclusive(&g_ort_pool.state_lock);
+        while (ort_atomic_load_long_acquire(&g_ort_pool.remaining) > 0) {
+            SleepConditionVariableSRW(&g_ort_pool.done_cv, &g_ort_pool.state_lock, INFINITE, 0);
+        }
+        ReleaseSRWLockExclusive(&g_ort_pool.state_lock);
+    }
+    ReleaseSRWLockExclusive(&g_ort_pool.dispatch_lock);
+}
+#else
+static uint32_t ort_cpu_pool_max_parallelism(void) { return 1u; }
+static void ort_cpu_pool_run(ort_pool_fn_t fn, void *ctx, uint32_t total_workers) {
+    (void)total_workers;
+    fn(0u, ctx);
+}
+#endif
+#endif
+
 // ---------------------------------------------------------------------------
 // 1. Minimal Frozen ORT C API v17 Declarations (verified against ort-sys)
 // ---------------------------------------------------------------------------
@@ -866,27 +1011,61 @@ static ORT_TARGET_AVX2 void ort_tri_horiz_row_avx2(
         uint32_t count = x_spans[dx].count;
         const float *w = x_weights + x_spans[dx].offset;
         const uint8_t *p = srow + (size_t)start * 3u;
-        __m128 acc = _mm_setzero_ps();
-        uint32_t k = 0;
+        __m128 acc;
         if (start + count <= safe_sw) {
-            for (; k + 1u < count; k += 2u) {
-                uint32_t px0, px1;
-                memcpy(&px0, p, 4u);
+            if (count == 4u) {
+                uint32_t px0, px1, px2, px3;
+                memcpy(&px0, p + 0u, 4u);
                 memcpy(&px1, p + 3u, 4u);
+                memcpy(&px2, p + 6u, 4u);
+                memcpy(&px3, p + 9u, 4u);
                 __m128 f0 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px0)));
                 __m128 f1 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px1)));
-                acc = _mm_add_ps(acc, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
-                acc = _mm_add_ps(acc, _mm_mul_ps(f1, _mm_set1_ps(w[k + 1u])));
-                p += 6u;
-            }
-            if (k < count) {
-                uint32_t px0;
-                memcpy(&px0, p, 4u);
+                __m128 f2 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px2)));
+                __m128 f3 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px3)));
+                __m128 a0 = _mm_add_ps(_mm_mul_ps(f0, _mm_set1_ps(w[0])), _mm_mul_ps(f1, _mm_set1_ps(w[1])));
+                __m128 a1 = _mm_add_ps(_mm_mul_ps(f2, _mm_set1_ps(w[2])), _mm_mul_ps(f3, _mm_set1_ps(w[3])));
+                acc = _mm_add_ps(a0, a1);
+            } else if (count == 5u) {
+                uint32_t px0, px1, px2, px3, px4;
+                memcpy(&px0, p + 0u, 4u);
+                memcpy(&px1, p + 3u, 4u);
+                memcpy(&px2, p + 6u, 4u);
+                memcpy(&px3, p + 9u, 4u);
+                memcpy(&px4, p + 12u, 4u);
                 __m128 f0 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px0)));
-                acc = _mm_add_ps(acc, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
+                __m128 f1 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px1)));
+                __m128 f2 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px2)));
+                __m128 f3 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px3)));
+                __m128 f4 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px4)));
+                __m128 a0 = _mm_add_ps(_mm_mul_ps(f0, _mm_set1_ps(w[0])), _mm_mul_ps(f1, _mm_set1_ps(w[1])));
+                __m128 a1 = _mm_add_ps(_mm_mul_ps(f2, _mm_set1_ps(w[2])), _mm_mul_ps(f3, _mm_set1_ps(w[3])));
+                acc = _mm_add_ps(_mm_add_ps(a0, a1), _mm_mul_ps(f4, _mm_set1_ps(w[4])));
+            } else {
+                __m128 a0 = _mm_setzero_ps();
+                __m128 a1 = _mm_setzero_ps();
+                uint32_t k = 0;
+                for (; k + 1u < count; k += 2u) {
+                    uint32_t px0, px1;
+                    memcpy(&px0, p, 4u);
+                    memcpy(&px1, p + 3u, 4u);
+                    __m128 f0 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px0)));
+                    __m128 f1 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px1)));
+                    a0 = _mm_add_ps(a0, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
+                    a1 = _mm_add_ps(a1, _mm_mul_ps(f1, _mm_set1_ps(w[k + 1u])));
+                    p += 6u;
+                }
+                acc = _mm_add_ps(a0, a1);
+                if (k < count) {
+                    uint32_t px0;
+                    memcpy(&px0, p, 4u);
+                    __m128 f0 = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)px0)));
+                    acc = _mm_add_ps(acc, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
+                }
             }
         } else {
-            for (; k < count; k++) {
+            acc = _mm_setzero_ps();
+            for (uint32_t k = 0; k < count; k++) {
                 __m128 f0 = _mm_set_ps(0.0f, (float)p[2], (float)p[1], (float)p[0]);
                 acc = _mm_add_ps(acc, _mm_mul_ps(f0, _mm_set1_ps(w[k])));
                 p += 3u;
@@ -986,6 +1165,67 @@ static void ort_tri_vert_row_scalar(
     }
 }
 
+typedef struct {
+    const uint8_t *src;
+    uint8_t *dst;
+    uint32_t sw, dw, dy_start, dy_end;
+    const OrtTriSpan *x_spans;
+    const float *x_weights;
+    const OrtTriSpan *y_spans;
+    const float *y_weights;
+    uint32_t max_y_count;
+    int use_avx2;
+} OrtTriBandJob;
+
+static void ort_tri_band_pool_task(uint32_t worker_idx, void *ctx) {
+    OrtTriBandJob *j = &((OrtTriBandJob *)ctx)[worker_idx];
+    size_t row_floats = (size_t)j->dw * 3u;
+    size_t ring_stride = row_floats + 4u;
+    size_t ring_cap = (size_t)j->max_y_count;
+    float *ring_buf = (float *)malloc(ring_cap * ring_stride * sizeof(float));
+    int64_t *ring_row_id = (int64_t *)malloc(ring_cap * sizeof(int64_t));
+    const float **row_ptrs = (const float **)malloc(ring_cap * sizeof(const float *));
+    if (!ring_buf || !ring_row_id || !row_ptrs) {
+        free(ring_buf); free(ring_row_id); free(row_ptrs);
+        return;
+    }
+    for (size_t i = 0; i < ring_cap; i++) ring_row_id[i] = -1;
+    for (uint32_t dy = j->dy_start; dy < j->dy_end; dy++) {
+        uint32_t top = j->y_spans[dy].start;
+        uint32_t count = j->y_spans[dy].count;
+        const float *yw = j->y_weights + j->y_spans[dy].offset;
+        for (uint32_t k = 0; k < count; k++) {
+            uint32_t iy = top + k;
+            size_t slot = (size_t)iy % ring_cap;
+            float *slot_buf = ring_buf + slot * ring_stride;
+            if (ring_row_id[slot] != (int64_t)iy) {
+#if defined(_M_X64) || defined(__x86_64__)
+                if (j->use_avx2) {
+                    ort_tri_horiz_row_avx2(j->src + (size_t)iy * j->sw * 3u, slot_buf, j->sw, j->dw, j->x_spans, j->x_weights);
+                } else
+#endif
+                {
+                    ort_tri_horiz_row(j->src + (size_t)iy * j->sw * 3u, slot_buf, j->dw, j->x_spans, j->x_weights);
+                }
+                ring_row_id[slot] = (int64_t)iy;
+            }
+            row_ptrs[k] = slot_buf;
+        }
+        uint8_t *drow = j->dst + (size_t)dy * row_floats;
+#if defined(_M_X64) || defined(__x86_64__)
+        if (j->use_avx2) {
+            ort_tri_vert_row_avx2(row_ptrs, yw, count, row_floats, drow);
+        } else
+#endif
+        {
+            ort_tri_vert_row_scalar(row_ptrs, yw, count, row_floats, drow);
+        }
+    }
+    free(row_ptrs);
+    free(ring_row_id);
+    free(ring_buf);
+}
+
 static void resize_rgb_triangle(
     const uint8_t *src, uint32_t sw, uint32_t sh,
     uint8_t *dst, uint32_t dw, uint32_t dh
@@ -1002,55 +1242,27 @@ static void resize_rgb_triangle(
         free(x_spans); free(x_weights); free(y_spans); free(y_weights);
         return;
     }
-    size_t row_floats = (size_t)dw * 3u;
-    size_t ring_stride = row_floats + 4u;
-    size_t ring_cap = (size_t)max_y_count;
-    float *ring_buf = (float *)malloc(ring_cap * ring_stride * sizeof(float));
-    int64_t *ring_row_id = (int64_t *)malloc(ring_cap * sizeof(int64_t));
-    const float **row_ptrs = (const float **)malloc(ring_cap * sizeof(const float *));
-    if (!ring_buf || !ring_row_id || !row_ptrs) {
-        free(x_spans); free(x_weights); free(y_spans); free(y_weights);
-        free(ring_buf); free(ring_row_id); free(row_ptrs);
-        return;
-    }
-    for (size_t i = 0; i < ring_cap; i++) ring_row_id[i] = -1;
-
     int use_avx2 = ort_cpu_has_avx2();
-    for (uint32_t dy = 0; dy < dh; dy++) {
-        uint32_t top = y_spans[dy].start;
-        uint32_t count = y_spans[dy].count;
-        const float *yw = y_weights + y_spans[dy].offset;
-        for (uint32_t k = 0; k < count; k++) {
-            uint32_t iy = top + k;
-            size_t slot = (size_t)iy % ring_cap;
-            float *slot_buf = ring_buf + slot * ring_stride;
-            if (ring_row_id[slot] != (int64_t)iy) {
-#if defined(_M_X64) || defined(__x86_64__)
-                if (use_avx2) {
-                    ort_tri_horiz_row_avx2(src + (size_t)iy * sw * 3u, slot_buf, sw, dw, x_spans, x_weights);
-                } else
-#endif
-                {
-                    ort_tri_horiz_row(src + (size_t)iy * sw * 3u, slot_buf, dw, x_spans, x_weights);
-                }
-                ring_row_id[slot] = (int64_t)iy;
-            }
-            row_ptrs[k] = slot_buf;
+    uint32_t workers = ort_cpu_pool_max_parallelism();
+    if (workers > 16u) workers = 16u;
+    if (dh < 128u || (uint64_t)sw * (uint64_t)sh < 262144ULL) workers = 1u;
+    if (workers <= 1u) {
+        OrtTriBandJob job = { src, dst, sw, dw, 0u, dh, x_spans, x_weights, y_spans, y_weights, max_y_count, use_avx2 };
+        ort_tri_band_pool_task(0u, &job);
+    } else {
+        OrtTriBandJob jobs[16];
+        for (uint32_t t = 0u; t < workers; ++t) {
+            jobs[t].src = src; jobs[t].dst = dst;
+            jobs[t].sw = sw; jobs[t].dw = dw;
+            jobs[t].dy_start = (uint32_t)(((uint64_t)dh * t) / workers);
+            jobs[t].dy_end = (uint32_t)(((uint64_t)dh * (t + 1u)) / workers);
+            jobs[t].x_spans = x_spans; jobs[t].x_weights = x_weights;
+            jobs[t].y_spans = y_spans; jobs[t].y_weights = y_weights;
+            jobs[t].max_y_count = max_y_count;
+            jobs[t].use_avx2 = use_avx2;
         }
-        uint8_t *drow = dst + (size_t)dy * row_floats;
-#if defined(_M_X64) || defined(__x86_64__)
-        if (use_avx2) {
-            ort_tri_vert_row_avx2(row_ptrs, yw, count, row_floats, drow);
-        } else
-#endif
-        {
-            ort_tri_vert_row_scalar(row_ptrs, yw, count, row_floats, drow);
-        }
+        ort_cpu_pool_run(ort_tri_band_pool_task, jobs, workers);
     }
-
-    free(row_ptrs);
-    free(ring_row_id);
-    free(ring_buf);
     free(y_weights);
     free(y_spans);
     free(x_weights);
@@ -1371,18 +1583,19 @@ static size_t cs_reflect_index(ptrdiff_t idx, size_t len) {
     return u < m ? u : m;
 }
 
-static void cs_blur_h_slide(
+static void cs_blur_h_band_scalar(
     const float *src,
     float *dst,
     size_t w,
-    size_t h,
+    size_t y_start,
+    size_t y_end,
     size_t radius,
     const size_t *idx_map
 ) {
     const size_t win = 2u * radius + 1u;
     const double inv_window = 1.0 / (double)win;
     const int fast_interior = (w > win);
-    for (size_t y = 0; y < h; ++y) {
+    for (size_t y = y_start; y < y_end; ++y) {
         const float *in_row = src + y * w;
         float *out_row = dst + y * w;
         double acc = 0.0;
@@ -1414,19 +1627,130 @@ static void cs_blur_h_slide(
 }
 
 #if defined(_M_X64) || defined(__x86_64__)
-static ORT_TARGET_AVX2 void cs_blur_v_slide_avx2(
+static ORT_TARGET_AVX2 void cs_blur_h_band_avx2(
+    const float *src,
+    float *dst,
+    size_t w,
+    size_t y_start,
+    size_t y_end,
+    size_t radius,
+    const size_t *idx_map
+) {
+    const size_t win = 2u * radius + 1u;
+    if (w <= win + 8u) {
+        cs_blur_h_band_scalar(src, dst, w, y_start, y_end, radius, idx_map);
+        return;
+    }
+    const double inv_window = 1.0 / (double)win;
+    const __m256d v_inv = _mm256_set1_pd(inv_window);
+    const size_t mid_end = w - radius;
+    size_t y = y_start;
+    for (; y + 4u <= y_end; y += 4u) {
+        const float *r0 = src + (y + 0u) * w;
+        const float *r1 = src + (y + 1u) * w;
+        const float *r2 = src + (y + 2u) * w;
+        const float *r3 = src + (y + 3u) * w;
+        float *o0 = dst + (y + 0u) * w;
+        float *o1 = dst + (y + 1u) * w;
+        float *o2 = dst + (y + 2u) * w;
+        float *o3 = dst + (y + 3u) * w;
+
+        __m256d acc = _mm256_setzero_pd();
+        for (size_t k = 0; k < win; ++k) {
+            size_t ix = idx_map[k];
+            __m128 vf = _mm_set_ps(r3[ix], r2[ix], r1[ix], r0[ix]);
+            acc = _mm256_add_pd(acc, _mm256_cvtps_pd(vf));
+        }
+        {
+            float tmp4[4];
+            _mm_storeu_ps(tmp4, _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv)));
+            o0[0] = tmp4[0]; o1[0] = tmp4[1]; o2[0] = tmp4[2]; o3[0] = tmp4[3];
+        }
+        for (size_t x = 1u; x <= radius; ++x) {
+            size_t ax = x + radius;
+            size_t sx = idx_map[x - 1u];
+            __m256d va = _mm256_cvtps_pd(_mm_set_ps(r3[ax], r2[ax], r1[ax], r0[ax]));
+            __m256d vs = _mm256_cvtps_pd(_mm_set_ps(r3[sx], r2[sx], r1[sx], r0[sx]));
+            acc = _mm256_add_pd(acc, _mm256_sub_pd(va, vs));
+            float tmp4[4];
+            _mm_storeu_ps(tmp4, _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv)));
+            o0[x] = tmp4[0]; o1[x] = tmp4[1]; o2[x] = tmp4[2]; o3[x] = tmp4[3];
+        }
+        size_t x = radius + 1u;
+        for (; x + 4u <= mid_end; x += 4u) {
+            size_t ax = x + radius;
+            size_t sx = x - radius - 1u;
+            __m128 a0 = _mm_loadu_ps(r0 + ax);
+            __m128 a1 = _mm_loadu_ps(r1 + ax);
+            __m128 a2 = _mm_loadu_ps(r2 + ax);
+            __m128 a3 = _mm_loadu_ps(r3 + ax);
+            _MM_TRANSPOSE4_PS(a0, a1, a2, a3);
+
+            __m128 s0 = _mm_loadu_ps(r0 + sx);
+            __m128 s1 = _mm_loadu_ps(r1 + sx);
+            __m128 s2 = _mm_loadu_ps(r2 + sx);
+            __m128 s3 = _mm_loadu_ps(r3 + sx);
+            _MM_TRANSPOSE4_PS(s0, s1, s2, s3);
+
+            acc = _mm256_add_pd(acc, _mm256_sub_pd(_mm256_cvtps_pd(a0), _mm256_cvtps_pd(s0)));
+            __m128 res0 = _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv));
+            acc = _mm256_add_pd(acc, _mm256_sub_pd(_mm256_cvtps_pd(a1), _mm256_cvtps_pd(s1)));
+            __m128 res1 = _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv));
+            acc = _mm256_add_pd(acc, _mm256_sub_pd(_mm256_cvtps_pd(a2), _mm256_cvtps_pd(s2)));
+            __m128 res2 = _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv));
+            acc = _mm256_add_pd(acc, _mm256_sub_pd(_mm256_cvtps_pd(a3), _mm256_cvtps_pd(s3)));
+            __m128 res3 = _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv));
+
+            _MM_TRANSPOSE4_PS(res0, res1, res2, res3);
+            _mm_storeu_ps(o0 + x, res0);
+            _mm_storeu_ps(o1 + x, res1);
+            _mm_storeu_ps(o2 + x, res2);
+            _mm_storeu_ps(o3 + x, res3);
+        }
+        for (; x < mid_end; ++x) {
+            size_t ax = x + radius;
+            size_t sx = x - radius - 1u;
+            __m256d va = _mm256_cvtps_pd(_mm_set_ps(r3[ax], r2[ax], r1[ax], r0[ax]));
+            __m256d vs = _mm256_cvtps_pd(_mm_set_ps(r3[sx], r2[sx], r1[sx], r0[sx]));
+            acc = _mm256_add_pd(acc, _mm256_sub_pd(va, vs));
+            float tmp4[4];
+            _mm_storeu_ps(tmp4, _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv)));
+            o0[x] = tmp4[0]; o1[x] = tmp4[1]; o2[x] = tmp4[2]; o3[x] = tmp4[3];
+        }
+        for (size_t xr = mid_end; xr < w; ++xr) {
+            size_t ax = idx_map[xr + 2u * radius];
+            size_t sx = xr - radius - 1u;
+            __m256d va = _mm256_cvtps_pd(_mm_set_ps(r3[ax], r2[ax], r1[ax], r0[ax]));
+            __m256d vs = _mm256_cvtps_pd(_mm_set_ps(r3[sx], r2[sx], r1[sx], r0[sx]));
+            acc = _mm256_add_pd(acc, _mm256_sub_pd(va, vs));
+            float tmp4[4];
+            _mm_storeu_ps(tmp4, _mm256_cvtpd_ps(_mm256_mul_pd(acc, v_inv)));
+            o0[xr] = tmp4[0]; o1[xr] = tmp4[1]; o2[xr] = tmp4[2]; o3[xr] = tmp4[3];
+        }
+    }
+    if (y < y_end) {
+        cs_blur_h_band_scalar(src, dst, w, y, y_end, radius, idx_map);
+    }
+}
+
+static ORT_TARGET_AVX2 void cs_blur_v_band_avx2(
     const float *src,
     float *dst,
     size_t w,
     size_t h,
+    size_t x_start,
+    size_t x_end,
     size_t radius,
     const size_t *y_map
 ) {
     const size_t win = 2u * radius + 1u;
     const double inv_window = 1.0 / (double)win;
     const __m256d v_inv = _mm256_set1_pd(inv_window);
-    size_t x0 = 0;
-    for (; x0 + 16u <= w; x0 += 16u) {
+    const int fast_interior = (h > win);
+    const size_t y_mid_start = fast_interior ? (radius + 1u) : h;
+    const size_t y_mid_end = fast_interior ? (h - radius) : h;
+    size_t x0 = x_start;
+    for (; x0 + 16u <= x_end; x0 += 16u) {
         __m256d a0 = _mm256_setzero_pd();
         __m256d a1 = _mm256_setzero_pd();
         __m256d a2 = _mm256_setzero_pd();
@@ -1443,7 +1767,39 @@ static ORT_TARGET_AVX2 void cs_blur_v_slide_avx2(
         _mm_storeu_ps(out0 + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
         _mm_storeu_ps(out0 + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
         _mm_storeu_ps(out0 + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
-        for (size_t y = 1; y < h; ++y) {
+        size_t y = 1u;
+        for (; y < y_mid_start; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
+            const float *sub_r = src + y_map[y - 1u] * w + x0;
+            a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
+            a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
+            a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
+            a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
+            float *out = dst + y * w + x0;
+            _mm_storeu_ps(out + 0,  _mm256_cvtpd_ps(_mm256_mul_pd(a0, v_inv)));
+            _mm_storeu_ps(out + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
+            _mm_storeu_ps(out + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
+            _mm_storeu_ps(out + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
+        }
+        if (y < y_mid_end) {
+            const float *add_r = src + (y + radius) * w + x0;
+            const float *sub_r = src + (y - radius - 1u) * w + x0;
+            float *out = dst + y * w + x0;
+            for (; y < y_mid_end; ++y) {
+                a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
+                a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
+                a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
+                a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
+                _mm_storeu_ps(out + 0,  _mm256_cvtpd_ps(_mm256_mul_pd(a0, v_inv)));
+                _mm_storeu_ps(out + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
+                _mm_storeu_ps(out + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
+                _mm_storeu_ps(out + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
+                add_r += w;
+                sub_r += w;
+                out += w;
+            }
+        }
+        for (; y < h; ++y) {
             const float *add_r = src + y_map[y + 2u * radius] * w + x0;
             const float *sub_r = src + y_map[y - 1u] * w + x0;
             a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
@@ -1457,8 +1813,8 @@ static ORT_TARGET_AVX2 void cs_blur_v_slide_avx2(
             _mm_storeu_ps(out + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
         }
     }
-    if (x0 < w) {
-        size_t cols = w - x0;
+    if (x0 < x_end) {
+        size_t cols = x_end - x0;
         double acc[16];
         for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
         for (size_t k = 0; k < win; ++k) {
@@ -1479,11 +1835,13 @@ static ORT_TARGET_AVX2 void cs_blur_v_slide_avx2(
 }
 #endif
 
-static void cs_blur_v_slide_scalar(
+static void cs_blur_v_band_scalar(
     const float *src,
     float *dst,
     size_t w,
     size_t h,
+    size_t x_start,
+    size_t x_end,
     size_t radius,
     const size_t *y_map
 ) {
@@ -1491,8 +1849,8 @@ static void cs_blur_v_slide_scalar(
     const size_t win = 2u * radius + 1u;
     const double inv_window = 1.0 / (double)win;
     double acc[32];
-    for (size_t x0 = 0; x0 < w; x0 += STRIP) {
-        size_t cols = (w - x0 < STRIP) ? (w - x0) : STRIP;
+    for (size_t x0 = x_start; x0 < x_end; x0 += STRIP) {
+        size_t cols = (x_end - x0 < STRIP) ? (x_end - x0) : STRIP;
         for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
         for (size_t k = 0; k < win; ++k) {
             const float *r = src + y_map[k] * w + x0;
@@ -1509,6 +1867,47 @@ static void cs_blur_v_slide_scalar(
             }
         }
     }
+}
+
+static void cs_blur_v_slide_scalar(
+    const float *src,
+    float *dst,
+    size_t w,
+    size_t h,
+    size_t radius,
+    const size_t *y_map
+) {
+    cs_blur_v_band_scalar(src, dst, w, h, 0u, w, radius, y_map);
+}
+
+typedef struct {
+    const float *src;
+    float *dst;
+    size_t w, h, start, end, radius;
+    const size_t *map;
+    int use_avx2;
+} CsBlurBandJob;
+
+static void cs_blur_h_pool_task(uint32_t worker_idx, void *ctx) {
+    CsBlurBandJob *j = &((CsBlurBandJob *)ctx)[worker_idx];
+#if defined(_M_X64) || defined(__x86_64__)
+    if (j->use_avx2) {
+        cs_blur_h_band_avx2(j->src, j->dst, j->w, j->start, j->end, j->radius, j->map);
+        return;
+    }
+#endif
+    cs_blur_h_band_scalar(j->src, j->dst, j->w, j->start, j->end, j->radius, j->map);
+}
+
+static void cs_blur_v_pool_task(uint32_t worker_idx, void *ctx) {
+    CsBlurBandJob *j = &((CsBlurBandJob *)ctx)[worker_idx];
+#if defined(_M_X64) || defined(__x86_64__)
+    if (j->use_avx2) {
+        cs_blur_v_band_avx2(j->src, j->dst, j->w, j->h, j->start, j->end, j->radius, j->map);
+        return;
+    }
+#endif
+    cs_blur_v_band_scalar(j->src, j->dst, j->w, j->h, j->start, j->end, j->radius, j->map);
 }
 
 static int cs_blur_3pass(float *mask, float *tmp, size_t w, size_t h, size_t radius) {
@@ -1529,15 +1928,44 @@ static int cs_blur_3pass(float *mask, float *tmp, size_t w, size_t h, size_t rad
         y_map[i] = cs_reflect_index((ptrdiff_t)i - (ptrdiff_t)radius, h);
     }
     int use_avx2 = ort_cpu_has_avx2();
-    for (int p = 0; p < 3; ++p) {
-        cs_blur_h_slide(mask, tmp, w, h, radius, idx_map);
-#if defined(_M_X64) || defined(__x86_64__)
-        if (use_avx2) {
-            cs_blur_v_slide_avx2(tmp, mask, w, h, radius, y_map);
-        } else
-#endif
-        {
-            cs_blur_v_slide_scalar(tmp, mask, w, h, radius, y_map);
+    uint32_t workers = ort_cpu_pool_max_parallelism();
+    if (workers > 16u) workers = 16u;
+    if (w * h < 131072u || h < 32u || w < 64u) workers = 1u;
+
+    if (workers <= 1u) {
+        CsBlurBandJob hj = { mask, tmp, w, h, 0u, h, radius, idx_map, use_avx2 };
+        CsBlurBandJob vj = { tmp, mask, w, h, 0u, w, radius, y_map, use_avx2 };
+        for (int p = 0; p < 3; ++p) {
+            cs_blur_h_pool_task(0u, &hj);
+            cs_blur_v_pool_task(0u, &vj);
+        }
+    } else {
+        CsBlurBandJob hjobs[16], vjobs[16];
+        size_t col_blocks = (w + 15u) / 16u;
+        for (uint32_t t = 0u; t < workers; ++t) {
+            size_t y0 = ((h * (size_t)t) / (size_t)workers) & ~(size_t)3u;
+            size_t y1 = (t + 1u == workers) ? h : (((h * (size_t)(t + 1u)) / (size_t)workers) & ~(size_t)3u);
+            hjobs[t].src = mask; hjobs[t].dst = tmp;
+            hjobs[t].w = w; hjobs[t].h = h;
+            hjobs[t].start = y0; hjobs[t].end = y1;
+            hjobs[t].radius = radius; hjobs[t].map = idx_map;
+            hjobs[t].use_avx2 = use_avx2;
+
+            size_t cb0 = (col_blocks * (size_t)t) / (size_t)workers;
+            size_t cb1 = (col_blocks * (size_t)(t + 1u)) / (size_t)workers;
+            size_t x0 = cb0 * 16u;
+            size_t x1 = cb1 * 16u;
+            if (x0 > w) x0 = w;
+            if (x1 > w || t + 1u == workers) x1 = w;
+            vjobs[t].src = tmp; vjobs[t].dst = mask;
+            vjobs[t].w = w; vjobs[t].h = h;
+            vjobs[t].start = x0; vjobs[t].end = x1;
+            vjobs[t].radius = radius; vjobs[t].map = y_map;
+            vjobs[t].use_avx2 = use_avx2;
+        }
+        for (int p = 0; p < 3; ++p) {
+            ort_cpu_pool_run(cs_blur_h_pool_task, hjobs, workers);
+            ort_cpu_pool_run(cs_blur_v_pool_task, vjobs, workers);
         }
     }
     free(idx_map);

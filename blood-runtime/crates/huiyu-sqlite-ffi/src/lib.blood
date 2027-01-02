@@ -33,6 +33,7 @@ pub extern service Sqlite3Native {
     fn errmsg(db: u64, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_sqlite_errmsg"
     fn file_stat(path: std.ffi.CStr, @ptr mut out_stat2: [u64]) -> i32 = "huiyu_sqlite_file_stat"
     fn file_id(path: std.ffi.CStr, @ptr mut out_id2: [u64]) -> i32 = "huiyu_sqlite_file_id"
+    fn ro_slot_next() -> u64 = "huiyu_sqlite_ro_slot_next"
 }
 
 @derive(Eq, Show)

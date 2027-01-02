@@ -87,6 +87,7 @@ priv struct ChatGptRuntimeState {
     pub last_error_code: Option<str>
     pub last_completed: bool
     pub last_started_at: Option<i64>
+    pub refreshing_clients: Vec<str>
 }
 
 priv fn new_chatgpt_shared() -> std.sync.Shared<std.sync.Mutex<ChatGptRuntimeState>> {
@@ -98,6 +99,7 @@ priv fn new_chatgpt_shared() -> std.sync.Shared<std.sync.Mutex<ChatGptRuntimeSta
         last_error_code: .None,
         last_completed: false,
         last_started_at: .None,
+        refreshing_clients: [],
     })
 }
 
@@ -279,44 +281,90 @@ priv fn decode_jwt_payload_json(jwt: str) -> Option<str> {
     }
 }
 
+priv fn cgpt_is_refreshing_locked(st: ChatGptRuntimeState, client_id: str) -> bool {
+    for i in 0u64..st.refreshing_clients.len() {
+        if st.refreshing_clients[i] == client_id { return true }
+    }
+    false
+}
+
+priv fn cgpt_clear_refreshing(
+    shared: std.sync.Shared<std.sync.Mutex<ChatGptRuntimeState>>,
+    client_id: str,
+) {
+    std.sync.Shared.with_mutex(shared) { mut st =>
+        let kept: Vec<str> = []
+        for i in 0u64..st.refreshing_clients.len() {
+            if st.refreshing_clients[i] != client_id {
+                kept.push(st.refreshing_clients[i].clone())
+            }
+        }
+        st.refreshing_clients = kept
+    }
+}
+
 priv fn cgpt_refresh_account(
     shared: std.sync.Shared<std.sync.Mutex<ChatGptRuntimeState>>,
     client_id: str,
     now_sec: i64,
-) -> Result<str, (u16, str, str)> needs { std.sys.Fs, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
-    // Phase 1: brief lock to inspect token expiry & extract refresh credentials.
-    let plan: Result<(bool, str, str, str), (u16, str, str)> = std.sync.Shared.with_mutex(shared) { mut st =>
-        let idx = for i in 0u64..st.store.accounts.len() {
-            if st.store.accounts[i].client_id == client_id { break i }
-        } else {
-            return .Err((404u16, "CHATGPT_ACCOUNT_NOT_FOUND", "找不到指定的 ChatGPT 账号"))
-        }
-        let acc = st.store.accounts[idx].clone()
-        let cur_access = cgpt_open_opt(acc.sealed_access_token)
-        let need_refresh = match acc.expires_at {
-            .Some(exp) => exp <= now_sec + 60i64
-            .None => false
-        }
-        if !need_refresh {
-            if cur_access is .Some(tok) {
-                return .Ok((false, tok.clone(), "", ""))
+) -> Result<str, (u16, str, str)> needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    // Phase 1: brief lock with single-flight gate per client_id so concurrent callers
+    // never double-spend a single-use rotating refresh_token.
+    // plan code: 0 = cached token ready, 1 = this caller owns refresh, 2 = wait for peer refresh
+    let p1 = ""
+    let token_endpoint = ""
+    let ref_tok = ""
+    let wait_rounds: u64 = 0u64
+    for _ in 0u64..400u64 {
+        let plan: Result<(u8, str, str, str), (u16, str, str)> = std.sync.Shared.with_mutex(shared) { mut st =>
+            let idx = for i in 0u64..st.store.accounts.len() {
+                if st.store.accounts[i].client_id == client_id { break i }
+            } else {
+                return .Err((404u16, "CHATGPT_ACCOUNT_NOT_FOUND", "找不到指定的 ChatGPT 账号"))
             }
-        }
-        let .Some(ref_tok) = cgpt_open_opt(acc.sealed_refresh_token) else {
-            if cur_access is .Some(tok) && !need_refresh {
-                return .Ok((false, tok.clone(), "", ""))
+            let acc = st.store.accounts[idx].clone()
+            let cur_access = cgpt_open_opt(acc.sealed_access_token)
+            let need_refresh = match acc.expires_at {
+                .Some(exp) => exp <= now_sec + 60i64
+                .None => false
             }
-            return .Err((401u16, "CHATGPT_REAUTH_REQUIRED", "ChatGPT 访问令牌已过期且无 refresh_token，请重新登录"))
+            if !need_refresh {
+                if cur_access is .Some(tok) {
+                    return .Ok((0u8, tok.clone(), "", ""))
+                }
+            }
+            if cgpt_is_refreshing_locked(st, client_id) {
+                return .Ok((2u8, "", "", ""))
+            }
+            let .Some(rtok) = cgpt_open_opt(acc.sealed_refresh_token) else {
+                if cur_access is .Some(tok) && !need_refresh {
+                    return .Ok((0u8, tok.clone(), "", ""))
+                }
+                return .Err((401u16, "CHATGPT_REAUTH_REQUIRED", "ChatGPT 访问令牌已过期且无 refresh_token，请重新登录"))
+            }
+            st.refreshing_clients.push(client_id.clone())
+            .Ok((1u8, acc.client_id.clone(), acc.token_endpoint.clone(), rtok))
         }
-        .Ok((true, acc.client_id.clone(), acc.token_endpoint.clone(), ref_tok))
+        let (mode, a, b, c) = match plan {
+            .Ok(v) => v
+            .Err(e) => return .Err(e)
+        }
+        if mode == 0u8 {
+            return .Ok(a)
+        }
+        if mode == 1u8 {
+            p1 = a
+            token_endpoint = b
+            ref_tok = c
+            break
+        }
+        wait_rounds += 1u64
+        if wait_rounds >= 400u64 {
+            return .Err((504u16, "CHATGPT_REFRESH_TIMEOUT", "等待并发 ChatGPT Token 刷新超时"))
+        }
+        std.sys.Clock.sleep(std.time.millis(25i64))
     }
-    let (do_refresh, p1, token_endpoint, ref_tok) = match plan {
-        .Ok(v) => v
-        .Err(e) => return .Err(e)
-    }
-    if !do_refresh {
-        return .Ok(p1)
-    }
+    defer cgpt_clear_refreshing(shared, client_id)
 
     // Phase 2: blocking OAuth token refresh HTTP request runs completely outside the mutex.
     let form_body = "grant_type=refresh_token&client_id=${url_encode_query(p1)}&refresh_token=${url_encode_query(ref_tok)}"
@@ -346,6 +394,7 @@ priv fn cgpt_refresh_account(
     }
     let new_refresh = extract_json_str_field(resp_text, "refresh_token") ?? ""
     let expires_in = extract_json_i64_field(resp_text, "expires_in") ?? 3600i64
+    let new_exp = now_sec + expires_in
     let sealed_acc = match cgpt_seal_opt(new_access) {
         .Ok(v) => v
         .Err(m) => return .Err((500u16, "DPAPI_ERROR", m))
@@ -364,12 +413,15 @@ priv fn cgpt_refresh_account(
             Option.None
         }
         if idx_opt is .Some(idx) {
-            st.store.accounts[idx].sealed_access_token = sealed_acc
-            if sealed_ref_opt is .Some(sr) {
-                st.store.accounts[idx].sealed_refresh_token = sr
+            let cur_exp = st.store.accounts[idx].expires_at ?? 0i64
+            if new_exp >= cur_exp {
+                st.store.accounts[idx].sealed_access_token = sealed_acc
+                if sealed_ref_opt is .Some(sr) {
+                    st.store.accounts[idx].sealed_refresh_token = sr
+                }
+                st.store.accounts[idx].expires_at = .Some(new_exp)
+                cgpt_save_disk(st)
             }
-            st.store.accounts[idx].expires_at = .Some(now_sec + expires_in)
-            cgpt_save_disk(st)
         }
     }
     .Ok(new_access)

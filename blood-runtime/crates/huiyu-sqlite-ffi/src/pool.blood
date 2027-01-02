@@ -601,29 +601,10 @@ priv fn PooledSqlite.run_record_historical(mut p: PooledSqlite, kind: str, id: s
     exec_history_rev_stmt(mut stmt, kind, id, revision)?
 }
 
-priv struct RoPoolCursor {
-    pub next: u64
-}
-
-priv fn new_ro_cursor_shared() -> std.sync.Shared<std.sync.Mutex<RoPoolCursor>> {
-    std.sync.Shared.new_mutex<RoPoolCursor>(RoPoolCursor { next: 0u64 })
-}
-
-priv fn release_ro_cursor(move shared: std.sync.Shared<std.sync.Mutex<RoPoolCursor>>) {
-    std.sync.Shared.release_mutex(move shared)
-}
-
-priv fn next_ro_slot(shared: std.sync.Shared<std.sync.Mutex<RoPoolCursor>>) -> u64 {
-    std.sync.Shared.with_mutex(shared) { mut cur =>
-        let slot = cur.next % 4u64
-        cur.next = cur.next + 1u64
-        slot
-    }
-}
-
 /// Persistent pooled `SqliteCatalog.Native` layer: keeps 4 independent warm RO WAL SQLite
 /// connections (each with its own Mutex, page cache, and prepared statement cache) distributed
-/// round-robin so concurrent catalog reads execute in parallel without serializing on one lock.
+/// lock-free round-robin via atomic `Sqlite3Native.ro_slot_next()` so concurrent catalog reads
+/// execute in parallel without serializing on a global cursor or single reader lock.
 pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3Native } {
     let r0: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
     defer release_pooled_sqlite(move r0)
@@ -633,11 +614,9 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     defer release_pooled_sqlite(move r2)
     let r3: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared(move db_path)
     defer release_pooled_sqlite(move r3)
-    let cursor: std.sync.Shared<std.sync.Mutex<RoPoolCursor>> = new_ro_cursor_shared()
-    defer release_ro_cursor(move cursor)
 
     fn catalog_version() -> i64 fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_catalog_version()? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_catalog_version()? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_catalog_version()? }
@@ -646,7 +625,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_kind_counts()? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_kind_counts()? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_kind_counts()? }
@@ -655,7 +634,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_by_pk(kind, id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_by_pk(kind, id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_by_pk(kind, id)? }
@@ -664,7 +643,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_page(limit, offset)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_page(limit, offset)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_page(limit, offset)? }
@@ -673,7 +652,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_search_fts(term, limit)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_search_fts(term, limit)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_search_fts(term, limit)? }
@@ -682,7 +661,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_full(kind, id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_full(kind, id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_full(kind, id)? }
@@ -691,7 +670,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_query_catalog(filter)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_query_catalog(filter)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_query_catalog(filter)? }
@@ -700,7 +679,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_relations(id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_relations(id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_relations(id)? }
@@ -709,7 +688,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_blueprints(id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_blueprints(id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_blueprints(id)? }
@@ -718,7 +697,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_bundle(id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_bundle(id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_bundle(id)? }
@@ -727,7 +706,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn projection_json(name: str) -> Option<str> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_projection_json(name)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_projection_json(name)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_projection_json(name)? }
@@ -736,7 +715,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_history(kind, id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_history(kind, id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_history(kind, id)? }
@@ -745,7 +724,7 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     }
 
     fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_historical(kind, id, revision)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_historical(kind, id, revision)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_historical(kind, id, revision)? }
@@ -794,13 +773,11 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     defer release_pooled_sqlite(move r2)
     let r3: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
     defer release_pooled_sqlite(move r3)
-    let cursor: std.sync.Shared<std.sync.Mutex<RoPoolCursor>> = new_ro_cursor_shared()
-    defer release_ro_cursor(move cursor)
     let writer: std.sync.Shared<std.sync.Mutex<PooledWriter>> = new_writer_shared(move db_path)
     defer release_pooled_writer(move writer)
 
     fn catalog_version() -> i64 fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_catalog_version()? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_catalog_version()? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_catalog_version()? }
@@ -809,7 +786,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_kind_counts()? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_kind_counts()? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_kind_counts()? }
@@ -818,7 +795,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_by_pk(kind, id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_by_pk(kind, id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_by_pk(kind, id)? }
@@ -827,7 +804,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_page(limit, offset)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_page(limit, offset)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_page(limit, offset)? }
@@ -836,7 +813,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_search_fts(term, limit)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_search_fts(term, limit)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_search_fts(term, limit)? }
@@ -845,7 +822,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_full(kind, id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_full(kind, id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_full(kind, id)? }
@@ -854,7 +831,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_query_catalog(filter)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_query_catalog(filter)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_query_catalog(filter)? }
@@ -863,7 +840,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_relations(id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_relations(id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_relations(id)? }
@@ -872,7 +849,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_blueprints(id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_blueprints(id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_blueprints(id)? }
@@ -881,7 +858,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_character_bundle(id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_character_bundle(id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_character_bundle(id)? }
@@ -890,7 +867,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn projection_json(name: str) -> Option<str> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_projection_json(name)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_projection_json(name)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_projection_json(name)? }
@@ -899,7 +876,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_history(kind, id)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_history(kind, id)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_history(kind, id)? }
@@ -908,7 +885,7 @@ pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlit
     }
 
     fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
-        match next_ro_slot(cursor) {
+        match Sqlite3Native.ro_slot_next() {
             0u64 => std.sync.Shared.with_mutex(r0) { mut state => state.run_record_historical(kind, id, revision)? }
             1u64 => std.sync.Shared.with_mutex(r1) { mut state => state.run_record_historical(kind, id, revision)? }
             2u64 => std.sync.Shared.with_mutex(r2) { mut state => state.run_record_historical(kind, id, revision)? }

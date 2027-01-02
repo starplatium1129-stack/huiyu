@@ -79,7 +79,6 @@ priv linear struct PendingUpscaleOffload {
 
 @derive(Copy)
 priv enum OffloadHttpKind {
-    ChatCompletions
     ChatHostTestModels
     ChatHostTestPing
     ChatSummarize
@@ -95,7 +94,8 @@ priv linear struct PendingHttpOffload {
     pub stream_handle: u64
     pub pass: SecurityCheckPass
     pub max_bytes: u64
-    pub body_buf: Vec<u8>
+    pub body_buf: std.bytes.Bytes
+    pub overflowed: bool = false
     pub http_status: u16
     pub meta_a: str = ""
     pub meta_b: str = ""
@@ -103,35 +103,51 @@ priv linear struct PendingHttpOffload {
     pub meta_flag: bool = false
 }
 
-priv linear struct OrtOffloadStore {
+priv linear struct OrtReadyStore {
     pub wake: Option<http.OffloadWake>
+    pub ready: Vec<http.OffloadResult<http.Outcome>>
+}
+
+priv linear struct OrtPendingStore {
     pub pending: Vec<PendingOrtOffload>
     pub pending_exec: Vec<PendingExecOffload>
     pub pending_upscale: Vec<PendingUpscaleOffload>
     pub pending_http: Vec<PendingHttpOffload>
-    pub ready: Vec<http.OffloadResult<http.Outcome>>
 }
 
-priv fn new_ort_offload_shared() -> std.sync.Shared<std.sync.Mutex<OrtOffloadStore>> {
-    std.sync.Shared.new_mutex<OrtOffloadStore>(OrtOffloadStore {
+priv fn new_ort_ready_shared() -> std.sync.Shared<std.sync.Mutex<OrtReadyStore>> {
+    std.sync.Shared.new_mutex<OrtReadyStore>(OrtReadyStore {
         wake: .None,
-        pending: Vec.new_linear<PendingOrtOffload>(),
-        pending_exec: Vec.new_linear<PendingExecOffload>(),
-        pending_upscale: Vec.new_linear<PendingUpscaleOffload>(),
-        pending_http: Vec.new_linear<PendingHttpOffload>(),
         ready: [],
     })
 }
 
-priv fn release_ort_offload_shared(
-    move shared: std.sync.Shared<std.sync.Mutex<OrtOffloadStore>>,
-) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+priv fn release_ort_ready_shared(
+    move shared: std.sync.Shared<std.sync.Mutex<OrtReadyStore>>,
+) {
     std.sync.Shared.release_mutex_with(move shared) { move st =>
-        let OrtOffloadStore { wake, pending, pending_exec, pending_upscale, pending_http, ready: _ } = st
+        let OrtReadyStore { wake, ready: _ } = st
         match wake {
             .Some(w) => http.OffloadWake.release(move w)
             .None => {}
         }
+    }
+}
+
+priv fn new_ort_pending_shared() -> std.sync.Shared<std.sync.Mutex<OrtPendingStore>> {
+    std.sync.Shared.new_mutex<OrtPendingStore>(OrtPendingStore {
+        pending: Vec.new_linear<PendingOrtOffload>(),
+        pending_exec: Vec.new_linear<PendingExecOffload>(),
+        pending_upscale: Vec.new_linear<PendingUpscaleOffload>(),
+        pending_http: Vec.new_linear<PendingHttpOffload>(),
+    })
+}
+
+priv fn release_ort_pending_shared(
+    move shared: std.sync.Shared<std.sync.Mutex<OrtPendingStore>>,
+) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+    std.sync.Shared.release_mutex_with(move shared) { move st =>
+        let OrtPendingStore { pending, pending_exec, pending_upscale, pending_http } = st
         Vec.drain_with(move pending) { move p =>
             let PendingOrtOffload { ort_job_id, lease, .. } = p
             let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
@@ -158,7 +174,7 @@ priv fn release_ort_offload_shared(
     }
 }
 
-priv fn signal_wake_locked(st: OrtOffloadStore) {
+priv fn signal_wake_locked(st: OrtReadyStore) {
     if st.wake is .Some(w) {
         http.OffloadWake.signal(w)
     }
@@ -1435,7 +1451,8 @@ priv fn submit_offload_upscale_route(
 }
 
 priv fn poll_pending_offloads_locked(
-    mut st: OrtOffloadStore,
+    mut st: OrtPendingStore,
+    mut ready_out: Vec<http.OffloadResult<http.Outcome>>,
 ) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService, StudioTaskService, ControlLogService } {
     let completed_any = false
     if st.pending.len() > 0u64 {
@@ -1453,7 +1470,7 @@ priv fn poll_pending_offloads_locked(
                     kind, ort_job_id, poll, width, height, threshold,
                     out_png_path, tags_path, phrases, vocab_size, onnx_model_path,
                 )
-                st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
+                ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
                 completed_any = true
             } else {
                 kept.push_linear(move item)
@@ -1506,7 +1523,7 @@ priv fn poll_pending_offloads_locked(
                         dgl_preset_json,
                     },
                 )
-                st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
+                ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
                 completed_any = true
             } else {
                 kept_e.push_linear(move item)
@@ -1564,7 +1581,7 @@ priv fn poll_pending_offloads_locked(
                 }
                 huiyu_sd_cpp_ffi.SdRuntime.close_upscale_async(up_handle)
                 huiyu_gpu_ffi.VramLease.release(move lease)
-                st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
+                ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
                 completed_any = true
             } else {
                 kept_u.push_linear(move item)
@@ -1580,23 +1597,25 @@ priv fn poll_pending_offloads_locked(
     if st.pending_http.len() > 0u64 {
         let old_h = std.mem.replace(mut st.pending_http, Vec.new_linear<PendingHttpOffload>())
         let kept_h = Vec.new_linear<PendingHttpOffload>()
+        let buf: [u8; 16384] = [0u8; 16384]
         Vec.drain_with(move old_h) { move item =>
             let PendingHttpOffload {
-                conn, kind, stream_handle, pass, max_bytes, body_buf, http_status, meta_a, meta_b, meta_c, meta_flag,
+                conn, kind, stream_handle, pass, max_bytes, body_buf, overflowed, http_status, meta_a, meta_b, meta_c, meta_flag,
             } = item
             let cur_state: u64 = 0u64
-            let buf: [u8; 16384] = [0u8; 16384]
             for _step in 0u64..8u64 {
                 let pr = huiyu_net_ffi.NetRuntime.async_stream_pull(stream_handle, mut buf)
                 if pr.http_status > 0u16 {
                     http_status = pr.http_status
                 }
                 if pr.bytes_read > 0u64 {
-                    for bi in 0u64..pr.bytes_read {
-                        if body_buf.len() < max_bytes {
-                            body_buf.push(buf[bi])
-                        }
+                    if body_buf.len() + pr.bytes_read > max_bytes {
+                        overflowed = true
+                        let _ = huiyu_net_ffi.NetRuntime.async_stream_cancel(stream_handle)
+                        cur_state = 2u64
+                        break
                     }
+                    body_buf.push_bytes(buf[0u64..pr.bytes_read])
                 }
                 cur_state = pr.state
                 if pr.state != 0u64 || pr.bytes_read == 0u64 {
@@ -1605,69 +1624,75 @@ priv fn poll_pending_offloads_locked(
             }
             if cur_state != 0u64 {
                 huiyu_net_ffi.NetRuntime.async_stream_close(stream_handle)
-                let body_text = try { std.text.from_utf8_slice(body_buf.view_of())? } catch { std.Malformed { .. } => "" }
-                let is_models_probe = match kind {
-                    .ChatHostTestModels => true
-                    _ => false
-                }
-                if is_models_probe {
-                    let discovered: Vec<str> = if cur_state == 1u64 && http_status >= 200u16 && http_status < 300u16 {
-                        extract_openai_model_ids(body_text)
-                    } else {
-                        []
-                    }
-                    if !discovered.is_empty() {
-                        let eff_m = if !meta_a.is_empty() { meta_a } else { discovered[0].clone() }
-                        let resp = ws_json_response(200u16, "{\"ok\":true,\"status\":${http_status},\"model\":${std.json.encode(eff_m)},\"models\":${std.json.encode(discovered)}}")
-                        st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
-                        completed_any = true
-                    } else if meta_a.is_empty() {
-                        let resp = http.Response.error_json(400u16, "INVALID_TEST_CONFIG", "请先填写 model，或确保服务商支持 /models 列表接口")
-                        st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
-                        completed_any = true
-                    } else {
-                        let probe_body = "{\"model\":${std.json.encode(meta_a)},\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":4,\"stream\":false}"
-                        let sh2_res: Result<u64, huiyu_net_ffi.NetError> = try {
-                            Result.Ok(huiyu_net_ffi.NetRuntime.async_stream_start(huiyu_net_ffi.StreamRequest {
-                                method: "POST",
-                                url: meta_b,
-                                headers: meta_c,
-                                body: probe_body,
-                                connect_timeout_ms: 10000i32,
-                                recv_timeout_ms: 20000i32,
-                                allow_loopback_http: meta_flag,
-                            })?)
-                        } catch {
-                            e => Result.Err(e)
-                        }
-                        match sh2_res {
-                            .Ok(sh2) => {
-                                kept_h.push_linear(PendingHttpOffload {
-                                    conn,
-                                    kind: OffloadHttpKind.ChatHostTestPing,
-                                    stream_handle: sh2,
-                                    pass,
-                                    max_bytes: 262144u64,
-                                    body_buf: [],
-                                    http_status: 0u16,
-                                    meta_a,
-                                })
-                            }
-                            .Err(err) => {
-                                let resp = ws_json_response(err.status, "{\"ok\":false,\"error\":${std.json.encode(err.message)}}")
-                                st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
-                                completed_any = true
-                            }
-                        }
-                    }
-                } else {
-                    let resp = build_completed_http_reply(kind, cur_state, http_status, body_text, meta_a, meta_b)
-                    st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
+                if overflowed {
+                    let resp = http.Response.error_json(502u16, "UPSTREAM_RESPONSE_TOO_LARGE", "上游响应体积超过允许上限")
+                    ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
                     completed_any = true
+                } else {
+                    let body_text = body_buf.to_str() ?? ""
+                    let is_models_probe = match kind {
+                        .ChatHostTestModels => true
+                        _ => false
+                    }
+                    if is_models_probe {
+                        let discovered: Vec<str> = if cur_state == 1u64 && http_status >= 200u16 && http_status < 300u16 {
+                            extract_openai_model_ids(body_text)
+                        } else {
+                            []
+                        }
+                        if !discovered.is_empty() {
+                            let eff_m = if !meta_a.is_empty() { meta_a } else { discovered[0].clone() }
+                            let resp = ws_json_response(200u16, "{\"ok\":true,\"status\":${http_status},\"model\":${std.json.encode(eff_m)},\"models\":${std.json.encode(discovered)}}")
+                            ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
+                            completed_any = true
+                        } else if meta_a.is_empty() {
+                            let resp = http.Response.error_json(400u16, "INVALID_TEST_CONFIG", "请先填写 model，或确保服务商支持 /models 列表接口")
+                            ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
+                            completed_any = true
+                        } else {
+                            let probe_body = "{\"model\":${std.json.encode(meta_a)},\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":4,\"stream\":false}"
+                            let sh2_res: Result<u64, huiyu_net_ffi.NetError> = try {
+                                Result.Ok(huiyu_net_ffi.NetRuntime.async_stream_start(huiyu_net_ffi.StreamRequest {
+                                    method: "POST",
+                                    url: meta_b,
+                                    headers: meta_c,
+                                    body: probe_body,
+                                    connect_timeout_ms: 10000i32,
+                                    recv_timeout_ms: 20000i32,
+                                    allow_loopback_http: meta_flag,
+                                })?)
+                            } catch {
+                                e => Result.Err(e)
+                            }
+                            match sh2_res {
+                                .Ok(sh2) => {
+                                    kept_h.push_linear(PendingHttpOffload {
+                                        conn,
+                                        kind: OffloadHttpKind.ChatHostTestPing,
+                                        stream_handle: sh2,
+                                        pass,
+                                        max_bytes: 262144u64,
+                                        body_buf: std.bytes.Bytes.with_capacity(4096u64),
+                                        http_status: 0u16,
+                                        meta_a,
+                                    })
+                                }
+                                .Err(err) => {
+                                    let resp = ws_json_response(err.status, "{\"ok\":false,\"error\":${std.json.encode(err.message)}}")
+                                    ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
+                                    completed_any = true
+                                }
+                            }
+                        }
+                    } else {
+                        let resp = build_completed_http_reply(kind, cur_state, http_status, body_text, meta_a, meta_b)
+                        ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(security_apply_headers(move resp, pass, false)) })
+                        completed_any = true
+                    }
                 }
             } else {
                 kept_h.push_linear(PendingHttpOffload {
-                    conn, kind, stream_handle, pass, max_bytes, body_buf, http_status, meta_a, meta_b, meta_c, meta_flag,
+                    conn, kind, stream_handle, pass, max_bytes, body_buf, overflowed, http_status, meta_a, meta_b, meta_c, meta_flag,
                 })
             }
         }
@@ -1681,9 +1706,11 @@ priv fn poll_pending_offloads_locked(
     completed_any
 }
 
+// Note: `ROUTE_CHAT_COMPLETIONS` (`POST /api/chat`) intentionally stays on `handle_compat_chat_route`
+// where it uses true incremental `Outcome.Pull` NDJSON streaming (`ChatStreamService.open_pull`),
+// ChatGPT OAuth resolution, Lorebook/JP-voice prompt injection, and retired local-chat `410` checks.
 priv fn is_offload_http_route(route_id: u32) -> bool {
-    route_id == ROUTE_CHAT_COMPLETIONS
-        || route_id == ROUTE_CHAT_HOST_TEST
+    route_id == ROUTE_CHAT_HOST_TEST
         || route_id == ROUTE_CHAT_SUMMARIZE
         || route_id == ROUTE_CHAT_ILLUSTRATE
         || route_id == ROUTE_CHAT_SEARCH
@@ -1703,38 +1730,6 @@ priv fn submit_offload_http_route(
     huiyu_net_ffi.NetRuntime,
     ChatHostService,
 } {
-    if route_id == ROUTE_CHAT_COMPLETIONS {
-        let target = match ChatHostService.resolve_host_upstream("", "", "") {
-            .Ok(t) => t
-            .Err((sc, code, msg)) => return .Err(http.Response.error_json(sc, code, msg))
-        }
-        let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => return .Err(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8")) }
-        let sh = try {
-            huiyu_net_ffi.NetRuntime.async_stream_start(huiyu_net_ffi.StreamRequest {
-                method: "POST",
-                url: target.url,
-                headers: target.auth_headers,
-                body: body_str,
-                connect_timeout_ms: 15000i32,
-                recv_timeout_ms: 90000i32,
-                allow_loopback_http: target.allow_loopback,
-            })?
-        } catch {
-            huiyu_net_ffi.NetError { status: es, message, .. } => {
-                return .Err(http.Response.error_json(es, "CHAT_UPSTREAM_FAILED", message))
-            }
-        }
-        return .Ok(PendingHttpOffload {
-            conn,
-            kind: OffloadHttpKind.ChatCompletions,
-            stream_handle: sh,
-            pass,
-            max_bytes: 4194304u64,
-            body_buf: [],
-            http_status: 0u16,
-        })
-    }
-
     if route_id == ROUTE_CHAT_HOST_TEST {
         let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => return .Err(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8")) }
         let ov_url = (extract_json_str_field(body_str, "baseUrl")
@@ -1767,7 +1762,7 @@ priv fn submit_offload_http_route(
                     stream_handle: sh,
                     pass,
                     max_bytes: 524288u64,
-                    body_buf: [],
+                    body_buf: std.bytes.Bytes.with_capacity(4096u64),
                     http_status: 0u16,
                     meta_a: target.model,
                     meta_b: target.url,
@@ -1801,7 +1796,7 @@ priv fn submit_offload_http_route(
                     stream_handle: sh2,
                     pass,
                     max_bytes: 262144u64,
-                    body_buf: [],
+                    body_buf: std.bytes.Bytes.with_capacity(4096u64),
                     http_status: 0u16,
                     meta_a: target.model,
                 })
@@ -1882,7 +1877,7 @@ priv fn submit_offload_http_route(
             stream_handle: sh,
             pass,
             max_bytes: 2097152u64,
-            body_buf: [],
+            body_buf: std.bytes.Bytes.with_capacity(4096u64),
             http_status: 0u16,
             meta_a: target.source_name,
             meta_b: target.model,
@@ -1933,7 +1928,7 @@ priv fn submit_offload_http_route(
             stream_handle: sh,
             pass,
             max_bytes: 2097152u64,
-            body_buf: [],
+            body_buf: std.bytes.Bytes.with_capacity(4096u64),
             http_status: 0u16,
             meta_a: target.source_name,
             meta_b: target.model,
@@ -1979,7 +1974,7 @@ priv fn submit_offload_http_route(
             stream_handle: sh,
             pass,
             max_bytes: 524288u64,
-            body_buf: [],
+            body_buf: std.bytes.Bytes.with_capacity(4096u64),
             http_status: 0u16,
             meta_a: query,
         })
@@ -2053,7 +2048,7 @@ priv fn submit_offload_http_route(
             stream_handle: sh,
             pass,
             max_bytes: 524288u64,
-            body_buf: [],
+            body_buf: std.bytes.Bytes.with_capacity(4096u64),
             http_status: 0u16,
             meta_a: language,
         })
@@ -2087,7 +2082,7 @@ priv fn submit_offload_http_route(
             stream_handle: sh,
             pass,
             max_bytes: 16384u64,
-            body_buf: [],
+            body_buf: std.bytes.Bytes.with_capacity(4096u64),
             http_status: 0u16,
             meta_a: relay_url,
         })
@@ -2105,18 +2100,6 @@ priv fn build_completed_http_reply(
     meta_b: str,
 ) -> http.Response needs { ControlLogService } {
     match kind {
-        .ChatCompletions => {
-            if stream_state != 1u64 {
-                return http.Response.error_json(502u16, "CHAT_UPSTREAM_FAILED", "上游对话请求连接失败或超时")
-            }
-            let ct = if body_text.starts_with("data:") { "text/event-stream" } else { "application/json; charset=utf-8" }
-            http.Response {
-                status: if status > 0u16 { status } else { 200u16 },
-                content_type: ct,
-                headers: "Cache-Control: no-store\r\n",
-                body: http.Body.Bytes(std.bytes.of_str(body_text)),
-            }
-        }
         .ChatHostTestPing => {
             if stream_state != 1u64 {
                 return ws_json_response(502u16, "{\"ok\":false,\"error\":\"上游对话服务连接失败或超时\"}")
@@ -2228,11 +2211,16 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
     ChatHostService,
     ControlLogService,
 } {
-    let store: std.sync.Shared<std.sync.Mutex<OrtOffloadStore>> = new_ort_offload_shared()
-    defer release_ort_offload_shared(move store)
+    // Decoupled ready/pending locks: fast-path routes (`/api/health`, `/api/sd/*`) only touch
+    // `ready_store` for nanoseconds and never block behind offload polling, PNG encoding, or I/O.
+    // Never nest both locks (always release `pending_store` before acquiring `ready_store`).
+    let ready_store: std.sync.Shared<std.sync.Mutex<OrtReadyStore>> = new_ort_ready_shared()
+    defer release_ort_ready_shared(move ready_store)
+    let pending_store: std.sync.Shared<std.sync.Mutex<OrtPendingStore>> = new_ort_pending_shared()
+    defer release_ort_pending_shared(move pending_store)
 
     fn claim_reactor(_reactor_id: u64, move wake: http.OffloadWake) -> bool {
-        std.sync.Shared.with_mutex(store) { mut st =>
+        std.sync.Shared.with_mutex(ready_store) { mut st =>
             match std.mem.replace(mut st.wake, .Some(move wake)) {
                 .Some(old_w) => http.OffloadWake.release(move old_w)
                 .None => {}
@@ -2242,7 +2230,7 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
     }
 
     fn release_reactor(_reactor_id: u64) {
-        std.sync.Shared.with_mutex(store) { mut st =>
+        std.sync.Shared.with_mutex(ready_store) { mut st =>
             match std.mem.replace(mut st.wake, .None) {
                 .Some(old_w) => http.OffloadWake.release(move old_w)
                 .None => {}
@@ -2263,15 +2251,15 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
         if is_offload_ort_route(meta.route_id, req_q, r.body_bytes()) {
             match submit_offload_ort_route(conn, meta, mut r) {
                 .Ok(pending_job) => {
-                    std.sync.Shared.with_mutex(store) { mut st =>
-                        st.pending.push_linear(move pending_job)
+                    std.sync.Shared.with_mutex(pending_store) { mut pst =>
+                        pst.pending.push_linear(move pending_job)
                     }
                     return .Ok(())
                 }
                 .Err(err_resp) => {
-                    std.sync.Shared.with_mutex(store) { mut st =>
-                        st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
-                        signal_wake_locked(st)
+                    std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                        rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
+                        signal_wake_locked(rst)
                     }
                     return .Ok(())
                 }
@@ -2280,15 +2268,15 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
         if is_offload_exec_route(meta.route_id) {
             match submit_offload_exec_route(conn, meta, mut r) {
                 .Ok(pending_job) => {
-                    std.sync.Shared.with_mutex(store) { mut st =>
-                        st.pending_exec.push_linear(move pending_job)
+                    std.sync.Shared.with_mutex(pending_store) { mut pst =>
+                        pst.pending_exec.push_linear(move pending_job)
                     }
                     return .Ok(())
                 }
                 .Err(err_resp) => {
-                    std.sync.Shared.with_mutex(store) { mut st =>
-                        st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
-                        signal_wake_locked(st)
+                    std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                        rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
+                        signal_wake_locked(rst)
                     }
                     return .Ok(())
                 }
@@ -2297,15 +2285,15 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
         if meta.route_id == ROUTE_SD_UPSCALE {
             match submit_offload_upscale_route(conn, mut r) {
                 .Ok(pending_job) => {
-                    std.sync.Shared.with_mutex(store) { mut st =>
-                        st.pending_upscale.push_linear(move pending_job)
+                    std.sync.Shared.with_mutex(pending_store) { mut pst =>
+                        pst.pending_upscale.push_linear(move pending_job)
                     }
                     return .Ok(())
                 }
                 .Err(err_resp) => {
-                    std.sync.Shared.with_mutex(store) { mut st =>
-                        st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
-                        signal_wake_locked(st)
+                    std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                        rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
+                        signal_wake_locked(rst)
                     }
                     return .Ok(())
                 }
@@ -2326,64 +2314,90 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
                             SecurityCheckPass { cors_origin: .None, desktop_secret_present: false },
                             false,
                         )
-                        std.sync.Shared.with_mutex(store) { mut st =>
-                            st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(wrapped) })
-                            signal_wake_locked(st)
+                        std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                            rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(wrapped) })
+                            signal_wake_locked(rst)
                         }
                         return .Ok(())
                     }
                 }
                 match submit_offload_http_route(conn, meta.route_id, pass, r, relay_creds) {
                     .Ok(pending_job) => {
-                        std.sync.Shared.with_mutex(store) { mut st =>
-                            st.pending_http.push_linear(move pending_job)
+                        std.sync.Shared.with_mutex(pending_store) { mut pst =>
+                            pst.pending_http.push_linear(move pending_job)
                         }
                         return .Ok(())
                     }
                     .Err(err_resp) => {
                         let wrapped = security_apply_headers(move err_resp, pass, false)
-                        std.sync.Shared.with_mutex(store) { mut st =>
-                            st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(wrapped) })
-                            signal_wake_locked(st)
+                        std.sync.Shared.with_mutex(ready_store) { mut rst =>
+                            rst.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(wrapped) })
+                            signal_wake_locked(rst)
                         }
                         return .Ok(())
                     }
                 }
             }
         }
-        // Fast-path non-ORT routes run immediately with zero extra thread hop
+        // Fast-path non-ORT routes run immediately with zero extra thread hop and zero pending_store lock
         let outcome = http.Exchange.handle(meta, mut r, body)
-        std.sync.Shared.with_mutex(store) { mut st =>
-            st.ready.push(http.OffloadResult { conn, value: outcome })
-            signal_wake_locked(st)
+        std.sync.Shared.with_mutex(ready_store) { mut rst =>
+            rst.ready.push(http.OffloadResult { conn, value: outcome })
+            signal_wake_locked(rst)
         }
         .Ok(())
     }
 
     fn drain_into(_reactor_id: u64, mut out: Vec<http.OffloadResult<http.Outcome>>) -> u64 {
-        std.sync.Shared.with_mutex(store) { mut st =>
-            let _ = poll_pending_offloads_locked(mut st)
-            let count = st.ready.len()
+        let polled_ready: Vec<http.OffloadResult<http.Outcome>> = std.sync.Shared.with_mutex(pending_store) { mut pst =>
+            let batch: Vec<http.OffloadResult<http.Outcome>> = []
+            let _ = poll_pending_offloads_locked(mut pst, mut batch)
+            batch
+        }
+        let added = polled_ready.len()
+        if added > 0u64 {
+            Vec.drain_with(move polled_ready) { move item =>
+                out.push(move item)
+            }
+        }
+        let queued = std.sync.Shared.with_mutex(ready_store) { mut rst =>
+            let count = rst.ready.len()
             if count > 0u64 {
-                let items = std.mem.replace(mut st.ready, [])
+                let items = std.mem.replace(mut rst.ready, [])
                 Vec.drain_with(move items) { move item =>
                     out.push(move item)
                 }
             }
             count
         }
+        added + queued
     }
 
     fn in_flight() -> u64 {
-        std.sync.Shared.with_mutex(store) { st =>
-            st.pending.len() + st.pending_exec.len() + st.pending_upscale.len() + st.pending_http.len() + st.ready.len()
+        let p_cnt = std.sync.Shared.with_mutex(pending_store) { pst =>
+            pst.pending.len() + pst.pending_exec.len() + pst.pending_upscale.len() + pst.pending_http.len()
         }
+        let r_cnt = std.sync.Shared.with_mutex(ready_store) { rst =>
+            rst.ready.len()
+        }
+        p_cnt + r_cnt
     }
 
     fn tick_poll() {
-        std.sync.Shared.with_mutex(store) { mut st =>
-            if poll_pending_offloads_locked(mut st) || st.ready.len() > 0u64 {
-                signal_wake_locked(st)
+        let polled_ready: Vec<http.OffloadResult<http.Outcome>> = std.sync.Shared.with_mutex(pending_store) { mut pst =>
+            let batch: Vec<http.OffloadResult<http.Outcome>> = []
+            let _ = poll_pending_offloads_locked(mut pst, mut batch)
+            batch
+        }
+        let has_new = polled_ready.len() > 0u64
+        std.sync.Shared.with_mutex(ready_store) { mut rst =>
+            if has_new {
+                Vec.drain_with(move polled_ready) { move item =>
+                    rst.ready.push(move item)
+                }
+            }
+            if has_new || rst.ready.len() > 0u64 {
+                signal_wake_locked(rst)
             }
         }
     }

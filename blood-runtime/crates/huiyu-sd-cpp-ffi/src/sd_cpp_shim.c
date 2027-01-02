@@ -3560,185 +3560,639 @@ static inline void kandinsky_v16_apply_row_avx2(
     }
 }
 
+// Exact algebraic reduction of 5 atrous [0.25, 0.5, 0.25] passes (r=1,2,4,8,16):
+//   prod_{k=0..4} (0.25 z^-2^k + 0.5 + 0.25 z^2^k) == (sum_{j=0..31} z^j)^2 / (1024 z^31),
+// whose 2nd difference is f[i+31] - 2*f[i-1] + f[i-33].
+// Fixed-point Q7 (1.0 == 128, range [-255,255] -> [-32640,32640] in int16_t) fits 1024*32640 in int32_t
+// with zero overflow, zero FP drift, 1-cycle integer SIMD, and half ring memory.
+// Left/right/top/bottom 31-px borders run the exact 5-pass clamped atrous.
+
 HUIYU_TARGET_AVX2
-static inline void kandinsky_compute_h_row_avx2(
+static void kandinsky_h_tent_q7_borders_avx2(
+    const int16_t *row_a,
+    int16_t *out,
+    int32_t dw,
+    float *tmp_a,
+    float *tmp_b
+) {
+    const int32_t bw = 62;
+    const size_t bw3 = (size_t)bw * 3u;
+    const __m256 v_inv128 = _mm256_set1_ps(1.0f / 128.0f);
+    // Left border [0, 31)
+    {
+        size_t i = 0u;
+        for (; i + 8u <= bw3; i += 8u) {
+            __m256 f = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(row_a + i)))), v_inv128);
+            _mm256_storeu_ps(tmp_a + i, f);
+        }
+        for (; i < bw3; ++i) tmp_a[i] = (float)row_a[i] * (1.0f / 128.0f);
+        kandinsky_blur_h_row_avx2(tmp_a, tmp_b, bw, 1);
+        kandinsky_blur_h_row_avx2(tmp_b, tmp_a, bw, 2);
+        kandinsky_blur_h_row_avx2(tmp_a, tmp_b, bw, 4);
+        kandinsky_blur_h_row_avx2(tmp_b, tmp_a, bw, 8);
+        for (int32_t x = 0; x < 31; ++x) {
+            int32_t xl = (x > 16) ? (x - 16) : 0, xr = x + 16;
+            const float *pl = tmp_a + (size_t)xl * 3u, *pc = tmp_a + (size_t)x * 3u, *pr = tmp_a + (size_t)xr * 3u;
+            int16_t *po = out + (size_t)x * 3u;
+            po[0] = (int16_t)lrintf((0.5f * pc[0] + 0.25f * (pl[0] + pr[0])) * 128.0f);
+            po[1] = (int16_t)lrintf((0.5f * pc[1] + 0.25f * (pl[1] + pr[1])) * 128.0f);
+            po[2] = (int16_t)lrintf((0.5f * pc[2] + 0.25f * (pl[2] + pr[2])) * 128.0f);
+        }
+    }
+    // Right border [dw - 31, dw)
+    {
+        const int16_t *rin = row_a + (size_t)(dw - bw) * 3u;
+        size_t i = 0u;
+        for (; i + 8u <= bw3; i += 8u) {
+            __m256 f = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(rin + i)))), v_inv128);
+            _mm256_storeu_ps(tmp_a + i, f);
+        }
+        for (; i < bw3; ++i) tmp_a[i] = (float)rin[i] * (1.0f / 128.0f);
+        kandinsky_blur_h_row_avx2(tmp_a, tmp_b, bw, 1);
+        kandinsky_blur_h_row_avx2(tmp_b, tmp_a, bw, 2);
+        kandinsky_blur_h_row_avx2(tmp_a, tmp_b, bw, 4);
+        kandinsky_blur_h_row_avx2(tmp_b, tmp_a, bw, 8);
+        for (int32_t lx = 31; lx < bw; ++lx) {
+            int32_t xl = lx - 16, xr = (lx + 16 < bw) ? (lx + 16) : (bw - 1);
+            const float *pl = tmp_a + (size_t)xl * 3u, *pc = tmp_a + (size_t)lx * 3u, *pr = tmp_a + (size_t)xr * 3u;
+            int16_t *po = out + (size_t)(dw - bw + lx) * 3u;
+            po[0] = (int16_t)lrintf((0.5f * pc[0] + 0.25f * (pl[0] + pr[0])) * 128.0f);
+            po[1] = (int16_t)lrintf((0.5f * pc[1] + 0.25f * (pl[1] + pr[1])) * 128.0f);
+            po[2] = (int16_t)lrintf((0.5f * pc[2] + 0.25f * (pl[2] + pr[2])) * 128.0f);
+        }
+    }
+}
+
+HUIYU_TARGET_AVX2
+static void kandinsky_h_tent_q7_1row_avx2(
+    const int16_t *row_a,
+    int16_t *out,
+    int32_t dw,
+    float *tmp_a,
+    float *tmp_b
+) {
+    if (dw <= 0) return;
+    if (dw < 96) {
+        size_t n = (size_t)dw * 3u;
+        float *fa = (float *)malloc(n * sizeof(float));
+        float *fb = (float *)malloc(n * sizeof(float));
+        if (fa == NULL || fb == NULL) {
+            free(fa); free(fb);
+            return;
+        }
+        for (size_t i = 0u; i < n; ++i) fa[i] = (float)row_a[i] * (1.0f / 128.0f);
+        kandinsky_blur_h_row_avx2(fa, fb, dw, 1);
+        kandinsky_blur_h_row_avx2(fb, fa, dw, 2);
+        kandinsky_blur_h_row_avx2(fa, fb, dw, 4);
+        kandinsky_blur_h_row_avx2(fb, fa, dw, 8);
+        kandinsky_blur_h_row_avx2(fa, fb, dw, 16);
+        for (size_t i = 0u; i < n; ++i) out[i] = (int16_t)lrintf(fb[i] * 128.0f);
+        free(fa); free(fb);
+        return;
+    }
+    // Interior [31, dw - 31) via 1-cycle integer 2nd-difference sliding tent (run before borders!)
+    __m128i vT = _mm_setzero_si128(), vL = _mm_setzero_si128(), vR = _mm_setzero_si128();
+    for (int32_t m = 0; m < 32; ++m) {
+        __m128i vm = _mm_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(row_a + (size_t)m * 3u)));
+        vL = _mm_add_epi32(vL, vm);
+        vT = _mm_add_epi32(vT, _mm_mullo_epi32(vm, _mm_set1_epi32(m + 1)));
+    }
+    for (int32_t m = 32; m < 63; ++m) {
+        __m128i vm = _mm_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(row_a + (size_t)m * 3u)));
+        vR = _mm_add_epi32(vR, vm);
+        vT = _mm_add_epi32(vT, _mm_mullo_epi32(vm, _mm_set1_epi32(63 - m)));
+    }
+    const __m128i v_rnd = _mm_set1_epi32(512);
+    {
+        __m128i q = _mm_srai_epi32(_mm_add_epi32(vT, v_rnd), 10);
+        _mm_storel_epi64((__m128i *)(out + 31u * 3u), _mm_packs_epi32(q, q));
+    }
+    vR = _mm_add_epi32(vR, _mm_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(row_a + 63u * 3u))));
+    __m128i vdT = _mm_sub_epi32(vR, vL);
+    vT = _mm_add_epi32(vT, vdT);
+    _mm_storel_epi64((__m128i *)(out + 32u * 3u), _mm_packs_epi32(_mm_srai_epi32(_mm_add_epi32(vT, v_rnd), 10), _mm_setzero_si128()));
+
+    const int32_t x_end = dw - 31;
+    const int16_t *p_add = row_a + (size_t)(33 + 31) * 3u;
+    const int16_t *p_mid = row_a + (size_t)(33 - 1) * 3u;
+    const int16_t *p_sub = row_a + (size_t)(33 - 33) * 3u;
+    int16_t *p_out = out + 33u * 3u;
+    for (int32_t x = 33; x < x_end; ++x) {
+        __m128i va = _mm_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)p_add));
+        __m128i vm = _mm_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)p_mid));
+        __m128i vs = _mm_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)p_sub));
+        __m128i d2 = _mm_sub_epi32(_mm_add_epi32(va, vs), _mm_slli_epi32(vm, 1));
+        vdT = _mm_add_epi32(vdT, d2);
+        vT = _mm_add_epi32(vT, vdT);
+        __m128i q = _mm_srai_epi32(_mm_add_epi32(vT, v_rnd), 10);
+        _mm_storel_epi64((__m128i *)p_out, _mm_packs_epi32(q, q));
+        p_add += 3u; p_mid += 3u; p_sub += 3u; p_out += 3u;
+    }
+    kandinsky_h_tent_q7_borders_avx2(row_a, out, dw, tmp_a, tmp_b);
+}
+
+HUIYU_TARGET_AVX2
+static void kandinsky_h_tent_q7_2rows_avx2(
+    const int16_t *ra0, const int16_t *ra1,
+    int16_t *out0, int16_t *out1,
+    int32_t dw, float *tmp_a, float *tmp_b
+) {
+    if (dw < 96) {
+        kandinsky_h_tent_q7_1row_avx2(ra0, out0, dw, tmp_a, tmp_b);
+        kandinsky_h_tent_q7_1row_avx2(ra1, out1, dw, tmp_a, tmp_b);
+        return;
+    }
+    // Interior [31, dw - 31) simultaneously on 2 rows in one __m256i (run BEFORE borders so final 8B store at x_end-1 never clobbers right border!)
+    __m256i vT = _mm256_setzero_si256(), vL = _mm256_setzero_si256(), vR = _mm256_setzero_si256();
+    for (int32_t m = 0; m < 32; ++m) {
+        __m128i m0 = _mm_loadl_epi64((const __m128i *)(ra0 + (size_t)m * 3u));
+        __m128i m1 = _mm_loadl_epi64((const __m128i *)(ra1 + (size_t)m * 3u));
+        __m256i vm = _mm256_cvtepi16_epi32(_mm_unpacklo_epi64(m0, m1));
+        vL = _mm256_add_epi32(vL, vm);
+        vT = _mm256_add_epi32(vT, _mm256_mullo_epi32(vm, _mm256_set1_epi32(m + 1)));
+    }
+    for (int32_t m = 32; m < 63; ++m) {
+        __m128i m0 = _mm_loadl_epi64((const __m128i *)(ra0 + (size_t)m * 3u));
+        __m128i m1 = _mm_loadl_epi64((const __m128i *)(ra1 + (size_t)m * 3u));
+        __m256i vm = _mm256_cvtepi16_epi32(_mm_unpacklo_epi64(m0, m1));
+        vR = _mm256_add_epi32(vR, vm);
+        vT = _mm256_add_epi32(vT, _mm256_mullo_epi32(vm, _mm256_set1_epi32(63 - m)));
+    }
+    const __m256i v_rnd = _mm256_set1_epi32(512);
+    {
+        __m256i q = _mm256_srai_epi32(_mm256_add_epi32(vT, v_rnd), 10);
+        __m256i p16 = _mm256_packs_epi32(q, q);
+        _mm_storel_epi64((__m128i *)(out0 + 31u * 3u), _mm256_castsi256_si128(p16));
+        _mm_storel_epi64((__m128i *)(out1 + 31u * 3u), _mm256_extracti128_si256(p16, 1));
+    }
+    {
+        __m128i m0 = _mm_loadl_epi64((const __m128i *)(ra0 + 63u * 3u));
+        __m128i m1 = _mm_loadl_epi64((const __m128i *)(ra1 + 63u * 3u));
+        vR = _mm256_add_epi32(vR, _mm256_cvtepi16_epi32(_mm_unpacklo_epi64(m0, m1)));
+    }
+    __m256i vdT = _mm256_sub_epi32(vR, vL);
+    vT = _mm256_add_epi32(vT, vdT);
+    {
+        __m256i q = _mm256_srai_epi32(_mm256_add_epi32(vT, v_rnd), 10);
+        __m256i p16 = _mm256_packs_epi32(q, q);
+        _mm_storel_epi64((__m128i *)(out0 + 32u * 3u), _mm256_castsi256_si128(p16));
+        _mm_storel_epi64((__m128i *)(out1 + 32u * 3u), _mm256_extracti128_si256(p16, 1));
+    }
+
+    const int32_t x_end = dw - 31;
+    const int16_t *a0 = ra0 + (size_t)(33 + 31) * 3u, *a1 = ra1 + (size_t)(33 + 31) * 3u;
+    const int16_t *m0 = ra0 + (size_t)(33 - 1) * 3u,  *m1 = ra1 + (size_t)(33 - 1) * 3u;
+    const int16_t *s0 = ra0 + (size_t)(33 - 33) * 3u, *s1 = ra1 + (size_t)(33 - 33) * 3u;
+    int16_t *o0 = out0 + 33u * 3u, *o1 = out1 + 33u * 3u;
+    for (int32_t x = 33; x < x_end; ++x) {
+        __m256i va = _mm256_cvtepi16_epi32(_mm_unpacklo_epi64(_mm_loadl_epi64((const __m128i *)a0), _mm_loadl_epi64((const __m128i *)a1)));
+        __m256i vm = _mm256_cvtepi16_epi32(_mm_unpacklo_epi64(_mm_loadl_epi64((const __m128i *)m0), _mm_loadl_epi64((const __m128i *)m1)));
+        __m256i vs = _mm256_cvtepi16_epi32(_mm_unpacklo_epi64(_mm_loadl_epi64((const __m128i *)s0), _mm_loadl_epi64((const __m128i *)s1)));
+        __m256i d2 = _mm256_sub_epi32(_mm256_add_epi32(va, vs), _mm256_slli_epi32(vm, 1));
+        vdT = _mm256_add_epi32(vdT, d2);
+        vT = _mm256_add_epi32(vT, vdT);
+        __m256i q = _mm256_srai_epi32(_mm256_add_epi32(vT, v_rnd), 10);
+        __m256i p16 = _mm256_packs_epi32(q, q);
+        _mm_storel_epi64((__m128i *)o0, _mm256_castsi256_si128(p16));
+        _mm_storel_epi64((__m128i *)o1, _mm256_extracti128_si256(p16, 1));
+        a0 += 3u; a1 += 3u; m0 += 3u; m1 += 3u; s0 += 3u; s1 += 3u; o0 += 3u; o1 += 3u;
+    }
+    kandinsky_h_tent_q7_borders_avx2(ra0, out0, dw, tmp_a, tmp_b);
+    kandinsky_h_tent_q7_borders_avx2(ra1, out1, dw, tmp_a, tmp_b);
+}
+
+HUIYU_TARGET_AVX2
+static void kandinsky_compute_delta_q7_avx2(
     const KandinskyFusedJob *j,
     int32_t y,
-    float *row_a,
-    float *row_b,
-    float *tmp_row,
-    float *out_row
+    int16_t *row_q7,
+    float *tmp_row
 ) {
-    const uint32_t sw = j->src_w;
-    const uint32_t dw = j->dst_w;
+    const int32_t dw = (int32_t)j->dst_w;
     const size_t row_floats = (size_t)dw * 3u;
     const size_t out_base = (size_t)y * row_floats;
     const uint8_t *cp = j->cropped + out_base;
+
     if (tmp_row == NULL) {
         const uint8_t *sp = j->src + out_base;
         size_t i = 0u;
-        for (; i + 8u <= row_floats; i += 8u) {
-            __m256 vs = _mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(sp + i))));
-            __m256 vc = _mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(cp + i))));
-            _mm256_storeu_ps(row_a + i, _mm256_sub_ps(vs, vc));
+        for (; i + 16u <= row_floats; i += 16u) {
+            __m256i vs = _mm256_cvtepu8_epi16(_mm_loadu_si128((const __m128i *)(sp + i)));
+            __m256i vc = _mm256_cvtepu8_epi16(_mm_loadu_si128((const __m128i *)(cp + i)));
+            _mm256_storeu_si256((__m256i *)(row_q7 + i), _mm256_slli_epi16(_mm256_sub_epi16(vs, vc), 7));
         }
-        for (; i < row_floats; ++i) row_a[i] = (float)sp[i] - (float)cp[i];
-    } else {
-        const __m128 v_zero = _mm_setzero_ps();
-        const __m128 v_255 = _mm_set1_ps(255.0f);
-        const int32_t *ry = j->cy + (size_t)y * 4u;
-        const float *rwy = j->wy + (size_t)y * 4u;
-        const uint8_t *r0 = j->src + (size_t)ry[0] * (size_t)sw * 3u;
-        const uint8_t *r1 = j->src + (size_t)ry[1] * (size_t)sw * 3u;
-        const uint8_t *r2 = j->src + (size_t)ry[2] * (size_t)sw * 3u;
-        const uint8_t *r3 = j->src + (size_t)ry[3] * (size_t)sw * 3u;
-        __m256 vw0 = _mm256_set1_ps(rwy[0]);
-        __m256 vw1 = _mm256_set1_ps(rwy[1]);
-        __m256 vw2 = _mm256_set1_ps(rwy[2]);
-        __m256 vw3 = _mm256_set1_ps(rwy[3]);
-        uint32_t sw3 = sw * 3u;
-        uint32_t i = 0u;
-        for (; i + 8u <= sw3; i += 8u) {
-            __m256 a0 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r0 + i)))), vw0);
-            __m256 a1 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r1 + i)))), vw1);
-            __m256 a2 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r2 + i)))), vw2);
-            __m256 a3 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r3 + i)))), vw3);
-            _mm256_storeu_ps(tmp_row + i, _mm256_add_ps(_mm256_add_ps(a0, a1), _mm256_add_ps(a2, a3)));
-        }
-        for (; i < sw3; ++i) {
-            tmp_row[i] = (float)r0[i] * rwy[0] + (float)r1[i] * rwy[1] + (float)r2[i] * rwy[2] + (float)r3[i] * rwy[3];
-        }
-        for (uint32_t x = 0u; x < dw; ++x) {
+        for (; i < row_floats; ++i) row_q7[i] = (int16_t)(((int)sp[i] - (int)cp[i]) << 7);
+        return;
+    }
+
+    const uint32_t sw = j->src_w;
+    const int32_t ry0 = j->cy[(size_t)y * 4u + 0u];
+    const int32_t ry1 = j->cy[(size_t)y * 4u + 1u];
+    const int32_t ry2 = j->cy[(size_t)y * 4u + 2u];
+    const int32_t ry3 = j->cy[(size_t)y * 4u + 3u];
+    const float *rwy = j->wy + (size_t)y * 4u;
+    const size_t sw3 = (size_t)sw * 3u;
+    const uint8_t *r0 = j->src + (size_t)ry0 * sw3;
+    const uint8_t *r1 = j->src + (size_t)ry1 * sw3;
+    const uint8_t *r2 = j->src + (size_t)ry2 * sw3;
+    const uint8_t *r3 = j->src + (size_t)ry3 * sw3;
+    const __m256 vw0 = _mm256_set1_ps(rwy[0]);
+    const __m256 vw1 = _mm256_set1_ps(rwy[1]);
+    const __m256 vw2 = _mm256_set1_ps(rwy[2]);
+    const __m256 vw3 = _mm256_set1_ps(rwy[3]);
+    size_t i = 0u;
+    for (; i + 8u <= sw3; i += 8u) {
+        __m256 a0 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r0 + i)))), vw0);
+        __m256 a1 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r1 + i)))), vw1);
+        __m256 a2 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r2 + i)))), vw2);
+        __m256 a3 = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(_mm_loadl_epi64((const __m128i *)(r3 + i)))), vw3);
+        _mm256_storeu_ps(tmp_row + i, _mm256_add_ps(_mm256_add_ps(a0, a1), _mm256_add_ps(a2, a3)));
+    }
+    for (; i < sw3; ++i) {
+        tmp_row[i] = (float)r0[i] * rwy[0] + (float)r1[i] * rwy[1] + (float)r2[i] * rwy[2] + (float)r3[i] * rwy[3];
+    }
+
+    const __m128 v_zero = _mm_setzero_ps();
+    const __m128 v_255 = _mm_set1_ps(255.0f);
+    const __m128 v_128 = _mm_set1_ps(128.0f);
+    int32_t x = 0;
+    if (j->dst_w == j->src_w * 2u && sw >= 6u) {
+        // Exact 2x Catmull-Rom: x=2s uses {s-2,s-1,s,s+1}, x=2s+1 uses {s-1,s,s+1,s+2}.
+        // Sliding register window loads only 1 new source pixel per dst pair!
+        const int32_t fast_x0 = 4;
+        const int32_t fast_x1 = dw - 4;
+        for (; x < fast_x0; ++x) {
             const int32_t *rx = j->cx + (size_t)x * 4u;
             const float *rwx = j->wx + (size_t)x * 4u;
-            __m128 p0 = _mm_loadu_ps(tmp_row + (size_t)rx[0] * 3u);
-            __m128 p1 = _mm_loadu_ps(tmp_row + (size_t)rx[1] * 3u);
-            __m128 p2 = _mm_loadu_ps(tmp_row + (size_t)rx[2] * 3u);
-            __m128 p3 = _mm_loadu_ps(tmp_row + (size_t)rx[3] * 3u);
             __m128 v = _mm_add_ps(
-                _mm_add_ps(_mm_mul_ps(p0, _mm_set1_ps(rwx[0])), _mm_mul_ps(p1, _mm_set1_ps(rwx[1]))),
-                _mm_add_ps(_mm_mul_ps(p2, _mm_set1_ps(rwx[2])), _mm_mul_ps(p3, _mm_set1_ps(rwx[3])))
+                _mm_add_ps(_mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[0] * 3u), _mm_set1_ps(rwx[0])),
+                           _mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[1] * 3u), _mm_set1_ps(rwx[1]))),
+                _mm_add_ps(_mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[2] * 3u), _mm_set1_ps(rwx[2])),
+                           _mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[3] * 3u), _mm_set1_ps(rwx[3])))
             );
             v = _mm_min_ps(v_255, _mm_max_ps(v_zero, v));
+            uint32_t c4; memcpy(&c4, cp + (size_t)x * 3u, 4u);
+            __m128 vc = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)c4)));
+            __m128i iq = _mm_cvtps_epi32(_mm_mul_ps(_mm_sub_ps(v, vc), v_128));
+            _mm_storel_epi64((__m128i *)(row_q7 + (size_t)x * 3u), _mm_packs_epi32(iq, iq));
+        }
+        const __m256 w0 = _mm256_insertf128_ps(_mm256_castps128_ps256(_mm_set1_ps(j->wx[4u * 4u + 0u])), _mm_set1_ps(j->wx[5u * 4u + 0u]), 1);
+        const __m256 w1 = _mm256_insertf128_ps(_mm256_castps128_ps256(_mm_set1_ps(j->wx[4u * 4u + 1u])), _mm_set1_ps(j->wx[5u * 4u + 1u]), 1);
+        const __m256 w2 = _mm256_insertf128_ps(_mm256_castps128_ps256(_mm_set1_ps(j->wx[4u * 4u + 2u])), _mm_set1_ps(j->wx[5u * 4u + 2u]), 1);
+        const __m256 w3 = _mm256_insertf128_ps(_mm256_castps128_ps256(_mm_set1_ps(j->wx[4u * 4u + 3u])), _mm_set1_ps(j->wx[5u * 4u + 3u]), 1);
+        const __m256 v256_zero = _mm256_setzero_ps();
+        const __m256 v256_255 = _mm256_set1_ps(255.0f);
+        const __m256 v256_128 = _mm256_set1_ps(128.0f);
+        const float *tp = tmp_row;
+        __m128 p0 = _mm_loadu_ps(tp + 0u);
+        __m128 p1 = _mm_loadu_ps(tp + 3u);
+        __m128 p2 = _mm_loadu_ps(tp + 6u);
+        __m128 p3 = _mm_loadu_ps(tp + 9u);
+        tp += 12u;
+        for (; x < fast_x1; x += 2) {
+            __m128 p4 = _mm_loadu_ps(tp);
+            tp += 3u;
+            __m256 t0 = _mm256_insertf128_ps(_mm256_castps128_ps256(p0), p1, 1);
+            __m256 t1 = _mm256_insertf128_ps(_mm256_castps128_ps256(p1), p2, 1);
+            __m256 t2 = _mm256_insertf128_ps(_mm256_castps128_ps256(p2), p3, 1);
+            __m256 t3 = _mm256_insertf128_ps(_mm256_castps128_ps256(p3), p4, 1);
+            __m256 v = _mm256_add_ps(
+                _mm256_add_ps(_mm256_mul_ps(t0, w0), _mm256_mul_ps(t1, w1)),
+                _mm256_add_ps(_mm256_mul_ps(t2, w2), _mm256_mul_ps(t3, w3))
+            );
+            v = _mm256_min_ps(v256_255, _mm256_max_ps(v256_zero, v));
             const uint8_t *cpx = cp + (size_t)x * 3u;
-            __m128 vc = _mm_set_ps(0.0f, (float)cpx[2], (float)cpx[1], (float)cpx[0]);
-            _mm_storeu_ps(row_a + (size_t)x * 3u, _mm_sub_ps(v, vc));
+            uint32_t ce4, co4;
+            memcpy(&ce4, cpx, 4u);
+            memcpy(&co4, cpx + 3u, 4u);
+            __m128i c8 = _mm_unpacklo_epi32(_mm_cvtsi32_si128((int)ce4), _mm_cvtsi32_si128((int)co4));
+            __m256 vc = _mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(c8));
+            __m256i iq = _mm256_cvtps_epi32(_mm256_mul_ps(_mm256_sub_ps(v, vc), v256_128));
+            __m256i p16 = _mm256_packs_epi32(iq, iq);
+            int16_t *ra = row_q7 + (size_t)x * 3u;
+            _mm_storel_epi64((__m128i *)(ra + 0u), _mm256_castsi256_si128(p16));
+            _mm_storel_epi64((__m128i *)(ra + 3u), _mm256_extracti128_si256(p16, 1));
+            p0 = p1; p1 = p2; p2 = p3; p3 = p4;
         }
     }
-    kandinsky_blur_h_row_avx2(row_a, row_b, (int32_t)dw, 1);
-    kandinsky_blur_h_row_avx2(row_b, row_a, (int32_t)dw, 2);
-    kandinsky_blur_h_row_avx2(row_a, row_b, (int32_t)dw, 4);
-    kandinsky_blur_h_row_avx2(row_b, row_a, (int32_t)dw, 8);
-    kandinsky_blur_h_row_avx2(row_a, out_row, (int32_t)dw, 16);
+    for (; x < dw; ++x) {
+        const int32_t *rx = j->cx + (size_t)x * 4u;
+        const float *rwx = j->wx + (size_t)x * 4u;
+        __m128 v = _mm_add_ps(
+            _mm_add_ps(_mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[0] * 3u), _mm_set1_ps(rwx[0])),
+                       _mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[1] * 3u), _mm_set1_ps(rwx[1]))),
+            _mm_add_ps(_mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[2] * 3u), _mm_set1_ps(rwx[2])),
+                       _mm_mul_ps(_mm_loadu_ps(tmp_row + (size_t)rx[3] * 3u), _mm_set1_ps(rwx[3])))
+        );
+        v = _mm_min_ps(v_255, _mm_max_ps(v_zero, v));
+        const uint8_t *cpx = cp + (size_t)x * 3u;
+        uint32_t c4;
+        if (x + 1 < dw) memcpy(&c4, cpx, 4u);
+        else c4 = (uint32_t)cpx[0] | ((uint32_t)cpx[1] << 8) | ((uint32_t)cpx[2] << 16);
+        __m128 vc = _mm_cvtepi32_ps(_mm_cvtepu8_epi32(_mm_cvtsi32_si128((int)c4)));
+        __m128i iq = _mm_cvtps_epi32(_mm_mul_ps(_mm_sub_ps(v, vc), v_128));
+        int16_t tmp4[4];
+        _mm_storel_epi64((__m128i *)tmp4, _mm_packs_epi32(iq, iq));
+        row_q7[(size_t)x * 3u + 0u] = tmp4[0];
+        row_q7[(size_t)x * 3u + 1u] = tmp4[1];
+        row_q7[(size_t)x * 3u + 2u] = tmp4[2];
+    }
+}
+
+HUIYU_TARGET_AVX2
+static void kandinsky_tent_v_step_q7_avx2(
+    const int16_t *p_add, const int16_t *p_mid, const int16_t *p_sub,
+    int32_t *dT, int32_t *T,
+    const uint8_t *cp, uint8_t *out, size_t n
+) {
+    const __m256i v_rnd = _mm256_set1_epi32(1 << 16);
+    size_t c = 0u;
+    for (; c + 16u <= n; c += 16u) {
+        __m256i add16 = _mm256_loadu_si256((const __m256i *)(p_add + c));
+        __m256i mid16 = _mm256_loadu_si256((const __m256i *)(p_mid + c));
+        __m256i sub16 = _mm256_loadu_si256((const __m256i *)(p_sub + c));
+        __m128i cp16 = _mm_loadu_si128((const __m128i *)(cp + c));
+
+        __m256i dt0 = _mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(dT + c)),
+                                       _mm256_sub_epi32(_mm256_add_epi32(_mm256_cvtepi16_epi32(_mm256_castsi256_si128(add16)),
+                                                                         _mm256_cvtepi16_epi32(_mm256_castsi256_si128(sub16))),
+                                                        _mm256_slli_epi32(_mm256_cvtepi16_epi32(_mm256_castsi256_si128(mid16)), 1)));
+        __m256i t0 = _mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(T + c)), dt0);
+        _mm256_storeu_si256((__m256i *)(dT + c), dt0);
+        _mm256_storeu_si256((__m256i *)(T + c), t0);
+        __m256i v0 = _mm256_add_epi32(_mm256_cvtepu8_epi32(cp16), _mm256_srai_epi32(_mm256_add_epi32(t0, v_rnd), 17));
+
+        __m256i dt1 = _mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(dT + c + 8u)),
+                                       _mm256_sub_epi32(_mm256_add_epi32(_mm256_cvtepi16_epi32(_mm256_extracti128_si256(add16, 1)),
+                                                                         _mm256_cvtepi16_epi32(_mm256_extracti128_si256(sub16, 1))),
+                                                        _mm256_slli_epi32(_mm256_cvtepi16_epi32(_mm256_extracti128_si256(mid16, 1)), 1)));
+        __m256i t1 = _mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(T + c + 8u)), dt1);
+        _mm256_storeu_si256((__m256i *)(dT + c + 8u), dt1);
+        _mm256_storeu_si256((__m256i *)(T + c + 8u), t1);
+        __m256i v1 = _mm256_add_epi32(_mm256_cvtepu8_epi32(_mm_srli_si128(cp16, 8)), _mm256_srai_epi32(_mm256_add_epi32(t1, v_rnd), 17));
+
+        __m256i p16 = _mm256_permute4x64_epi64(_mm256_packus_epi32(v0, v1), _MM_SHUFFLE(3, 1, 2, 0));
+        _mm_storeu_si128((__m128i *)(out + c), _mm_packus_epi16(_mm256_castsi256_si128(p16), _mm256_extracti128_si256(p16, 1)));
+    }
+    for (; c < n; ++c) {
+        int32_t dt = dT[c] + ((int32_t)p_add[c] + (int32_t)p_sub[c] - 2 * (int32_t)p_mid[c]);
+        int32_t t = T[c] + dt;
+        dT[c] = dt; T[c] = t;
+        int32_t v = (int32_t)cp[c] + ((t + (1 << 16)) >> 17);
+        out[c] = (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
+    }
+}
+
+HUIYU_TARGET_AVX2
+static void kandinsky_tent_v_step2_q7_avx2(
+    const int16_t *pa0, const int16_t *pm0, const int16_t *ps0,
+    const int16_t *pa1, const int16_t *pm1, const int16_t *ps1,
+    int32_t *dT, int32_t *T,
+    const uint8_t *cp0, uint8_t *out0,
+    const uint8_t *cp1, uint8_t *out1,
+    size_t n
+) {
+    const __m256i v_rnd = _mm256_set1_epi32(1 << 16);
+    size_t c = 0u;
+    for (; c + 16u <= n; c += 16u) {
+        __m256i dt_lo = _mm256_loadu_si256((const __m256i *)(dT + c));
+        __m256i t_lo  = _mm256_loadu_si256((const __m256i *)(T + c));
+        __m256i dt_hi = _mm256_loadu_si256((const __m256i *)(dT + c + 8u));
+        __m256i t_hi  = _mm256_loadu_si256((const __m256i *)(T + c + 8u));
+        {
+            __m256i a16 = _mm256_loadu_si256((const __m256i *)(pa0 + c));
+            __m256i m16 = _mm256_loadu_si256((const __m256i *)(pm0 + c));
+            __m256i s16 = _mm256_loadu_si256((const __m256i *)(ps0 + c));
+            __m128i cp = _mm_loadu_si128((const __m128i *)(cp0 + c));
+            dt_lo = _mm256_add_epi32(dt_lo, _mm256_sub_epi32(_mm256_add_epi32(_mm256_cvtepi16_epi32(_mm256_castsi256_si128(a16)), _mm256_cvtepi16_epi32(_mm256_castsi256_si128(s16))), _mm256_slli_epi32(_mm256_cvtepi16_epi32(_mm256_castsi256_si128(m16)), 1)));
+            t_lo  = _mm256_add_epi32(t_lo, dt_lo);
+            __m256i v0 = _mm256_add_epi32(_mm256_cvtepu8_epi32(cp), _mm256_srai_epi32(_mm256_add_epi32(t_lo, v_rnd), 17));
+            dt_hi = _mm256_add_epi32(dt_hi, _mm256_sub_epi32(_mm256_add_epi32(_mm256_cvtepi16_epi32(_mm256_extracti128_si256(a16, 1)), _mm256_cvtepi16_epi32(_mm256_extracti128_si256(s16, 1))), _mm256_slli_epi32(_mm256_cvtepi16_epi32(_mm256_extracti128_si256(m16, 1)), 1)));
+            t_hi  = _mm256_add_epi32(t_hi, dt_hi);
+            __m256i v1 = _mm256_add_epi32(_mm256_cvtepu8_epi32(_mm_srli_si128(cp, 8)), _mm256_srai_epi32(_mm256_add_epi32(t_hi, v_rnd), 17));
+            __m256i p16 = _mm256_permute4x64_epi64(_mm256_packus_epi32(v0, v1), _MM_SHUFFLE(3, 1, 2, 0));
+            _mm_storeu_si128((__m128i *)(out0 + c), _mm_packus_epi16(_mm256_castsi256_si128(p16), _mm256_extracti128_si256(p16, 1)));
+        }
+        {
+            __m256i a16 = _mm256_loadu_si256((const __m256i *)(pa1 + c));
+            __m256i m16 = _mm256_loadu_si256((const __m256i *)(pm1 + c));
+            __m256i s16 = _mm256_loadu_si256((const __m256i *)(ps1 + c));
+            __m128i cp = _mm_loadu_si128((const __m128i *)(cp1 + c));
+            dt_lo = _mm256_add_epi32(dt_lo, _mm256_sub_epi32(_mm256_add_epi32(_mm256_cvtepi16_epi32(_mm256_castsi256_si128(a16)), _mm256_cvtepi16_epi32(_mm256_castsi256_si128(s16))), _mm256_slli_epi32(_mm256_cvtepi16_epi32(_mm256_castsi256_si128(m16)), 1)));
+            t_lo  = _mm256_add_epi32(t_lo, dt_lo);
+            __m256i v0 = _mm256_add_epi32(_mm256_cvtepu8_epi32(cp), _mm256_srai_epi32(_mm256_add_epi32(t_lo, v_rnd), 17));
+            dt_hi = _mm256_add_epi32(dt_hi, _mm256_sub_epi32(_mm256_add_epi32(_mm256_cvtepi16_epi32(_mm256_extracti128_si256(a16, 1)), _mm256_cvtepi16_epi32(_mm256_extracti128_si256(s16, 1))), _mm256_slli_epi32(_mm256_cvtepi16_epi32(_mm256_extracti128_si256(m16, 1)), 1)));
+            t_hi  = _mm256_add_epi32(t_hi, dt_hi);
+            __m256i v1 = _mm256_add_epi32(_mm256_cvtepu8_epi32(_mm_srli_si128(cp, 8)), _mm256_srai_epi32(_mm256_add_epi32(t_hi, v_rnd), 17));
+            __m256i p16 = _mm256_permute4x64_epi64(_mm256_packus_epi32(v0, v1), _MM_SHUFFLE(3, 1, 2, 0));
+            _mm_storeu_si128((__m128i *)(out1 + c), _mm_packus_epi16(_mm256_castsi256_si128(p16), _mm256_extracti128_si256(p16, 1)));
+        }
+        _mm256_storeu_si256((__m256i *)(dT + c), dt_lo);
+        _mm256_storeu_si256((__m256i *)(T + c), t_lo);
+        _mm256_storeu_si256((__m256i *)(dT + c + 8u), dt_hi);
+        _mm256_storeu_si256((__m256i *)(T + c + 8u), t_hi);
+    }
+    for (; c < n; ++c) {
+        int32_t dt = dT[c] + ((int32_t)pa0[c] + (int32_t)ps0[c] - 2 * (int32_t)pm0[c]);
+        int32_t t = T[c] + dt;
+        int32_t v = (int32_t)cp0[c] + ((t + (1 << 16)) >> 17);
+        out0[c] = (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
+        dt += ((int32_t)pa1[c] + (int32_t)ps1[c] - 2 * (int32_t)pm1[c]);
+        t += dt;
+        v = (int32_t)cp1[c] + ((t + (1 << 16)) >> 17);
+        out1[c] = (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
+        dT[c] = dt; T[c] = t;
+    }
+}
+
+HUIYU_TARGET_AVX2
+static void kandinsky_tent_apply_q7_avx2(const int32_t *T, const uint8_t *cp, uint8_t *out, size_t n) {
+    const __m256i v_rnd = _mm256_set1_epi32(1 << 16);
+    size_t c = 0u;
+    for (; c + 16u <= n; c += 16u) {
+        __m128i cp16 = _mm_loadu_si128((const __m128i *)(cp + c));
+        __m256i c0 = _mm256_srai_epi32(_mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(T + c)), v_rnd), 17);
+        __m256i c1 = _mm256_srai_epi32(_mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(T + c + 8u)), v_rnd), 17);
+        __m256i v0 = _mm256_add_epi32(_mm256_cvtepu8_epi32(cp16), c0);
+        __m256i v1 = _mm256_add_epi32(_mm256_cvtepu8_epi32(_mm_srli_si128(cp16, 8)), c1);
+        __m256i p16 = _mm256_permute4x64_epi64(_mm256_packus_epi32(v0, v1), _MM_SHUFFLE(3, 1, 2, 0));
+        _mm_storeu_si128((__m128i *)(out + c), _mm_packus_epi16(_mm256_castsi256_si128(p16), _mm256_extracti128_si256(p16, 1)));
+    }
+    for (; c < n; ++c) {
+        int32_t v = (int32_t)cp[c] + ((T[c] + (1 << 16)) >> 17);
+        out[c] = (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
+    }
+}
+
+HUIYU_TARGET_AVX2
+static void kandinsky_tent_border_v_q7_avx2(
+    const KandinskyFusedJob *j,
+    int32_t y_lo, int32_t y_hi,
+    int16_t *row_q7, float *tmp_a, float *tmp_b, float *tmp_row
+) {
+    const int32_t h = (int32_t)j->dst_h;
+    const size_t row_floats = (size_t)j->dst_w * 3u;
+    const size_t row_stride = row_floats + 8u;
+    float *slab = (float *)malloc(67u * row_stride * sizeof(float));
+    int16_t *h_out = (int16_t *)malloc((row_floats + 16u) * sizeof(int16_t));
+    if (slab == NULL || h_out == NULL) {
+        free(slab); free(h_out);
+        return;
+    }
+    float *r0 = slab + 0u * row_stride, *r1 = slab + 3u * row_stride, *r2 = slab + 8u * row_stride;
+    float *r4 = slab + 17u * row_stride, *r8 = slab + 34u * row_stride;
+    int32_t next_v0 = (y_lo > 31) ? (y_lo - 31) : 0, end_v0 = (y_hi + 31 < h) ? (y_hi + 31) : h;
+    int32_t next_v1 = (y_lo > 30) ? (y_lo - 30) : 0, end_v1 = (y_hi + 30 < h) ? (y_hi + 30) : h;
+    int32_t next_v2 = (y_lo > 28) ? (y_lo - 28) : 0, end_v2 = (y_hi + 28 < h) ? (y_hi + 28) : h;
+    int32_t next_v4 = (y_lo > 24) ? (y_lo - 24) : 0, end_v4 = (y_hi + 24 < h) ? (y_hi + 24) : h;
+    int32_t next_v8 = (y_lo > 16) ? (y_lo - 16) : 0, end_v8 = (y_hi + 16 < h) ? (y_hi + 16) : h;
+    int32_t next_out = y_lo;
+    while (next_out < y_hi) {
+        if (((next_out + 16 < h) ? (next_out + 16) : (h - 1)) < next_v8) {
+            int32_t y = next_out++;
+            int32_t yt = (y > 16) ? (y - 16) : 0, yb = (y + 16 < h) ? (y + 16) : (h - 1);
+            kandinsky_v16_apply_row_avx2(r8 + (size_t)(yt % 33) * row_stride, r8 + (size_t)(y % 33) * row_stride, r8 + (size_t)(yb % 33) * row_stride,
+                                         j->cropped + (size_t)y * row_floats, j->dst_rgb + (size_t)y * row_floats, row_floats);
+        }
+        if (next_v8 < end_v8 && ((next_v8 + 8 < h) ? (next_v8 + 8) : (h - 1)) < next_v4) {
+            int32_t y = next_v8++;
+            int32_t yt = (y > 8) ? (y - 8) : 0, yb = (y + 8 < h) ? (y + 8) : (h - 1);
+            kandinsky_v_row_avx2(r4 + (size_t)(yt % 17) * row_stride, r4 + (size_t)(y % 17) * row_stride, r4 + (size_t)(yb % 17) * row_stride, r8 + (size_t)(y % 33) * row_stride, row_floats);
+        }
+        if (next_v4 < end_v4 && ((next_v4 + 4 < h) ? (next_v4 + 4) : (h - 1)) < next_v2) {
+            int32_t y = next_v4++;
+            int32_t yt = (y > 4) ? (y - 4) : 0, yb = (y + 4 < h) ? (y + 4) : (h - 1);
+            kandinsky_v_row_avx2(r2 + (size_t)(yt % 9) * row_stride, r2 + (size_t)(y % 9) * row_stride, r2 + (size_t)(yb % 9) * row_stride, r4 + (size_t)(y % 17) * row_stride, row_floats);
+        }
+        if (next_v2 < end_v2 && ((next_v2 + 2 < h) ? (next_v2 + 2) : (h - 1)) < next_v1) {
+            int32_t y = next_v2++;
+            int32_t yt = (y > 2) ? (y - 2) : 0, yb = (y + 2 < h) ? (y + 2) : (h - 1);
+            kandinsky_v_row_avx2(r1 + (size_t)(yt % 5) * row_stride, r1 + (size_t)(y % 5) * row_stride, r1 + (size_t)(yb % 5) * row_stride, r2 + (size_t)(y % 9) * row_stride, row_floats);
+        }
+        if (next_v1 < end_v1 && ((next_v1 + 1 < h) ? (next_v1 + 1) : (h - 1)) < next_v0) {
+            int32_t y = next_v1++;
+            int32_t yt = (y > 1) ? (y - 1) : 0, yb = (y + 1 < h) ? (y + 1) : (h - 1);
+            kandinsky_v_row_avx2(r0 + (size_t)(yt % 3) * row_stride, r0 + (size_t)(y % 3) * row_stride, r0 + (size_t)(yb % 3) * row_stride, r1 + (size_t)(y % 5) * row_stride, row_floats);
+        }
+        if (next_v0 < end_v0) {
+            int32_t y = next_v0++;
+            kandinsky_compute_delta_q7_avx2(j, y, row_q7, tmp_row);
+            kandinsky_h_tent_q7_1row_avx2(row_q7, h_out, (int32_t)j->dst_w, tmp_a, tmp_b);
+            float *dst_f = r0 + (size_t)(y % 3) * row_stride;
+            for (size_t c = 0u; c < row_floats; ++c) dst_f[c] = (float)h_out[c] * (1.0f / 128.0f);
+        }
+    }
+    free(h_out);
+    free(slab);
 }
 
 HUIYU_TARGET_AVX2
 static void kandinsky_fused_avx2(const KandinskyFusedJob *j) {
-    const uint32_t sw = j->src_w;
-    const uint32_t dw = j->dst_w;
+    const int32_t dw = (int32_t)j->dst_w;
     const int32_t h = (int32_t)j->dst_h;
     const int32_t y0 = (int32_t)j->y_start;
     const int32_t y1 = (int32_t)j->y_end;
     const size_t row_floats = (size_t)dw * 3u;
-    const size_t row_stride = row_floats + 8u;
+    const size_t row_stride = (row_floats + 15u) & ~15u;
 
-    // 5 streaming ring buffers: 3 + 5 + 9 + 17 + 33 = 67 rows (~1.6 MiB for 2048px wide, L2-resident!)
-    // Plus 2 scratch rows (row_a, row_b) for fused H-blur. Eliminates 75.5 MiB delta_h + OS page faults.
-    float *slab = (float *)malloc(69u * row_stride * sizeof(float));
-    float *tmp_row = (sw != dw || j->src_h != j->dst_h) ? (float *)malloc(((size_t)sw * 3u + 8u) * sizeof(float)) : NULL;
-    if (slab == NULL || ((sw != dw || j->src_h != j->dst_h) && tmp_row == NULL)) {
-        free(slab); free(tmp_row);
+    int16_t *rq0 = (int16_t *)malloc(row_stride * sizeof(int16_t));
+    int16_t *rq1 = (int16_t *)malloc(row_stride * sizeof(int16_t));
+    float *tmp_a = (float *)malloc((64u * 3u + 8u) * sizeof(float));
+    float *tmp_b = (float *)malloc((64u * 3u + 8u) * sizeof(float));
+    float *tmp_row = (j->src_w != j->dst_w || j->src_h != j->dst_h) ? (float *)malloc(((size_t)j->src_w * 3u + 8u) * sizeof(float)) : NULL;
+    if (rq0 == NULL || rq1 == NULL || tmp_a == NULL || tmp_b == NULL ||
+        ((j->src_w != j->dst_w || j->src_h != j->dst_h) && tmp_row == NULL)) {
+        free(tmp_row); free(tmp_b); free(tmp_a); free(rq1); free(rq0);
         return;
     }
-    float *r0 = slab + 0u * row_stride;   // 3 rows
-    float *r1 = slab + 3u * row_stride;   // 5 rows
-    float *r2 = slab + 8u * row_stride;   // 9 rows
-    float *r4 = slab + 17u * row_stride;  // 17 rows
-    float *r8 = slab + 34u * row_stride;  // 33 rows
-    float *row_a = slab + 67u * row_stride;
-    float *row_b = slab + 68u * row_stride;
 
-    int32_t next_v0 = (y0 > 31) ? (y0 - 31) : 0;
-    int32_t end_v0  = (y1 + 31 < h) ? (y1 + 31) : h;
-    int32_t next_v1 = (y0 > 30) ? (y0 - 30) : 0;
-    int32_t end_v1  = (y1 + 30 < h) ? (y1 + 30) : h;
-    int32_t next_v2 = (y0 > 28) ? (y0 - 28) : 0;
-    int32_t end_v2  = (y1 + 28 < h) ? (y1 + 28) : h;
-    int32_t next_v4 = (y0 > 24) ? (y0 - 24) : 0;
-    int32_t end_v4  = (y1 + 24 < h) ? (y1 + 24) : h;
-    int32_t next_v8 = (y0 > 16) ? (y0 - 16) : 0;
-    int32_t end_v8  = (y1 + 16 < h) ? (y1 + 16) : h;
-    int32_t next_out = y0;
-
-    while (next_out < y1) {
-        if (((next_out + 16 < h) ? (next_out + 16) : (h - 1)) < next_v8) {
-            int32_t y = next_out++;
-            int32_t yt = (y > 16) ? (y - 16) : 0;
-            int32_t yb = (y + 16 < h) ? (y + 16) : (h - 1);
-            kandinsky_v16_apply_row_avx2(
-                r8 + (size_t)(yt % 33) * row_stride,
-                r8 + (size_t)(y % 33) * row_stride,
-                r8 + (size_t)(yb % 33) * row_stride,
-                j->cropped + (size_t)y * row_floats,
-                j->dst_rgb + (size_t)y * row_floats,
-                row_floats
-            );
-        }
-        if (next_v8 < end_v8 && ((next_v8 + 8 < h) ? (next_v8 + 8) : (h - 1)) < next_v4) {
-            int32_t y = next_v8++;
-            int32_t yt = (y > 8) ? (y - 8) : 0;
-            int32_t yb = (y + 8 < h) ? (y + 8) : (h - 1);
-            kandinsky_v_row_avx2(
-                r4 + (size_t)(yt % 17) * row_stride,
-                r4 + (size_t)(y % 17) * row_stride,
-                r4 + (size_t)(yb % 17) * row_stride,
-                r8 + (size_t)(y % 33) * row_stride,
-                row_floats
-            );
-        }
-        if (next_v4 < end_v4 && ((next_v4 + 4 < h) ? (next_v4 + 4) : (h - 1)) < next_v2) {
-            int32_t y = next_v4++;
-            int32_t yt = (y > 4) ? (y - 4) : 0;
-            int32_t yb = (y + 4 < h) ? (y + 4) : (h - 1);
-            kandinsky_v_row_avx2(
-                r2 + (size_t)(yt % 9) * row_stride,
-                r2 + (size_t)(y % 9) * row_stride,
-                r2 + (size_t)(yb % 9) * row_stride,
-                r4 + (size_t)(y % 17) * row_stride,
-                row_floats
-            );
-        }
-        if (next_v2 < end_v2 && ((next_v2 + 2 < h) ? (next_v2 + 2) : (h - 1)) < next_v1) {
-            int32_t y = next_v2++;
-            int32_t yt = (y > 2) ? (y - 2) : 0;
-            int32_t yb = (y + 2 < h) ? (y + 2) : (h - 1);
-            kandinsky_v_row_avx2(
-                r1 + (size_t)(yt % 5) * row_stride,
-                r1 + (size_t)(y % 5) * row_stride,
-                r1 + (size_t)(yb % 5) * row_stride,
-                r2 + (size_t)(y % 9) * row_stride,
-                row_floats
-            );
-        }
-        if (next_v1 < end_v1 && ((next_v1 + 1 < h) ? (next_v1 + 1) : (h - 1)) < next_v0) {
-            int32_t y = next_v1++;
-            int32_t yt = (y > 1) ? (y - 1) : 0;
-            int32_t yb = (y + 1 < h) ? (y + 1) : (h - 1);
-            kandinsky_v_row_avx2(
-                r0 + (size_t)(yt % 3) * row_stride,
-                r0 + (size_t)(y % 3) * row_stride,
-                r0 + (size_t)(yb % 3) * row_stride,
-                r1 + (size_t)(y % 5) * row_stride,
-                row_floats
-            );
-        }
-        if (next_v0 < end_v0) {
-            int32_t y = next_v0++;
-            kandinsky_compute_h_row_avx2(j, y, row_a, row_b, tmp_row, r0 + (size_t)(y % 3) * row_stride);
-        }
+    if (h < 96) {
+        kandinsky_tent_border_v_q7_avx2(j, y0, y1, rq0, tmp_a, tmp_b, tmp_row);
+        free(tmp_row); free(tmp_b); free(tmp_a); free(rq1); free(rq0);
+        return;
     }
-    free(tmp_row);
-    free(slab);
+
+    int32_t mid_y0 = (y0 > 31) ? y0 : 31;
+    int32_t mid_y1 = (y1 < h - 31) ? y1 : (h - 31);
+    if (y0 < mid_y0 && y0 < y1) {
+        int32_t top_end = (y1 < 31) ? y1 : 31;
+        kandinsky_tent_border_v_q7_avx2(j, y0, top_end, rq0, tmp_a, tmp_b, tmp_row);
+    }
+    if (mid_y0 < mid_y1) {
+        const int32_t RING_N = 66;
+        int16_t *ring = (int16_t *)malloc((size_t)RING_N * row_stride * sizeof(int16_t));
+        int32_t *T = (int32_t *)calloc(row_stride, sizeof(int32_t));
+        int32_t *dT = (int32_t *)calloc(row_stride, sizeof(int32_t));
+        if (ring != NULL && T != NULL && dT != NULL) {
+            int32_t k = -31;
+            for (; k + 1 <= 31; k += 2) {
+                int32_t ry0 = mid_y0 + k, ry1 = mid_y0 + k + 1;
+                int16_t *s0 = ring + (size_t)(ry0 % RING_N) * row_stride;
+                int16_t *s1 = ring + (size_t)(ry1 % RING_N) * row_stride;
+                kandinsky_compute_delta_q7_avx2(j, ry0, rq0, tmp_row);
+                kandinsky_compute_delta_q7_avx2(j, ry1, rq1, tmp_row);
+                kandinsky_h_tent_q7_2rows_avx2(rq0, rq1, s0, s1, dw, tmp_a, tmp_b);
+                int32_t wt0 = 32 - (k < 0 ? -k : k), wd0 = (k <= 0) ? -1 : 1;
+                int32_t wt1 = 32 - ((k + 1) < 0 ? -(k + 1) : (k + 1)), wd1 = (k + 1 <= 0) ? -1 : 1;
+                for (size_t c = 0u; c < row_floats; ++c) {
+                    int32_t v0 = s0[c], v1 = s1[c];
+                    T[c] += v0 * wt0 + v1 * wt1;
+                    dT[c] += v0 * wd0 + v1 * wd1;
+                }
+            }
+            if (k == 31) {
+                int32_t ry = mid_y0 + 31;
+                int16_t *s0 = ring + (size_t)(ry % RING_N) * row_stride;
+                kandinsky_compute_delta_q7_avx2(j, ry, rq0, tmp_row);
+                kandinsky_h_tent_q7_1row_avx2(rq0, s0, dw, tmp_a, tmp_b);
+                for (size_t c = 0u; c < row_floats; ++c) { T[c] += (int32_t)s0[c]; dT[c] += (int32_t)s0[c]; }
+            }
+            kandinsky_tent_apply_q7_avx2(T, j->cropped + (size_t)mid_y0 * row_floats, j->dst_rgb + (size_t)mid_y0 * row_floats, row_floats);
+
+            if (mid_y0 + 1 < mid_y1) {
+                int32_t ry = mid_y0 + 32;
+                int16_t *s0 = ring + (size_t)(ry % RING_N) * row_stride;
+                kandinsky_compute_delta_q7_avx2(j, ry, rq0, tmp_row);
+                kandinsky_h_tent_q7_1row_avx2(rq0, s0, dw, tmp_a, tmp_b);
+                for (size_t c = 0u; c < row_floats; ++c) { dT[c] += (int32_t)s0[c]; T[c] += dT[c]; }
+                kandinsky_tent_apply_q7_avx2(T, j->cropped + (size_t)(mid_y0 + 1) * row_floats, j->dst_rgb + (size_t)(mid_y0 + 1) * row_floats, row_floats);
+            }
+
+            int32_t y = mid_y0 + 2;
+            for (; y + 1 < mid_y1; y += 2) {
+                int32_t rya0 = y + 31, rya1 = y + 32;
+                int16_t *pa0 = ring + (size_t)(rya0 % RING_N) * row_stride;
+                int16_t *pa1 = ring + (size_t)(rya1 % RING_N) * row_stride;
+                kandinsky_compute_delta_q7_avx2(j, rya0, rq0, tmp_row);
+                kandinsky_compute_delta_q7_avx2(j, rya1, rq1, tmp_row);
+                kandinsky_h_tent_q7_2rows_avx2(rq0, rq1, pa0, pa1, dw, tmp_a, tmp_b);
+                kandinsky_tent_v_step2_q7_avx2(
+                    pa0, ring + (size_t)((y - 1) % RING_N) * row_stride, ring + (size_t)((y - 33) % RING_N) * row_stride,
+                    pa1, ring + (size_t)(y % RING_N) * row_stride, ring + (size_t)((y - 32) % RING_N) * row_stride,
+                    dT, T,
+                    j->cropped + (size_t)y * row_floats, j->dst_rgb + (size_t)y * row_floats,
+                    j->cropped + (size_t)(y + 1) * row_floats, j->dst_rgb + (size_t)(y + 1) * row_floats,
+                    row_floats
+                );
+            }
+            if (y < mid_y1) {
+                int32_t rya0 = y + 31;
+                int16_t *pa0 = ring + (size_t)(rya0 % RING_N) * row_stride;
+                kandinsky_compute_delta_q7_avx2(j, rya0, rq0, tmp_row);
+                kandinsky_h_tent_q7_1row_avx2(rq0, pa0, dw, tmp_a, tmp_b);
+                kandinsky_tent_v_step_q7_avx2(
+                    pa0, ring + (size_t)((y - 1) % RING_N) * row_stride, ring + (size_t)((y - 33) % RING_N) * row_stride,
+                    dT, T, j->cropped + (size_t)y * row_floats, j->dst_rgb + (size_t)y * row_floats, row_floats
+                );
+            }
+        }
+        free(dT); free(T); free(ring);
+    }
+    if (y1 > mid_y1 && y0 < y1) {
+        int32_t bot_start = (y0 > h - 31) ? y0 : (h - 31);
+        kandinsky_tent_border_v_q7_avx2(j, bot_start, y1, rq0, tmp_a, tmp_b, tmp_row);
+    }
+    free(tmp_row); free(tmp_b); free(tmp_a); free(rq1); free(rq0);
 }
 #endif
 
@@ -4715,6 +5169,112 @@ static void dilate_band_pool_task(uint32_t worker_idx, void *ctx) {
 }
 
 // 1D exact van Herk / Gil-Werman max filter of radius P (window L = 2P + 1), O(N) independent of P.
+// AVX2 in-register 32-byte prefix/suffix scan + division-free 3-segment AVX2 output pass.
+#if defined(_M_X64) || defined(__x86_64__)
+HUIYU_TARGET_AVX2
+static inline __m256i avx2_prefix_max_epu8(__m256i v) {
+    v = _mm256_max_epu8(v, _mm256_slli_si256(v, 1));
+    v = _mm256_max_epu8(v, _mm256_slli_si256(v, 2));
+    v = _mm256_max_epu8(v, _mm256_slli_si256(v, 4));
+    v = _mm256_max_epu8(v, _mm256_slli_si256(v, 8));
+    __m128i lo = _mm256_castsi256_si128(v);
+    __m128i lo_last = _mm_shuffle_epi8(lo, _mm_set1_epi8(15));
+    __m256i cross = _mm256_inserti128_si256(_mm256_setzero_si256(), lo_last, 1);
+    return _mm256_max_epu8(v, cross);
+}
+
+HUIYU_TARGET_AVX2
+static inline __m256i avx2_suffix_max_epu8(__m256i v) {
+    v = _mm256_max_epu8(v, _mm256_srli_si256(v, 1));
+    v = _mm256_max_epu8(v, _mm256_srli_si256(v, 2));
+    v = _mm256_max_epu8(v, _mm256_srli_si256(v, 4));
+    v = _mm256_max_epu8(v, _mm256_srli_si256(v, 8));
+    __m128i hi = _mm256_extracti128_si256(v, 1);
+    __m128i hi_first = _mm_shuffle_epi8(hi, _mm_setzero_si128());
+    __m256i cross = _mm256_zextsi128_si256(hi_first);
+    return _mm256_max_epu8(v, cross);
+}
+
+HUIYU_TARGET_AVX2
+static void van_herk_1d_u8_avx2(const uint8_t *in, uint8_t *out, uint8_t *pref, uint8_t *suff, uint32_t n, uint32_t p) {
+    uint32_t L = 2u * p + 1u;
+    for (uint32_t b0 = 0u; b0 < n; b0 += L) {
+        uint32_t b1 = (b0 + L < n) ? (b0 + L) : n;
+        uint8_t cur_max = 0u;
+        uint32_t i = b0;
+        for (; i + 32u <= b1; i += 32u) {
+            __m256i v = _mm256_loadu_si256((const __m256i *)(in + i));
+            __m256i pm = _mm256_max_epu8(avx2_prefix_max_epu8(v), _mm256_set1_epi8((char)cur_max));
+            _mm256_storeu_si256((__m256i *)(pref + i), pm);
+            cur_max = pref[i + 31u];
+        }
+        if (i < b1) {
+            uint8_t m = (i == b0) ? in[b0] : cur_max;
+            if (i == b0) { pref[b0] = m; i++; }
+            for (; i < b1; ++i) {
+                uint8_t v = in[i];
+                m = (v > m) ? v : m;
+                pref[i] = m;
+            }
+        }
+        cur_max = 0u;
+        uint32_t j = b1;
+        while (j >= b0 + 32u) {
+            j -= 32u;
+            __m256i v = _mm256_loadu_si256((const __m256i *)(in + j));
+            __m256i sm = _mm256_max_epu8(avx2_suffix_max_epu8(v), _mm256_set1_epi8((char)cur_max));
+            _mm256_storeu_si256((__m256i *)(suff + j), sm);
+            cur_max = suff[j];
+        }
+        if (j > b0) {
+            uint8_t m = (j == b1) ? in[b1 - 1u] : cur_max;
+            if (j == b1) { suff[b1 - 1u] = m; j--; }
+            while (j > b0) {
+                j--;
+                uint8_t v = in[j];
+                m = (v > m) ? v : m;
+                suff[j] = m;
+            }
+        }
+    }
+    if (n <= L) {
+        uint32_t left_lim = (p < n) ? p : n;
+        for (uint32_t i = 0u; i < left_lim; ++i) {
+            uint32_t hi = (i + p < n) ? (i + p) : (n - 1u);
+            out[i] = pref[hi];
+        }
+        for (uint32_t i = left_lim; i < n; ++i) {
+            uint32_t lo = (i > p) ? (i - p) : 0u;
+            out[i] = (lo == 0u) ? pref[n - 1u] : suff[lo];
+        }
+        return;
+    }
+    memcpy(out, pref + p, p);
+    uint32_t mid_end = n - p;
+    uint32_t i = p;
+    for (; i + 32u <= mid_end; i += 32u) {
+        __m256i va = _mm256_loadu_si256((const __m256i *)(suff + i - p));
+        __m256i vb = _mm256_loadu_si256((const __m256i *)(pref + i + p));
+        _mm256_storeu_si256((__m256i *)(out + i), _mm256_max_epu8(va, vb));
+    }
+    for (; i < mid_end; ++i) {
+        uint8_t a = suff[i - p], b = pref[i + p];
+        out[i] = (a > b) ? a : b;
+    }
+    uint32_t last_blk = ((n - 1u) / L) * L;
+    uint8_t last_pref = pref[n - 1u];
+    for (uint32_t r = mid_end; r < n; ++r) {
+        uint32_t lo = r - p;
+        if (lo >= last_blk) {
+            out[r] = suff[lo];
+        } else {
+            uint8_t a = suff[lo];
+            out[r] = (a > last_pref) ? a : last_pref;
+        }
+    }
+}
+#endif
+
 static void van_herk_1d_u8(const uint8_t *in, uint8_t *out, uint8_t *pref, uint8_t *suff, uint32_t n, uint32_t p) {
     uint32_t L = 2u * p + 1u;
     for (uint32_t b0 = 0u; b0 < n; b0 += L) {
@@ -4722,49 +5282,111 @@ static void van_herk_1d_u8(const uint8_t *in, uint8_t *out, uint8_t *pref, uint8
         uint8_t m = in[b0];
         pref[b0] = m;
         for (uint32_t i = b0 + 1u; i < b1; ++i) {
-            if (in[i] > m) m = in[i];
+            uint8_t v = in[i];
+            m = (v > m) ? v : m;
             pref[i] = m;
         }
         m = in[b1 - 1u];
         suff[b1 - 1u] = m;
         for (uint32_t i = b1 - 1u; i > b0; --i) {
-            if (in[i - 1u] > m) m = in[i - 1u];
+            uint8_t v = in[i - 1u];
+            m = (v > m) ? v : m;
             suff[i - 1u] = m;
         }
     }
-    for (uint32_t i = 0u; i < n; ++i) {
-        uint32_t lo = (i > p) ? (i - p) : 0u;
-        uint32_t hi = (i + p < n) ? (i + p) : (n - 1u);
-        if (lo / L == hi / L) {
-            out[i] = (lo == 0u) ? pref[hi] : suff[lo];
+    if (n <= L) {
+        uint32_t left_lim = (p < n) ? p : n;
+        for (uint32_t i = 0u; i < left_lim; ++i) {
+            uint32_t hi = (i + p < n) ? (i + p) : (n - 1u);
+            out[i] = pref[hi];
+        }
+        for (uint32_t i = left_lim; i < n; ++i) {
+            uint32_t lo = (i > p) ? (i - p) : 0u;
+            out[i] = (lo == 0u) ? pref[n - 1u] : suff[lo];
+        }
+        return;
+    }
+    memcpy(out, pref + p, p);
+    uint32_t mid_end = n - p;
+    for (uint32_t i = p; i < mid_end; ++i) {
+        uint8_t a = suff[i - p], b = pref[i + p];
+        out[i] = (a > b) ? a : b;
+    }
+    uint32_t last_blk = ((n - 1u) / L) * L;
+    uint8_t last_pref = pref[n - 1u];
+    for (uint32_t r = mid_end; r < n; ++r) {
+        uint32_t lo = r - p;
+        if (lo >= last_blk) {
+            out[r] = suff[lo];
         } else {
-            uint8_t a = suff[lo], b = pref[hi];
-            out[i] = (a > b) ? a : b;
+            uint8_t a = suff[lo];
+            out[r] = (a > last_pref) ? a : last_pref;
         }
     }
 }
 
 typedef struct {
-    const uint8_t *in_grid;
+    const uint8_t *src;
     uint8_t *out_grid;
+    uint32_t width, ox0, oy0, bh, lx_min, lx_max, ly_min, ly_max;
     uint32_t U, V, P;
     uint32_t u_start, u_end;
+    int use_avx2;
 } VanHerkRowJob;
 
 static void van_herk_row_pool_task(uint32_t worker_idx, void *ctx) {
     VanHerkRowJob *j = &((VanHerkRowJob *)ctx)[worker_idx];
-    uint32_t V = j->V, P = j->P;
+    uint32_t V = j->V, P = j->P, bh1 = j->bh - 1u;
+    uint8_t *row_in = (uint8_t *)malloc((size_t)V);
     uint8_t *pref = (uint8_t *)malloc((size_t)V);
     uint8_t *suff = (uint8_t *)malloc((size_t)V);
-    if (pref == NULL || suff == NULL) {
-        free(pref); free(suff);
+    if (row_in == NULL || pref == NULL || suff == NULL) {
+        free(suff); free(pref); free(row_in);
         return;
     }
+    const ptrdiff_t diag_step = -(ptrdiff_t)j->width + 1;
     for (uint32_t u = j->u_start; u < j->u_end; ++u) {
-        van_herk_1d_u8(j->in_grid + (size_t)u * (size_t)V, j->out_grid + (size_t)u * (size_t)V, pref, suff, V, P);
+        uint32_t lx0 = (u > j->ly_max) ? (u - j->ly_max) : 0u;
+        if (lx0 < j->lx_min) lx0 = j->lx_min;
+        if (u < j->ly_min || lx0 > j->lx_max) {
+            memset(j->out_grid + (size_t)u * (size_t)V, 0, V);
+            continue;
+        }
+        uint32_t lx1 = u - j->ly_min;
+        if (lx1 > j->lx_max) lx1 = j->lx_max;
+        if (lx0 > lx1) {
+            memset(j->out_grid + (size_t)u * (size_t)V, 0, V);
+            continue;
+        }
+        memset(row_in, 0, V);
+        uint32_t ly0 = u - lx0;
+        const uint8_t *sp = j->src + (size_t)(j->oy0 + ly0) * (size_t)j->width + (size_t)(j->ox0 + lx0);
+        uint32_t v = 2u * lx0 + bh1 - u;
+        uint32_t cnt = lx1 - lx0 + 1u;
+        uint8_t any = 0u;
+        for (uint32_t k = 0u; k < cnt; ++k) {
+            uint8_t val = *sp;
+            row_in[v] = val;
+            any |= val;
+            sp += diag_step;
+            v += 2u;
+        }
+        if (any == 0u) {
+            memset(j->out_grid + (size_t)u * (size_t)V, 0, V);
+        } else {
+#if defined(_M_X64) || defined(__x86_64__)
+            if (j->use_avx2) {
+                van_herk_1d_u8_avx2(row_in, j->out_grid + (size_t)u * (size_t)V, pref, suff, V, P);
+            } else
+#endif
+            {
+                van_herk_1d_u8(row_in, j->out_grid + (size_t)u * (size_t)V, pref, suff, V, P);
+            }
+        }
     }
     free(suff);
     free(pref);
+    free(row_in);
 }
 
 typedef struct {
@@ -4816,24 +5438,53 @@ static void van_herk_col_strip_avx2(
             for (; c < cols; ++c) dst[c] = (nxt[c] > cur[c]) ? nxt[c] : cur[c];
         }
     }
-    for (uint32_t u = 0u; u < U; ++u) {
-        uint32_t lo = (u > P) ? (u - P) : 0u;
-        uint32_t hi = (u + P < U) ? (u + P) : (U - 1u);
+    if (U <= L) {
+        uint32_t left_lim = (P < U) ? P : U;
+        for (uint32_t u = 0u; u < left_lim; ++u) {
+            uint32_t hi = (u + P < U) ? (u + P) : (U - 1u);
+            memcpy(out_grid + (size_t)u * (size_t)V + col0, pref + (size_t)hi * STRIP, cols);
+        }
+        for (uint32_t u = left_lim; u < U; ++u) {
+            uint32_t lo = (u > P) ? (u - P) : 0u;
+            const uint8_t *src_r = (lo == 0u) ? (pref + (size_t)(U - 1u) * STRIP) : (suff + (size_t)lo * STRIP);
+            memcpy(out_grid + (size_t)u * (size_t)V + col0, src_r, cols);
+        }
+        return;
+    }
+    for (uint32_t u = 0u; u < P; ++u) {
+        memcpy(out_grid + (size_t)u * (size_t)V + col0, pref + (size_t)(u + P) * STRIP, cols);
+    }
+    uint32_t mid_end = U - P;
+    for (uint32_t u = P; u < mid_end; ++u) {
         uint8_t *dst = out_grid + (size_t)u * (size_t)V + col0;
-        if (lo / L == hi / L) {
-            const uint8_t *src_r = (lo == 0u) ? (pref + (size_t)hi * STRIP) : (suff + (size_t)lo * STRIP);
-            memcpy(dst, src_r, cols);
+        const uint8_t *sa = suff + (size_t)(u - P) * STRIP;
+        const uint8_t *sb = pref + (size_t)(u + P) * STRIP;
+        uint32_t c = 0u;
+        for (; c + 32u <= cols; c += 32u) {
+            _mm256_storeu_si256((__m256i *)(dst + c), _mm256_max_epu8(
+                _mm256_loadu_si256((const __m256i *)(sa + c)),
+                _mm256_loadu_si256((const __m256i *)(sb + c))
+            ));
+        }
+        for (; c < cols; ++c) dst[c] = (sa[c] > sb[c]) ? sa[c] : sb[c];
+    }
+    uint32_t last_blk = ((U - 1u) / L) * L;
+    const uint8_t *sb_last = pref + (size_t)(U - 1u) * STRIP;
+    for (uint32_t u = mid_end; u < U; ++u) {
+        uint32_t lo = u - P;
+        uint8_t *dst = out_grid + (size_t)u * (size_t)V + col0;
+        if (lo >= last_blk) {
+            memcpy(dst, suff + (size_t)lo * STRIP, cols);
         } else {
             const uint8_t *sa = suff + (size_t)lo * STRIP;
-            const uint8_t *sb = pref + (size_t)hi * STRIP;
             uint32_t c = 0u;
             for (; c + 32u <= cols; c += 32u) {
                 _mm256_storeu_si256((__m256i *)(dst + c), _mm256_max_epu8(
                     _mm256_loadu_si256((const __m256i *)(sa + c)),
-                    _mm256_loadu_si256((const __m256i *)(sb + c))
+                    _mm256_loadu_si256((const __m256i *)(sb_last + c))
                 ));
             }
-            for (; c < cols; ++c) dst[c] = (sa[c] > sb[c]) ? sa[c] : sb[c];
+            for (; c < cols; ++c) dst[c] = (sa[c] > sb_last[c]) ? sa[c] : sb_last[c];
         }
     }
 }
@@ -4890,6 +5541,28 @@ static void van_herk_col_pool_task(uint32_t worker_idx, void *ctx) {
     }
     free(suff);
     free(pref);
+}
+
+typedef struct {
+    const uint8_t *grid;
+    uint8_t *dst;
+    uint32_t width, V, ox0, ox1, oy0, bw, bh;
+    uint32_t ly_start, ly_end;
+} VanHerkGatherJob;
+
+static void van_herk_gather_pool_task(uint32_t worker_idx, void *ctx) {
+    VanHerkGatherJob *j = &((VanHerkGatherJob *)ctx)[worker_idx];
+    const size_t stride = (size_t)j->V + 1u;
+    for (uint32_t ly = j->ly_start; ly < j->ly_end; ++ly) {
+        uint8_t *out_full = j->dst + (size_t)(j->oy0 + ly) * (size_t)j->width;
+        if (j->ox0 > 0u) memset(out_full, 0, j->ox0);
+        if (j->ox1 + 1u < j->width) memset(out_full + j->ox1 + 1u, 0, (size_t)(j->width - j->ox1 - 1u));
+        uint8_t *orow = out_full + j->ox0;
+        const uint8_t *gptr = j->grid + (size_t)ly * (size_t)j->V + (size_t)((j->bh - 1u) - ly);
+        for (uint32_t lx = 0u; lx < j->bw; ++lx) {
+            orow[lx] = gptr[(size_t)lx * stride];
+        }
+    }
 }
 
 int32_t huiyu_sd_dilate_mask_gray8(
@@ -5000,60 +5673,52 @@ int32_t huiyu_sd_dilate_mask_gray8(
         uint32_t U = bw + bh - 1u;
         uint32_t V = U;
         size_t gbytes = (size_t)U * (size_t)V;
-        uint8_t *grid_a = (uint8_t *)calloc(gbytes, 1u);
+        uint8_t *grid_a = (uint8_t *)malloc(gbytes);
         uint8_t *grid_b = (uint8_t *)malloc(gbytes);
         if (grid_a != NULL && grid_b != NULL) {
-            for (uint32_t y = min_y; y <= max_y; ++y) {
-                uint32_t ly = y - oy0;
-                const uint8_t *srow = src + (size_t)y * (size_t)width;
-                for (uint32_t x = min_x; x <= max_x; ++x) {
-                    uint8_t val = srow[x];
-                    if (val != 0u) {
-                        uint32_t lx = x - ox0;
-                        uint32_t u = lx + ly;
-                        uint32_t v = lx + (bh - 1u) - ly;
-                        grid_a[(size_t)u * (size_t)V + (size_t)v] = val;
-                    }
-                }
-            }
             uint32_t workers = huiyu_cpu_pool_max_parallelism();
             if (workers > 16u) workers = 16u;
             if (U < 256u) workers = 1u;
 
+            if (oy0 > 0u) memset(dst, 0, (size_t)oy0 * (size_t)width);
+            if (oy1 + 1u < height) memset(dst + (size_t)(oy1 + 1u) * (size_t)width, 0, (size_t)(height - oy1 - 1u) * (size_t)width);
+
+            uint32_t lx_min = min_x - ox0, lx_max = max_x - ox0;
+            uint32_t ly_min = min_y - oy0, ly_max = max_y - oy0;
             if (workers <= 1u) {
-                VanHerkRowJob rj = { grid_a, grid_b, U, V, passes, 0u, U };
+                VanHerkRowJob rj = { src, grid_b, width, ox0, oy0, bh, lx_min, lx_max, ly_min, ly_max, U, V, passes, 0u, U, use_avx2 };
                 van_herk_row_pool_task(0u, &rj);
                 VanHerkColJob cj = { grid_b, grid_a, U, V, passes, 0u, V, use_avx2 };
                 van_herk_col_pool_task(0u, &cj);
+                VanHerkGatherJob gj = { grid_a, dst, width, V, ox0, ox1, oy0, bw, bh, 0u, bh };
+                van_herk_gather_pool_task(0u, &gj);
             } else {
                 VanHerkRowJob rjobs[16];
                 VanHerkColJob cjobs[16];
+                VanHerkGatherJob gjobs[16];
                 for (uint32_t t = 0u; t < workers; ++t) {
-                    rjobs[t].in_grid = grid_a; rjobs[t].out_grid = grid_b;
+                    rjobs[t].src = src; rjobs[t].out_grid = grid_b;
+                    rjobs[t].width = width; rjobs[t].ox0 = ox0; rjobs[t].oy0 = oy0; rjobs[t].bh = bh;
+                    rjobs[t].lx_min = lx_min; rjobs[t].lx_max = lx_max; rjobs[t].ly_min = ly_min; rjobs[t].ly_max = ly_max;
                     rjobs[t].U = U; rjobs[t].V = V; rjobs[t].P = passes;
                     rjobs[t].u_start = (uint32_t)(((uint64_t)U * t) / workers);
                     rjobs[t].u_end = (uint32_t)(((uint64_t)U * (t + 1u)) / workers);
+                    rjobs[t].use_avx2 = use_avx2;
                     cjobs[t].in_grid = grid_b; cjobs[t].out_grid = grid_a;
                     cjobs[t].U = U; cjobs[t].V = V; cjobs[t].P = passes;
                     cjobs[t].col_start = (uint32_t)(((uint64_t)V * t) / workers);
                     cjobs[t].col_end = (uint32_t)(((uint64_t)V * (t + 1u)) / workers);
                     cjobs[t].use_avx2 = use_avx2;
+                    gjobs[t].grid = grid_a; gjobs[t].dst = dst;
+                    gjobs[t].width = width; gjobs[t].V = V;
+                    gjobs[t].ox0 = ox0; gjobs[t].ox1 = ox1; gjobs[t].oy0 = oy0;
+                    gjobs[t].bw = bw; gjobs[t].bh = bh;
+                    gjobs[t].ly_start = (uint32_t)(((uint64_t)bh * t) / workers);
+                    gjobs[t].ly_end = (uint32_t)(((uint64_t)bh * (t + 1u)) / workers);
                 }
                 huiyu_cpu_pool_run(van_herk_row_pool_task, rjobs, workers);
                 huiyu_cpu_pool_run(van_herk_col_pool_task, cjobs, workers);
-            }
-
-            if (oy0 > 0u) memset(dst, 0, (size_t)oy0 * (size_t)width);
-            if (oy1 + 1u < height) memset(dst + (size_t)(oy1 + 1u) * (size_t)width, 0, (size_t)(height - oy1 - 1u) * (size_t)width);
-            for (uint32_t ly = 0u; ly < bh; ++ly) {
-                uint8_t *out_full = dst + (size_t)(oy0 + ly) * (size_t)width;
-                if (ox0 > 0u) memset(out_full, 0, ox0);
-                if (ox1 + 1u < width) memset(out_full + ox1 + 1u, 0, (size_t)(width - ox1 - 1u));
-                uint8_t *orow = out_full + ox0;
-                uint32_t v_base = (bh - 1u) - ly;
-                for (uint32_t lx = 0u; lx < bw; ++lx) {
-                    orow[lx] = grid_a[(size_t)(lx + ly) * (size_t)V + (size_t)(lx + v_base)];
-                }
+                huiyu_cpu_pool_run(van_herk_gather_pool_task, gjobs, workers);
             }
             free(grid_b);
             free(grid_a);
@@ -7375,9 +8040,65 @@ static bool c_seedvr2_allow_file(const char *path, int32_t action, void *user_da
 }
 
 static volatile LONG g_seedvr2_dgl_cancel = 0;
+static INIT_ONCE g_seedvr2_cancel_ev_once = INIT_ONCE_STATIC_INIT;
+static HANDLE g_seedvr2_cancel_event = NULL;
+
+static BOOL CALLBACK init_seedvr2_cancel_event(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+    (void)once; (void)param; (void)ctx;
+    g_seedvr2_cancel_event = CreateEventW(NULL, TRUE, FALSE, NULL);
+    return TRUE;
+}
+
+static HANDLE get_seedvr2_cancel_event(void) {
+    InitOnceExecuteOnce(&g_seedvr2_cancel_ev_once, init_seedvr2_cancel_event, NULL, NULL);
+    return g_seedvr2_cancel_event;
+}
 
 void huiyu_sd_seedvr2_dgl_cancel(void) {
     InterlockedExchange(&g_seedvr2_dgl_cancel, 1);
+    HANDLE ev = get_seedvr2_cancel_event();
+    if (ev != NULL) SetEvent(ev);
+}
+
+static void dgl_append_log_tail(char *log_tail, size_t tail_cap, size_t *log_len, const char *buf, size_t got) {
+    if (got == 0 || tail_cap < 2) return;
+    size_t max_len = tail_cap - 1;
+    if (*log_len + got <= max_len) {
+        memcpy(log_tail + *log_len, buf, got);
+        *log_len += got;
+        log_tail[*log_len] = '\0';
+        return;
+    }
+    if (got >= max_len) {
+        memcpy(log_tail, buf + (got - max_len), max_len);
+        *log_len = max_len;
+        log_tail[max_len] = '\0';
+        return;
+    }
+    size_t keep = max_len - got;
+    if (keep > *log_len) keep = *log_len;
+    if (keep > 0) {
+        memmove(log_tail, log_tail + (*log_len - keep), keep);
+    }
+    memcpy(log_tail + keep, buf, got);
+    *log_len = keep + got;
+    log_tail[*log_len] = '\0';
+}
+
+typedef struct {
+    HANDLE pipe_r;
+    char log_tail[1024];
+    size_t log_len;
+} DglPipeDrainCtx;
+
+static DWORD WINAPI dgl_pipe_drain_thread(LPVOID param) {
+    DglPipeDrainCtx *ctx = (DglPipeDrainCtx *)param;
+    char rbuf[4096];
+    DWORD got = 0;
+    while (ReadFile(ctx->pipe_r, rbuf, (DWORD)sizeof(rbuf), &got, NULL) && got > 0) {
+        dgl_append_log_tail(ctx->log_tail, sizeof(ctx->log_tail), &ctx->log_len, rbuf, (size_t)got);
+    }
+    return 0;
 }
 
 static void dgl_escape_str(const char *src, char *dst, size_t cap) {
@@ -7581,6 +8302,8 @@ int32_t huiyu_sd_seedvr2_dgl(
      * Running in a child process avoids Windows ggml.dll/stable-diffusion.dll basename
      * collisions with _runners/sd-cpp and guarantees 100% CUDA VRAM reclamation on exit. */
     InterlockedExchange(&g_seedvr2_dgl_cancel, 0);
+    HANDLE cancel_ev = get_seedvr2_cancel_event();
+    if (cancel_ev != NULL) ResetEvent(cancel_ev);
 
     wchar_t wtmp_dir[MAX_PATH * 2];
     DWORD td_len = GetTempPathW((DWORD)(sizeof(wtmp_dir) / sizeof(wtmp_dir[0])), wtmp_dir);
@@ -7695,74 +8418,47 @@ int32_t huiyu_sd_seedvr2_dgl(
     }
     ResumeThread(pi.hThread);
 
-    char log_tail[1024];
-    size_t log_len = 0;
-    log_tail[0] = '\0';
-    char rbuf[512];
-    ULONGLONG start_tick = GetTickCount64();
-    ULONGLONG timeout_ms = (check_only != 0) ? 60000ULL : 900000ULL;
+    DglPipeDrainCtx drain_ctx;
+    memset(&drain_ctx, 0, sizeof(drain_ctx));
+    drain_ctx.pipe_r = pipe_r;
+    HANDLE drain_th = CreateThread(NULL, 0, dgl_pipe_drain_thread, &drain_ctx, 0, NULL);
+
+    DWORD timeout_ms = (check_only != 0) ? 60000U : 900000U;
     int cancelled = 0;
     int timed_out = 0;
 
-    for (;;) {
-        DWORD avail = 0;
-        while (PeekNamedPipe(pipe_r, NULL, 0, NULL, &avail, NULL) && avail > 0) {
-            DWORD to_read = avail < (DWORD)(sizeof(rbuf) - 1) ? avail : (DWORD)(sizeof(rbuf) - 1);
-            DWORD got = 0;
-            if (!ReadFile(pipe_r, rbuf, to_read, &got, NULL) || got == 0) break;
-            rbuf[got] = '\0';
-            if (log_len + got < sizeof(log_tail) - 1) {
-                memcpy(log_tail + log_len, rbuf, got);
-                log_len += got;
-                log_tail[log_len] = '\0';
-            } else {
-                size_t keep = sizeof(log_tail) / 2;
-                if (got >= sizeof(log_tail) - 1) {
-                    memcpy(log_tail, rbuf + (got - (sizeof(log_tail) - 1)), sizeof(log_tail) - 1);
-                    log_len = sizeof(log_tail) - 1;
-                } else {
-                    memmove(log_tail, log_tail + (log_len > keep ? log_len - keep : 0),
-                            log_len > keep ? keep : log_len);
-                    log_len = log_len > keep ? keep : log_len;
-                    size_t space = sizeof(log_tail) - 1 - log_len;
-                    size_t cp = got < space ? got : space;
-                    memcpy(log_tail + log_len, rbuf, cp);
-                    log_len += cp;
-                }
-                log_tail[log_len] = '\0';
-            }
-        }
-
-        if (InterlockedCompareExchange(&g_seedvr2_dgl_cancel, 0, 0) != 0) {
+    if (InterlockedCompareExchange(&g_seedvr2_dgl_cancel, 0, 0) != 0) {
+        cancelled = 1;
+    } else if (cancel_ev != NULL) {
+        HANDLE wait_handles[2] = { pi.hProcess, cancel_ev };
+        DWORD w = WaitForMultipleObjects(2, wait_handles, FALSE, timeout_ms);
+        if (w == WAIT_OBJECT_0 + 1) {
             cancelled = 1;
-            if (job != NULL) TerminateJobObject(job, 1);
-            else TerminateProcess(pi.hProcess, 1);
-            WaitForSingleObject(pi.hProcess, 3000);
-            break;
-        }
-        if (GetTickCount64() - start_tick >= timeout_ms) {
+        } else if (w == WAIT_TIMEOUT) {
             timed_out = 1;
-            if (job != NULL) TerminateJobObject(job, 1);
-            else TerminateProcess(pi.hProcess, 1);
-            WaitForSingleObject(pi.hProcess, 3000);
-            break;
         }
+    } else {
+        DWORD w = WaitForSingleObject(pi.hProcess, timeout_ms);
+        if (w == WAIT_TIMEOUT) timed_out = 1;
+    }
 
-        DWORD w = WaitForSingleObject(pi.hProcess, 200);
-        if (w == WAIT_OBJECT_0) {
-            // Drain any remaining pipe output after process exit
-            while (PeekNamedPipe(pipe_r, NULL, 0, NULL, &avail, NULL) && avail > 0) {
-                DWORD to_read = avail < (DWORD)(sizeof(rbuf) - 1) ? avail : (DWORD)(sizeof(rbuf) - 1);
-                DWORD got = 0;
-                if (!ReadFile(pipe_r, rbuf, to_read, &got, NULL) || got == 0) break;
-                rbuf[got] = '\0';
-                if (log_len + got < sizeof(log_tail) - 1) {
-                    memcpy(log_tail + log_len, rbuf, got);
-                    log_len += got;
-                    log_tail[log_len] = '\0';
-                }
-            }
-            break;
+    if (cancelled || timed_out) {
+        if (job != NULL) TerminateJobObject(job, 1);
+        else TerminateProcess(pi.hProcess, 1);
+        WaitForSingleObject(pi.hProcess, 3000);
+    }
+
+    if (drain_th != NULL) {
+        if (WaitForSingleObject(drain_th, 3000) == WAIT_TIMEOUT) {
+            CancelIoEx(pipe_r, NULL);
+            WaitForSingleObject(drain_th, 1000);
+        }
+        CloseHandle(drain_th);
+    } else {
+        char rbuf[4096];
+        DWORD got = 0;
+        while (ReadFile(pipe_r, rbuf, (DWORD)sizeof(rbuf), &got, NULL) && got > 0) {
+            dgl_append_log_tail(drain_ctx.log_tail, sizeof(drain_ctx.log_tail), &drain_ctx.log_len, rbuf, (size_t)got);
         }
     }
 
@@ -7783,7 +8479,7 @@ int32_t huiyu_sd_seedvr2_dgl(
         return -26;
     }
     if (exit_code != 0) {
-        copy_err(log_len > 0 ? log_tail : "sd-cli SeedVR2 DGL exited with non-zero status", err_buf, err_cap);
+        copy_err(drain_ctx.log_len > 0 ? drain_ctx.log_tail : "sd-cli SeedVR2 DGL exited with non-zero status", err_buf, err_cap);
         return check_only != 0 ? -22 : -24;
     }
     QueryPerformanceCounter(&t1);
