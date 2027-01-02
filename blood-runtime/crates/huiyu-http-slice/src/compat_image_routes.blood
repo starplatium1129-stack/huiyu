@@ -654,7 +654,7 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_compat_image_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { StudioTaskService, http.SseHub, WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, OrtService, ChatHostService, ChatGptOAuthService, ControlLogService } {
+) -> Option<http.Outcome> needs { StudioTaskService, http.SseHub, WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, OrtService, ChatHostService, ChatGptOAuthService, ControlLogService } {
     if meta.route_id < 10701u32 || meta.route_id > 10790u32 {
         return .None
     }
@@ -679,6 +679,30 @@ pub fn handle_compat_image_route(
         if threshold < 0.01 || threshold > 0.99 {
             return .Some(.Reply(http.Response.error_json(400u16, "INVALID_THRESHOLD", "threshold 须位于 [0.01, 0.99]")))
         }
+        let api_hdr = req.header("x-aics-interrogate-api")
+        let no_cache = interrogate_query_no_cache(q_s)
+        let img_sha_opt: Option<str> = try {
+            .Some(huiyu_net_ffi.NetRuntime.sha256_hex(bs)?)
+        } catch {
+            huiyu_net_ffi.NetError { .. } => .None
+        }
+        let img_sha = img_sha_opt ?? ""
+        let assist_cache_dir = ""
+        let assist_cache_path = ""
+        if !img_sha.is_empty() {
+            if interrogate_assist_cache_scope(q_s, api_hdr) is .Some((subj_mode, want_lay, prov, mdl)) {
+                let seed = build_assist_interrogate_cache_seed(img_sha, threshold, subj_mode, want_lay, prov, mdl)
+                let (cd, cp) = resolve_interrogate_cache_location(seed)
+                assist_cache_dir = cd
+                assist_cache_path = cp
+                if !no_cache {
+                    if read_interrogate_cache_hit(assist_cache_path) is .Some(hit_json) {
+                        ControlLogService.push("info", "interrogate", "AI assist cache hit (${prov}/${mdl}, layout=${want_lay})")
+                        return .Some(.Reply(ws_json_response(200u16, hit_json)))
+                    }
+                }
+            }
+        }
         let decoded = try {
             huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(bs)?
         } catch {
@@ -698,8 +722,7 @@ pub fn handle_compat_image_route(
         } catch {
             huiyu_ort_ffi.OrtError { status, message, .. } => return .Some(.Reply(http.Response.error_json(status, "INTERROGATE_FAILED", message)))
         }
-        let api_hdr = req.header("x-aics-interrogate-api")
-        return .Some(.Reply(ws_json_response(200u16, enrich_pixai_with_ai_assist(
+        let (reply_json, assist_succeeded) = enrich_pixai_with_ai_assist_result(
             ranked,
             decoded.width,
             decoded.height,
@@ -707,7 +730,13 @@ pub fn handle_compat_image_route(
             threshold,
             q_s,
             api_hdr,
-        ))))
+        )
+        if assist_succeeded && !assist_cache_path.is_empty() {
+            let now_ms = std.time.wall_ns() / 1_000_000i64
+            write_interrogate_cache_entry(assist_cache_dir, assist_cache_path, reply_json, now_ms)
+            return .Some(.Reply(ws_json_response(200u16, apply_interrogate_cache_meta(reply_json, false, now_ms))))
+        }
+        return .Some(.Reply(ws_json_response(200u16, reply_json)))
     }
     // Live SSE: 6-family direct job progress streams (`/api/{anima,creative,moss,qwen,keyframe,manga}/jobs/{id}/events`)
     // Emits unnamed default SSE events (`onmessage`) with `{"ok":true,"job":{...}}` + 15s `event: ping\ndata: 1`

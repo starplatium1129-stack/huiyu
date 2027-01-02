@@ -33,6 +33,8 @@ priv linear struct PendingOrtOffload {
     pub phrases: Vec<str>
     pub vocab_size: u64
     pub onnx_model_path: str
+    pub cache_dir: str
+    pub cache_path: str
 }
 
 @derive(Copy)
@@ -430,7 +432,9 @@ priv fn build_completed_offload_reply(
     phrases: Vec<str>,
     vocab_size: u64,
     onnx_model_path: str,
-) -> http.Response needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
+    cache_dir: str,
+    cache_path: str,
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
     if poll.state == .Cancelled {
         huiyu_ort_ffi.OrtRuntime.discard_async(ort_job_id)
         return http.Response.error_json(499u16, "ABORT_ERR", "ONNX 推理已取消")
@@ -534,7 +538,14 @@ priv fn build_completed_offload_reply(
             } catch {
                 huiyu_ort_ffi.OrtError { status, message, .. } => return http.Response.error_json(status, "INTERROGATE_FAILED", message)
             }
-            ws_json_response(200u16, format_pixai_interrogate_json(ranked, threshold))
+            let raw_json = format_pixai_interrogate_json(ranked, threshold)
+            if !cache_path.is_empty() {
+                let now_ms = std.time.wall_ns() / 1_000_000i64
+                write_interrogate_cache_entry(cache_dir, cache_path, raw_json, now_ms)
+                ws_json_response(200u16, apply_interrogate_cache_meta(raw_json, false, now_ms))
+            } else {
+                ws_json_response(200u16, raw_json)
+            }
         }
         .InterrogateWarmup => {
             huiyu_ort_ffi.OrtRuntime.discard_async(ort_job_id)
@@ -556,7 +567,14 @@ priv fn build_completed_offload_reply(
             } catch {
                 huiyu_ort_ffi.OrtError { message, .. } => return http.Response.error_json(503u16, "INTERROGATE_FAILED", message)
             }
-            ws_json_response(200u16, format_pixai_interrogate_json(ranked, threshold))
+            let raw_json = format_pixai_interrogate_json(ranked, threshold)
+            if !cache_path.is_empty() {
+                let now_ms = std.time.wall_ns() / 1_000_000i64
+                write_interrogate_cache_entry(cache_dir, cache_path, raw_json, now_ms)
+                ws_json_response(200u16, apply_interrogate_cache_meta(raw_json, false, now_ms))
+            } else {
+                ws_json_response(200u16, raw_json)
+            }
         }
         .ClipsegMask => {
             let expected = width.to_u64() * height.to_u64()
@@ -593,7 +611,7 @@ priv fn submit_offload_ort_route(
     conn: http.ConnId,
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Result<PendingOrtOffload, http.Response> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
+) -> Result<PendingOrtOffload, http.Response> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, ControlLogService } {
     if meta.route_id == ROUTE_ORT_MANGA_LINE {
         let parsed = try {
             let s = std.text.from_utf8_slice(req.body_bytes())?
@@ -644,6 +662,8 @@ priv fn submit_offload_ort_route(
             phrases: [],
             vocab_size: 0u64,
             onnx_model_path: "",
+            cache_dir: "",
+            cache_path: "",
         })
     }
 
@@ -703,6 +723,8 @@ priv fn submit_offload_ort_route(
             phrases: [],
             vocab_size: 0u64,
             onnx_model_path: "",
+            cache_dir: "",
+            cache_path: "",
         })
     }
 
@@ -720,6 +742,27 @@ priv fn submit_offload_ort_route(
         let threshold = try { std.num.parse_f64(thresh_s)? } catch { std.Malformed { .. } => 0.17 }
         if threshold < 0.01 || threshold > 0.99 {
             return .Err(http.Response.error_json(400u16, "INVALID_THRESHOLD", "threshold 须位于 [0.01, 0.99]"))
+        }
+        let no_cache = interrogate_query_no_cache(query)
+        let img_sha_opt: Option<str> = try {
+            .Some(huiyu_net_ffi.NetRuntime.sha256_hex(body_bytes)?)
+        } catch {
+            huiyu_net_ffi.NetError { .. } => .None
+        }
+        let img_sha = img_sha_opt ?? ""
+        let cache_dir = ""
+        let cache_path = ""
+        if !img_sha.is_empty() {
+            let seed = build_pixai_interrogate_cache_seed(img_sha, threshold)
+            let (cd, cp) = resolve_interrogate_cache_location(seed)
+            cache_dir = cd
+            cache_path = cp
+            if !no_cache {
+                if read_interrogate_cache_hit(cache_path) is .Some(hit_json) {
+                    ControlLogService.push("info", "interrogate", "PixAI local interrogate cache hit")
+                    return .Err(ws_json_response(200u16, hit_json))
+                }
+            }
         }
         let img = try {
             huiyu_sd_cpp_ffi.decode_rgb8_png(body_bytes)?
@@ -763,6 +806,8 @@ priv fn submit_offload_ort_route(
             phrases: [],
             vocab_size: 0u64,
             onnx_model_path: "",
+            cache_dir,
+            cache_path,
         })
     }
 
@@ -784,10 +829,35 @@ priv fn submit_offload_ort_route(
         if !dc_file_exists(media_path) {
             return .Err(http.Response.error_json(404u16, "MEDIA_NOT_FOUND", "workspace media not found"))
         }
-        let img = try {
-            read_png_rgb_from_file(media_path)?
+        let file_bytes = try {
+            std.sys.Fs.read(media_path)?
         } catch {
-            huiyu_ort_ffi.OrtError { status, code, message } => return .Err(http.Response.error_json(status, code, message))
+            std.sys.IoError { .. } => return .Err(http.Response.error_json(400u16, "ORT_INVALID_INPUT", "无法读取图片文件：${media_path}"))
+        }
+        let img_sha_opt: Option<str> = try {
+            .Some(huiyu_net_ffi.NetRuntime.sha256_hex(file_bytes.view_of())?)
+        } catch {
+            huiyu_net_ffi.NetError { .. } => .None
+        }
+        let img_sha = img_sha_opt ?? ""
+        let cache_dir = ""
+        let cache_path = ""
+        if !img_sha.is_empty() {
+            let seed = build_pixai_interrogate_cache_seed(img_sha, parsed.threshold)
+            let (cd, cp) = resolve_interrogate_cache_location(seed)
+            cache_dir = cd
+            cache_path = cp
+            if !parsed.no_cache {
+                if read_interrogate_cache_hit(cache_path) is .Some(hit_json) {
+                    ControlLogService.push("info", "interrogate", "workspace PixAI interrogate cache hit")
+                    return .Err(ws_json_response(200u16, hit_json))
+                }
+            }
+        }
+        let img = try {
+            huiyu_sd_cpp_ffi.SdRuntime.decode_rgb8_png(file_bytes.view_of())?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => return .Err(http.Response.error_json(400u16, "BAD_PNG", "PNG 解码失败：${message}"))
         }
         let rt_dir = resolve_ort_runtime_dir("")
         let pp = resolve_pixai_model_paths(PixaiPathQuery {})
@@ -826,6 +896,8 @@ priv fn submit_offload_ort_route(
             phrases: [],
             vocab_size: 0u64,
             onnx_model_path: "",
+            cache_dir,
+            cache_path,
         })
     }
 
@@ -882,6 +954,8 @@ priv fn submit_offload_ort_route(
             phrases: [],
             vocab_size: tags_cnt,
             onnx_model_path: "",
+            cache_dir: "",
+            cache_path: "",
         })
     }
 
@@ -981,6 +1055,8 @@ priv fn submit_offload_ort_route(
         phrases,
         vocab_size: tok.vocab.len(),
         onnx_model_path: cp.onnx_path,
+        cache_dir: "",
+        cache_path: "",
     })
 }
 
@@ -1673,7 +1749,7 @@ priv fn submit_offload_upscale_route(
 priv fn poll_pending_offloads_locked(
     mut st: OrtPendingStore,
     mut ready_out: Vec<http.OffloadResult<http.Outcome>>,
-) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService, StudioTaskService, ControlLogService } {
+) -> bool needs { std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService, StudioTaskService, ControlLogService } {
     let completed_any = false
     if st.pending.len() > 0u64 {
         let old = std.mem.replace(mut st.pending, Vec.new_linear<PendingOrtOffload>())
@@ -1684,11 +1760,13 @@ priv fn poll_pending_offloads_locked(
                 let PendingOrtOffload {
                     conn, kind, ort_job_id, lease, width, height, threshold,
                     out_png_path, tags_path, phrases, vocab_size, onnx_model_path,
+                    cache_dir, cache_path,
                 } = item
                 huiyu_gpu_ffi.VramLease.release(move lease)
                 let resp = build_completed_offload_reply(
                     kind, ort_job_id, poll, width, height, threshold,
                     out_png_path, tags_path, phrases, vocab_size, onnx_model_path,
+                    cache_dir, cache_path,
                 )
                 ready_out.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
                 completed_any = true

@@ -323,6 +323,7 @@ export default {
   pwaRoomApi: 'ルーム API',
   pwaAssistBoundSuffix: '；{assist} で動作と環境描写を補完しました',
   pwaAssistGenericSuffix: '；{assist} で描写を補完しました',
+  pwaCacheHitSuffix: '（キャッシュ再利用）',
   pwaInterrogateUnchanged: '画像解析完了（下書き未変更）：{message}',
   pwaNoAdoptableContent: '採用可能な解析内容が見つかりませんでした。しきい値を調整して再試行してください',
   pwaKeptEditsViewInPanel: '編集内容は保持しました。「画像 → 画像解析」で結果を確認できます。',

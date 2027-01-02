@@ -549,6 +549,7 @@ pub struct WorkspaceInterrogateReqWire {
     pub alias: str = ""
     pub mode: str = "tag"
     pub threshold: f64 = 0.17f64
+    pub no_cache: bool = false
 }
 
 @derive(std.Json, Eq, Show)

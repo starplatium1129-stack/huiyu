@@ -37,6 +37,121 @@ pub fn interrogate_query_wants_assist(query: str) -> bool {
     a == "room" || a == "1" || a == "true"
 }
 
+pub fn interrogate_query_no_cache(query: str) -> bool {
+    let v = huiyu_workspace_core.ascii_to_lower((ws_query_param(query, "noCache") ?? "").trim())
+    v == "1" || v == "true"
+}
+
+const INTERROGATE_CACHE_VERSION: u64 = 1u64
+const INTERROGATE_CACHE_MAX_BYTES: u64 = 524_288u64
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct InterrogateCacheRecord {
+    pub v: u64 = 1u64
+    pub cached_at: i64 = 0i64
+    pub payload_json: str = ""
+}
+
+priv fn format_interrogate_threshold_key(threshold: f64) -> str {
+    let clamped = if threshold < 0.01f64 { 0.01f64 } else if threshold > 0.99f64 { 0.99f64 } else { threshold }
+    let scaled = (clamped * 10000.0f64 + 0.5f64).to_u64()
+    "${scaled}"
+}
+
+pub fn build_pixai_interrogate_cache_seed(
+    img_sha: str,
+    threshold: f64,
+) -> str {
+    let t_key = format_interrogate_threshold_key(threshold)
+    "v${INTERROGATE_CACHE_VERSION}|pixai|${img_sha}|${t_key}"
+}
+
+pub fn build_assist_interrogate_cache_seed(
+    img_sha: str,
+    threshold: f64,
+    subject_mode: str,
+    want_layout: bool,
+    provider: str,
+    model: str,
+) -> str {
+    let t_key = format_interrogate_threshold_key(threshold)
+    let lay = if want_layout { "1" } else { "0" }
+    "v${INTERROGATE_CACHE_VERSION}|assist|${img_sha}|${t_key}|${subject_mode}|${lay}|${provider}|${model}"
+}
+
+pub fn resolve_interrogate_cache_location(
+    seed: str,
+) -> (str, str) needs { WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    let cfg = WorkspaceEnv.config()
+    let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+    let cache_dir = std.path.join(std.path.join(base, "cache"), "interrogate")
+    let key_hash = sha256_str_hex(seed)
+    if key_hash.is_empty() {
+        return ("", "")
+    }
+    (cache_dir.clone(), std.path.join(cache_dir, "${key_hash}.json"))
+}
+
+pub fn apply_interrogate_cache_meta(payload_json: str, cache_hit: bool, cached_at_ms: i64) -> str {
+    let hit_s = if cache_hit { "true" } else { "false" }
+    huiyu_workspace_core.merge_json_objects(
+        payload_json,
+        "{\"cacheHit\":${hit_s},\"cachedAt\":${cached_at_ms}}",
+        false,
+    )
+}
+
+pub fn read_interrogate_cache_hit(cache_path: str) -> Option<str> needs { std.sys.Fs } {
+    if cache_path.is_empty() { return .None }
+    let text_opt: Option<str> = try {
+        .Some(std.sys.Fs.read_text(cache_path)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+    }
+    let .Some(text) = text_opt else { return .None }
+    if text.is_empty() || text.len() > INTERROGATE_CACHE_MAX_BYTES {
+        return .None
+    }
+    let rec_opt: Option<InterrogateCacheRecord> = try {
+        .Some(std.json.decode<InterrogateCacheRecord>(text)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    let .Some(rec) = rec_opt else { return .None }
+    let payload = rec.payload_json.trim()
+    if rec.v != INTERROGATE_CACHE_VERSION
+        || rec.cached_at <= 0i64
+        || !payload.starts_with("{")
+        || !payload.ends_with("}")
+        || !payload.contains("\"ok\":true")
+    {
+        return .None
+    }
+    .Some(apply_interrogate_cache_meta(payload, true, rec.cached_at))
+}
+
+pub fn write_interrogate_cache_entry(
+    cache_dir: str,
+    cache_path: str,
+    payload_json: str,
+    cached_at_ms: i64,
+) needs { std.sys.Fs } {
+    if cache_dir.is_empty() || cache_path.is_empty() || cached_at_ms <= 0i64 { return }
+    let trimmed = payload_json.trim()
+    if trimmed.is_empty() || trimmed.len() > INTERROGATE_CACHE_MAX_BYTES || !trimmed.starts_with("{") || !trimmed.ends_with("}") {
+        return
+    }
+    let _ = ws_try_mkdir(cache_dir)
+    let encoded = std.json.encode(InterrogateCacheRecord {
+        v: INTERROGATE_CACHE_VERSION,
+        cached_at: cached_at_ms,
+        payload_json: trimmed,
+    })
+    let _ = ws_try_write_text(cache_path, encoded)
+}
+
 priv struct ResolvedAssistUpstream {
     pub provider: str
     pub target_url: str
@@ -410,7 +525,27 @@ priv fn build_assist_jpeg_data_uri(
     .Ok("data:image/jpeg;base64,${ws_base64_encode(jpeg_bytes.view_of())}")
 }
 
-pub fn enrich_pixai_with_ai_assist(
+pub fn interrogate_assist_cache_scope(
+    query: str,
+    api_hdr: Option<str>,
+) -> Option<(str, bool, str, str)> needs { ChatHostService, ChatGptOAuthService } {
+    if !interrogate_query_wants_assist(query) {
+        return .None
+    }
+    let subj_raw = huiyu_workspace_core.ascii_to_lower((ws_query_param(query, "subjectMode") ?? "free").trim())
+    let subject_mode = if subj_raw == "bound" { "bound" } else { "free" }
+    let want_layout = match ws_query_param(query, "layout") {
+        .Some(v) => v == "1" || v == "true"
+        .None => false
+    }
+    let room_policy = (ws_query_param(query, "assist") ?? "") == "room"
+    match resolve_interrogate_assist_upstream(api_hdr, room_policy) {
+        .Ok(u) => .Some((subject_mode, want_layout, u.provider, u.model))
+        .Err(_) => .None
+    }
+}
+
+pub fn enrich_pixai_with_ai_assist_result(
     res: huiyu_ort_ffi.PixaiRankResult,
     width: u32,
     height: u32,
@@ -418,9 +553,9 @@ pub fn enrich_pixai_with_ai_assist(
     threshold: f64,
     query: str,
     api_hdr: Option<str>,
-) -> str needs { huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, ChatHostService, ChatGptOAuthService, ControlLogService } {
+) -> (str, bool) needs { huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, ChatHostService, ChatGptOAuthService, ControlLogService } {
     if !interrogate_query_wants_assist(query) {
-        return format_pixai_interrogate_json(res, threshold)
+        return (format_pixai_interrogate_json(res, threshold), false)
     }
     let subj_raw = huiyu_workspace_core.ascii_to_lower((ws_query_param(query, "subjectMode") ?? "free").trim())
     let subject_mode = if subj_raw == "bound" { "bound" } else { "free" }
@@ -432,19 +567,19 @@ pub fn enrich_pixai_with_ai_assist(
     let upstream = match resolve_interrogate_assist_upstream(api_hdr, room_policy) {
         .Ok(u) => u
         .Err((reason, warn)) => {
-            return format_pixai_interrogate_with_assist_json(
+            return (format_pixai_interrogate_with_assist_json(
                 res, threshold, false, .None, .None, subject_mode, .None, .None, .Some(reason), .Some(warn),
-            )
+            ), false)
         }
     }
 
     let data_uri = match build_assist_jpeg_data_uri(width, height, rgb) {
         .Ok(u) => u
         .Err(m) => {
-            return format_pixai_interrogate_with_assist_json(
+            return (format_pixai_interrogate_with_assist_json(
                 res, threshold, false, .Some(upstream.provider), .Some(upstream.model), subject_mode, .None, .None,
                 .Some("image_encode_failed"), .Some("图片预处理失败（${m}），已仅保留本地反推标签"),
-            )
+            ), false)
         }
     }
 
@@ -489,31 +624,31 @@ pub fn enrich_pixai_with_ai_assist(
             } else {
                 "视觉 AI 接口调用失败（${err.message}），已保留本地反推标签"
             }
-            return format_pixai_interrogate_with_assist_json(
+            return (format_pixai_interrogate_with_assist_json(
                 res, threshold, false, .Some(upstream.provider), .Some(upstream.model), subject_mode, .None, .None,
                 .Some(reason), .Some(warn),
-            )
+            ), false)
         }
         .Ok((status, upstream_text)) => {
             if status == 400u16 || status == 413u16 || status == 415u16 || status == 422u16 {
-                return format_pixai_interrogate_with_assist_json(
+                return (format_pixai_interrogate_with_assist_json(
                     res, threshold, false, .Some(upstream.provider), .Some(upstream.model), subject_mode, .None, .None,
                     .Some("unsupported"), .Some("当前所选 AI 模型不支持图片输入（HTTP ${status}），已保留本地反推标签"),
-                )
+                ), false)
             }
             if status < 200u16 || status >= 300u16 {
-                return format_pixai_interrogate_with_assist_json(
+                return (format_pixai_interrogate_with_assist_json(
                     res, threshold, false, .Some(upstream.provider), .Some(upstream.model), subject_mode, .None, .None,
                     .Some("upstream"), .Some("视觉 AI 接口返回 HTTP ${status}，已保留本地反推标签"),
-                )
+                ), false)
             }
             match extract_openai_assistant_content(upstream_text) {
                 .Some(c) => c
                 .None => {
-                    return format_pixai_interrogate_with_assist_json(
+                    return (format_pixai_interrogate_with_assist_json(
                         res, threshold, false, .Some(upstream.provider), .Some(upstream.model), subject_mode, .None, .None,
                         .Some("invalid_caption"), .Some("视觉 AI 未返回有效描述，已保留本地反推标签"),
-                    )
+                    ), false)
                 }
             }
         }
@@ -522,7 +657,7 @@ pub fn enrich_pixai_with_ai_assist(
     match parse_interrogate_assist_reply(reply_text, want_layout) {
         .Some(parsed) => {
             ControlLogService.push("info", "interrogate", "AI assist succeeded via ${upstream.provider}/${upstream.model} (layout=${want_layout})")
-            format_pixai_interrogate_with_assist_json(
+            (format_pixai_interrogate_with_assist_json(
                 res,
                 threshold,
                 true,
@@ -533,15 +668,28 @@ pub fn enrich_pixai_with_ai_assist(
                 parsed.layout_json,
                 .None,
                 .None,
-            )
+            ), true)
         }
         .None => {
-            format_pixai_interrogate_with_assist_json(
+            (format_pixai_interrogate_with_assist_json(
                 res, threshold, false, .Some(upstream.provider), .Some(upstream.model), subject_mode, .None, .None,
                 .Some("invalid_caption"), .Some("视觉 AI 返回格式无法解析，已保留本地反推标签"),
-            )
+            ), false)
         }
     }
+}
+
+pub fn enrich_pixai_with_ai_assist(
+    res: huiyu_ort_ffi.PixaiRankResult,
+    width: u32,
+    height: u32,
+    rgb: [u8],
+    threshold: f64,
+    query: str,
+    api_hdr: Option<str>,
+) -> str needs { huiyu_sd_cpp_ffi.SdRuntime, huiyu_net_ffi.NetRuntime, ChatHostService, ChatGptOAuthService, ControlLogService } {
+    let (json, _) = enrich_pixai_with_ai_assist_result(res, width, height, rgb, threshold, query, api_hdr)
+    json
 }
 
 test "interrogate_assist_header_and_layout_parser" {
@@ -567,6 +715,46 @@ test "interrogate_assist_header_and_layout_parser" {
             assert lj.contains("\"label\":\"character\"")
             assert lj.contains("[0.1,0.2,0.9,0.8]")
             assert lj.contains("\"clothing\":\"white sailor uniform\"")
+        }
+    }
+}
+
+test "interrogate_cache_key_no_cache_and_roundtrip" {
+    assert interrogate_query_no_cache("mode=tag&noCache=1")
+    assert interrogate_query_no_cache("noCache=true")
+    assert !interrogate_query_no_cache("mode=tag&threshold=0.17")
+
+    let k_pixai_a = build_pixai_interrogate_cache_seed("abc123", 0.17f64)
+    let k_pixai_b = build_pixai_interrogate_cache_seed("abc123", 0.1700000000001f64)
+    let k_pixai_c = build_pixai_interrogate_cache_seed("abc123", 0.35f64)
+    let k_assist_free = build_assist_interrogate_cache_seed("abc123", 0.17f64, "free", false, "api", "gpt-4o")
+    let k_assist_bound = build_assist_interrogate_cache_seed("abc123", 0.17f64, "bound", false, "api", "gpt-4o")
+    let k_assist_layout = build_assist_interrogate_cache_seed("abc123", 0.17f64, "bound", true, "api", "gpt-4o")
+    let k_assist_other_model = build_assist_interrogate_cache_seed("abc123", 0.17f64, "bound", true, "chatgpt", "gpt-5")
+    assert k_pixai_a == k_pixai_b
+    assert k_pixai_a != k_pixai_c
+    assert k_pixai_a != k_assist_free
+    assert k_assist_free != k_assist_bound
+    assert k_assist_bound != k_assist_layout
+    assert k_assist_layout != k_assist_other_model
+
+    let base_payload = "{\"ok\":true,\"engine\":\"pixai\",\"tags\":[\"1girl\"],\"caption\":\"1girl\"}"
+    let with_meta = apply_interrogate_cache_meta(base_payload, true, 1735840000000i64)
+    assert with_meta.contains("\"cacheHit\":true")
+    assert with_meta.contains("\"cachedAt\":1735840000000")
+    assert with_meta.contains("\"engine\":\"pixai\"")
+
+    provide { std.sys.MemFs() } {
+        let dir = "/mem/cache/interrogate"
+        let path = "/mem/cache/interrogate/entry1.json"
+        assert read_interrogate_cache_hit(path).is_none()
+        write_interrogate_cache_entry(dir, path, base_payload, 1735840001234i64)
+        let hit = read_interrogate_cache_hit(path)
+        assert hit is .Some(_)
+        if hit is .Some(h) {
+            assert h.contains("\"cacheHit\":true")
+            assert h.contains("\"cachedAt\":1735840001234")
+            assert h.contains("\"tags\":[\"1girl\"]")
         }
     }
 }

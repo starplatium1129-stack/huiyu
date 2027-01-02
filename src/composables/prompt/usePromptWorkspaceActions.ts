@@ -181,8 +181,9 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
     const assistNote = payload.assistUsed && captionAdopted
       ? boundAssist ? tComposablesPrompt('pwaAssistBoundSuffix', { assist: assistLabel }) : tComposablesPrompt('pwaAssistGenericSuffix', { assist: assistLabel })
       : ''
-    if (payload.warning) pb.flash(`${payload.warning}；${message}`, 5200, 'warning')
-    else pb.flash(`${message}${assistNote}`)
+    const cacheNote = payload.cacheHit ? tComposablesPrompt('pwaCacheHitSuffix') : ''
+    if (payload.warning) pb.flash(`${payload.warning}；${message}${cacheNote}`, 5200, 'warning')
+    else pb.flash(`${message}${assistNote}${cacheNote}`)
   }
   function unchanged(message: string) {
     flash(message)

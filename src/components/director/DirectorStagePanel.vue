@@ -480,7 +480,7 @@ const emit = defineEmits<{
 const interrogateInputRef = ref<HTMLInputElement | null>(null)
 let pickedTarget: InterrogateTarget | null | undefined
 let queuedDrop: { file: File; target: InterrogateTarget } | undefined
-const { busy: interrogateBusy, error: interrogateError, review: interrogateReview, interrogate, cancel } = useInterrogate(
+const { busy: interrogateBusy, error: interrogateError, lastResult: interrogateLastResult, lastSource: interrogateLastSource, review: interrogateReview, interrogate, cancel } = useInterrogate(
   () => props.captureInterrogateTarget(),
   () => {
     // Only a successful automatic write may advance the next drop's baseline.
@@ -488,6 +488,8 @@ const { busy: interrogateBusy, error: interrogateError, review: interrogateRevie
     if (queuedDrop?.target.current()) queuedDrop.target = props.captureInterrogateTarget()
   },
 )
+const interrogateCacheHit = computed(() => interrogateLastResult.value?.cacheHit === true)
+const interrogateCanReanalyze = computed(() => !interrogateBusy.value && Boolean(interrogateLastSource.value))
 const desktopDropRoute = useRoute()
 watch([pendingInterrogateFile, interrogateBusy, () => desktopDropRoute.path], ([pending, busy, path]) => {
   if (queuedDrop?.file !== pending) queuedDrop = undefined
@@ -599,5 +601,21 @@ async function interrogateCurrentImage() {
     console.warn('[interrogate]', msg)
   }
 }
-defineExpose({ playClear, flattenTilt: tilt.flatten, interrogateBusy, interrogateError, interrogateReview, cancelInterrogate: cancel, interrogateCurrentImage, interrogateClipboardImage, triggerInterrogatePick, onInterrogatePaste })
+
+async function reinterrogateLast() {
+  const source = interrogateLastSource.value
+  if (!source || interrogateBusy.value) return
+  const target = typeof source === 'string'
+    ? props.captureInterrogateTarget(source)
+    : props.captureInterrogateTarget()
+  interrogatedResultUrl = typeof source === 'string' ? source : null
+  try {
+    await interrogate(source, { ...interrogateOptions(), noCache: true }, target)
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    emit('interrogateError', msg)
+    console.warn('[interrogate]', msg)
+  }
+}
+defineExpose({ playClear, flattenTilt: tilt.flatten, interrogateBusy, interrogateError, interrogateReview, interrogateCacheHit, interrogateCanReanalyze, cancelInterrogate: cancel, interrogateCurrentImage, interrogateClipboardImage, triggerInterrogatePick, onInterrogatePaste, reinterrogateLast })
 </script>

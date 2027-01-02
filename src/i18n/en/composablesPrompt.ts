@@ -323,6 +323,7 @@ export default {
   pwaRoomApi: 'Room API',
   pwaAssistBoundSuffix: '; enriched action and scene description via {assist}',
   pwaAssistGenericSuffix: '; enriched description via {assist}',
+  pwaCacheHitSuffix: ' (cached)',
   pwaInterrogateUnchanged: 'Analysis complete, draft unchanged: {message}',
   pwaNoAdoptableContent: 'No usable analysis content found; adjust threshold and retry',
   pwaKeptEditsViewInPanel: 'Your edits were kept. View results under "Image → Image analysis".',

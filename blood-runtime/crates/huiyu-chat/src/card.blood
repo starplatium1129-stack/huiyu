@@ -148,6 +148,7 @@ pub struct LoreMatch {
     pub title: str
     pub content: str
     pub position: LorePosition
+    pub constant: bool = false
 }
 
 priv fn doc_str_or(node: std.json.DocNode, key: str, fallback: str) -> str {
@@ -747,6 +748,7 @@ pub fn match_lore(
             title: lore_title(pool[idx]),
             content: pool[idx].content.trim(),
             position: pool[idx].position,
+            constant: pool[idx].constant,
         })
     }
     out

@@ -342,6 +342,7 @@ const messages = {
   pwaRoomApi: '房间 API',
   pwaAssistBoundSuffix: '；已通过 {assist} 协同补全动作与环境描述',
   pwaAssistGenericSuffix: '；已通过 {assist} 协同补全描述',
+  pwaCacheHitSuffix: '（已复用缓存）',
   pwaInterrogateUnchanged: '反推完成，未改动草稿：{message}',
   pwaNoAdoptableContent: '未找到可采用的反推内容，请调整阈值后重试',
   pwaKeptEditsViewInPanel: '已保留你的修改。可在「图像 → 图片反推」查看本次结果。',

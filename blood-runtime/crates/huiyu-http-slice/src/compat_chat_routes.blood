@@ -1252,23 +1252,134 @@ priv fn collect_recent_user_texts(body_str: str) -> Vec<str> {
     out
 }
 
+priv fn split_json_array_top_elements(raw_array: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let trimmed = raw_array.trim()
+    if !trimmed.starts_with("[") || !trimmed.ends_with("]") {
+        return out
+    }
+    let bs = std.bytes.of_str(trimmed)
+    let len = bs.len()
+    if len <= 2u64 {
+        return out
+    }
+    let depth: u64 = 0u64
+    let in_str = false
+    let escaped = false
+    let elem_start: u64 = 1u64
+    let i: u64 = 1u64
+    while i < len - 1u64 {
+        let b = bs[i]
+        if in_str {
+            if escaped {
+                escaped = false
+            } else if b == '\\' {
+                escaped = true
+            } else if b == '"' {
+                in_str = false
+            }
+        } else {
+            if b == '"' {
+                in_str = true
+            } else if b == '{' || b == '[' {
+                depth += 1u64
+            } else if (b == '}' || b == ']') && depth > 0u64 {
+                depth -= 1u64
+            } else if b == ',' && depth == 0u64 {
+                let seg = trimmed[elem_start..i].trim()
+                if !seg.is_empty() {
+                    out.push(seg)
+                }
+                elem_start = i + 1u64
+            }
+        }
+        i += 1u64
+    }
+    let tail = trimmed[elem_start..(len - 1u64)].trim()
+    if !tail.is_empty() {
+        out.push(tail)
+    }
+    out
+}
+
+priv fn assemble_chat_messages_json(
+    static_sys: str,
+    dynamic_ctx: str,
+    raw_msgs: str,
+) -> str {
+    let elems = split_json_array_top_elements(raw_msgs)
+    let out = std.bytes.Bytes.with_capacity(static_sys.len() + dynamic_ctx.len() + raw_msgs.len() + 128u64)
+    out.push_byte('[')
+    let emitted: u64 = 0u64
+    if !static_sys.is_empty() {
+        out.push_str("{\"role\":\"system\",\"content\":${std.json.encode(static_sys)}}")
+        emitted += 1u64
+    }
+    let n = elems.len()
+    if !dynamic_ctx.is_empty() {
+        let dyn_msg = "{\"role\":\"system\",\"content\":${std.json.encode(dynamic_ctx)}}"
+        if n == 0u64 {
+            if emitted > 0u64 { out.push_byte(',') }
+            out.push_str(dyn_msg)
+            emitted += 1u64
+        } else {
+            for idx in 0u64..(n - 1u64) {
+                if emitted > 0u64 { out.push_byte(',') }
+                out.push_str(elems[idx])
+                emitted += 1u64
+            }
+            if emitted > 0u64 { out.push_byte(',') }
+            out.push_str(dyn_msg)
+            emitted += 1u64
+            out.push_byte(',')
+            out.push_str(elems[n - 1u64])
+            emitted += 1u64
+        }
+    } else {
+        for idx in 0u64..n {
+            if emitted > 0u64 { out.push_byte(',') }
+            out.push_str(elems[idx])
+            emitted += 1u64
+        }
+    }
+    out.push_byte(']')
+    out.to_str() catch { std.Malformed { .. } => "[]" }
+}
+
+priv fn should_attach_prompt_cache_key(provider: str, target_url: str) -> bool {
+    if provider == "chatgpt" {
+        return true
+    }
+    let low = huiyu_workspace_core.ascii_to_lower(target_url.trim())
+    low.starts_with("https://api.openai.com/")
+}
+
 priv fn build_upstream_chat_turn(
     body_str: str,
     resolved_model: str,
+    prompt_cache_key_opt: Option<str>,
 ) -> (str, Vec<str>, bool) needs { huiyu_sqlite_ffi.ChatCardsStore } {
     let japanese_voice = dc_extract_bool_or(body_str, "japaneseVoice", false)
     let character = (extract_json_str_field(body_str, "character") ?? "").trim()
     let matched_lore: Vec<str> = []
-    let sys_buf = std.bytes.Bytes.with_capacity(1024u64)
+    // Keep static persona/rules in messages[0] and move turn-varying context
+    // right before the latest user message so upstream automatic Prompt Prefix
+    // Caching (OpenAI / DeepSeek / Claude / Gemini) can reuse [static + history].
+    let static_buf = std.bytes.Bytes.with_capacity(1024u64)
+    let dynamic_buf = std.bytes.Bytes.with_capacity(512u64)
+    let rp_post_history = ""
 
-    // 1. Optional RP preset prefix
+    // 1. Optional RP preset prefix (static) + postHistory (dynamic/tail)
     if extract_raw_json_field(body_str, "rpPreset") is .Some(rp_raw) {
         let pfx = (extract_json_str_field(rp_raw, "systemPrefix") ?? "").trim()
         if !pfx.is_empty() {
-            sys_buf.push_str(pfx)
-            sys_buf.push_str("\n\n")
+            static_buf.push_str(pfx)
+            static_buf.push_str("\n\n")
         }
+        rp_post_history = (extract_json_str_field(rp_raw, "postHistory") ?? "").trim()
     }
+
+    let card_post_history = ""
 
     // 2. Character persona (SQLite V1/V2/V3 card + recursive Lorebook, or builtin Nene/Natsume)
     if huiyu_chat.is_card_id(character) {
@@ -1286,51 +1397,56 @@ priv fn build_upstream_chat_turn(
                 for li in 0u64..lore_hits.len() {
                     let h = lore_hits[li]
                     if !h.title.trim().is_empty() { matched_lore.push(h.title.trim()) }
-                    if h.position == .BeforeChar && !h.content.trim().is_empty() {
-                        sys_buf.push_str(h.content.trim())
-                        sys_buf.push_str("\n\n")
+                    if h.constant && h.position == .BeforeChar && !h.content.trim().is_empty() {
+                        static_buf.push_str(h.content.trim())
+                        static_buf.push_str("\n\n")
                     }
                 }
                 if !c.system_prompt.trim().is_empty() {
-                    sys_buf.push_str(c.system_prompt.trim())
-                    sys_buf.push_str("\n\n")
+                    static_buf.push_str(c.system_prompt.trim())
+                    static_buf.push_str("\n\n")
                 }
                 if !c.name.trim().is_empty() {
-                    sys_buf.push_str("Character: ${c.name.trim()}\n")
+                    static_buf.push_str("Character: ${c.name.trim()}\n")
                 }
                 if !c.description.trim().is_empty() {
-                    sys_buf.push_str("${c.description.trim()}\n")
+                    static_buf.push_str("${c.description.trim()}\n")
                 }
                 if !c.personality.trim().is_empty() {
-                    sys_buf.push_str("Personality: ${c.personality.trim()}\n")
+                    static_buf.push_str("Personality: ${c.personality.trim()}\n")
                 }
                 if !c.scenario.trim().is_empty() {
-                    sys_buf.push_str("Scenario: ${c.scenario.trim()}\n")
+                    static_buf.push_str("Scenario: ${c.scenario.trim()}\n")
                 }
                 if !c.mes_example.trim().is_empty() {
-                    sys_buf.push_str("${c.mes_example.trim()}\n")
+                    static_buf.push_str("${c.mes_example.trim()}\n")
                 }
                 for li in 0u64..lore_hits.len() {
                     let h = lore_hits[li]
-                    if h.position != .BeforeChar && !h.content.trim().is_empty() {
-                        sys_buf.push_str("\n${h.content.trim()}\n")
+                    if h.content.trim().is_empty() { continue }
+                    if h.constant && h.position != .BeforeChar {
+                        static_buf.push_str("\n${h.content.trim()}\n")
+                    } else if !h.constant {
+                        dynamic_buf.push_str("${h.content.trim()}\n\n")
                     }
                 }
-                if !c.post_history_instructions.trim().is_empty() {
-                    sys_buf.push_str("\n${c.post_history_instructions.trim()}\n")
-                }
+                card_post_history = c.post_history_instructions.trim()
             }
         }
     } else if character == "nene" {
-        sys_buf.push_str("你是绫地宁宁（Nene），绘遇工作室的陪伴伙伴，温柔体贴、偶尔害羞，使用自然亲切的中文对话。\n")
+        static_buf.push_str("你是绫地宁宁（Nene），绘遇工作室的陪伴伙伴，温柔体贴、偶尔害羞，使用自然亲切的中文对话。\n")
     } else if character == "natsume" {
-        sys_buf.push_str("你是四季夏目（Natsume），绘遇工作室的陪伴伙伴，冷静聪慧、带有一点傲娇与关心，使用自然生动的中文对话。\n")
+        static_buf.push_str("你是四季夏目（Natsume），绘遇工作室的陪伴伙伴，冷静聪慧、带有一点傲娇与关心，使用自然生动的中文对话。\n")
     }
 
-    // 3. Story summary, scene state, affection, memories, author note, Japanese voice directive
+    if japanese_voice {
+        static_buf.push_str("\n回复末尾可附一段 [[voice-ja]]自然日语配音台词[[/voice-ja]] 供语音播报。\n")
+    }
+
+    // 3. Dynamic turn context: story summary, scene state, memories, author note, post-history directives
     if extract_json_str_field(body_str, "storySummary") is .Some(ss) {
         if !ss.trim().is_empty() {
-            sys_buf.push_str("\n【前情提要】\n${ss.trim()}\n")
+            dynamic_buf.push_str("【前情提要】\n${ss.trim()}\n\n")
         }
     }
     if extract_raw_json_field(body_str, "sceneState") is .Some(sc) {
@@ -1338,47 +1454,45 @@ priv fn build_upstream_chat_turn(
         let outf = (extract_json_str_field(sc, "outfit") ?? "").trim()
         let mood = (extract_json_str_field(sc, "mood") ?? "").trim()
         if !loc.is_empty() || !outf.is_empty() || !mood.is_empty() {
-            sys_buf.push_str("\n【当前场景】地点：${loc}；服装：${outf}；氛围：${mood}\n")
-        }
-    }
-    if extract_raw_json_field(body_str, "authorNote") is .Some(an) {
-        let ant = (extract_json_str_field(an, "text") ?? "").trim()
-        if !ant.is_empty() {
-            sys_buf.push_str("\n【作者注释】\n${ant}\n")
+            dynamic_buf.push_str("【当前场景】地点：${loc}；服装：${outf}；氛围：${mood}\n\n")
         }
     }
     let memories = huiyu_workspace_core.extract_str_array_field(body_str, "memories")
     if !memories.is_empty() {
-        sys_buf.push_str("\n【长期记忆】\n")
+        dynamic_buf.push_str("【长期记忆】\n")
         for mi in 0u64..memories.len() {
             let m = memories[mi].trim()
             if !m.is_empty() {
-                sys_buf.push_str("- ${m}\n")
+                dynamic_buf.push_str("- ${m}\n")
             }
         }
+        dynamic_buf.push_byte('\n')
     }
-    if japanese_voice {
-        sys_buf.push_str("\n回复末尾可附一段 [[voice-ja]]自然日语配音台词[[/voice-ja]] 供语音播报。\n")
-    }
-
-    let sys_prompt = (sys_buf.to_str() ?? "").trim()
-    let raw_msgs = (extract_raw_json_field(body_str, "messages") ?? "[]").trim()
-    let msgs_json = if !sys_prompt.is_empty() && raw_msgs.starts_with("[") && raw_msgs.ends_with("]") {
-        let inner = raw_msgs[1u64..(raw_msgs.len() - 1u64)].trim()
-        let sys_msg = "{\"role\":\"system\",\"content\":${std.json.encode(sys_prompt)}}"
-        if inner.is_empty() {
-            "[${sys_msg}]"
-        } else {
-            "[${sys_msg},${inner}]"
+    if extract_raw_json_field(body_str, "authorNote") is .Some(an) {
+        let ant = (extract_json_str_field(an, "text") ?? "").trim()
+        if !ant.is_empty() {
+            dynamic_buf.push_str("【作者注释】\n${ant}\n\n")
         }
-    } else if raw_msgs.starts_with("[") {
-        raw_msgs
-    } else {
-        "[]"
+    }
+    if !card_post_history.is_empty() {
+        dynamic_buf.push_str("${card_post_history}\n\n")
+    }
+    if !rp_post_history.is_empty() {
+        dynamic_buf.push_str("${rp_post_history}\n\n")
     }
 
-    let out = std.bytes.Bytes.with_capacity(msgs_json.len() + 256u64)
+    let static_sys = (static_buf.to_str() ?? "").trim()
+    let dynamic_ctx = (dynamic_buf.to_str() ?? "").trim()
+    let raw_msgs = (extract_raw_json_field(body_str, "messages") ?? "[]").trim()
+    let msgs_json = assemble_chat_messages_json(static_sys, dynamic_ctx, raw_msgs)
+
+    let out = std.bytes.Bytes.with_capacity(msgs_json.len() + 320u64)
     out.push_str("{\"model\":${std.json.encode(resolved_model)},\"stream\":true,\"messages\":${msgs_json}")
+    if prompt_cache_key_opt is .Some(pck) {
+        if !pck.is_empty() {
+            out.push_str(",\"prompt_cache_key\":${std.json.encode(pck)}")
+        }
+    }
     if extract_raw_json_field(body_str, "sampling") is .Some(samp) {
         if extract_raw_json_field(samp, "temperature") is .Some(v) {
             if !v.is_empty() && v != "null" { out.push_str(",\"temperature\":${v}") }
@@ -1533,7 +1647,26 @@ pub fn handle_compat_chat_route(
             }
         }
 
-        let (fwd_body, matched_lore, jp_voice) = build_upstream_chat_turn(body_str, eff_model)
+        let prompt_cache_key_opt: Option<str> = if should_attach_prompt_cache_key(provider, target_url) {
+            let sid = (extract_json_str_field(body_str, "sessionId") ?? "").trim()
+            let ch = (extract_json_str_field(body_str, "character") ?? "").trim()
+            if !sid.is_empty() {
+                let h = sha256_str_hex("chat-prefix|${ch}|${sid}")
+                if h.len() >= 24u64 {
+                    .Some("huiyu:${h[0u64..24u64]}")
+                } else if !h.is_empty() {
+                    .Some("huiyu:${h}")
+                } else {
+                    .None
+                }
+            } else {
+                .None
+            }
+        } else {
+            .None
+        }
+
+        let (fwd_body, matched_lore, jp_voice) = build_upstream_chat_turn(body_str, eff_model, prompt_cache_key_opt)
         let stream_req = huiyu_net_ffi.StreamRequest {
             method: "POST",
             url: target_url,
@@ -1566,4 +1699,40 @@ pub fn handle_compat_chat_route(
     }
 
     .Some(.Reply(ChatHostService.handle_request(meta.route_id, param0, query, body)))
+}
+
+test "chat_prompt_prefix_stability_and_cache_key_policy" {
+    assert should_attach_prompt_cache_key("chatgpt", "https://api.openai.com/v1/chat/completions")
+    assert should_attach_prompt_cache_key("api", "https://api.openai.com/v1/chat/completions")
+    assert !should_attach_prompt_cache_key("api", "https://proxy.example.com/v1/chat/completions")
+    assert !should_attach_prompt_cache_key("api", "http://127.0.0.1:8080/v1/chat/completions")
+
+    let static_sys = "Static persona prompt."
+    let raw_t1 = "[{\"role\":\"user\",\"content\":\"hello \\\"quoted\\\", [1,2]\"}]"
+    let raw_t2 = "[{\"role\":\"user\",\"content\":\"hello \\\"quoted\\\", [1,2]\"},{\"role\":\"assistant\",\"content\":\"hi!\"},{\"role\":\"user\",\"content\":\"second turn\"}]"
+
+    let m1 = assemble_chat_messages_json(static_sys, "Scene: classroom", raw_t1)
+    let m2 = assemble_chat_messages_json(static_sys, "Scene: rooftop\nMemory: likes tea", raw_t2)
+
+    let doc1 = try { std.json.Doc.parse(m1)? } catch { std.json.Bad { .. } => { assert false; return } }
+    let doc2 = try { std.json.Doc.parse(m2)? } catch { std.json.Bad { .. } => { assert false; return } }
+    let r1 = doc1.root()
+    let r2 = doc2.root()
+    assert r1.len() == 3u64
+    assert r2.len() == 5u64
+
+    // Static messages[0] stays byte-for-byte identical even when dynamic scene/memories change.
+    let s1 = match r1.at(0u64) { .Some(n) => match n.get("content") { .Some(c) => c.as_str() ?? "", .None => "" }, .None => "" }
+    let s2 = match r2.at(0u64) { .Some(n) => match n.get("content") { .Some(c) => c.as_str() ?? "", .None => "" }, .None => "" }
+    assert s1 == static_sys
+    assert s2 == static_sys
+
+    // Dynamic block sits right before the latest user message, preserving [static, history...] prefix.
+    let d2_role = match r2.at(3u64) { .Some(n) => match n.get("role") { .Some(c) => c.as_str() ?? "", .None => "" }, .None => "" }
+    let d2_content = match r2.at(3u64) { .Some(n) => match n.get("content") { .Some(c) => c.as_str() ?? "", .None => "" }, .None => "" }
+    let last_content = match r2.at(4u64) { .Some(n) => match n.get("content") { .Some(c) => c.as_str() ?? "", .None => "" }, .None => "" }
+    assert d2_role == "system"
+    assert d2_content.contains("rooftop")
+    assert d2_content.contains("likes tea")
+    assert last_content == "second turn"
 }

@@ -14,9 +14,11 @@
               <StudioTooltip anchor :content="panelText('uploadAnalysis')"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateUpload')"><ArchiveIcon name="upload" />{{ panelText('upload') }}</button></StudioTooltip>
               <StudioTooltip anchor :content="panelText('clipboardHint')"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateClipboard')" @paste="readiness.available.value && $emit('interrogatePaste', $event)"><ArchiveIcon name="copy" />{{ panelText('paste') }}</button></StudioTooltip>
               <StudioTooltip v-if="displayResultUrl" anchor :content="panelText('canvasAnalysis')"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateCurrent')"><ArchiveIcon name="image" />{{ panelText('useCurrent') }}</button></StudioTooltip>
+              <StudioTooltip v-if="interrogateCanReanalyze" anchor :content="panelText('reanalyzeHint')"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateReanalyze')"><ArchiveIcon name="refresh" />{{ panelText('reanalyze') }}</button></StudioTooltip>
               <button v-if="interrogateBusy" class="btn btn-ghost btn-sm" type="button" @click="$emit('interrogateCancel')"><ArchiveIcon name="close" />{{ panelText('stopAnalysis') }}</button>
             </div>
             <p v-if="interrogateBusy || !readiness.available.value" class="image-tool-status" role="status">{{ interrogateBusy ? panelText('analyzing') : readiness.status.value.message }}</p>
+            <p v-else-if="interrogateCacheHit" class="image-tool-status" role="status">{{ panelText('cacheHitNotice') }}</p>
             <div v-if="interrogateReview" class="image-tool-assist">
               <p class="image-tool-status" role="status">{{ panelText('changedDraft') }}</p>
               <textarea :aria-label="panelText('unapplied')" readonly rows="4" :value="interrogateReview" />
@@ -110,6 +112,8 @@ const props = defineProps<{
   interrogateAssist: boolean
   interrogateError: string | null
   interrogateReview: string
+  interrogateCacheHit?: boolean
+  interrogateCanReanalyze?: boolean
   displayResultUrl: string
   characterId?: string
   drawEngine: string
@@ -144,6 +148,7 @@ defineEmits<{
   interrogateUpload: []
   interrogateClipboard: []
   interrogatePaste: [event: ClipboardEvent]
+  interrogateReanalyze: []
   interrogateCancel: []
   'update:interrogateAssist': [value: boolean]
   openInpaint: []

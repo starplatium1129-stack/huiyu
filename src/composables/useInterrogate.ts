@@ -25,6 +25,7 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
   const busy = ref(false)
   const error = ref<string | null>(null)
   const lastResult = ref<InterrogateResult | null>(null)
+  const lastSource = ref<File | string | null>(null)
 
   const review = ref('')
   const receipt = ref('')
@@ -37,6 +38,7 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
     releaseTarget?.()
     releaseTarget = undefined
     lastResult.value = null
+    lastSource.value = null
     review.value = ''
     if (!activeController) return
     const controller = activeController
@@ -53,9 +55,9 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
   if (getCurrentScope()) onScopeDispose(() => { disposed = true; cancel() })
 
   async function interrogate(source: File | string | (() => Promise<File>),
-    { mode = 'tag', threshold = 0.17, assist = false, subjectMode, layout = false }: {
+    { mode = 'tag', threshold = 0.17, assist = false, subjectMode, layout = false, noCache = false }: {
       mode?: InterrogateMode; threshold?: number; assist?: boolean;
-      subjectMode?: InterrogateSubjectMode; layout?: boolean
+      subjectMode?: InterrogateSubjectMode; layout?: boolean; noCache?: boolean
     } = {},
     pickedTarget?: InterrogateTarget,
   ): Promise<InterrogateResult | null> {
@@ -127,7 +129,7 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
       if (!checkTarget()) return null
       const { interrogateImageFile } = await abortableTask(() => import('../api/interrogateImage.ts'), controller.signal)
       if (!checkTarget()) return null
-      const data = await interrogateImageFile(file, controller.signal, mode, threshold, assist, { subjectMode, layout })
+      const data = await interrogateImageFile(file, controller.signal, mode, threshold, assist, { subjectMode, layout, noCache })
       if (!checkTarget()) return null
       applying = true
       const unchanged = await abortableTask(() => target.apply(data, current), controller.signal)
@@ -136,6 +138,7 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
       review.value = unchanged?.review ?? ''
       receipt.value = unchanged?.message ?? tComposablesRoot('intSentToWorkbench')
       lastResult.value = data
+      lastSource.value = typeof source === 'string' ? source : file
       return data
     } catch (e: unknown) {
       if (activeController !== controller) return null
@@ -162,5 +165,5 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
   }
 
   useTrackedTask(() => ({ kind: 'interrogate', title: tComposablesRoot('intTitle'), route: '/prompt-builder', status: busy.value ? 'running' : cancelled.value ? 'cancelled' : error.value ? 'failed' : lastResult.value ? 'succeeded' : 'idle', message: error.value || (busy.value ? tComposablesRoot('intRunning') : cancelled.value ? tComposablesRoot('intCancelled') : receipt.value) }), { cancel })
-  return { busy, error, lastResult, review, interrogate, cancel }
+  return { busy, error, lastResult, lastSource, review, interrogate, cancel }
 }
