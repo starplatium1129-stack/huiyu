@@ -633,15 +633,23 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.s
     }
 }
 
+priv fn route_dispatch_bucket(route_id: u32) -> u32 {
+    // `/api/muse/*` routes use `ROUTE_REM_* + 100` (11820..=11875) while Live2D import uses 11801..=11807.
+    if route_id >= 11820u32 && route_id <= 11875u32 {
+        return 117u32
+    }
+    route_id / 100u32
+}
+
 priv fn dispatch_catalog_exchange_inner(
     meta: http.RequestMeta,
     mut req: http.Request,
     _body: http.CompletedBody,
 ) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, std.tasks.Tasks, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist, CatalogApi } {
-    // O(1) bucket dispatch: every route handler owns a strictly disjoint 100-ID block
-    // (10000..11899), and CatalogApi / health routes (< 10000) jump straight to http.App.handle
-    // without probing 18 handlers or scanning static headers.
-    let bucket = meta.route_id / 100u32
+    // O(1) bucket dispatch: every route handler owns a disjoint ID block (10000..11899),
+    // with `/api/muse/*` (11820..11875) normalized into bucket 117 for `handle_remote_relay_route`,
+    // and CatalogApi / health routes (< 10000) jumping straight to `http.App.handle`.
+    let bucket = route_dispatch_bucket(meta.route_id)
     let handled: Option<http.Outcome> = match bucket {
         101u32 => handle_sd_route(meta, mut req)
         102u32 => handle_chat_cli_route(meta, mut req)
@@ -800,4 +808,20 @@ pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetD
         publish_sse_batch(StudioTaskService.poll_and_collect_events())
         .Continue
     }
+}
+
+test "route_dispatch_bucket_separates_live2d_and_muse_remote_routes" {
+    // Live2D import owns 11801..11807 (bucket 118).
+    assert route_dispatch_bucket(11801u32) == 118u32
+    assert route_dispatch_bucket(11807u32) == 118u32
+    // Remote v1 (11701..11766) and Muse alias (11820..11866) both route to bucket 117 (`handle_remote_relay_route`).
+    assert route_dispatch_bucket(ROUTE_REM_GUIDE) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_OPTIONS) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_INPUTS_LOOKUP) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_GUIDE + 100u32) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_HEALTH + 100u32) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_OPTIONS + 100u32) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_CATALOG_LIST + 100u32) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_BATCHES_CREATE + 100u32) == 117u32
+    assert route_dispatch_bucket(ROUTE_REM_INPUTS_LOOKUP + 100u32) == 117u32
 }
