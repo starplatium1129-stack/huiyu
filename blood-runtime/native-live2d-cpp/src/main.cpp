@@ -572,17 +572,22 @@ int main(int argc, char** argv) {
     std::mutex q_mtx;
     std::queue<std::string> cmd_queue;
     std::atomic<bool> stdin_eof{ false };
+    HANDLE wake_event = CreateEventW(NULL, FALSE, FALSE, NULL);
 
     std::thread reader([&]() {
         std::string line;
         while (std::getline(std::cin, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
             if (!line.empty()) {
-                std::lock_guard<std::mutex> lk(q_mtx);
-                cmd_queue.push(std::move(line));
+                {
+                    std::lock_guard<std::mutex> lk(q_mtx);
+                    cmd_queue.push(std::move(line));
+                }
+                if (wake_event) SetEvent(wake_event);
             }
         }
         stdin_eof.store(true);
+        if (wake_event) SetEvent(wake_event);
     });
 
     bool running = true;
@@ -813,8 +818,9 @@ int main(int argc, char** argv) {
         double dt_ms = std::chrono::duration<double, std::milli>(now - last_tick).count();
         uint32_t eff_fps = state.inference_pressure ? std::min(state.max_fps, 15u) : state.max_fps;
         double frame_interval_ms = (eff_fps > 0) ? (1000.0 / (double)eff_fps) : 1000.0;
+        bool active_render = (state.model != nullptr && state.visible && eff_fps > 0);
 
-        if (state.model && state.visible && eff_fps > 0 && dt_ms >= frame_interval_ms) {
+        if (active_render && dt_ms >= frame_interval_ms) {
             float dt_sec = (float)std::clamp(dt_ms / 1000.0, 0.001, 0.1);
             last_tick = now;
             state.apply_intent_parameters();
@@ -840,8 +846,30 @@ int main(int argc, char** argv) {
                     }
                 }
             }
-        } else {
-            Sleep(4);
+        }
+
+        // Event-driven wait: wake immediately on stdin command, EOF, or Win32 window message;
+        // sleep INFINITE when hidden/paused/unloaded (0 Hz), or exact remaining frame budget when rendering.
+        bool has_pending = false;
+        {
+            std::lock_guard<std::mutex> lk(q_mtx);
+            has_pending = !cmd_queue.empty();
+        }
+        if (!has_pending && !stdin_eof.load()) {
+            DWORD wait_ms = INFINITE;
+            if (active_render) {
+                auto after = std::chrono::steady_clock::now();
+                double elapsed_ms = std::chrono::duration<double, std::milli>(after - last_tick).count();
+                double rem_ms = frame_interval_ms - elapsed_ms;
+                wait_ms = (rem_ms <= 0.5) ? 0u : (DWORD)std::ceil(rem_ms);
+            }
+            if (wait_ms > 0u) {
+                if (wake_event) {
+                    MsgWaitForMultipleObjects(1u, &wake_event, FALSE, wait_ms, QS_ALLINPUT);
+                } else {
+                    MsgWaitForMultipleObjects(0u, NULL, FALSE, wait_ms, QS_ALLINPUT);
+                }
+            }
         }
     }
 

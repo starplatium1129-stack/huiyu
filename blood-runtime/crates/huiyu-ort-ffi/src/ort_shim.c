@@ -847,6 +847,63 @@ static int run_single_f32_tensor(
 //    -> `[1, 1, H_pad, W_pad]` -> clamp [0, 255] + trunc -> output grayscale `u8` (W * H)
 // ---------------------------------------------------------------------------
 
+#if defined(_M_X64) || defined(__x86_64__)
+static ORT_TARGET_AVX2 void manga_rgb_to_gray_row_avx2(const uint8_t *src, float *dst, size_t w) {
+    const __m128i shuf_r0 = _mm_setr_epi8(0, 3, 6, 9, 12, 15, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1);
+    const __m128i shuf_r1 = _mm_setr_epi8(-1, -1, -1, -1, -1, -1, 2, 5, -1, -1, -1, -1, -1, -1, -1, -1);
+    const __m128i shuf_g0 = _mm_setr_epi8(1, 4, 7, 10, 13, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1);
+    const __m128i shuf_g1 = _mm_setr_epi8(-1, -1, -1, -1, -1, 0, 3, 6, -1, -1, -1, -1, -1, -1, -1, -1);
+    const __m128i shuf_b0 = _mm_setr_epi8(2, 5, 8, 11, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1);
+    const __m128i shuf_b1 = _mm_setr_epi8(-1, -1, -1, -1, -1, 1, 4, 7, -1, -1, -1, -1, -1, -1, -1, -1);
+    const __m256 cr = _mm256_set1_ps(0.299f);
+    const __m256 cg = _mm256_set1_ps(0.587f);
+    const __m256 cb = _mm256_set1_ps(0.114f);
+    size_t x = 0;
+    for (; x + 8u <= w; x += 8u) {
+        const uint8_t *p = src + x * 3u;
+        __m128i v0 = _mm_loadu_si128((const __m128i *)p);
+        __m128i v1 = _mm_loadl_epi64((const __m128i *)(p + 16));
+        __m128i r8 = _mm_or_si128(_mm_shuffle_epi8(v0, shuf_r0), _mm_shuffle_epi8(v1, shuf_r1));
+        __m128i g8 = _mm_or_si128(_mm_shuffle_epi8(v0, shuf_g0), _mm_shuffle_epi8(v1, shuf_g1));
+        __m128i b8 = _mm_or_si128(_mm_shuffle_epi8(v0, shuf_b0), _mm_shuffle_epi8(v1, shuf_b1));
+        __m256 r = _mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(r8));
+        __m256 g = _mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(g8));
+        __m256 b = _mm256_cvtepi32_ps(_mm256_cvtepu8_epi32(b8));
+        __m256 gray = _mm256_add_ps(_mm256_add_ps(_mm256_mul_ps(cr, r), _mm256_mul_ps(cg, g)), _mm256_mul_ps(cb, b));
+        _mm256_storeu_ps(dst + x, gray);
+    }
+    for (; x < w; x++) {
+        float r = (float)src[x * 3u + 0u];
+        float g = (float)src[x * 3u + 1u];
+        float b = (float)src[x * 3u + 2u];
+        dst[x] = 0.299f * r + 0.587f * g + 0.114f * b;
+    }
+}
+
+static ORT_TARGET_AVX2 void manga_f32_to_u8_row_avx2(const float *src, uint8_t *dst, size_t w) {
+    const __m256 v_zero = _mm256_setzero_ps();
+    const __m256 v_255 = _mm256_set1_ps(255.0f);
+    size_t x = 0;
+    for (; x + 16u <= w; x += 16u) {
+        __m256 f0 = _mm256_min_ps(_mm256_max_ps(_mm256_loadu_ps(src + x), v_zero), v_255);
+        __m256 f1 = _mm256_min_ps(_mm256_max_ps(_mm256_loadu_ps(src + x + 8u), v_zero), v_255);
+        __m256i i0 = _mm256_cvttps_epi32(f0);
+        __m256i i1 = _mm256_cvttps_epi32(f1);
+        __m256i p16 = _mm256_packs_epi32(i0, i1);
+        __m128i plo = _mm256_castsi256_si128(p16);
+        __m128i phi = _mm256_extracti128_si256(p16, 1);
+        __m128i u8v = _mm_packus_epi16(_mm_unpacklo_epi64(plo, phi), _mm_unpackhi_epi64(plo, phi));
+        _mm_storeu_si128((__m128i *)(dst + x), u8v);
+    }
+    for (; x < w; x++) {
+        float v = src[x];
+        if (v < 0.0f) v = 0.0f;
+        if (v > 255.0f) v = 255.0f;
+        dst[x] = (uint8_t)((int)v);
+    }
+}
+#endif
+
 int32_t huiyu_ort_manga_line_rgb(
     uint64_t handle,
     const uint8_t *rgb,
@@ -872,15 +929,23 @@ int32_t huiyu_ort_manga_line_rgb(
         return -2;
     }
 
+    int use_avx2 = ort_cpu_has_avx2();
     for (size_t y = 0; y < pad_h; y++) {
         float *dst = in_buf + y * pad_w;
         if (y < h) {
             const uint8_t *src = rgb + y * w * 3u;
-            for (size_t x = 0; x < w; x++) {
-                float r = (float)src[x * 3u + 0u];
-                float g = (float)src[x * 3u + 1u];
-                float b = (float)src[x * 3u + 2u];
-                dst[x] = 0.299f * r + 0.587f * g + 0.114f * b;
+#if defined(_M_X64) || defined(__x86_64__)
+            if (use_avx2) {
+                manga_rgb_to_gray_row_avx2(src, dst, w);
+            } else
+#endif
+            {
+                for (size_t x = 0; x < w; x++) {
+                    float r = (float)src[x * 3u + 0u];
+                    float g = (float)src[x * 3u + 1u];
+                    float b = (float)src[x * 3u + 2u];
+                    dst[x] = 0.299f * r + 0.587f * g + 0.114f * b;
+                }
             }
             for (size_t x = w; x < pad_w; x++) dst[x] = 255.0f;
         } else {
@@ -920,11 +985,18 @@ int32_t huiyu_ort_manga_line_rgb(
     for (size_t y = 0; y < h; y++) {
         const float *src = out_f32 + y * pad_w;
         uint8_t *dst = out_gray + y * w;
-        for (size_t x = 0; x < w; x++) {
-            float v = src[x];
-            if (v < 0.0f) v = 0.0f;
-            if (v > 255.0f) v = 255.0f;
-            dst[x] = (uint8_t)((int)v);
+#if defined(_M_X64) || defined(__x86_64__)
+        if (use_avx2) {
+            manga_f32_to_u8_row_avx2(src, dst, w);
+        } else
+#endif
+        {
+            for (size_t x = 0; x < w; x++) {
+                float v = src[x];
+                if (v < 0.0f) v = 0.0f;
+                if (v > 255.0f) v = 255.0f;
+                dst[x] = (uint8_t)((int)v);
+            }
         }
     }
     free(out_f32);
@@ -1587,6 +1659,7 @@ static void cs_blur_h_band_scalar(
     const float *src,
     float *dst,
     size_t w,
+    size_t stride,
     size_t y_start,
     size_t y_end,
     size_t radius,
@@ -1596,8 +1669,8 @@ static void cs_blur_h_band_scalar(
     const double inv_window = 1.0 / (double)win;
     const int fast_interior = (w > win);
     for (size_t y = y_start; y < y_end; ++y) {
-        const float *in_row = src + y * w;
-        float *out_row = dst + y * w;
+        const float *in_row = src + y * stride;
+        float *out_row = dst + y * stride;
         double acc = 0.0;
         for (size_t k = 0; k < win; ++k) {
             acc += (double)in_row[idx_map[k]];
@@ -1631,6 +1704,7 @@ static ORT_TARGET_AVX2 void cs_blur_h_band_avx2(
     const float *src,
     float *dst,
     size_t w,
+    size_t stride,
     size_t y_start,
     size_t y_end,
     size_t radius,
@@ -1638,7 +1712,7 @@ static ORT_TARGET_AVX2 void cs_blur_h_band_avx2(
 ) {
     const size_t win = 2u * radius + 1u;
     if (w <= win + 8u) {
-        cs_blur_h_band_scalar(src, dst, w, y_start, y_end, radius, idx_map);
+        cs_blur_h_band_scalar(src, dst, w, stride, y_start, y_end, radius, idx_map);
         return;
     }
     const double inv_window = 1.0 / (double)win;
@@ -1646,14 +1720,14 @@ static ORT_TARGET_AVX2 void cs_blur_h_band_avx2(
     const size_t mid_end = w - radius;
     size_t y = y_start;
     for (; y + 4u <= y_end; y += 4u) {
-        const float *r0 = src + (y + 0u) * w;
-        const float *r1 = src + (y + 1u) * w;
-        const float *r2 = src + (y + 2u) * w;
-        const float *r3 = src + (y + 3u) * w;
-        float *o0 = dst + (y + 0u) * w;
-        float *o1 = dst + (y + 1u) * w;
-        float *o2 = dst + (y + 2u) * w;
-        float *o3 = dst + (y + 3u) * w;
+        const float *r0 = src + (y + 0u) * stride;
+        const float *r1 = src + (y + 1u) * stride;
+        const float *r2 = src + (y + 2u) * stride;
+        const float *r3 = src + (y + 3u) * stride;
+        float *o0 = dst + (y + 0u) * stride;
+        float *o1 = dst + (y + 1u) * stride;
+        float *o2 = dst + (y + 2u) * stride;
+        float *o3 = dst + (y + 3u) * stride;
 
         __m256d acc = _mm256_setzero_pd();
         for (size_t k = 0; k < win; ++k) {
@@ -1729,14 +1803,14 @@ static ORT_TARGET_AVX2 void cs_blur_h_band_avx2(
         }
     }
     if (y < y_end) {
-        cs_blur_h_band_scalar(src, dst, w, y, y_end, radius, idx_map);
+        cs_blur_h_band_scalar(src, dst, w, stride, y, y_end, radius, idx_map);
     }
 }
 
 static ORT_TARGET_AVX2 void cs_blur_v_band_avx2(
     const float *src,
     float *dst,
-    size_t w,
+    size_t stride,
     size_t h,
     size_t x_start,
     size_t x_end,
@@ -1756,7 +1830,7 @@ static ORT_TARGET_AVX2 void cs_blur_v_band_avx2(
         __m256d a2 = _mm256_setzero_pd();
         __m256d a3 = _mm256_setzero_pd();
         for (size_t k = 0; k < win; ++k) {
-            const float *r = src + y_map[k] * w + x0;
+            const float *r = src + y_map[k] * stride + x0;
             a0 = _mm256_add_pd(a0, _mm256_cvtps_pd(_mm_loadu_ps(r + 0)));
             a1 = _mm256_add_pd(a1, _mm256_cvtps_pd(_mm_loadu_ps(r + 4)));
             a2 = _mm256_add_pd(a2, _mm256_cvtps_pd(_mm_loadu_ps(r + 8)));
@@ -1769,22 +1843,22 @@ static ORT_TARGET_AVX2 void cs_blur_v_band_avx2(
         _mm_storeu_ps(out0 + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
         size_t y = 1u;
         for (; y < y_mid_start; ++y) {
-            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
-            const float *sub_r = src + y_map[y - 1u] * w + x0;
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
             a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
             a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
             a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
             a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
-            float *out = dst + y * w + x0;
+            float *out = dst + y * stride + x0;
             _mm_storeu_ps(out + 0,  _mm256_cvtpd_ps(_mm256_mul_pd(a0, v_inv)));
             _mm_storeu_ps(out + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
             _mm_storeu_ps(out + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
             _mm_storeu_ps(out + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
         }
         if (y < y_mid_end) {
-            const float *add_r = src + (y + radius) * w + x0;
-            const float *sub_r = src + (y - radius - 1u) * w + x0;
-            float *out = dst + y * w + x0;
+            const float *add_r = src + (y + radius) * stride + x0;
+            const float *sub_r = src + (y - radius - 1u) * stride + x0;
+            float *out = dst + y * stride + x0;
             for (; y < y_mid_end; ++y) {
                 a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
                 a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
@@ -1794,19 +1868,19 @@ static ORT_TARGET_AVX2 void cs_blur_v_band_avx2(
                 _mm_storeu_ps(out + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
                 _mm_storeu_ps(out + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
                 _mm_storeu_ps(out + 12, _mm256_cvtpd_ps(_mm256_mul_pd(a3, v_inv)));
-                add_r += w;
-                sub_r += w;
-                out += w;
+                add_r += stride;
+                sub_r += stride;
+                out += stride;
             }
         }
         for (; y < h; ++y) {
-            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
-            const float *sub_r = src + y_map[y - 1u] * w + x0;
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
             a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
             a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
             a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
             a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
-            float *out = dst + y * w + x0;
+            float *out = dst + y * stride + x0;
             _mm_storeu_ps(out + 0,  _mm256_cvtpd_ps(_mm256_mul_pd(a0, v_inv)));
             _mm_storeu_ps(out + 4,  _mm256_cvtpd_ps(_mm256_mul_pd(a1, v_inv)));
             _mm_storeu_ps(out + 8,  _mm256_cvtpd_ps(_mm256_mul_pd(a2, v_inv)));
@@ -1818,14 +1892,14 @@ static ORT_TARGET_AVX2 void cs_blur_v_band_avx2(
         double acc[16];
         for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
         for (size_t k = 0; k < win; ++k) {
-            const float *r = src + y_map[k] * w + x0;
+            const float *r = src + y_map[k] * stride + x0;
             for (size_t c = 0; c < cols; ++c) acc[c] += (double)r[c];
         }
         for (size_t c = 0; c < cols; ++c) dst[x0 + c] = (float)(acc[c] * inv_window);
         for (size_t y = 1; y < h; ++y) {
-            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
-            const float *sub_r = src + y_map[y - 1u] * w + x0;
-            float *out = dst + y * w + x0;
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
+            float *out = dst + y * stride + x0;
             for (size_t c = 0; c < cols; ++c) {
                 acc[c] += (double)add_r[c] - (double)sub_r[c];
                 out[c] = (float)(acc[c] * inv_window);
@@ -1833,12 +1907,140 @@ static ORT_TARGET_AVX2 void cs_blur_v_band_avx2(
         }
     }
 }
+
+// Fused vertical blur pass + exact IEEE-754 lroundf(clamp(v, 0, 1) * 255.0f) -> uint8_t
+#define ORT_CS_STORE16_U8(dst_p, a0_v, a1_v, a2_v, a3_v) do { \
+    __m128 _f0 = _mm256_cvtpd_ps(_mm256_mul_pd((a0_v), v_inv)); \
+    __m128 _f1 = _mm256_cvtpd_ps(_mm256_mul_pd((a1_v), v_inv)); \
+    __m128 _f2 = _mm256_cvtpd_ps(_mm256_mul_pd((a2_v), v_inv)); \
+    __m128 _f3 = _mm256_cvtpd_ps(_mm256_mul_pd((a3_v), v_inv)); \
+    __m256 _v01 = _mm256_mul_ps(_mm256_min_ps(_mm256_max_ps(_mm256_insertf128_ps(_mm256_castps128_ps256(_f0), _f1, 1), v_zero), v_one), v_255); \
+    __m256 _v23 = _mm256_mul_ps(_mm256_min_ps(_mm256_max_ps(_mm256_insertf128_ps(_mm256_castps128_ps256(_f2), _f3, 1), v_zero), v_one), v_255); \
+    __m256 _fl01 = _mm256_floor_ps(_v01); \
+    __m256 _fl23 = _mm256_floor_ps(_v23); \
+    __m256i _i01 = _mm256_cvttps_epi32(_mm256_add_ps(_fl01, _mm256_and_ps(_mm256_cmp_ps(_mm256_sub_ps(_v01, _fl01), v_half, _CMP_GE_OQ), v_one))); \
+    __m256i _i23 = _mm256_cvttps_epi32(_mm256_add_ps(_fl23, _mm256_and_ps(_mm256_cmp_ps(_mm256_sub_ps(_v23, _fl23), v_half, _CMP_GE_OQ), v_one))); \
+    __m256i _p16 = _mm256_packs_epi32(_i01, _i23); \
+    __m128i _plo = _mm256_castsi256_si128(_p16); \
+    __m128i _phi = _mm256_extracti128_si256(_p16, 1); \
+    __m128i _u8 = _mm_packus_epi16(_mm_unpacklo_epi64(_plo, _phi), _mm_unpackhi_epi64(_plo, _phi)); \
+    _mm_storeu_si128((__m128i *)(dst_p), _u8); \
+    any_v = _mm_or_si128(any_v, _u8); \
+} while (0)
+
+static ORT_TARGET_AVX2 int cs_blur_v_band_to_u8_avx2(
+    const float *src,
+    uint8_t *dst_u8,
+    size_t w,
+    size_t stride,
+    size_t h,
+    size_t x_start,
+    size_t x_end,
+    size_t radius,
+    const size_t *y_map
+) {
+    const size_t win = 2u * radius + 1u;
+    const double inv_window = 1.0 / (double)win;
+    const __m256d v_inv = _mm256_set1_pd(inv_window);
+    const __m256 v_zero = _mm256_setzero_ps();
+    const __m256 v_one = _mm256_set1_ps(1.0f);
+    const __m256 v_half = _mm256_set1_ps(0.5f);
+    const __m256 v_255 = _mm256_set1_ps(255.0f);
+    const int fast_interior = (h > win);
+    const size_t y_mid_start = fast_interior ? (radius + 1u) : h;
+    const size_t y_mid_end = fast_interior ? (h - radius) : h;
+    __m128i any_v = _mm_setzero_si128();
+    int any_scalar = 0;
+
+    size_t x0 = x_start;
+    for (; x0 + 16u <= x_end; x0 += 16u) {
+        __m256d a0 = _mm256_setzero_pd();
+        __m256d a1 = _mm256_setzero_pd();
+        __m256d a2 = _mm256_setzero_pd();
+        __m256d a3 = _mm256_setzero_pd();
+        for (size_t k = 0; k < win; ++k) {
+            const float *r = src + y_map[k] * stride + x0;
+            a0 = _mm256_add_pd(a0, _mm256_cvtps_pd(_mm_loadu_ps(r + 0)));
+            a1 = _mm256_add_pd(a1, _mm256_cvtps_pd(_mm_loadu_ps(r + 4)));
+            a2 = _mm256_add_pd(a2, _mm256_cvtps_pd(_mm_loadu_ps(r + 8)));
+            a3 = _mm256_add_pd(a3, _mm256_cvtps_pd(_mm_loadu_ps(r + 12)));
+        }
+        ORT_CS_STORE16_U8(dst_u8 + x0, a0, a1, a2, a3);
+        size_t y = 1u;
+        for (; y < y_mid_start; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
+            a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
+            a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
+            a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
+            a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
+            ORT_CS_STORE16_U8(dst_u8 + y * w + x0, a0, a1, a2, a3);
+        }
+        if (y < y_mid_end) {
+            const float *add_r = src + (y + radius) * stride + x0;
+            const float *sub_r = src + (y - radius - 1u) * stride + x0;
+            uint8_t *out = dst_u8 + y * w + x0;
+            for (; y < y_mid_end; ++y) {
+                a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
+                a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
+                a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
+                a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
+                ORT_CS_STORE16_U8(out, a0, a1, a2, a3);
+                add_r += stride;
+                sub_r += stride;
+                out += w;
+            }
+        }
+        for (; y < h; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
+            a0 = _mm256_add_pd(a0, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 0)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 0))));
+            a1 = _mm256_add_pd(a1, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 4)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 4))));
+            a2 = _mm256_add_pd(a2, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 8)),  _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 8))));
+            a3 = _mm256_add_pd(a3, _mm256_sub_pd(_mm256_cvtps_pd(_mm_loadu_ps(add_r + 12)), _mm256_cvtps_pd(_mm_loadu_ps(sub_r + 12))));
+            ORT_CS_STORE16_U8(dst_u8 + y * w + x0, a0, a1, a2, a3);
+        }
+    }
+    if (x0 < x_end) {
+        size_t cols = x_end - x0;
+        double acc[16];
+        for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
+        for (size_t k = 0; k < win; ++k) {
+            const float *r = src + y_map[k] * stride + x0;
+            for (size_t c = 0; c < cols; ++c) acc[c] += (double)r[c];
+        }
+        for (size_t c = 0; c < cols; ++c) {
+            float v = (float)(acc[c] * inv_window);
+            if (v < 0.0f) v = 0.0f;
+            if (v > 1.0f) v = 1.0f;
+            uint8_t bv = (uint8_t)lroundf(v * 255.0f);
+            dst_u8[x0 + c] = bv;
+            if (bv != 0u) any_scalar = 1;
+        }
+        for (size_t y = 1; y < h; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
+            uint8_t *out = dst_u8 + y * w + x0;
+            for (size_t c = 0; c < cols; ++c) {
+                acc[c] += (double)add_r[c] - (double)sub_r[c];
+                float v = (float)(acc[c] * inv_window);
+                if (v < 0.0f) v = 0.0f;
+                if (v > 1.0f) v = 1.0f;
+                uint8_t bv = (uint8_t)lroundf(v * 255.0f);
+                out[c] = bv;
+                if (bv != 0u) any_scalar = 1;
+            }
+        }
+    }
+    return any_scalar || (_mm_movemask_epi8(_mm_cmpeq_epi8(any_v, _mm_setzero_si128())) != 0xFFFF);
+}
+#undef ORT_CS_STORE16_U8
 #endif
 
 static void cs_blur_v_band_scalar(
     const float *src,
     float *dst,
-    size_t w,
+    size_t stride,
     size_t h,
     size_t x_start,
     size_t x_end,
@@ -1853,14 +2055,14 @@ static void cs_blur_v_band_scalar(
         size_t cols = (x_end - x0 < STRIP) ? (x_end - x0) : STRIP;
         for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
         for (size_t k = 0; k < win; ++k) {
-            const float *r = src + y_map[k] * w + x0;
+            const float *r = src + y_map[k] * stride + x0;
             for (size_t c = 0; c < cols; ++c) acc[c] += (double)r[c];
         }
         for (size_t c = 0; c < cols; ++c) dst[x0 + c] = (float)(acc[c] * inv_window);
         for (size_t y = 1; y < h; ++y) {
-            const float *add_r = src + y_map[y + 2u * radius] * w + x0;
-            const float *sub_r = src + y_map[y - 1u] * w + x0;
-            float *out = dst + y * w + x0;
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
+            float *out = dst + y * stride + x0;
             for (size_t c = 0; c < cols; ++c) {
                 acc[c] += (double)add_r[c] - (double)sub_r[c];
                 out[c] = (float)(acc[c] * inv_window);
@@ -1869,48 +2071,99 @@ static void cs_blur_v_band_scalar(
     }
 }
 
-static void cs_blur_v_slide_scalar(
+static int cs_blur_v_band_to_u8_scalar(
     const float *src,
-    float *dst,
+    uint8_t *dst_u8,
     size_t w,
+    size_t stride,
     size_t h,
+    size_t x_start,
+    size_t x_end,
     size_t radius,
     const size_t *y_map
 ) {
-    cs_blur_v_band_scalar(src, dst, w, h, 0u, w, radius, y_map);
+    const size_t STRIP = 32u;
+    const size_t win = 2u * radius + 1u;
+    const double inv_window = 1.0 / (double)win;
+    double acc[32];
+    int any_byte = 0;
+    for (size_t x0 = x_start; x0 < x_end; x0 += STRIP) {
+        size_t cols = (x_end - x0 < STRIP) ? (x_end - x0) : STRIP;
+        for (size_t c = 0; c < cols; ++c) acc[c] = 0.0;
+        for (size_t k = 0; k < win; ++k) {
+            const float *r = src + y_map[k] * stride + x0;
+            for (size_t c = 0; c < cols; ++c) acc[c] += (double)r[c];
+        }
+        for (size_t c = 0; c < cols; ++c) {
+            float v = (float)(acc[c] * inv_window);
+            if (v < 0.0f) v = 0.0f;
+            if (v > 1.0f) v = 1.0f;
+            uint8_t bv = (uint8_t)lroundf(v * 255.0f);
+            dst_u8[x0 + c] = bv;
+            if (bv != 0u) any_byte = 1;
+        }
+        for (size_t y = 1; y < h; ++y) {
+            const float *add_r = src + y_map[y + 2u * radius] * stride + x0;
+            const float *sub_r = src + y_map[y - 1u] * stride + x0;
+            uint8_t *out = dst_u8 + y * w + x0;
+            for (size_t c = 0; c < cols; ++c) {
+                acc[c] += (double)add_r[c] - (double)sub_r[c];
+                float v = (float)(acc[c] * inv_window);
+                if (v < 0.0f) v = 0.0f;
+                if (v > 1.0f) v = 1.0f;
+                uint8_t bv = (uint8_t)lroundf(v * 255.0f);
+                out[c] = bv;
+                if (bv != 0u) any_byte = 1;
+            }
+        }
+    }
+    return any_byte;
 }
 
 typedef struct {
     const float *src;
     float *dst;
-    size_t w, h, start, end, radius;
+    uint8_t *dst_u8;
+    size_t w, stride, h, start, end, radius;
     const size_t *map;
     int use_avx2;
+    int any_byte;
 } CsBlurBandJob;
 
 static void cs_blur_h_pool_task(uint32_t worker_idx, void *ctx) {
     CsBlurBandJob *j = &((CsBlurBandJob *)ctx)[worker_idx];
 #if defined(_M_X64) || defined(__x86_64__)
     if (j->use_avx2) {
-        cs_blur_h_band_avx2(j->src, j->dst, j->w, j->start, j->end, j->radius, j->map);
+        cs_blur_h_band_avx2(j->src, j->dst, j->w, j->stride, j->start, j->end, j->radius, j->map);
         return;
     }
 #endif
-    cs_blur_h_band_scalar(j->src, j->dst, j->w, j->start, j->end, j->radius, j->map);
+    cs_blur_h_band_scalar(j->src, j->dst, j->w, j->stride, j->start, j->end, j->radius, j->map);
 }
 
 static void cs_blur_v_pool_task(uint32_t worker_idx, void *ctx) {
     CsBlurBandJob *j = &((CsBlurBandJob *)ctx)[worker_idx];
 #if defined(_M_X64) || defined(__x86_64__)
     if (j->use_avx2) {
-        cs_blur_v_band_avx2(j->src, j->dst, j->w, j->h, j->start, j->end, j->radius, j->map);
+        cs_blur_v_band_avx2(j->src, j->dst, j->stride, j->h, j->start, j->end, j->radius, j->map);
         return;
     }
 #endif
-    cs_blur_v_band_scalar(j->src, j->dst, j->w, j->h, j->start, j->end, j->radius, j->map);
+    cs_blur_v_band_scalar(j->src, j->dst, j->stride, j->h, j->start, j->end, j->radius, j->map);
 }
 
-static int cs_blur_3pass(float *mask, float *tmp, size_t w, size_t h, size_t radius) {
+static void cs_blur_v_to_u8_pool_task(uint32_t worker_idx, void *ctx) {
+    CsBlurBandJob *j = &((CsBlurBandJob *)ctx)[worker_idx];
+#if defined(_M_X64) || defined(__x86_64__)
+    if (j->use_avx2) {
+        j->any_byte = cs_blur_v_band_to_u8_avx2(j->src, j->dst_u8, j->w, j->stride, j->h, j->start, j->end, j->radius, j->map);
+        return;
+    }
+#endif
+    j->any_byte = cs_blur_v_band_to_u8_scalar(j->src, j->dst_u8, j->w, j->stride, j->h, j->start, j->end, j->radius, j->map);
+}
+
+static int cs_blur_3pass_impl(float *mask, float *tmp, uint8_t *final_u8, int *out_any_byte, size_t w, size_t stride, size_t h, size_t radius) {
     if (w == 0 || h == 0 || radius == 0) return 0;
     size_t total_x = w + 2u * radius;
     size_t total_y = h + 2u * radius;
@@ -1932,12 +2185,18 @@ static int cs_blur_3pass(float *mask, float *tmp, size_t w, size_t h, size_t rad
     if (workers > 16u) workers = 16u;
     if (w * h < 131072u || h < 32u || w < 64u) workers = 1u;
 
+    int any_byte = 0;
     if (workers <= 1u) {
-        CsBlurBandJob hj = { mask, tmp, w, h, 0u, h, radius, idx_map, use_avx2 };
-        CsBlurBandJob vj = { tmp, mask, w, h, 0u, w, radius, y_map, use_avx2 };
+        CsBlurBandJob hj = { mask, tmp, NULL, w, stride, h, 0u, h, radius, idx_map, use_avx2, 0 };
+        CsBlurBandJob vj = { tmp, mask, final_u8, w, stride, h, 0u, w, radius, y_map, use_avx2, 0 };
         for (int p = 0; p < 3; ++p) {
             cs_blur_h_pool_task(0u, &hj);
-            cs_blur_v_pool_task(0u, &vj);
+            if (p == 2 && final_u8 != NULL) {
+                cs_blur_v_to_u8_pool_task(0u, &vj);
+                any_byte = vj.any_byte;
+            } else {
+                cs_blur_v_pool_task(0u, &vj);
+            }
         }
     } else {
         CsBlurBandJob hjobs[16], vjobs[16];
@@ -1945,11 +2204,11 @@ static int cs_blur_3pass(float *mask, float *tmp, size_t w, size_t h, size_t rad
         for (uint32_t t = 0u; t < workers; ++t) {
             size_t y0 = ((h * (size_t)t) / (size_t)workers) & ~(size_t)3u;
             size_t y1 = (t + 1u == workers) ? h : (((h * (size_t)(t + 1u)) / (size_t)workers) & ~(size_t)3u);
-            hjobs[t].src = mask; hjobs[t].dst = tmp;
-            hjobs[t].w = w; hjobs[t].h = h;
+            hjobs[t].src = mask; hjobs[t].dst = tmp; hjobs[t].dst_u8 = NULL;
+            hjobs[t].w = w; hjobs[t].stride = stride; hjobs[t].h = h;
             hjobs[t].start = y0; hjobs[t].end = y1;
             hjobs[t].radius = radius; hjobs[t].map = idx_map;
-            hjobs[t].use_avx2 = use_avx2;
+            hjobs[t].use_avx2 = use_avx2; hjobs[t].any_byte = 0;
 
             size_t cb0 = (col_blocks * (size_t)t) / (size_t)workers;
             size_t cb1 = (col_blocks * (size_t)(t + 1u)) / (size_t)workers;
@@ -1957,63 +2216,401 @@ static int cs_blur_3pass(float *mask, float *tmp, size_t w, size_t h, size_t rad
             size_t x1 = cb1 * 16u;
             if (x0 > w) x0 = w;
             if (x1 > w || t + 1u == workers) x1 = w;
-            vjobs[t].src = tmp; vjobs[t].dst = mask;
-            vjobs[t].w = w; vjobs[t].h = h;
+            vjobs[t].src = tmp; vjobs[t].dst = mask; vjobs[t].dst_u8 = final_u8;
+            vjobs[t].w = w; vjobs[t].stride = stride; vjobs[t].h = h;
             vjobs[t].start = x0; vjobs[t].end = x1;
             vjobs[t].radius = radius; vjobs[t].map = y_map;
-            vjobs[t].use_avx2 = use_avx2;
+            vjobs[t].use_avx2 = use_avx2; vjobs[t].any_byte = 0;
         }
         for (int p = 0; p < 3; ++p) {
             ort_cpu_pool_run(cs_blur_h_pool_task, hjobs, workers);
-            ort_cpu_pool_run(cs_blur_v_pool_task, vjobs, workers);
+            if (p == 2 && final_u8 != NULL) {
+                ort_cpu_pool_run(cs_blur_v_to_u8_pool_task, vjobs, workers);
+                for (uint32_t t = 0u; t < workers; ++t) any_byte |= vjobs[t].any_byte;
+            } else {
+                ort_cpu_pool_run(cs_blur_v_pool_task, vjobs, workers);
+            }
         }
     }
+    if (out_any_byte) *out_any_byte = any_byte;
     free(idx_map);
     free(y_map);
     return 0;
 }
 
-static void cs_grow_h(const float *src, float *dst, size_t w, size_t h, size_t radius) {
-    for (size_t y = 0; y < h; ++y) {
-        const float *row = src + y * w;
-        float *out = dst + y * w;
+// Parallel row-cached bilinear upsample (352x352 -> WxH), 100% IEEE-754 bit-exact with scalar
+typedef struct {
+    const float *logits_352;
+    float *mask;
+    const uint32_t *x_lo;
+    const uint32_t *x_hi;
+    const float *x_fr;
+    size_t w, stride, h, y0, y1;
+    int use_avx2;
+    int failed;
+} CsUpsampleJob;
+
+#if defined(_M_X64) || defined(__x86_64__)
+static ORT_TARGET_AVX2 void cs_lerp_row_avx2(const float *top, const float *bot, float *dst, size_t w, float omf, float fy) {
+    const __m256 v_omf = _mm256_set1_ps(omf);
+    const __m256 v_fy = _mm256_set1_ps(fy);
+    size_t x = 0u;
+    for (; x + 8u <= w; x += 8u) {
+        __m256 vt = _mm256_loadu_ps(top + x);
+        __m256 vb = _mm256_loadu_ps(bot + x);
+        _mm256_storeu_ps(dst + x, _mm256_add_ps(_mm256_mul_ps(vt, v_omf), _mm256_mul_ps(vb, v_fy)));
+    }
+    for (; x < w; ++x) {
+        dst[x] = top[x] * omf + bot[x] * fy;
+    }
+}
+#endif
+
+static void cs_upsample_h_row(const float *src_row, float *dst_row, size_t w, const uint32_t *x_lo, const uint32_t *x_hi, const float *x_fr) {
+    for (size_t x = 0u; x < w; ++x) {
+        float b = x_fr[x];
+        float omb = 1.0f - b;
+        dst_row[x] = src_row[x_lo[x]] * omb + src_row[x_hi[x]] * b;
+    }
+}
+
+static void cs_upsample_pool_task(uint32_t worker_idx, void *ctx) {
+    CsUpsampleJob *j = &((CsUpsampleJob *)ctx)[worker_idx];
+    const size_t SIDE = 352u;
+    size_t w = j->w, stride = j->stride, h = j->h;
+    float *buf_a = (float *)malloc(w * sizeof(float));
+    float *buf_b = (float *)malloc(w * sizeof(float));
+    if (!buf_a || !buf_b) {
+        free(buf_a); free(buf_b);
+        j->failed = 1;
+        return;
+    }
+    size_t cached_a = (size_t)-1;
+    size_t cached_b = (size_t)-1;
+    for (size_t y = j->y0; y < j->y1; ++y) {
+        float py = ((float)y + 0.5f) * (float)SIDE / (float)h - 0.5f;
+        if (py < 0.0f) py = 0.0f;
+        if (py > (float)(SIDE - 1u)) py = (float)(SIDE - 1u);
+        size_t ylo = (size_t)floorf(py);
+        size_t yhi = (ylo + 1u < SIDE) ? (ylo + 1u) : (SIDE - 1u);
+        float fy = py - (float)ylo;
+        float omf = 1.0f - fy;
+
+        if (ylo != cached_a) {
+            if (ylo == cached_b) {
+                float *sw = buf_a; buf_a = buf_b; buf_b = sw;
+                cached_a = cached_b;
+                cached_b = (size_t)-1;
+            } else {
+                cs_upsample_h_row(j->logits_352 + ylo * SIDE, buf_a, w, j->x_lo, j->x_hi, j->x_fr);
+                cached_a = ylo;
+            }
+        }
+        const float *bot_ptr = buf_b;
+        if (yhi == cached_a) {
+            bot_ptr = buf_a;
+        } else if (yhi != cached_b) {
+            cs_upsample_h_row(j->logits_352 + yhi * SIDE, buf_b, w, j->x_lo, j->x_hi, j->x_fr);
+            cached_b = yhi;
+            bot_ptr = buf_b;
+        }
+
+        float *dst = j->mask + y * stride;
+#if defined(_M_X64) || defined(__x86_64__)
+        if (j->use_avx2) {
+            cs_lerp_row_avx2(buf_a, bot_ptr, dst, w, omf, fy);
+        } else
+#endif
+        {
+            for (size_t x = 0u; x < w; ++x) dst[x] = buf_a[x] * omf + bot_ptr[x] * fy;
+        }
+    }
+    free(buf_a);
+    free(buf_b);
+}
+
+// Parallel fused threshold + horizontal grow (writes compact 1-byte u8 mask)
+typedef struct {
+    float *mask;
+    uint8_t *bin_h;
+    size_t w, stride, bin_stride, h, y0, y1, radius;
+    float cutoff;
+    int use_avx2;
+    int any_active;
+    int failed;
+} CsThreshGrowHJob;
+
+#if defined(_M_X64) || defined(__x86_64__)
+static ORT_TARGET_AVX2 int cs_thresh_row_to_u8_avx2(const float *row, uint8_t *bin, size_t w, float cutoff) {
+    const __m256 v_cut = _mm256_set1_ps(cutoff);
+    const __m128i v_one8 = _mm_set1_epi8(1);
+    __m128i any_v = _mm_setzero_si128();
+    size_t x = 0u;
+    for (; x + 16u <= w; x += 16u) {
+        __m256i m0 = _mm256_castps_si256(_mm256_cmp_ps(_mm256_loadu_ps(row + x), v_cut, _CMP_GE_OQ));
+        __m256i m1 = _mm256_castps_si256(_mm256_cmp_ps(_mm256_loadu_ps(row + x + 8u), v_cut, _CMP_GE_OQ));
+        __m256i p16 = _mm256_packs_epi32(m0, m1);
+        __m128i plo = _mm256_castsi256_si128(p16);
+        __m128i phi = _mm256_extracti128_si256(p16, 1);
+        __m128i p8 = _mm_packs_epi16(_mm_unpacklo_epi64(plo, phi), _mm_unpackhi_epi64(plo, phi));
+        __m128i b16 = _mm_and_si128(p8, v_one8);
+        _mm_storeu_si128((__m128i *)(bin + x), b16);
+        any_v = _mm_or_si128(any_v, b16);
+    }
+    int any = (_mm_movemask_epi8(_mm_cmpeq_epi8(any_v, _mm_setzero_si128())) != 0xFFFF);
+    for (; x < w; ++x) {
+        uint8_t v = (row[x] >= cutoff) ? 1u : 0u;
+        bin[x] = v;
+        any |= (int)v;
+    }
+    return any;
+}
+
+static ORT_TARGET_AVX2 int cs_thresh_inplace_avx2(float *row, size_t n, float cutoff) {
+    const __m256 v_cut = _mm256_set1_ps(cutoff);
+    const __m256 v_one = _mm256_set1_ps(1.0f);
+    __m256 any_v = _mm256_setzero_ps();
+    size_t i = 0u;
+    for (; i + 8u <= n; i += 8u) {
+        __m256 m = _mm256_cmp_ps(_mm256_loadu_ps(row + i), v_cut, _CMP_GE_OQ);
+        __m256 out = _mm256_and_ps(m, v_one);
+        _mm256_storeu_ps(row + i, out);
+        any_v = _mm256_or_ps(any_v, m);
+    }
+    int any = (_mm256_movemask_ps(any_v) != 0);
+    for (; i < n; ++i) {
+        if (row[i] >= cutoff) {
+            row[i] = 1.0f;
+            any = 1;
+        } else {
+            row[i] = 0.0f;
+        }
+    }
+    return any;
+}
+#endif
+
+static void cs_thresh_only_pool_task(uint32_t worker_idx, void *ctx) {
+    CsThreshGrowHJob *j = &((CsThreshGrowHJob *)ctx)[worker_idx];
+    int any = 0;
+    float cut = j->cutoff;
+    for (size_t y = j->y0; y < j->y1; ++y) {
+        float *p = j->mask + y * j->stride;
+#if defined(_M_X64) || defined(__x86_64__)
+        if (j->use_avx2) {
+            any |= cs_thresh_inplace_avx2(p, j->w, cut);
+            continue;
+        }
+#endif
+        for (size_t x = 0u; x < j->w; ++x) {
+            if (p[x] >= cut) { p[x] = 1.0f; any = 1; }
+            else { p[x] = 0.0f; }
+        }
+    }
+    j->any_active = any;
+}
+
+static void cs_thresh_grow_h_pool_task(uint32_t worker_idx, void *ctx) {
+    CsThreshGrowHJob *j = &((CsThreshGrowHJob *)ctx)[worker_idx];
+    size_t w = j->w;
+    size_t stride = j->stride;
+    size_t bin_stride = j->bin_stride;
+    size_t radius = j->radius;
+    uint8_t *row_bin = (uint8_t *)malloc(w);
+    if (!row_bin) {
+        j->failed = 1;
+        return;
+    }
+    int any = 0;
+    float cut = j->cutoff;
+    size_t init_end = (radius + 1u < w) ? (radius + 1u) : w;
+    for (size_t y = j->y0; y < j->y1; ++y) {
+        const float *row = j->mask + y * stride;
+        uint8_t *out = j->bin_h + y * bin_stride;
+        int row_any = 0;
+#if defined(_M_X64) || defined(__x86_64__)
+        if (j->use_avx2) {
+            row_any = cs_thresh_row_to_u8_avx2(row, row_bin, w, cut);
+        } else
+#endif
+        {
+            for (size_t x = 0u; x < w; ++x) {
+                uint8_t v = (row[x] >= cut) ? 1u : 0u;
+                row_bin[x] = v;
+                row_any |= (int)v;
+            }
+        }
+        if (!row_any) {
+            memset(out, 0, w);
+            continue;
+        }
+        any = 1;
         uint32_t cnt = 0u;
-        size_t init_end = (radius + 1u < w) ? (radius + 1u) : w;
-        for (size_t k = 0; k < init_end; ++k) cnt += (row[k] > 0.0f) ? 1u : 0u;
-        out[0] = (cnt > 0u) ? 1.0f : 0.0f;
-        for (size_t x = 1; x < w; ++x) {
-            if (x + radius < w) cnt += (row[x + radius] > 0.0f) ? 1u : 0u;
-            if (x > radius) cnt -= (row[x - radius - 1u] > 0.0f) ? 1u : 0u;
-            out[x] = (cnt > 0u) ? 1.0f : 0.0f;
+        for (size_t k = 0u; k < init_end; ++k) cnt += row_bin[k];
+        out[0] = (uint8_t)(cnt != 0u);
+        size_t x = 1u;
+        size_t mid_lo = (radius + 1u < w) ? (radius + 1u) : w;
+        size_t mid_hi = (w > radius) ? (w - radius) : 0u;
+        if (mid_lo < mid_hi) {
+            for (; x < mid_lo; ++x) {
+                cnt += row_bin[x + radius];
+                out[x] = (uint8_t)(cnt != 0u);
+            }
+            for (; x < mid_hi; ++x) {
+                cnt += (uint32_t)row_bin[x + radius] - (uint32_t)row_bin[x - radius - 1u];
+                out[x] = (uint8_t)(cnt != 0u);
+            }
+        }
+        for (; x < w; ++x) {
+            if (x + radius < w) cnt += row_bin[x + radius];
+            if (x > radius) cnt -= row_bin[x - radius - 1u];
+            out[x] = (uint8_t)(cnt != 0u);
+        }
+    }
+    free(row_bin);
+    j->any_active = any;
+}
+
+// Parallel AVX2 vertical grow reading compact u8 bin_h -> writing float mask (radius <= 64 -> 2*r+1 <= 129 fits in uint8_t!)
+typedef struct {
+    const uint8_t *bin_h;
+    float *dst;
+    size_t bin_stride, stride, h, x0, x1, radius;
+    int use_avx2;
+} CsGrowVJob;
+
+#if defined(_M_X64) || defined(__x86_64__)
+#define ORT_CS_GROW_STORE32_F32(out_p, cnt_v) do { \
+    __m256i _iz = _mm256_cmpeq_epi8((cnt_v), v_z8); \
+    __m128i _lo = _mm256_castsi256_si128(_iz); \
+    __m128i _hi = _mm256_extracti128_si256(_iz, 1); \
+    _mm256_storeu_ps((out_p) + 0u,  _mm256_andnot_ps(_mm256_castsi256_ps(_mm256_cvtepi8_epi32(_lo)), v_one)); \
+    _mm256_storeu_ps((out_p) + 8u,  _mm256_andnot_ps(_mm256_castsi256_ps(_mm256_cvtepi8_epi32(_mm_srli_si128(_lo, 8))), v_one)); \
+    _mm256_storeu_ps((out_p) + 16u, _mm256_andnot_ps(_mm256_castsi256_ps(_mm256_cvtepi8_epi32(_hi)), v_one)); \
+    _mm256_storeu_ps((out_p) + 24u, _mm256_andnot_ps(_mm256_castsi256_ps(_mm256_cvtepi8_epi32(_mm_srli_si128(_hi, 8))), v_one)); \
+} while (0)
+
+static ORT_TARGET_AVX2 void cs_grow_v_u8_to_f32_avx2(
+    const uint8_t *src,
+    float *dst,
+    size_t bin_stride,
+    size_t stride,
+    size_t h,
+    size_t x_start,
+    size_t x_end,
+    size_t radius
+) {
+    const __m256i v_z8 = _mm256_setzero_si256();
+    const __m256 v_one = _mm256_set1_ps(1.0f);
+    size_t init_end = (radius + 1u < h) ? (radius + 1u) : h;
+    size_t mid_lo = (radius + 1u < h) ? (radius + 1u) : h;
+    size_t mid_hi = (h > radius) ? (h - radius) : 0u;
+    size_t x0 = x_start;
+    for (; x0 + 32u <= x_end; x0 += 32u) {
+        __m256i cnt = _mm256_setzero_si256();
+        for (size_t sy = 0u; sy < init_end; ++sy) {
+            cnt = _mm256_add_epi8(cnt, _mm256_loadu_si256((const __m256i *)(src + sy * bin_stride + x0)));
+        }
+        ORT_CS_GROW_STORE32_F32(dst + x0, cnt);
+        size_t y = 1u;
+        if (mid_lo < mid_hi) {
+            for (; y < mid_lo; ++y) {
+                cnt = _mm256_add_epi8(cnt, _mm256_loadu_si256((const __m256i *)(src + (y + radius) * bin_stride + x0)));
+                ORT_CS_GROW_STORE32_F32(dst + y * stride + x0, cnt);
+            }
+            const uint8_t *add_p = src + (y + radius) * bin_stride + x0;
+            const uint8_t *sub_p = src + (y - radius - 1u) * bin_stride + x0;
+            float *out_p = dst + y * stride + x0;
+            for (; y < mid_hi; ++y) {
+                cnt = _mm256_add_epi8(cnt, _mm256_loadu_si256((const __m256i *)add_p));
+                cnt = _mm256_sub_epi8(cnt, _mm256_loadu_si256((const __m256i *)sub_p));
+                ORT_CS_GROW_STORE32_F32(out_p, cnt);
+                add_p += bin_stride;
+                sub_p += bin_stride;
+                out_p += stride;
+            }
+        }
+        for (; y < h; ++y) {
+            if (y + radius < h) {
+                cnt = _mm256_add_epi8(cnt, _mm256_loadu_si256((const __m256i *)(src + (y + radius) * bin_stride + x0)));
+            }
+            if (y > radius) {
+                cnt = _mm256_sub_epi8(cnt, _mm256_loadu_si256((const __m256i *)(src + (y - radius - 1u) * bin_stride + x0)));
+            }
+            ORT_CS_GROW_STORE32_F32(dst + y * stride + x0, cnt);
+        }
+    }
+    if (x0 < x_end) {
+        size_t cols = x_end - x0;
+        uint32_t counts[32];
+        memset(counts, 0, sizeof(counts));
+        for (size_t sy = 0u; sy < init_end; ++sy) {
+            const uint8_t *srow = src + sy * bin_stride + x0;
+            for (size_t c = 0u; c < cols; ++c) counts[c] += srow[c];
+        }
+        for (size_t c = 0u; c < cols; ++c) dst[x0 + c] = (counts[c] > 0u) ? 1.0f : 0.0f;
+        for (size_t y = 1u; y < h; ++y) {
+            if (y + radius < h) {
+                const uint8_t *srow = src + (y + radius) * bin_stride + x0;
+                for (size_t c = 0u; c < cols; ++c) counts[c] += srow[c];
+            }
+            if (y > radius) {
+                const uint8_t *srow = src + (y - radius - 1u) * bin_stride + x0;
+                for (size_t c = 0u; c < cols; ++c) counts[c] -= srow[c];
+            }
+            float *out = dst + y * stride + x0;
+            for (size_t c = 0u; c < cols; ++c) out[c] = (counts[c] > 0u) ? 1.0f : 0.0f;
+        }
+    }
+}
+#undef ORT_CS_GROW_STORE32_F32
+#endif
+
+static void cs_grow_v_u8_to_f32_scalar(
+    const uint8_t *src,
+    float *dst,
+    size_t bin_stride,
+    size_t stride,
+    size_t h,
+    size_t x_start,
+    size_t x_end,
+    size_t radius
+) {
+    const size_t STRIP = 64u;
+    size_t init_end = (radius + 1u < h) ? (radius + 1u) : h;
+    for (size_t x0 = x_start; x0 < x_end; x0 += STRIP) {
+        size_t cols = (x_end - x0 < STRIP) ? (x_end - x0) : STRIP;
+        uint32_t counts[64];
+        memset(counts, 0, sizeof(counts));
+        for (size_t sy = 0u; sy < init_end; ++sy) {
+            const uint8_t *srow = src + sy * bin_stride + x0;
+            for (size_t c = 0u; c < cols; ++c) counts[c] += srow[c];
+        }
+        for (size_t c = 0u; c < cols; ++c) dst[x0 + c] = (counts[c] > 0u) ? 1.0f : 0.0f;
+        for (size_t y = 1u; y < h; ++y) {
+            if (y + radius < h) {
+                const uint8_t *srow = src + (y + radius) * bin_stride + x0;
+                for (size_t c = 0u; c < cols; ++c) counts[c] += srow[c];
+            }
+            if (y > radius) {
+                const uint8_t *srow = src + (y - radius - 1u) * bin_stride + x0;
+                for (size_t c = 0u; c < cols; ++c) counts[c] -= srow[c];
+            }
+            float *out = dst + y * stride + x0;
+            for (size_t c = 0u; c < cols; ++c) out[c] = (counts[c] > 0u) ? 1.0f : 0.0f;
         }
     }
 }
 
-static void cs_grow_v(const float *src, float *dst, size_t w, size_t h, size_t radius) {
-    const size_t STRIP = 64u;
-    for (size_t x0 = 0; x0 < w; x0 += STRIP) {
-        size_t cols = (w - x0 < STRIP) ? (w - x0) : STRIP;
-        uint32_t counts[64];
-        memset(counts, 0, sizeof(counts));
-        size_t init_end = (radius + 1u < h) ? (radius + 1u) : h;
-        for (size_t sy = 0; sy < init_end; ++sy) {
-            const float *srow = src + sy * w + x0;
-            for (size_t c = 0; c < cols; ++c) counts[c] += (srow[c] > 0.0f) ? 1u : 0u;
-        }
-        for (size_t c = 0; c < cols; ++c) dst[x0 + c] = (counts[c] > 0u) ? 1.0f : 0.0f;
-        for (size_t y = 1; y < h; ++y) {
-            if (y + radius < h) {
-                const float *srow = src + (y + radius) * w + x0;
-                for (size_t c = 0; c < cols; ++c) counts[c] += (srow[c] > 0.0f) ? 1u : 0u;
-            }
-            if (y > radius) {
-                const float *srow = src + (y - radius - 1u) * w + x0;
-                for (size_t c = 0; c < cols; ++c) counts[c] -= (srow[c] > 0.0f) ? 1u : 0u;
-            }
-            float *out = dst + y * w + x0;
-            for (size_t c = 0; c < cols; ++c) out[c] = (counts[c] > 0u) ? 1.0f : 0.0f;
-        }
+static void cs_grow_v_pool_task(uint32_t worker_idx, void *ctx) {
+    CsGrowVJob *j = &((CsGrowVJob *)ctx)[worker_idx];
+#if defined(_M_X64) || defined(__x86_64__)
+    if (j->use_avx2) {
+        cs_grow_v_u8_to_f32_avx2(j->bin_h, j->dst, j->bin_stride, j->stride, j->h, j->x0, j->x1, j->radius);
+        return;
     }
+#endif
+    cs_grow_v_u8_to_f32_scalar(j->bin_h, j->dst, j->bin_stride, j->stride, j->h, j->x0, j->x1, j->radius);
 }
 
 static uint32_t cs_f32_to_ord(float f) {
@@ -2070,10 +2667,17 @@ int32_t huiyu_ort_clipseg_logits_to_mask(
     size_t w = (size_t)out_w;
     size_t h = (size_t)out_h;
     size_t n = w * h;
-    float *mask = (float *)malloc(n * sizeof(float));
-    float *tmp = (float *)malloc(n * sizeof(float));
-    size_t *x_lo = (size_t *)malloc(w * sizeof(size_t));
-    size_t *x_hi = (size_t *)malloc(w * sizeof(size_t));
+    // Pad internal row stride away from 4096-byte (1024-float) multiples to avoid L1D/L2 8-way set thrashing on 1024/2048 widths
+    size_t stride = (w + 15u) & ~(size_t)15u;
+    if ((stride & 63u) == 0u) stride += 16u;
+    size_t bin_stride = (w + 63u) & ~(size_t)63u;
+    if ((bin_stride & 255u) == 0u) bin_stride += 64u;
+    if (bin_stride > stride * 4u) bin_stride = stride * 4u;
+
+    float *mask = (float *)malloc(stride * h * sizeof(float));
+    float *tmp = (float *)malloc(stride * h * sizeof(float));
+    uint32_t *x_lo = (uint32_t *)malloc(w * sizeof(uint32_t));
+    uint32_t *x_hi = (uint32_t *)malloc(w * sizeof(uint32_t));
     float *x_fr = (float *)malloc(w * sizeof(float));
     if (!mask || !tmp || !x_lo || !x_hi || !x_fr) {
         free(mask); free(tmp); free(x_lo); free(x_hi); free(x_fr);
@@ -2084,69 +2688,123 @@ int32_t huiyu_ort_clipseg_logits_to_mask(
         float p = ((float)x + 0.5f) * (float)SIDE / (float)w - 0.5f;
         if (p < 0.0f) p = 0.0f;
         if (p > (float)(SIDE - 1u)) p = (float)(SIDE - 1u);
-        size_t lo = (size_t)floorf(p);
+        uint32_t lo = (uint32_t)floorf(p);
         x_lo[x] = lo;
-        x_hi[x] = (lo + 1u < SIDE) ? (lo + 1u) : (SIDE - 1u);
+        x_hi[x] = (lo + 1u < (uint32_t)SIDE) ? (lo + 1u) : (uint32_t)(SIDE - 1u);
         x_fr[x] = p - (float)lo;
     }
-    for (size_t y = 0; y < h; ++y) {
-        float py = ((float)y + 0.5f) * (float)SIDE / (float)h - 0.5f;
-        if (py < 0.0f) py = 0.0f;
-        if (py > (float)(SIDE - 1u)) py = (float)(SIDE - 1u);
-        size_t ylo = (size_t)floorf(py);
-        size_t yhi = (ylo + 1u < SIDE) ? (ylo + 1u) : (SIDE - 1u);
-        float fy = py - (float)ylo;
-        float omf = 1.0f - fy;
-        const float *lo_row = logits_352 + ylo * SIDE;
-        const float *hi_row = logits_352 + yhi * SIDE;
-        float *dst = mask + y * w;
-        for (size_t x = 0; x < w; ++x) {
-            float b = x_fr[x];
-            float omb = 1.0f - b;
-            float top = lo_row[x_lo[x]] * omb + lo_row[x_hi[x]] * b;
-            float bot = hi_row[x_lo[x]] * omb + hi_row[x_hi[x]] * b;
-            dst[x] = top * omf + bot * fy;
+
+    int use_avx2 = ort_cpu_has_avx2();
+    uint32_t workers = ort_cpu_pool_max_parallelism();
+    if (workers > 16u) workers = 16u;
+    if (n < 131072u || h < 32u || w < 64u) workers = 1u;
+
+    // Stage 1: Parallel row-cached bilinear upsample (352x352 -> WxH)
+    CsUpsampleJob ujobs[16];
+    for (uint32_t t = 0u; t < workers; ++t) {
+        ujobs[t].logits_352 = logits_352;
+        ujobs[t].mask = mask;
+        ujobs[t].x_lo = x_lo;
+        ujobs[t].x_hi = x_hi;
+        ujobs[t].x_fr = x_fr;
+        ujobs[t].w = w;
+        ujobs[t].stride = stride;
+        ujobs[t].h = h;
+        ujobs[t].y0 = (h * (size_t)t) / (size_t)workers;
+        ujobs[t].y1 = (h * (size_t)(t + 1u)) / (size_t)workers;
+        ujobs[t].use_avx2 = use_avx2;
+        ujobs[t].failed = 0;
+    }
+    if (workers > 1u) ort_cpu_pool_run(cs_upsample_pool_task, ujobs, workers);
+    else cs_upsample_pool_task(0u, ujobs);
+    free(x_lo); free(x_hi); free(x_fr);
+    for (uint32_t t = 0u; t < workers; ++t) {
+        if (ujobs[t].failed) {
+            free(mask); free(tmp);
+            set_last_err("out of memory in clipseg upsample");
+            return -4;
         }
     }
-    free(x_lo); free(x_hi); free(x_fr);
 
-    if (cs_blur_3pass(mask, tmp, w, h, 2u) != 0) {
+    // Stage 2: Pre-blur (radius 2, 3-pass box blur)
+    if (cs_blur_3pass_impl(mask, tmp, NULL, NULL, w, stride, h, 2u) != 0) {
         free(mask); free(tmp);
         set_last_err("out of memory in clipseg pre-blur");
         return -5;
     }
+
+    // Stage 3 + 4: Parallel AVX2 threshold fused with compact u8 box grow
     float cutoff = cs_sigmoid_cutoff(threshold);
     int any_active = 0;
-    for (size_t i = 0; i < n; ++i) {
-        if (mask[i] >= cutoff) {
-            mask[i] = 1.0f;
-            any_active = 1;
-        } else {
-            mask[i] = 0.0f;
-        }
-    }
-    if (!any_active) {
-        free(mask); free(tmp);
-        set_last_err("自动遮罩未找到可编辑区域，请调整识别词或阈值");
-        return -12;
+    CsThreshGrowHJob tjobs[16];
+    uint8_t *bin_h = (uint8_t *)tmp; // reuse already-resident tmp pages (4x smaller!)
+    for (uint32_t t = 0u; t < workers; ++t) {
+        tjobs[t].mask = mask;
+        tjobs[t].bin_h = bin_h;
+        tjobs[t].w = w;
+        tjobs[t].stride = stride;
+        tjobs[t].bin_stride = bin_stride;
+        tjobs[t].h = h;
+        tjobs[t].y0 = (h * (size_t)t) / (size_t)workers;
+        tjobs[t].y1 = (h * (size_t)(t + 1u)) / (size_t)workers;
+        tjobs[t].radius = (size_t)grow;
+        tjobs[t].cutoff = cutoff;
+        tjobs[t].use_avx2 = use_avx2;
+        tjobs[t].any_active = 0;
+        tjobs[t].failed = 0;
     }
     if (grow > 0u) {
-        cs_grow_h(mask, tmp, w, h, (size_t)grow);
-        cs_grow_v(tmp, mask, w, h, (size_t)grow);
+        if (workers > 1u) ort_cpu_pool_run(cs_thresh_grow_h_pool_task, tjobs, workers);
+        else cs_thresh_grow_h_pool_task(0u, tjobs);
+        for (uint32_t t = 0u; t < workers; ++t) {
+            if (tjobs[t].failed) {
+                free(mask); free(tmp);
+                set_last_err("out of memory in clipseg grow");
+                return -5;
+            }
+            any_active |= tjobs[t].any_active;
+        }
+        if (!any_active) {
+            free(mask); free(tmp);
+            set_last_err("自动遮罩未找到可编辑区域，请调整识别词或阈值");
+            return -12;
+        }
+        CsGrowVJob vjobs[16];
+        size_t col_blocks = (w + 31u) / 32u;
+        for (uint32_t t = 0u; t < workers; ++t) {
+            size_t x0 = ((col_blocks * (size_t)t) / (size_t)workers) * 32u;
+            size_t x1 = ((col_blocks * (size_t)(t + 1u)) / (size_t)workers) * 32u;
+            if (x0 > w) x0 = w;
+            if (x1 > w || t + 1u == workers) x1 = w;
+            vjobs[t].bin_h = bin_h;
+            vjobs[t].dst = mask;
+            vjobs[t].bin_stride = bin_stride;
+            vjobs[t].stride = stride;
+            vjobs[t].h = h;
+            vjobs[t].x0 = x0;
+            vjobs[t].x1 = x1;
+            vjobs[t].radius = (size_t)grow;
+            vjobs[t].use_avx2 = use_avx2;
+        }
+        if (workers > 1u) ort_cpu_pool_run(cs_grow_v_pool_task, vjobs, workers);
+        else cs_grow_v_pool_task(0u, vjobs);
+    } else {
+        if (workers > 1u) ort_cpu_pool_run(cs_thresh_only_pool_task, tjobs, workers);
+        else cs_thresh_only_pool_task(0u, tjobs);
+        for (uint32_t t = 0u; t < workers; ++t) any_active |= tjobs[t].any_active;
+        if (!any_active) {
+            free(mask); free(tmp);
+            set_last_err("自动遮罩未找到可编辑区域，请调整识别词或阈值");
+            return -12;
+        }
     }
-    if (cs_blur_3pass(mask, tmp, w, h, 12u) != 0) {
+
+    // Stage 5 + 6: Feather blur (radius 12) fused with exact lroundf(clamp(v,0,1)*255) -> out_mask
+    int any_byte = 0;
+    if (cs_blur_3pass_impl(mask, tmp, out_mask, &any_byte, w, stride, h, 12u) != 0) {
         free(mask); free(tmp);
         set_last_err("out of memory in clipseg feather blur");
         return -6;
-    }
-    int any_byte = 0;
-    for (size_t i = 0; i < n; ++i) {
-        float v = mask[i];
-        if (v < 0.0f) v = 0.0f;
-        if (v > 1.0f) v = 1.0f;
-        uint8_t bv = (uint8_t)lroundf(v * 255.0f);
-        out_mask[i] = bv;
-        if (bv != 0u) any_byte = 1;
     }
     free(mask); free(tmp);
     if (!any_byte) {

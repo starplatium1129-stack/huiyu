@@ -509,6 +509,7 @@ typedef struct HuiyuDownloadJob {
     int32_t recv_ms;
     uint32_t flags; // bit 0 = is_https
 
+    HANDLE cancel_event;
     volatile LONG state;
     volatile LONG cancelled;
     volatile LONG http_status;
@@ -668,11 +669,8 @@ static DWORD WINAPI download_worker_proc(LPVOID arg) {
 
     for (int attempt = 0; attempt <= k_max_transient_retries; ++attempt) {
         if (attempt > 0) {
-            int left = k_backoff_ms[attempt - 1];
-            while (left > 0 && InterlockedCompareExchange(&j->cancelled, 0, 0) == 0) {
-                int step = left > 100 ? 100 : left;
-                Sleep((DWORD)step);
-                left -= step;
+            if (j->cancel_event) {
+                WaitForSingleObject(j->cancel_event, (DWORD)k_backoff_ms[attempt - 1]);
             }
             if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
                 dl_fail(j, 409, "download cancelled");
@@ -922,9 +920,15 @@ int32_t huiyu_net_download_start(
     j->recv_ms = recv_ms;
     j->flags = flags;
     j->start_qpc = (LONG64)qpc_now();
+    j->cancel_event = CreateEventW(NULL, TRUE, FALSE, NULL);
+    if (!j->cancel_event) {
+        free(j);
+        return -4;
+    }
 
     j->thread = CreateThread(NULL, 0, download_worker_proc, j, 0, NULL);
     if (!j->thread) {
+        CloseHandle(j->cancel_event);
         free(j);
         return -4;
     }
@@ -970,6 +974,7 @@ int32_t huiyu_net_download_cancel(uint64_t handle) {
     if (!handle) return 0;
     HuiyuDownloadJob *j = (HuiyuDownloadJob *)(uintptr_t)handle;
     InterlockedExchange(&j->cancelled, 1);
+    if (j->cancel_event) SetEvent(j->cancel_event);
     AcquireSRWLockExclusive(&j->lock);
     if (j->h_request) {
         WinHttpCloseHandle(j->h_request);
@@ -995,6 +1000,10 @@ void huiyu_net_download_close(uint64_t handle) {
         WaitForSingleObject(j->thread, 10000);
         CloseHandle(j->thread);
         j->thread = NULL;
+    }
+    if (j->cancel_event) {
+        CloseHandle(j->cancel_event);
+        j->cancel_event = NULL;
     }
     free(j);
 }
@@ -1221,6 +1230,7 @@ int32_t huiyu_net_read_file_head(
 typedef struct HuiyuExecJob {
     SRWLOCK lock;
     HANDLE thread;
+    HANDLE cancel_event;
     HANDLE h_job;
     HANDLE h_proc;
     HANDLE h_pipe_read;
@@ -1248,6 +1258,24 @@ static void exec_append_output(HuiyuExecJob *j, const char *data, size_t len) {
         j->output_buf[j->output_len] = '\0';
     }
     ReleaseSRWLockExclusive(&j->lock);
+}
+
+typedef struct ExecPipeDrainCtx {
+    HuiyuExecJob *job;
+    HANDLE r_pipe;
+} ExecPipeDrainCtx;
+
+static DWORD WINAPI exec_pipe_drain_proc(LPVOID param) {
+    ExecPipeDrainCtx *ctx = (ExecPipeDrainCtx *)param;
+    char rbuf[4096];
+    for (;;) {
+        DWORD got = 0;
+        if (!ReadFile(ctx->r_pipe, rbuf, (DWORD)sizeof(rbuf), &got, NULL) || got == 0) {
+            break;
+        }
+        exec_append_output(ctx->job, rbuf, (size_t)got);
+    }
+    return 0;
 }
 
 static DWORD WINAPI exec_worker_proc(LPVOID param) {
@@ -1324,48 +1352,46 @@ static DWORD WINAPI exec_worker_proc(LPVOID param) {
     j->h_pipe_read = r_pipe;
     ReleaseSRWLockExclusive(&j->lock);
 
+    // Blocking pipe drain thread prevents child stdout/stderr pipe-full deadlock with zero polling
+    ExecPipeDrainCtx drain_ctx;
+    drain_ctx.job = j;
+    drain_ctx.r_pipe = r_pipe;
+    HANDLE drain_thread = CreateThread(NULL, 0, exec_pipe_drain_proc, &drain_ctx, 0, NULL);
+
     ResumeThread(pi.hThread);
     CloseHandle(pi.hThread);
 
-    uint64_t deadline_us = j->timeout_ms > 0 ? ((uint64_t)j->timeout_ms * 1000ULL) : 0ULL;
     int timed_out = 0;
-    char rbuf[4096];
+    HANDLE waits[2] = { pi.hProcess, j->cancel_event };
+    DWORD wait_cnt = j->cancel_event ? 2u : 1u;
+    DWORD wait_ms = (j->timeout_ms > 0u) ? (DWORD)j->timeout_ms : INFINITE;
+    DWORD wr = WaitForMultipleObjects(wait_cnt, waits, FALSE, wait_ms);
+    if (wr == WAIT_TIMEOUT) {
+        timed_out = 1;
+        if (h_job) TerminateJobObject(h_job, 1);
+        else TerminateProcess(pi.hProcess, 1);
+        WaitForSingleObject(pi.hProcess, 2000);
+    } else if (wr == WAIT_OBJECT_0 + 1) {
+        if (h_job) TerminateJobObject(h_job, 1);
+        else TerminateProcess(pi.hProcess, 1);
+        WaitForSingleObject(pi.hProcess, 2000);
+    }
 
-    for (;;) {
-        if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
-            if (h_job) TerminateJobObject(h_job, 1);
-            else TerminateProcess(pi.hProcess, 1);
-            break;
+    if (drain_thread) {
+        if (WaitForSingleObject(drain_thread, 2000) != WAIT_OBJECT_0) {
+            CancelSynchronousIo(drain_thread);
+            WaitForSingleObject(drain_thread, 1000);
         }
-        if (deadline_us > 0 && qpc_diff_us(j->start_qpc, qpc_now()) >= deadline_us) {
-            timed_out = 1;
-            if (h_job) TerminateJobObject(h_job, 1);
-            else TerminateProcess(pi.hProcess, 1);
-            break;
-        }
-
-        DWORD avail = 0;
-        if (PeekNamedPipe(r_pipe, NULL, 0, NULL, &avail, NULL) && avail > 0) {
+        CloseHandle(drain_thread);
+    } else {
+        char rbuf[4096];
+        for (;;) {
+            DWORD avail = 0;
+            if (!PeekNamedPipe(r_pipe, NULL, 0, NULL, &avail, NULL) || avail == 0) break;
             DWORD want = avail < sizeof(rbuf) ? avail : (DWORD)sizeof(rbuf);
             DWORD got = 0;
-            if (ReadFile(r_pipe, rbuf, want, &got, NULL) && got > 0) {
-                exec_append_output(j, rbuf, (size_t)got);
-            }
-            continue;
-        }
-
-        DWORD wr = WaitForSingleObject(pi.hProcess, 20);
-        if (wr == WAIT_OBJECT_0) {
-            // Drain remaining buffered pipe output
-            for (;;) {
-                DWORD rem = 0;
-                if (!PeekNamedPipe(r_pipe, NULL, 0, NULL, &rem, NULL) || rem == 0) break;
-                DWORD want = rem < sizeof(rbuf) ? rem : (DWORD)sizeof(rbuf);
-                DWORD got = 0;
-                if (!ReadFile(r_pipe, rbuf, want, &got, NULL) || got == 0) break;
-                exec_append_output(j, rbuf, (size_t)got);
-            }
-            break;
+            if (!ReadFile(r_pipe, rbuf, want, &got, NULL) || got == 0) break;
+            exec_append_output(j, rbuf, (size_t)got);
         }
     }
 
@@ -1416,12 +1442,20 @@ int32_t huiyu_net_exec_start(
         free(j);
         return -3;
     }
+    j->cancel_event = CreateEventW(NULL, TRUE, FALSE, NULL);
+    if (!j->cancel_event) {
+        free(j->cmd_line);
+        free(j->work_dir);
+        free(j);
+        return -4;
+    }
     j->timeout_ms = timeout_ms;
     j->start_qpc = qpc_now();
     j->state = 0;
 
     j->thread = CreateThread(NULL, 0, exec_worker_proc, j, 0, NULL);
     if (!j->thread) {
+        CloseHandle(j->cancel_event);
         free(j->cmd_line);
         free(j->work_dir);
         free(j);
@@ -1463,6 +1497,7 @@ int32_t huiyu_net_exec_cancel(uint64_t handle) {
     if (!handle) return 0;
     HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
     InterlockedExchange(&j->cancelled, 1);
+    if (j->cancel_event) SetEvent(j->cancel_event);
     AcquireSRWLockShared(&j->lock);
     if (j->h_job) {
         TerminateJobObject(j->h_job, 1);
@@ -1489,6 +1524,10 @@ void huiyu_net_exec_close(uint64_t handle) {
         WaitForSingleObject(j->thread, 5000);
         CloseHandle(j->thread);
         j->thread = NULL;
+    }
+    if (j->cancel_event) {
+        CloseHandle(j->cancel_event);
+        j->cancel_event = NULL;
     }
     free(j->cmd_line);
     free(j->work_dir);
@@ -2023,6 +2062,8 @@ int32_t huiyu_net_dpapi_unprotect_utf16(
 
 typedef struct HuiyuMuseRelay {
     SRWLOCK lock;
+    CONDITION_VARIABLE inflight_cv;
+    HANDLE stop_event;
     volatile LONG refcount;
     wchar_t *relay_host;
     uint16_t relay_port;
@@ -2044,6 +2085,7 @@ typedef struct HuiyuMuseRelay {
 static void muse_relay_release(HuiyuMuseRelay *r) {
     if (!r) return;
     if (InterlockedDecrement(&r->refcount) != 0) return;
+    if (r->stop_event) CloseHandle(r->stop_event);
     if (r->relay_conn) WinHttpCloseHandle(r->relay_conn);
     if (r->relay_sess) WinHttpCloseHandle(r->relay_sess);
     if (r->local_conn) WinHttpCloseHandle(r->local_conn);
@@ -2052,6 +2094,20 @@ static void muse_relay_release(HuiyuMuseRelay *r) {
     if (r->agent_token) { SecureZeroMemory(r->agent_token, strlen(r->agent_token)); free(r->agent_token); }
     if (r->local_token) { SecureZeroMemory(r->local_token, strlen(r->local_token)); free(r->local_token); }
     free(r);
+}
+
+static void muse_sleep_interruptible(HuiyuMuseRelay *r, int total_ms) {
+    if (total_ms <= 0 || InterlockedCompareExchange(&r->stop_flag, 0, 0) != 0) return;
+    if (r->stop_event) {
+        WaitForSingleObject(r->stop_event, (DWORD)total_ms);
+    }
+}
+
+static void muse_inflight_dec(HuiyuMuseRelay *r) {
+    AcquireSRWLockExclusive(&r->lock);
+    InterlockedDecrement(&r->inflight_cmds);
+    ReleaseSRWLockExclusive(&r->lock);
+    WakeAllConditionVariable(&r->inflight_cv);
 }
 
 typedef struct MuseSharedUploadBody {
@@ -2389,7 +2445,7 @@ static DWORD WINAPI muse_parallel_upload_lane_thread(LPVOID param) {
             InterlockedExchange(&lane->ok, 1);
             break;
         }
-        if (attempt == 0) Sleep(250);
+        if (attempt == 0) muse_sleep_interruptible(r, 250);
     }
     muse_parallel_upload_lane_release(lane);
     return 0;
@@ -2723,18 +2779,9 @@ static DWORD WINAPI muse_relay_cmd_worker(LPVOID param) {
     free(task->path);
     free(task->body);
     free(task);
-    InterlockedDecrement(&r->inflight_cmds);
+    muse_inflight_dec(r);
     muse_relay_release(r);
     return 0;
-}
-
-static void muse_sleep_interruptible(HuiyuMuseRelay *r, int total_ms) {
-    int left = total_ms;
-    while (left > 0 && InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
-        int step = left > 100 ? 100 : left;
-        Sleep((DWORD)step);
-        left -= step;
-    }
 }
 
 static DWORD WINAPI muse_relay_poll_thread(LPVOID param) {
@@ -2792,10 +2839,12 @@ static DWORD WINAPI muse_relay_poll_thread(LPVOID param) {
         if (task) {
             task->relay = r;
             if (muse_parse_command_json(cmd_body, cmd_len, task) == 0) {
+                AcquireSRWLockExclusive(&r->lock);
                 while (InterlockedCompareExchange(&r->inflight_cmds, 0, 0) >= MUSE_RELAY_MAX_INFLIGHT
                     && InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
-                    Sleep(20);
+                    SleepConditionVariableSRW(&r->inflight_cv, &r->lock, INFINITE, 0);
                 }
+                ReleaseSRWLockExclusive(&r->lock);
                 if (InterlockedCompareExchange(&r->stop_flag, 0, 0) == 0) {
                     InterlockedIncrement(&r->refcount);
                     InterlockedIncrement(&r->inflight_cmds);
@@ -2804,7 +2853,7 @@ static DWORD WINAPI muse_relay_poll_thread(LPVOID param) {
                         CloseHandle(th);
                         task = NULL;
                     } else {
-                        InterlockedDecrement(&r->inflight_cmds);
+                        muse_inflight_dec(r);
                         muse_relay_release(r);
                     }
                 }
@@ -2840,15 +2889,19 @@ int32_t huiyu_net_muse_relay_start(
     HuiyuMuseRelay *r = (HuiyuMuseRelay *)calloc(1, sizeof(HuiyuMuseRelay));
     if (!r) { free(url_s); return -2; }
     InitializeSRWLock(&r->lock);
+    InitializeConditionVariable(&r->inflight_cv);
+    r->stop_event = CreateEventW(NULL, TRUE, FALSE, NULL);
     r->refcount = 1;
+    if (!r->stop_event) { free(url_s); free(r); return -2; }
 
     int prc = muse_parse_origin_url(url_s, &r->relay_host, &r->relay_port, &r->relay_https);
     free(url_s);
-    if (prc != 0) { free(r); return -3; }
+    if (prc != 0) { CloseHandle(r->stop_event); free(r); return -3; }
 
     r->agent_token = (char *)malloc((size_t)agent_len + 1);
     r->local_token = (char *)malloc((size_t)local_tok_len + 1);
     if (!r->agent_token || !r->local_token) {
+        CloseHandle(r->stop_event);
         free(r->relay_host); free(r->agent_token); free(r->local_token); free(r);
         return -2;
     }
@@ -2895,7 +2948,7 @@ static DWORD WINAPI muse_notify_finished_thread(LPVOID param) {
         5000, 5000, 512,
         NULL, NULL, NULL, NULL, NULL, 0, NULL, 0
     );
-    InterlockedDecrement(&r->inflight_cmds);
+    muse_inflight_dec(r);
     muse_relay_release(r);
     return 0;
 }
@@ -2910,7 +2963,7 @@ void huiyu_net_muse_relay_notify_finished(uint64_t handle) {
     if (th) {
         CloseHandle(th);
     } else {
-        InterlockedDecrement(&r->inflight_cmds);
+        muse_inflight_dec(r);
         muse_relay_release(r);
     }
 }
@@ -2918,13 +2971,15 @@ void huiyu_net_muse_relay_notify_finished(uint64_t handle) {
 void huiyu_net_muse_relay_stop(uint64_t handle) {
     if (!handle) return;
     HuiyuMuseRelay *r = (HuiyuMuseRelay *)(uintptr_t)handle;
-    InterlockedExchange(&r->stop_flag, 1);
     AcquireSRWLockExclusive(&r->lock);
+    InterlockedExchange(&r->stop_flag, 1);
     HINTERNET hreq = r->active_poll_req;
     HINTERNET hsess = r->active_poll_sess;
     r->active_poll_req = NULL;
     r->active_poll_sess = NULL;
     ReleaseSRWLockExclusive(&r->lock);
+    if (r->stop_event) SetEvent(r->stop_event);
+    WakeAllConditionVariable(&r->inflight_cv);
     if (hreq) WinHttpCloseHandle(hreq);
     if (hsess) WinHttpCloseHandle(hsess);
     if (r->poll_thread) {
@@ -2932,9 +2987,14 @@ void huiyu_net_muse_relay_stop(uint64_t handle) {
         CloseHandle(r->poll_thread);
         r->poll_thread = NULL;
     }
-    for (int i = 0; i < 40 && InterlockedCompareExchange(&r->inflight_cmds, 0, 0) > 0; ++i) {
-        Sleep(50);
+    ULONGLONG deadline = GetTickCount64() + 2000ULL;
+    AcquireSRWLockExclusive(&r->lock);
+    while (InterlockedCompareExchange(&r->inflight_cmds, 0, 0) > 0) {
+        ULONGLONG now_ms = GetTickCount64();
+        if (now_ms >= deadline) break;
+        SleepConditionVariableSRW(&r->inflight_cv, &r->lock, (DWORD)(deadline - now_ms), 0);
     }
+    ReleaseSRWLockExclusive(&r->lock);
     // Release caller's reference; final exiting worker frees WinHTTP handles, tokens, and struct safely.
     muse_relay_release(r);
 }
